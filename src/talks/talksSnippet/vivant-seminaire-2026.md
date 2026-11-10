@@ -22,8 +22,11 @@ et en visio (demander le lien)
 
 **Résumé :** Le concept d’agentivité (agency) connaît un certain engouement en biologie et en philosophie de la biologie, comme en témoigne l’augmentation du nombre d’articles, de conférences et de projets internationaux qui y sont consacrés. Malgré cet engouement, qui a démarré il y a tout juste dix ans, aucun consensus n’existe quant à son sens et à son statut en biologie. En effet, ce concept est tantôt utilisé de façon spécifique en philosophie de l’action pour désigner la capacité d’action intentionnelle d’un être humain, tantôt de façon générique pour caractériser l’action d’une entité sur une autre. Dans cette présentation, nous expliquerons les raisons pour lesquelles cette notion est mise en avant en biologie, pourquoi son usage soulève des difficultés et comment la redéfinir peut permettre de les surmonter.
 
-## Mercredi 18 novembre 2026, 16h-18h 
+## Mercredi 18 novembre 2026, 16h-18h Romain Brette (Institut des Systèmes Intelligents et de Robotique, Sorbonne Université) 
 
+*« Le cerveau, en théorie »*
+
+**Résumé :** Les théories dominantes du cerveau et de la cognition sont fondées sur des concepts d’ingénierie : computation, code, information, optimisation, etc. Les organismes vivants sont vus comme des machines et le cerveau comme un ordinateur. On pourrait pourtant s’étonner qu’une vision se voulant naturaliste, non religieuse, de l’esprit se propose d’étudier le cerveau par analogie avec les machines, ces objets créés dans un but par des personnes grâce à des connaissances préalables. Après une discussion de notre nature biologique, je montrerai que de nombreux concepts traditionnels des sciences du cerveau et de l’esprit, tels que la computation, l’information ou la prédiction, sont en réalité peu adaptés à l’étude de la cognition biologique.
 
 ## Mercredi 9 décembre 2026, 16h-18h 
 

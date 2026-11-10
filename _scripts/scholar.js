@@ -1,5 +1,4 @@
-import { chromium } from "playwright-extra";
-import StealthPlugin from "puppeteer-extra-plugin-stealth";
+import { chromium } from "patchright";
 import { promises as fs } from "fs";
 import syncFs from "fs";
 import dotenv from "dotenv";
@@ -7,8 +6,6 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 dotenv.config();
-
-chromium.use(StealthPlugin());
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -37,67 +34,23 @@ async function maybeBreak() {
 }
 
 /* ---------------------------------- */
-/* Real User-Agent strings            */
-/* ---------------------------------- */
-const USER_AGENTS = [
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
-  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-];
-
-const WINDOW_SIZES = [
-  { width: 1280, height: 720 },
-  { width: 1366, height: 768 },
-  { width: 1440, height: 900 },
-  { width: 1536, height: 864 },
-];
-
-/* ---------------------------------- */
 /* Browser factory                    */
 /* ---------------------------------- */
 async function launchBrowser() {
-  const ua = USER_AGENTS[Math.floor(Math.random() * USER_AGENTS.length)];
-  const win = WINDOW_SIZES[Math.floor(Math.random() * WINDOW_SIZES.length)];
   const profilePath = path.join(process.cwd(), "chrome-profile");
 
-  // launchPersistentContext is required when using a user data dir in Playwright
+  // Persistent profile so a manually solved captcha / cookies are kept between runs.
+  // Browser's own user agent is used (no spoofing); viewport follows the window.
   const context = await chromium.launchPersistentContext(profilePath, {
-    headless: false, // Keep visible — headless is easier to detect
-    userAgent: ua,
-    viewport: win,
+    headless: false, // visible, so you can solve captchas yourself
+    viewport: null,
     locale: "fr-FR",
     timezoneId: "Europe/Paris",
-    permissions: [],
-    extraHTTPHeaders: {
-      "Accept-Language": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7",
-    },
-    args: [
-      "--disable-blink-features=AutomationControlled",
-      "--disable-infobars",
-      "--disable-dev-shm-usage",
-      "--no-sandbox",
-      `--window-size=${win.width},${win.height}`,
-    ],
   });
 
-  // Block images/fonts to reduce fingerprint surface and speed up loads
-  await context.route("**/*.{png,jpg,jpeg,gif,webp,svg,woff,woff2,ttf}", (route) =>
-    route.abort(),
-  );
-
-  const page = await context.newPage();
-
-  // Extra stealth: override navigator properties
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, "hardwareConcurrency", { get: () => [4, 6, 8][Math.floor(Math.random() * 3)] });
-    Object.defineProperty(navigator, "deviceMemory", { get: () => [8, 16][Math.floor(Math.random() * 2)] });
-    Object.defineProperty(navigator, "maxTouchPoints", { get: () => 0 });
-    Object.defineProperty(navigator, "plugins", { get: () => [1, 2, 3, 4, 5] });
-    window.navigator.chrome = { runtime: {} };
-  });
+  // NOTE: images are NOT blocked: the reCAPTCHA challenge needs them, otherwise it can't be solved and loops.
+  // NOTE: no navigator overrides: randomizing them per page load made the fingerprint inconsistent.
+  const page = context.pages()[0] || (await context.newPage());
 
   // launchPersistentContext has no separate browser object — context IS the top-level handle
   return { browser: context, context, page };
@@ -108,6 +61,8 @@ async function launchBrowser() {
 /* ---------------------------------- */
 async function isCaptchaPresent(page) {
   try {
+    // Google's block page lives under /sorry/
+    if (page.url().includes("/sorry/")) return true;
     const bodyText = (await page.textContent("body")).toLowerCase();
     const triggers = [
       "unusual traffic",
@@ -120,9 +75,7 @@ async function isCaptchaPresent(page) {
 
     const captchaSelectors = [
       "input#captcha",
-      "input[name*='captcha']",
-      "[class*='captcha']",
-      "[id*='captcha']",
+      "#captcha-form",
       "iframe[src*='recaptcha']",
     ];
     for (const sel of captchaSelectors) {
@@ -134,7 +87,7 @@ async function isCaptchaPresent(page) {
   }
 }
 
-async function waitForCaptchaSolve(page, waitMs = 120000, pollMs = 5000) {
+async function waitForCaptchaSolve(page, waitMs = 600000, pollMs = 3000) {
   if (!(await isCaptchaPresent(page))) return true;
 
   console.log("⚠️  CAPTCHA detected — solve it manually in the browser window");
@@ -156,24 +109,42 @@ async function waitForCaptchaSolve(page, waitMs = 120000, pollMs = 5000) {
 /* ---------------------------------- */
 /* Safe navigation                    */
 /* ---------------------------------- */
+
 async function safeGet(page, url, retries = 3) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
       await maybeBreak();
-      await adsleep(5000, 12000); // Longer wait before every navigation
+      await adsleep(5000, 12000);
 
-      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+      await page.goto(url, {
+        waitUntil: "domcontentloaded",
+        timeout: 30000
+      });
+
       await adsleep(3000, 7000);
 
-      if (!(await waitForCaptchaSolve(page))) throw new Error("CAPTCHA timeout");
+      if (!(await waitForCaptchaSolve(page))) {
+        throw new Error("CAPTCHA_TIMEOUT");
+      }
+
       return;
+
     } catch (err) {
-      console.warn(`⚠️  Attempt ${attempt} failed for ${url}: ${err.message}`);
+      // Never reload a page when Google presents a CAPTCHA.
+      if (String(err.message).includes("CAPTCHA")) {
+        console.error("🛑 Google challenge: stopping automatic retries.");
+        throw err;
+      }
+
+      console.warn(`Attempt ${attempt} failed: ${err.message}`);
+
       if (attempt === retries) throw err;
+
       await sleep(10000 + Math.random() * 10000);
     }
   }
 }
+
 
 /* ---------------------------------- */
 /* Main                               */
@@ -190,7 +161,12 @@ async function safeGet(page, url, retries = 3) {
   if (syncFs.existsSync(cachePath)) {
     res = JSON.parse(await fs.readFile(cachePath, "utf8")) || [];
   }
-
+  await page.goto("https://google.fr", {
+    waitUntil: "domcontentloaded",
+    timeout: 30000
+  });
+  await sleep(12000);
+  
   // SETTINGS — set results-per-page to 20
   await safeGet(page, "https://scholar.google.fr/citations?user=5eOo9hQAAAAJ&hl=en&oi=ao");
   await page.locator("#gs_hdr_mnu").click();
