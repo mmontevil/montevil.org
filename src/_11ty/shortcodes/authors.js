@@ -13,8 +13,17 @@ let cachedPeople = globalThis.__cachedPeople__ ;
 
 
 async function download(url, filename) {
-  const response = await axios.get(url, { responseType: 'arraybuffer' });
-  return fs.promises.writeFile(filename, response.data);
+  try {
+    const response = await axios.get(url, { responseType: 'arraybuffer' });
+    await fs.promises.writeFile(filename, response.data);
+    return true;
+  } catch (err) {
+    if (err.response?.status === 404) {
+      console.warn(`[authors] 404 for ${url} (target: ${filename}), skipping`);
+      return false;
+    }
+    throw err; // other errors (network, 500, disk) should still fail the build
+  }
 }
 
 const downloadAuthor0 = async (id) => {
