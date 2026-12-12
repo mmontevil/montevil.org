@@ -1,0 +1,39 @@
+---
+layout: default
+permalink: "{{ page.filePathStem }}.html"
+---
+
+<article class="main " lang="{{ lang }}">
+ <div class="wrap">
+    <h1>{{ title }}</h1>
+    <div class="legibilityWidth wrap">
+    <img src="{{illustration.src}}" alt="Logo" class=
+    "right card__illustration  {{illustration.classes}}">
+    
+  {% markdown %}
+  {{ abstract| safe}} 
+    {% endmarkdown %}
+</div>  
+
+<nav class="legibilityWidth tableContent">
+ <h2 class="titleHead indent" id="toc-site"> Table of contents</h2>
+  
+
+
+              
+
+<nav class=" autotoc indent wrap">
+
+  
+{% if upnav %}
+  {% from "macros/overlayToc.njk" import overlayToc %}
+{{overlayToc(content,"tocCenter",title,printToc=true,about=true,isFeed=isFeed)|safe}}
+{% endif %}
+</nav> </nav>
+</div>   
+  
+  
+  <div class="page__body e-content wrap0all">
+    {{ content | safe }}
+  </div>
+</article>

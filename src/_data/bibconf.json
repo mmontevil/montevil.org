@@ -1,5 +1,25 @@
 [
   {
+    "abstract": "Depuis 2018 la Clinique Contributive a tenu un séminaire sur les aspects théoriques liés à la question des écrans et du développement des jeunes enfants.",
+    "author": [
+      {
+        "family": "Montévil",
+        "given": "Maël"
+      }
+    ],
+    "id": "CC-seminaire",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10
+        ]
+      ]
+    },
+    "title": "Séminaire de la clinique contributive",
+    "type": "book"
+  },
+  {
     "URL": "https://cerisy-colloques.fr/theoriservivant2026/",
     "abstract": "Comment faire tenir ensemble l’historicité des être vivants et l’étude de leurs relations causales synchroniques ? Et si l’on se donne ce projet, quel type de logique suivent les objets de la biologie et à quel type de théorie sommes-nous conduits pour la biologie ?",
     "author": [
@@ -8,7 +28,7 @@
         "given": "Maël"
       }
     ],
-    "id": "2026-cerisy-theoriser-vivant",
+    "id": "2026-cerisy-theoriser-vivant-epistemo",
     "issued": {
       "date-parts": [
         [
@@ -19,7 +39,7 @@
       ]
     },
     "title": "Le défi d’une épistémologie hybride pour la théorisation en biologie",
-    "type": "book"
+    "type": "paper-conference"
   },
   {
     "URL": "https://cerisy-colloques.fr/theoriservivant2026/",
@@ -30,7 +50,8 @@
         "given": "Maël"
       }
     ],
-    "id": "2026-cerisy-theoriser-vivant",
+    "container-title": "Théoriser le vivant",
+    "id": "2026-cerisy-theoriser-vivant-disruption",
     "issued": {
       "date-parts": [
         [
@@ -41,7 +62,7 @@
       ]
     },
     "title": "Disruption des écosystèmes plantes-pollinisateurs",
-    "type": "book"
+    "type": "paper-conference"
   },
   {
     "URL": "https://fr.linkedin.com/posts/ethics-ea7446_ethique-intelligenceartificielle-humanisme-activity-7523686448659718145-97Ma/",

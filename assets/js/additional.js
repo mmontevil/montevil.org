@@ -150,10 +150,12 @@ if (myNav && navToc) {
   navToc.addEventListener('click', openNav, false);
   myNav.addEventListener('click', openNav, false);
 }
-document.querySelector('.navigation__ .normalStyle').addEventListener('click', function() {
-  document.getElementById('navToc').click();
-});
+const normalStyle = document.querySelector('.navigation__ .normalStyle');
+const navToc0 = document.getElementById('navToc');
 
+if (normalStyle && navToc0) {
+  normalStyle.addEventListener('click', () => navToc0.click());
+}
 
 /*****************************************************************
  * nav

@@ -37,6 +37,7 @@ const ICONS_LIST = {
     'external-link': { name: 'exlink', title: 'external-link' },
     link: { title: 'Link' },
     'chevrons-up': { name: 'chevronUp', title: 'chevron-up' },
+    'map': { name: 'map', title: 'map' },
   },
   simple: {
     github: { title: 'GitHub' },

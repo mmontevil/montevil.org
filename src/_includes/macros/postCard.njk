@@ -3,8 +3,10 @@
 
 {% macro postCard(article) %}
   {% set content %}
-  <p class="card__body p-summary">{%if article.data.excerpt%}{{article.data.excerpt | safe}}{%else%}
-  {{ article.content | excerpt | striptags | safe }}{%endif%}
+  <p class="card__body p-summary">{%if article.data.excerpt%}{{article.data.excerpt | safe}}{%else%}{%if article.data.abstract%}{% markdown %}
+{{article.data.abstract | safe}}{% endmarkdown %}
+{%else%}
+  {{ article.content | excerpt | striptags | safe }}{%endif%}{%endif%}
   </p>
   {% endset %}
 

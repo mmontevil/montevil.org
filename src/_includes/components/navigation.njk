@@ -42,6 +42,7 @@
       
    
       {% for type in [
+        'programs',
         'tags',
         'feeds',
         'about'
@@ -51,6 +52,7 @@
       
           <li class="navigation__{{ type }}{% if url in page.url %} current" aria-current="page{% endif %}">
           <a href="{{ url }}">
+          {% if type == "programs" %}{% icon "map", "map" %}{%- endif -%}
           {% if type == "tags" %}{% icon "tags", "tag" %}{%- endif -%}
            {% if type == "feeds" %}{% icon "rss", "rss" %}{%- endif -%}
            {% if type == "about" %}{% icon "user", "about" %}{%- endif %} {{ type |title -}}

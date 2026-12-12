@@ -1,0 +1,14 @@
+---
+title: Programs
+layout: default
+upnav: true
+css: ["page-archives.css","page-text.css"]
+---
+
+{% from "macros/postCard.njk" import postCard %} 
+ <ol class="cards-list">
+
+{% for p in collections.programs %}
+ {{ postCard(p) }}
+{% endfor %}
+</ol>

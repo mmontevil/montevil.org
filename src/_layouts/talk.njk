@@ -9,7 +9,13 @@ eleventyComputed:
 
 
     {% from "macros/overlayToc.njk" import overlayToc %}
-{{overlayToc(content,"",title, printToc=false, isFeed=isFeed)|safe}}
+    {% if talktoc %}
+        {{overlayToc(content,"",title, printToc=true, isFeed=isFeed)|safe}}
+    {% else %}
+    {{overlayToc(content,"",title, printToc=false, isFeed=isFeed)|safe}}
+    {% endif %}
+    
+    
  
     {{ content | safe }}
 

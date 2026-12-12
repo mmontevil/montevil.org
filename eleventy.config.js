@@ -81,7 +81,16 @@ export default async function (eleventyConfig) {
   Object.entries(collections).forEach(([name, fn]) =>
     eleventyConfig.addCollection(name, fn)
   );
+  
+eleventyConfig.addCollection("programs", (collectionApi) => {
+  const items = collectionApi
+    .getAll()
+    .filter((item) => /^\.\/src\/programs\/[^/]+\/index\..*$/.test(item.inputPath))
+    .sort((a, b) => a.data.order.localeCompare(b.data.order));
 
+  return items;
+});
+  
   /* ---------------- Filters ---------------- */
   const filterModules = [
     './src/_11ty/filters/collection.js',
@@ -178,6 +187,9 @@ eleventyConfig.addFilter("xmlEscape", escape)
 
   eleventyConfig.setLibrary('md', md);
   eleventyConfig.addFilter('markdownify', s => md.render(s));
+  eleventyConfig.addPairedShortcode("markdown", (content) => {
+    return md.render(content);
+  });
 
   /* ---------------- Transforms ---------------- */
   if (process.env.NODE_ENV === 'production') {

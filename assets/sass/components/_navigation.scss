@@ -98,17 +98,17 @@
       &.navigation__feeds {
         display: none;
         
-        @media (min-width: 55em) {
+        @media (min-width: 62em) {
           display: block;
         }
       }
       &.navigation__tags {
-        @media (min-width: 46em) {
+        @media (min-width: 57em) {
           display: block;
         }
       }
       &.navigation__feeds {
-        @media (min-width: 40em) {
+        @media (min-width: 50em) {
           display: block;
         }
       }
