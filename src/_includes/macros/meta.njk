@@ -28,14 +28,14 @@
     {% if item.data.datepub %}
                {% if item.data.datepub | isSubmitted %} Submitted {% else %}                  
       {% if item.data.layout == 'talk' %}
-                  {{ item.data.datepub | formattedDate}} 
+                  {{ item.data.datepub | formattedDate(item.data.lang)}} 
       {% else %}
-                  {{ item.data.datepub | formattedDateShort}} 
+                  {{ item.data.datepub | formattedDateShort(item.data.lang)}} 
       {% endif %}
                
     {% endif %}
   {% else %}
-          {{ item.data.page.date| formatDateUTC| formattedDate }}  
+          {{ item.data.page.date| formatDateUTC| formattedDate(item.data.lang) }}  
   {% endif %}
         </time>
       </li>

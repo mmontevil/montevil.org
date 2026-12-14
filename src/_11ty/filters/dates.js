@@ -16,11 +16,13 @@ export const date = (dateValue, format) => {
   return dt.toFormat(format);
 };
 
-export const formattedDate = (dateValue) =>
-  DateTime.fromISO(dateValue).toFormat("dd LLL yyyy");
+const localeOf = (lang) => (lang === "fr" ? "fr" : "en");
 
-export const formattedDateShort = (dateValue) =>
-  DateTime.fromISO(dateValue).toFormat("LLL yyyy");
+export const formattedDate = (dateValue, lang) =>
+  DateTime.fromISO(dateValue).setLocale(localeOf(lang)).toFormat("dd LLL yyyy");
+
+export const formattedDateShort = (dateValue, lang) =>
+  DateTime.fromISO(dateValue).setLocale(localeOf(lang)).toFormat("LLL yyyy");
 
 export const attributeDate = (dateValue) =>
   DateTime.fromISO(dateValue).toISODate();

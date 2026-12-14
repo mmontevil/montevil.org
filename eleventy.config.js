@@ -43,6 +43,7 @@ import * as dateFilters from "./src/_11ty/filters/dates.js";
 import * as fileFilters from "./src/_11ty/filters/file.js";
 import * as stringFilters from "./src/_11ty/filters/string.js";
 import * as htmlFilters from "./src/_11ty/filters/html.js";
+import * as i18nFilters from "./src/_11ty/filters/i18n.js";
 import addAnchor from "./src/_11ty/filters/addAnchordom.js";
 import linkCitations from "./src/_11ty/filters/linkCitations.js";
 
@@ -109,6 +110,7 @@ export default async function (eleventyConfig) {
     fileFilters,
     stringFilters,
     htmlFilters,
+    i18nFilters,
   ].forEach((namespace) => addAll(addFilter, namespace));
 
   eleventyConfig.addFilter("addAnchor", addAnchor);

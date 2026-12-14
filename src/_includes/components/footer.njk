@@ -4,7 +4,7 @@
 <footer id="footer" class="snapper">
 {% if layout in ["publication","post", "link", "note"] %}
     <div class="wrap">
-      <p class="edit">If you want to share an error or suggest an enhancement of this content, please edit <a href="{{websiteid.source}}/tree/master/{{ page.inputPath }}">the source on GitHub</a>.</p>
+      <p class="edit">{{ "footer.edit" | t(lang) }} <a href="{{websiteid.source}}/tree/master/{{ page.inputPath }}">{{ "footer.source" | t(lang) }}</a>.</p>
     </div>
 {% endif %}
   <div class="wrap">
@@ -14,7 +14,7 @@
     </p>
     <p>
       <small>
-        <a href="/about/the-website.html">Built with Eleventy</a>
+        <a href="/about/the-website.html">{{ "footer.built" | t(lang) }}</a>
       </small>
     </p>
   </div>

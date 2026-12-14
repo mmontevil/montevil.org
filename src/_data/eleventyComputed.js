@@ -256,6 +256,9 @@ function removeEmojis(content = "") {
 
 // Language
 export const lang = (data) => {
+  // Pages under /fr/ or /en/ (the archive trees) follow the URL prefix.
+  const urlLang = (data.page?.url ?? "").split("/")[1];
+  if (urlLang === "fr" || urlLang === "en") return urlLang;
   let language = data.lang;
   if (data.bibentryconf?.fields?.language) {
     language = data.bibentryconf.fields.language;

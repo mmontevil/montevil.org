@@ -13,14 +13,14 @@
       
       
       
-        <a href="/">Home</a>
+        <a href="/">{{ "nav.home" | t(lang) }}</a>
       </li>
         
      
      
      <li class="selected tools__search navigation_archives{% if 'archives' in page.url %} current" aria-current="page{% endif %}">
-        <a href="/all/archives/" id="Item02" aria-current="page">{%- icon "archives", "archives" %}  Archives</a>
-        <button type="button" id="btnItem02" class="onclickbutton navButton" aria-controls="SubItem02" aria-expanded="false" aria-label="Show" aria-labelledby="btnItem02 Item02" onclick="toggleSubNav(this.id);">
+        <a href="/all/archives/" id="Item02" aria-current="page">{%- icon "archives", "archives" %}  {{ "nav.archives" | t(lang) }}</a>
+        <button type="button" id="btnItem02" class="onclickbutton navButton" aria-controls="SubItem02" aria-expanded="false" aria-label="{{ "nav.show" | t(lang) }}" aria-labelledby="btnItem02 Item02" onclick="toggleSubNav(this.id);">
  
 {%- icon "chevronUp", "Link" -%}
           </button>
@@ -55,7 +55,7 @@
 {% if type == "programs" %}{% icon "map", "map" %}{%- endif -%}
 {% if type == "tags" %}{% icon "tags", "tag" %}{%- endif -%}
 {% if type == "feeds" %}{% icon "rss", "rss" %}{%- endif -%}
-           {% if type == "about" %}{% icon "user", "about" %}{%- endif %} {{ type |title -}}
+           {% if type == "about" %}{% icon "user", "about" %}{%- endif %} {{ ("nav." + type) | t(lang) -}}
         
           </a></li>
 {% endfor %}
@@ -66,7 +66,7 @@
     <ul class="tools" >    
 {% if upnav and not noToc%}
         <li class="navigation__{{ type }}{% if url in page.url %} current" aria-current="page{% endif %}">
-          <span class="normalStyle"  style="cursor: pointer;">Map</span>
+          <span class="normalStyle"  style="cursor: pointer;">{{ "nav.map" | t(lang) }}</span>
           <button  class="onclickbutton navButton" id="navToc">
 {%- icon "chevronUp", "Link" -%}
           </button>
@@ -77,8 +77,8 @@
 
       <li class="tools__search">
       <div class="theme-switch-wrapper">
-    <label class=" tools__search  theme-switch" for="checkbox" title="night mode">
-        <input type="checkbox" id="checkbox" class="theme-switchb" aria-label="Night mode"/>
+    <label class=" tools__search  theme-switch" for="checkbox" title="{{ "nav.nightTitle" | t(lang) }}">
+        <input type="checkbox" id="checkbox" class="theme-switchb" aria-label="{{ "nav.nightLabel" | t(lang) }}"/>
   
   </label>
 </div>

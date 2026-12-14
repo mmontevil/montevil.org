@@ -3,12 +3,12 @@
   <ul class="older-newer__shortcuts">
     <li class="older-newer__older">
 {% if olderContent %}
-        <a href="{{ olderContent.url }}" aria-label="older {{ layout }}">{% icon "older", "Older" %}</a>
+        <a href="{{ olderContent.url }}" aria-label="{{ "pager.older" | t(lang) }} {{ layout }}">{% icon "older", "Older" %}</a>
 {% endif %}
     </li>
     <li class="older-newer__newer">
 {% if newerContent %}
-        <a href="{{ newerContent.url }}" aria-label="newer {{ layout }}">{% icon "newer", "Newer" %}</a>
+        <a href="{{ newerContent.url }}" aria-label="{{ "pager.newer" | t(lang) }} {{ layout }}">{% icon "newer", "Newer" %}</a>
 {% endif %}
     </li>
     <li class="sidebuttons">

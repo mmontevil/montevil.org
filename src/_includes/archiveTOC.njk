@@ -5,12 +5,12 @@
 {%endif%}
 {% if currentType not in pubtypes.types %}
   {% set currentType = "archives"%}
-{%endif%}
+{%endif%}{% set chromeLang = lang %}{# the for-loop below shadows `lang`; keep the page language for UI strings #}
 
 <div class="refinements wrap ">
         <div class="ais-Panel lang-list" >
        
-       <div class="ais-Panel-header">Language</div>
+       <div class="ais-Panel-header">{{ "toc.language" | t(chromeLang) }}</div>
         <ul class="ais-HierarchicalMenu-list">
 {%- for lang in ["all","fr","en"] -%}
   {% if 0 === (collections.contentItems | byTypeLang(currentType, lang) | length) -%}
@@ -32,7 +32,7 @@
        
        </div>
         <div class="ais-Panel" id="types-menu{{append}}">
-       <div class="ais-Panel-header">Types</div>
+       <div class="ais-Panel-header">{{ "toc.types" | t(chromeLang) }}</div>
           <ul class="no-ais-RefinementList-list pubTypes">
 {% for type in pubtypes.types %}
                <li class="ais-HierarchicalMenu-item {% if type in pubtypes.subtypes  -%}  ais-HierarchicalMenu-item2   {% endif %} ">
@@ -54,7 +54,7 @@
                 </li>
 {% endfor %}
           </ul>
-          <p class=""><a  href="/publications/publicationsbyType/">Complete Publication list by category</a></p>
+          <p class=""><a  href="/publications/publicationsbyType/">{{ "toc.pubByCategory" | t(chromeLang) }}</a></p>
         </div>
       
       
@@ -63,7 +63,7 @@
       
        
       
-            <div class="ais-Panel-header">Dates</div>
+            <div class="ais-Panel-header">{{ "toc.dates" | t(chromeLang) }}</div>
             
               <ul class="ais-HierarchicalMenu-list">
 {% for year in collections.contentItems | byTypeLang(currentType, currentLang) | yearsOf %}
@@ -81,7 +81,7 @@
 
 {%- endfor %}
               </ul>
-            <p class=""><a href="/publications/publicationsbyYear/">Complete Publication list by year</a></p>       
+            <p class=""><a href="/publications/publicationsbyYear/">{{ "toc.pubByYear" | t(chromeLang) }}</a></p>       
             
           </div>
      {#   {% endblock %}#}
