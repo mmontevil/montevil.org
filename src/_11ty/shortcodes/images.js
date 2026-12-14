@@ -1,15 +1,24 @@
-const OUTLINE_RAISED = ['rss', 'user', 'thumb', 'date'];
+const OUTLINE_RAISED = ["rss", "user", "thumb", "date"];
 const FILLED = [
-  'pdf', 'bib', 'reference', 'twitter', 'academia', 'researchgate',
-  'googlescholar', 'orcid', 'github', 'mastodon', 'hal',
+  "pdf",
+  "bib",
+  "reference",
+  "twitter",
+  "academia",
+  "researchgate",
+  "googlescholar",
+  "orcid",
+  "github",
+  "mastodon",
+  "hal",
 ];
-const FILLED_LEFT = ['pdf', 'bib'];
+const FILLED_LEFT = ["pdf", "bib"];
 
 function iconClass(id) {
-  if (FILLED_LEFT.includes(id)) return 'svgfill svgfillL';
-  if (FILLED.includes(id)) return 'svgfill';
-  if (OUTLINE_RAISED.includes(id)) return 'svgnofill svgup';
-  return 'svgnofill';
+  if (FILLED_LEFT.includes(id)) return "svgfill svgfillL";
+  if (FILLED.includes(id)) return "svgfill";
+  if (OUTLINE_RAISED.includes(id)) return "svgnofill svgup";
+  return "svgnofill";
 }
 
 export default function icon(id, label) {

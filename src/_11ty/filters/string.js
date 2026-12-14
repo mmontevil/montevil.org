@@ -1,9 +1,5 @@
-export const unprotect = (string) => {
-  return string?.replaceAll("\\<br\\>", "<br>");
-};
-
 export const orphans = (string) =>
-  string?.replace(/((.*)\s(.{1,5}))$/g, '$2 $3') || '';
+  string?.replace(/((.*)\s(.{1,5}))$/g, "$2 $3") || "";
 
 export const urlize = (str, find, url, type = "default") => {
   let open = "“";
@@ -18,20 +14,4 @@ export const urlize = (str, find, url, type = "default") => {
 
   const str2 = str?.replace(reg, '<a href="XXXX">$1</a>');
   return str2?.replace("XXXX", url);
-};
-
-export const initials = (string) => {
-  if (!string) return "";
-
-  let res = string[0];
-  const list = string
-    .replaceAll("-", " ")
-    .replaceAll("  ", " ")
-    .split(" ");
-
-  for (let i = 1; i < list.length; i++) {
-    res += list[i][0];
-  }
-
-  return res;
 };

@@ -1,6 +1,6 @@
 export default {
   dir: {
-    src: 'src',
-    dist: '_site',
+    src: "src",
+    dist: "_site",
   },
 };

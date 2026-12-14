@@ -25,20 +25,20 @@ css: ["page-archives.css"]
   <header class="wrap0">
     <h1 class="wrap">{{ title }}</h1>
     <nav id="filters">
-      {% include "archiveTOC.njk" %}
+{% include "archiveTOC.njk" %}
     </nav>
-    {% include "components/search.njk" %}
+{% include "components/search.njk" %}
   </header>
 
   <ol class="cards-list">
-    {% for item in shown %}
+{% for item in shown %}
       {{ itemCard(item) | safe }}
-    {% endfor %}
+{% endfor %}
   </ol>
 
-  {% if truncated and not currentYear %}
+{% if truncated and not currentYear %}
     <p class="wrap"><a href="#dates-menu">Filter by year to see more {{ currentType }}.</a></p>
-  {% elif truncated and currentType == "archives" %}
+{% elif truncated and currentType == "archives" %}
     <p class="wrap"><a href="#dates-menu">Filter by type to see more {{ currentType }} from year {{ currentYear }}.</a></p>
-  {% endif %}
+{% endif %}
 </div>

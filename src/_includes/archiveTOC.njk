@@ -1,10 +1,10 @@
  
  
-{% if currentLang not in ["all", "fr", "en"] %} 
-{% set currentLang = "all"%}
+{% if currentLang not in ["all", "fr", "en"] %}
+  {% set currentLang = "all"%}
 {%endif%}
- {% if currentType not in pubtypes.types %} 
-{% set currentType = "archives"%}
+{% if currentType not in pubtypes.types %}
+  {% set currentType = "archives"%}
 {%endif%}
 
 <div class="refinements wrap ">
@@ -12,47 +12,47 @@
        
        <div class="ais-Panel-header">Language</div>
         <ul class="ais-HierarchicalMenu-list">
-            {%- for lang in ["all","fr","en"] -%}
-            {% if 0 === (collections.contentItems | byTypeLang(currentType, lang) | length) -%}
+{%- for lang in ["all","fr","en"] -%}
+  {% if 0 === (collections.contentItems | byTypeLang(currentType, lang) | length) -%}
                             <li class="ais-HierarchicalMenu-item">
                 
                   {{ lang }}
-            {% else %}        {% if lang == currentLang -%}
+  {% else %}        {% if lang == currentLang -%}
                 <li class="ais-HierarchicalMenu-item ">
                 
                   <a class=" selected-A" href="/all/{{ currentType}}/{% if currentYear %}{{ currentYear}}/{% endif %}{% if currentMonth %}{{ currentMonth}}/{% endif %}">{{ lang }}</a>
-              {% else %}
+    {% else %}
                 <li class="ais-HierarchicalMenu-item "> 
                   <a href="/{{lang}}/{{ currentType }}/">{{ lang }}</a>
-              {%- endif -%}{%- endif -%}
+    {%- endif -%}{%- endif -%}
                 <span class="ais-RefinementList-count">{{ collections.contentItems | byTypeLang(currentType, lang) | length }}</span>
                 </li>
-                {% endfor -%}
+{% endfor -%}
         </ul>
        
        </div>
         <div class="ais-Panel" id="types-menu{{append}}">
        <div class="ais-Panel-header">Types</div>
           <ul class="no-ais-RefinementList-list pubTypes">
-            {% for type in pubtypes.types %}
+{% for type in pubtypes.types %}
                <li class="ais-HierarchicalMenu-item {% if type in pubtypes.subtypes  -%}  ais-HierarchicalMenu-item2   {% endif %} ">
-            {% if 0 === (collections.contentItems | byTypeLang(type, currentLang) | length) -%}
+  {% if 0 === (collections.contentItems | byTypeLang(type, currentLang) | length) -%}
                          
                 
                   {{ type }}
-            {% else %}
-              {% if type == currentType -%}
+  {% else %}
+    {% if type == currentType -%}
              
                 
                   <a class="selected-A " href="/{{ currentLang}}/archives/{% if currentYear %}{{ currentYear}}/{% endif %}{% if currentMonth %}{{ currentMonth}}/{% endif %}">{{ type }}</a>
 
-              {% else %}
+    {% else %}
                 
                   <a href="/{{ currentLang}}/{{ type }}/">{{ type }}</a>
-              {%- endif -%}{%- endif -%}
+    {%- endif -%}{%- endif -%}
                 <span class="ais-RefinementList-count">{{ collections.contentItems | byTypeLang(type, currentLang) | length }}</span>
                 </li>
-            {% endfor %}
+{% endfor %}
           </ul>
           <p class=""><a  href="/publications/publicationsbyType/">Complete Publication list by category</a></p>
         </div>
@@ -66,20 +66,20 @@
             <div class="ais-Panel-header">Dates</div>
             
               <ul class="ais-HierarchicalMenu-list">
-                {% for year in collections.contentItems | byTypeLang(currentType, currentLang) | yearsOf %}
+{% for year in collections.contentItems | byTypeLang(currentType, currentLang) | yearsOf %}
                   
                     <li class="ais-HierarchicalMenu-item ais-HierarchicalMenu-item--parent">
                       <div>
-                      {% if year == currentYear %}
+  {% if year == currentYear %}
                           <a class="ais-HierarchicalMenu-link selected-A" href="/{{currentLang}}/{{ currentType }}/">{{ year }}</a>
-                        {% else %}
+  {% else %}
                         <a class="ais-HierarchicalMenu-link" href="/{{currentLang}}/{{ currentType }}/{{ year }}/">{{ year }}</a>
-                        {% endif %}
+  {% endif %}
                         <span class="ais-RefinementList-count">{{ collections.contentItems | byTypeLang(currentType, currentLang) | inYear(year) | length }}</span>
                       </div>
                     </li>
 
-                {%- endfor %}
+{%- endfor %}
               </ul>
             <p class=""><a href="/publications/publicationsbyYear/">Complete Publication list by year</a></p>       
             

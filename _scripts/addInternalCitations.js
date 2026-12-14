@@ -4,7 +4,6 @@ import linkCitations from "../src/_11ty/filters/linkCitations.js";
 
 /* ---------------- CONFIG ---------------- */
 
-
 /* ---------------- PROCESS ---------------- */
 
 // Directory where `npm run ...` was executed
@@ -15,10 +14,9 @@ const FILE_PATH = path.join(cwd, "index.njk");
 function preserveLineBreaks(content) {
   return content
     .split(/\r?\n/)
-    .map(line => linkCitations(line))
+    .map((line) => linkCitations(line))
     .join("\n");
 }
-
 
 try {
   const originalContent = fs.readFileSync(FILE_PATH, "utf8");

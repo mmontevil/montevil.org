@@ -23,22 +23,22 @@ eleventyComputed:
 {% endif %}
 
 {% if NODE_ENV == "epub" and hasFullText and (not isFeed) %}
-{% set css0 %}
-{%- include_raw config.dir.dist + "/css/" + hashes_css["critical.css"] -%}
+  {% set css0 %}
+    {%- include_raw config.dir.dist + "/css/" + hashes_css["critical.css"] -%}
 
-{%- include_raw config.dir.dist + "/css/" + hashes_css["page-text.css"] -%}
-{%- include_raw "node_modules/@lesjoursfr/html-to-epub/templates/" + "template.css" -%}
-{% endset %}
+    {%- include_raw config.dir.dist + "/css/" + hashes_css["page-text.css"] -%}
+    {%- include_raw "node_modules/@lesjoursfr/html-to-epub/templates/" + "template.css" -%}
+    {% endset %}
 
-{% set ebookContent %}
+    {% set ebookContent %}
   <article>
     {{ content | safe }}
   </article>
-{% endset %}
+      {% endset %}
 {% ebook ebookContent, page, {
   title: title,
   author: auteurssimple,
   cover: illust,
   css: css0
 } %}
-{% endif %}
+    {% endif %}

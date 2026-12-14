@@ -28,7 +28,7 @@ await checker.check({ path: BASE_URL, recurse: true });
 if (brokenLinks.length > 0) {
   console.log(`Found ${brokenLinks.length} broken links:`);
   for (const brokenLink of brokenLinks) {
-    if (brokenLink.status == 404){
+    if (brokenLink.status == 404) {
       console.log("");
       console.log(brokenLink.url);
       console.log("  ", "STATUS:", brokenLink.status);
@@ -36,5 +36,3 @@ if (brokenLinks.length > 0) {
     }
   }
 }
-
-

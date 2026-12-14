@@ -17,10 +17,10 @@ css: ["page-home.css"]
 <li> have a look  at the random articles below </li>
 </ul>
 </div>
-  {% from "macros/pubCard.njk" import pubCard %}
+{% from "macros/pubCard.njk" import pubCard %}
 
   <ol class="cards-list">
-    {% for article in collections.publicationsall |randomPost|limit(3)%}
+{% for article in collections.publicationsall |randomPost|limit(3)%}
       {{ pubCard(article) }}
-    {% endfor %}
+{% endfor %}
   </ol>

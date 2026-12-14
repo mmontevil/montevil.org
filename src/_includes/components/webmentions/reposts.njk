@@ -1,13 +1,13 @@
 {% set cloudinaryPrefix = 'https://res.cloudinary.com/mmontevil/image/fetch/c_fill,f_auto,q_auto,' %}
 <ol class="reactions__list reactions--repost-of">
-  {% for webmention in reposts %}
-      {%-set photourl-%}{%- downloadAvatar webmention.author.photo -%}{%-endset-%}
+{% for webmention in reposts %}
+  {%-set photourl-%}{%- downloadAvatar webmention.author.photo -%}{%-endset-%}
     <li id="webmention-{{ webmention['wm-id'] }}" class="reactions__item">
-      {% if "https://twitter.com/" in webmention.url %}
+    {% if "https://twitter.com/" in webmention.url %}
         <a class="u-url p-author h-card" href="{{ webmention.url }}">
-      {% else %}
+    {% else %}
         <a class="u-url p-author h-card" href="{{ webmention.author.url }}">
-      {% endif %}
+    {% endif %}
       <img
         class="reaction__author__photo u-photo"
         src="/assets/avatars/default.svg"

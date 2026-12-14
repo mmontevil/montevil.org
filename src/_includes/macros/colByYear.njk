@@ -1,19 +1,19 @@
- {% from "macros/alterpubCard.njk" import alterpubCard %}
+{% from "macros/alterpubCard.njk" import alterpubCard %}
 
 
 {% macro colByYear(collection,htmlTag="h2",prefix="",htmlclass="sectionHeadList") %}
 
 
    
-{% set dateit="temp" %}
-    {% asyncEach article in (collection| sortByOrder| reverse)  %}
+  {% set dateit="temp" %}
+  {% asyncEach article in (collection| sortByOrder| reverse)  %}
     {% set datete=article.data.bibentry.issued['date-parts'][0][0] %}
     {% if datete=== undefined %}  {% set datete="Submitted" %} {%endif%}
-   {% if datete !== dateit %}
-        {% if dateit  !== "temp" %}
+    {% if datete !== dateit %}
+      {% if dateit  !== "temp" %}
          </ol> 
-         {% endif %}
-         {% set dateit=datete %}
+      {% endif %}
+      {% set dateit=datete %}
          
   <{{- htmlTag }} class="titleDiag {{htmlclass}} " id="{{prefix}}{{dateit}}">{{dateit}}</{{- htmlTag }}>
  
@@ -23,6 +23,6 @@
 
 {{-alterpubCard(article.data)  |safe-}}
     
-    {% endeach %}
+  {% endeach %}
     </ol> 
 {% endmacro %}

@@ -18,13 +18,13 @@ permalink: /tags/{{ tag.slug }}/
 
 {% if tag.logo or tag.description %}
   <div class="intro clearfix indent snapper">
-    {% if tag.logo %}
+  {% if tag.logo %}
       <img src="/{{ tag.logo }}" class="logo"/>
-    {% endif %}
+  {% endif %}
 
-    {% if tag.description %}
+  {% if tag.description %}
       {{ tag.description | markdownify | safe }}
-    {% endif %}
+  {% endif %}
   </div>
 {% endif %}
 
@@ -35,9 +35,9 @@ permalink: /tags/{{ tag.slug }}/
 {% endif %}
 
 <ol class="cards-list">
-  {% set contentItems = collections['archivesall'] |hasTag(tag.tag) |reverse%}
-  {% for item in contentItems | reverse %}
+{% set contentItems = collections['archivesall'] |hasTag(tag.tag) |reverse%}
+{% for item in contentItems | reverse %}
     {{ itemCard(item) }}
-  {% endfor %}
+{% endfor %}
 </ol>
 <p class="more wrap">See <a href="/tags/">all tags</a>.</p>

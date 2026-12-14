@@ -1,15 +1,15 @@
 {% set cloudinaryPrefix = 'https://res.cloudinary.com/mmontevil/image/fetch/c_fill,f_auto,q_auto,' %}
 <ol class="reactions__list reactions--in-reply-to">
-  {% for webmention in replies %}
+{% for webmention in replies %}
       
     <li id="webmention-{{ webmention['wm-id'] }}" class="reactions__item h-cite
         {% if webmention.author == undefined %}reaction--no-author{% endif %}
         {% if webmention.author.photo == undefined %}reaction--no-photo{% endif %}
         ">
-      {% if webmention.author.url != "" %}
+  {% if webmention.author.url != "" %}
         <a class="u-url p-author h-card" href="{{ webmention.author.url }}">
-          {% if webmention.author.photo != "" %}
-          {%-set photourl-%}{%- downloadAvatar webmention.author.photo -%}{%-endset-%}
+    {% if webmention.author.photo != "" %}
+      {%-set photourl-%}{%- downloadAvatar webmention.author.photo -%}{%-endset-%}
             <img
               class="reaction__author__photo u-photo"
               src="/assets/avatars/default.svg"
@@ -20,12 +20,12 @@
               alt="{{ webmention.author.name }} avatar"
               loading="lazy"
               crossorigin="anonymous" />
-          {% endif %}
+      {% endif %}
           <b class="p-name">{{ webmention.author.name }}</b>
         </a>
-      {% else %}
-        {% if webmention.url %}
-          {% set screenshot = 'https://image.thum.io/get/width/1200/crop/800/noanimate/' + webmention.url %}
+    {% else %}
+      {% if webmention.url %}
+        {% set screenshot = 'https://image.thum.io/get/width/1200/crop/800/noanimate/' + webmention.url %}
           <img
             class="page__illustration"
             src="/assets/default-screenshot.svg"
@@ -45,19 +45,19 @@
           <a class="u-url" href="{{ webmention.url }}">
             <b class="p-name">{{ webmention.url | truncate(70) }}</b>
           </a>
-        {% endif %}
       {% endif %}
+    {% endif %}
 
-      {% if webmention.content %}
+    {% if webmention.content %}
         <div class="p-content">
-          {% if webmention.content['content-type'] == 'text/html' %}
+      {% if webmention.content['content-type'] == 'text/html' %}
             {{ webmention.content.html | truncateHtml(500) | safe }}
-          {% else %}
+      {% else %}
             {{ webmention.content.text | truncate(500, true, '…') }}
-          {% endif %}
-        </div>
       {% endif %}
-      {% for imgsrc in webmention.images %}
+        </div>
+    {% endif %}
+    {% for imgsrc in webmention.images %}
       {%-set imgurl-%}{%- downloadAvatar imgsrc -%}{%-endset-%}
           <img
             class="twothirds"
@@ -68,31 +68,31 @@
       {% if webmention.url %}
         <ul class="meta">
 
-          {% set webmentionDate = false %}
-          {% if webmention.published %}
-            {% set webmentionDate = webmention.published %}
-          {% else %}
-            {% if webmention['wm-received'] %}
-              {% set webmentionDate = webmention['wm-received'] %}
-            {% endif %}
+        {% set webmentionDate = false %}
+        {% if webmention.published %}
+          {% set webmentionDate = webmention.published %}
+        {% else %}
+          {% if webmention['wm-received'] %}
+            {% set webmentionDate = webmention['wm-received'] %}
           {% endif %}
-          {% if webmentionDate %}
+        {% endif %}
+        {% if webmentionDate %}
             <li class="meta__item meta__date">
-              {% icon "date", "Date" %}
+          {% icon "date", "Date" %}
               <a href="#webmention-{{ webmention['wm-id'] }}">
                 <time class="dt-published" datetime="{{ webmentionDate }}">{{ webmentionDate | date("d MMMM yyyy, HH:mm") }}</time>
               </a>
             </li>
-          {% endif %}
+        {% endif %}
 
           <li class="meta__item meta__source">
-            {% if "https://twitter.com/" in webmention.url %}
-              {% icon "twitter", "Twitter" %}
-            {% endif %}
+        {% if "https://twitter.com/" in webmention.url %}
+          {% icon "twitter", "Twitter" %}
+        {% endif %}
             <a class="u-url" href="{{ webmention.url }}">Source</a>
           </li>
         </ul>
       {% endif %}
     </li>
-  {% endfor %}
+    {% endfor %}
 </ol>

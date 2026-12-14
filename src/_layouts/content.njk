@@ -62,24 +62,24 @@ eleventyComputed:
       <hr>
     </aside>
 
-    {% if headerInclude %}{% include headerInclude %}{% endif %}
+{% if headerInclude %}{% include headerInclude %}{% endif %}
   </header>
 
   <div class="page__body e-content legibilityWidth wrap0all">
-    {% if isFeed %}
+{% if isFeed %}
       {{ content | safe }}
-    {% elif layout == 'note' %}
+{% elif layout == 'note' %}
       {{ content | noteToHtml | safe }}
-    {% else %}
-      {% addAutoref content, bibM %}
-    {% endif %}
+{% else %}
+  {% addAutoref content, bibM %}
+{% endif %}
   </div>
 
   <footer class="wrap0">
-    {% if footerInclude %}{% include footerInclude %}{% endif %}
+{% if footerInclude %}{% include footerInclude %}{% endif %}
     <hr>
-    {% set articleUrl = page.url %}
-    {% include "components/webmentions.njk" %}
-    {% include "components/older-newer-bottom.njk" %}
+{% set articleUrl = page.url %}
+{% include "components/webmentions.njk" %}
+{% include "components/older-newer-bottom.njk" %}
   </footer>
 </article>

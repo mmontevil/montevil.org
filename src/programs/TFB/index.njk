@@ -74,53 +74,53 @@ Plus généralement, pour accomplir ce travail, l’approche du programme sera r
 </section>
 
 
-{% from "macros/itemCard.njk" import itemCard %} 
+{% from "macros/itemCard.njk" import itemCard %}
 {% for article in collections.talksall| sortByOrder2| reverse%}
-    {% if loop.first%}
+  {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Current">Current</h2>
          <ol class="cards-list">
-    {% endif %}
-    {% if article.data.inscriptprogram === "TFB"%}
+  {% endif %}
+  {% if article.data.inscriptprogram === "TFB"%}
     {% if article.data.now === "now" %}
         {{ itemCard(article, "talk") }}
     {% endif %}
-    {% endif %}
-{% if loop.last%}
+  {% endif %}
+  {% if loop.last%}
   </ol>
- {% endif %}
+  {% endif %}
 {% endfor %}
 
 {% for article in collections.talksall| sortByOrder2| reverse%}
-    {% if loop.first%}
+  {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="events">Events</h2>
          <ol class="cards-list">
-    {% endif %}
-    {% if article.data.inscriptprogram === "TFB" %}
+  {% endif %}
+  {% if article.data.inscriptprogram === "TFB" %}
     {% if article.data.typep === "eve" %}
         {{ itemCard(article, "talk") }}
     {% endif %}
-    {% endif %}
-{% if loop.last%}
+  {% endif %}
+  {% if loop.last%}
   </ol>
- {% endif %}
+  {% endif %}
 {% endfor %}
 
 
 
 
- {% for article in collections.talksall| sortByOrder2| reverse%}
-    {% if loop.first%}
+{% for article in collections.talksall| sortByOrder2| reverse%}
+  {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="seminar">Séminaires</h2>
          <ol class="cards-list">
-    {% endif %}
-    {% if article.data.inscriptprogram === "TFB"%}
+  {% endif %}
+  {% if article.data.inscriptprogram === "TFB"%}
     {% if article.data.typep === "sem" %}
         {{ itemCard(article, "talk") }}
     {% endif %}
-    {% endif %}
-{% if loop.last%}
+  {% endif %}
+  {% if loop.last%}
   </ol>
- {% endif %}
+  {% endif %}
 {% endfor %}
 
 

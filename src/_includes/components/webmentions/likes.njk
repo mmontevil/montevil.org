@@ -2,7 +2,7 @@
 <ol class="reactions__list reactions--like-of">
 
 {% for webmention in likes %}
-    {%-set photourl-%}{%- downloadAvatar webmention.author.photo -%}{%-endset-%}
+  {%-set photourl-%}{%- downloadAvatar webmention.author.photo -%}{%-endset-%}
     <li id="webmention-{{ webmention['wm-id'] }}" class="reactions__item">
       <a class="u-url p-author h-card" href="{{ webmention.author.url }}">
         <img
@@ -17,5 +17,5 @@
           crossorigin="anonymous" />
       </a>
     </li>
-{% endfor %}
+  {% endfor %}
 </ol>

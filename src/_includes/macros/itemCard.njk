@@ -12,15 +12,15 @@
   {% elif type == 'post' or (item.data.category and item.data.category.includes("posts")) %}
     {% set content %}
       <p class="card__body p-summary">
-        {% if item.data.excerpt %}
+      {% if item.data.excerpt %}
           {{ item.data.excerpt | safe }}
-        {% elif item.data.abstract %}
+      {% elif item.data.abstract %}
           {% markdown %}{{ item.data.abstract | safe }}{% endmarkdown %}
-        {% else %}
+      {% else %}
           {{ item.content | excerpt | striptags | safe }}
-        {% endif %}
+      {% endif %}
       </p>
-    {% endset %}
+      {% endset %}
     {% set metadata %}{{ meta(item) }}{% endset %}
     {{ card(
       type = 'post',
@@ -32,8 +32,8 @@
       meta = metadata
     ) }}
 
-  {% elif type == 'link' %}
-    {% set thumbUrl = 'https://image.thum.io/get/width/1200/crop/800/noanimate/' %}
+    {% elif type == 'link' %}
+      {% set thumbUrl = 'https://image.thum.io/get/width/1200/crop/800/noanimate/' %}
     {% set illustration = {
       src: thumbUrl + item.data.link,
       alt: 'screenshot of ' + item.data.title,
@@ -41,21 +41,21 @@
       height: 800,
       classes: 'noDarkFilter'
     } %}
-    {% set surtitle = false %}
-    {% if item.data.authors %}
-      {% set surtitle %}
-        {%- for author in item.data.authors -%}
+      {% set surtitle = false %}
+      {% if item.data.authors %}
+        {% set surtitle %}
+          {%- for author in item.data.authors -%}
           {%- if not loop.first -%}{%- if not loop.last -%}, {% else %} and {% endif -%}{%- endif -%}
-          {%- if author.twitter -%}
+            {%- if author.twitter -%}
             <img class="u-photo avatar" src="https://res.cloudinary.com/mmontevil/image/twitter_name/{{ author.twitter }}" alt="{{ author.name }} avatar" width="48" height="48" />
-          {%- endif %}
+            {%- endif %}
           {{ author.name }}
-          {%- if author.twitter %}
+            {%- if author.twitter %}
             <a class="author__twitter" href="https://twitter.com/{{ author.twitter }}" aria-label="@{{ author.twitter }} on Twitter"><svg><use xlink:href="#symbol-twitter" /></svg></a>
-          {%- endif %}
-        {%- endfor %}
-      {% endset %}
-    {% endif %}
+            {%- endif %}
+          {%- endfor %}
+          {% endset %}
+        {% endif %}
     {% set content %}<p>{{ item.content | excerpt | striptags | safe }}</p>{% endset %}
     {% set metadata %}{{ meta(item) }}{% endset %}
     {{ card(
@@ -69,7 +69,7 @@
       meta = metadata
     ) }}
 
-  {% elif type == 'note' %}
+      {% elif type == 'note' %}
     {% set content %}{{ item.content | noteToHtml | absoluteImagePath(item.url) | safe }}{% endset %}
     {% set metadata %}{{ meta(item, permalink=true) }}{% endset %}
     {{ card(
@@ -79,10 +79,10 @@
       meta = metadata
     ) }}
 
-  {% elif type == 'talk' %}
-    {% set content %}
+      {% elif type == 'talk' %}
+        {% set content %}
       {% if item.data.abstract %}<p class="card__body p-summary">{{ item.data.abstract | safe }}</p>{% endif %}
-    {% endset %}
+          {% endset %}
     {% set metadata %}{{ meta(item) }}{% endset %}
     {{ card(
       type = 'talk',
@@ -93,5 +93,5 @@
       content = content,
       meta = metadata
     ) }}
-  {% endif %}
-{% endmacro %}
+        {% endif %}
+      {% endmacro %}

@@ -17,7 +17,7 @@ eleventyExcludeFromCollections: true
     <name>{{ pkg.author.name }}</name>
     <email>{{ pkg.author.email }}</email>
   </author>
-  {% asyncEach entry in collections.publicationsall | limit(50) %}
+{% asyncEach entry in collections.publicationsall | limit(50) %}
     {% set absoluteEntryUrl %}{{ entry.url | url | absoluteUrl(pkg.homepage) }}{% endset %}
     <entry>
       <title>🖋 {{ entry.data.title }}</title>
@@ -25,8 +25,8 @@ eleventyExcludeFromCollections: true
       <updated>{{ entry.data.orderDate | toDate }}</updated>
       <id>{{ absoluteEntryUrl }}</id>
       <content type="html">
-        {% set contenthtml %}
-        {% if entry.data.illust %}{% if not (""== entry.data.illust)  %}
+  {% set contenthtml %}
+    {% if entry.data.illust %}{% if not (""== entry.data.illust)  %}
            <img   src="https://res.cloudinary.com/mmontevil/image/fetch/w_250,h_250,c_limit,q_auto,f_auto/{{ absoluteEntryUrl }}{{entry.data.illust}}"
       srcset="https://res.cloudinary.com/mmontevil/image/fetch/w_100,h_100,c_limit,q_auto,f_auto/{{ absoluteEntryUrl }}{{entry.data.illust}} 100w, https://res.cloudinary.com/mmontevil/image/fetch/w_250,h_250,c_limit,q_auto,f_auto/{{ absoluteEntryUrl }}{{entry.data.illust}}  250w, https://res.cloudinary.com/mmontevil/image/fetch/w_500,h_500,c_limit,q_auto,f_auto/{{ absoluteEntryUrl }}{{entry.data.illust}}  500w"
       sizes="(max-width: 20rem) 45vw, (max-width: 67rem) 30vw, 20rem"
@@ -37,7 +37,7 @@ eleventyExcludeFromCollections: true
 <p>{{ entry.data.bibentry | bibcite2| safe}} </p>
       <h2>Abstract: </h2>
       <p>{{ entry.data.abstract }}</p>
-      {% endset %}
+    {% endset %}
       <![CDATA[{{ contenthtml |safe}}]]>
       
       </content>

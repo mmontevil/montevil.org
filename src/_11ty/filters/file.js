@@ -18,8 +18,5 @@ export const includeifex = async (id) => {
 export const hasTag = (collection, tag) => {
   if (!Array.isArray(collection)) return [];
 
-  return collection.filter((item) =>
-    item.data?.tags?.includes(tag)
-  );
+  return collection.filter((item) => item.data?.tags?.includes(tag));
 };
-

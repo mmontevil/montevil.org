@@ -1,37 +1,37 @@
-import Toast from './toast.js';
+import Toast from "./toast.js";
 
-const saveData = 'connection' in navigator && navigator.connection.saveData;
+const saveData = "connection" in navigator && navigator.connection.saveData;
 const observable =
-  typeof IntersectionObserver !== 'undefined' &&
-  'forEach' in NodeList.prototype;
+  typeof IntersectionObserver !== "undefined" &&
+  "forEach" in NodeList.prototype;
 
 /*****************************************************************
  * night mode
  * ****************************************************************/
 
 const toggleSwitch = document.querySelector(
-  '.theme-switch input[type="checkbox"]'
+  '.theme-switch input[type="checkbox"]',
 );
 
 function switchTheme(e) {
   if (e.target.checked) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    localStorage.setItem('theme', 'dark'); //add this
+    document.documentElement.setAttribute("data-theme", "dark");
+    localStorage.setItem("theme", "dark"); //add this
   } else {
-    document.documentElement.setAttribute('data-theme', 'light');
-    localStorage.setItem('theme', 'light'); //add this
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("theme", "light"); //add this
   }
 }
-toggleSwitch.addEventListener('change', switchTheme, false);
+toggleSwitch.addEventListener("change", switchTheme, false);
 
-const currentTheme = localStorage.getItem('theme')
-  ? localStorage.getItem('theme')
+const currentTheme = localStorage.getItem("theme")
+  ? localStorage.getItem("theme")
   : null;
 
 if (currentTheme) {
-  document.documentElement.setAttribute('data-theme', currentTheme);
+  document.documentElement.setAttribute("data-theme", currentTheme);
 
-  if (currentTheme === 'dark') {
+  if (currentTheme === "dark") {
     toggleSwitch.checked = true;
   }
 }
@@ -54,19 +54,19 @@ var getPreviousSibling = function (elem, selector) {
 };
 var findSection = function (centeredElement) {
   if (
-    centeredElement.classList.contains('legibilityWidth') ||
-    centeredElement.classList.contains('wrap0')
+    centeredElement.classList.contains("legibilityWidth") ||
+    centeredElement.classList.contains("wrap0")
   ) {
     return null;
   } else {
     var element = centeredElement;
     while (element) {
       if (
-        element.matches('.legibilityWidth > *') ||
-        element.matches('.wrap0 > *')
+        element.matches(".legibilityWidth > *") ||
+        element.matches(".wrap0 > *")
       )
-        return getPreviousSibling(element, 'h2,h3,h4,h5,h6');
-      if (element.matches('body')) return null;
+        return getPreviousSibling(element, "h2,h3,h4,h5,h6");
+      if (element.matches("body")) return null;
       element = element.parentNode;
     }
   }
@@ -75,18 +75,18 @@ var findSection = function (centeredElement) {
 
 var scrollPosition = 0;
 
-var myNav = document.getElementById('myNav');
-var navToc = document.getElementById('navToc');
+var myNav = document.getElementById("myNav");
+var navToc = document.getElementById("navToc");
 var tocSelectedEle = null;
 
 function openNav() {
-  if (myNav.style.height === '100%') {
+  if (myNav.style.height === "100%") {
     window.scrollTo(0, scrollPosition);
     myNav.style.height = 0;
     navToc.setAttribute("aria-expanded", "false");
 
-   // navToc.classList.remove('onclickbuttonon');
-    if (tocSelectedEle) tocSelectedEle.classList.remove('selected-B');
+    // navToc.classList.remove('onclickbuttonon');
+    if (tocSelectedEle) tocSelectedEle.classList.remove("selected-B");
   } else {
     scrollPosition = window.pageYOffset;
     if (Math.sign(scrollPosition - 55) == -1) {
@@ -95,47 +95,47 @@ function openNav() {
     }
     var allButtons = document.querySelectorAll(".navButton");
     for (var i = 0; i < allButtons.length; i++) {
-          allButtons[i].setAttribute("aria-expanded", "false");
-          allButtons[i].setAttribute("aria-label", "Show");
-        //   allButtons[i].innerHTML = arrowShow;
-      }   
-      var allSubMenus = document.querySelectorAll(".navButton + nav");
-        for (var i = 0; i < allSubMenus.length; i++) {
-          allSubMenus[i].style.display = "none";
-        }
-    myNav.style.height = '100%';
- //   navToc.classList.add('onclickbuttonon');
-        navToc.setAttribute("aria-expanded", "true");
+      allButtons[i].setAttribute("aria-expanded", "false");
+      allButtons[i].setAttribute("aria-label", "Show");
+      //   allButtons[i].innerHTML = arrowShow;
+    }
+    var allSubMenus = document.querySelectorAll(".navButton + nav");
+    for (var i = 0; i < allSubMenus.length; i++) {
+      allSubMenus[i].style.display = "none";
+    }
+    myNav.style.height = "100%";
+    //   navToc.classList.add('onclickbuttonon');
+    navToc.setAttribute("aria-expanded", "true");
 
     const centeredElement = document.elementFromPoint(
       document.documentElement.clientWidth / 2,
-      document.documentElement.clientHeight * 0.5
+      document.documentElement.clientHeight * 0.5,
     );
     var sectionId = findSection(centeredElement);
 
-    if (sectionId && sectionId != '') {
+    if (sectionId && sectionId != "") {
     } else {
       const centeredElement2 = document.elementFromPoint(
         document.documentElement.clientWidth / 2,
-        document.documentElement.clientHeight * 0.75
+        document.documentElement.clientHeight * 0.75,
       );
       sectionId = findSection(centeredElement2);
     }
 
-    if (sectionId && sectionId != '') {
+    if (sectionId && sectionId != "") {
     } else {
       const centeredElement2 = document.elementFromPoint(
         document.documentElement.clientWidth / 2,
-        document.documentElement.clientHeight * 0.25
+        document.documentElement.clientHeight * 0.25,
       );
       sectionId = findSection(centeredElement2);
     }
-    if (sectionId && sectionId != '') {
+    if (sectionId && sectionId != "") {
       tocSelectedEle = document.querySelectorAll(
-        '#myNav a[href^="#' + sectionId + '"]'
+        '#myNav a[href^="#' + sectionId + '"]',
       )[0];
       if (tocSelectedEle) {
-        tocSelectedEle.classList.add('selected-B');
+        tocSelectedEle.classList.add("selected-B");
         var temp = new Promise((resolve) => setTimeout(resolve, 500));
         tocSelectedEle.scrollIntoView();
         myNav.scrollTop -= 100;
@@ -147,28 +147,23 @@ function openNav() {
   }
 }
 if (myNav && navToc) {
-  navToc.addEventListener('click', openNav, false);
-  myNav.addEventListener('click', openNav, false);
+  navToc.addEventListener("click", openNav, false);
+  myNav.addEventListener("click", openNav, false);
 }
-const normalStyle = document.querySelector('.navigation__ .normalStyle');
-const navToc0 = document.getElementById('navToc');
+const normalStyle = document.querySelector(".navigation__ .normalStyle");
+const navToc0 = document.getElementById("navToc");
 
 if (normalStyle && navToc0) {
-  normalStyle.addEventListener('click', () => navToc0.click());
+  normalStyle.addEventListener("click", () => navToc0.click());
 }
 
 /*****************************************************************
  * nav
  * ****************************************************************/
 
+var pNav = document.getElementById("Nav");
 
-
-var pNav = document.getElementById('Nav');
-
-
-window.toggleSubNav=function(eID) {
-
-
+window.toggleSubNav = function (eID) {
   try {
     // Get all the top-level items and get the buttons
     var allButtons = document.querySelectorAll(".navButton");
@@ -187,7 +182,7 @@ window.toggleSubNav=function(eID) {
         for (var i = 0; i < allButtons.length; i++) {
           allButtons[i].setAttribute("aria-expanded", "false");
           allButtons[i].setAttribute("aria-label", "Show");
-        //   allButtons[i].innerHTML = arrowShow;
+          //   allButtons[i].innerHTML = arrowShow;
         }
         // Now mark the chosen button as opened
         toggle.setAttribute("aria-expanded", "true");
@@ -226,10 +221,9 @@ window.toggleSubNav=function(eID) {
   } catch (e) {
     console.log("toggleSubNav(): " + e);
   }
-}
+};
 
-
-document.onkeydown = function(evt) {
+document.onkeydown = function (evt) {
   evt = evt || window.event;
   var isEscape = false;
   if ("key" in evt) {
@@ -243,28 +237,26 @@ document.onkeydown = function(evt) {
   }
 };
 
-
-
 /*****************************************************************
  * Statistics
  * ****************************************************************/
 
 (function (window) {
-  let bodyElement = window.document.querySelector('body');
-  bodyElement.setAttribute('data-viewportwidth', window.viewport_width);
-  bodyElement.setAttribute('data-screendensity', window.screen_density);
-  bodyElement.setAttribute('data-rootfontsize', window.root_font_size);
+  let bodyElement = window.document.querySelector("body");
+  bodyElement.setAttribute("data-viewportwidth", window.viewport_width);
+  bodyElement.setAttribute("data-screendensity", window.screen_density);
+  bodyElement.setAttribute("data-rootfontsize", window.root_font_size);
 })(window);
 
 /*****************************************************************
  * Install Service Worker
  * ****************************************************************/
 
-if (process.env.NODE_ENV === 'production') {
+if (process.env.NODE_ENV === "production") {
   // Install Service Worker only on production
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/service-worker.js');
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/service-worker.js");
     });
 
     // navigator.serviceWorker.addEventListener('message', async (event) => {
@@ -293,7 +285,7 @@ if (process.env.NODE_ENV === 'production') {
 const loadFooter = () => {
   var widthem =
     window.innerWidth /
-    parseFloat(getComputedStyle(document.querySelector('html'))['font-size']);
+    parseFloat(getComputedStyle(document.querySelector("html"))["font-size"]);
 
   let backgroundImageWidth = Math.ceil((window.viewport_width * 2.6) / 20) * 20;
   if (widthem > 40)
@@ -319,9 +311,9 @@ footer.style.width = `min(100%, 1200px)`;
 */
   //  let limbes = `url('/assets/limbes11.jpg')`;
 
-  let footer = window.document.querySelector('#footer');
-  footer.style.setProperty('--limbes', limbes);
-  footer.style.color = '#fff';
+  let footer = window.document.querySelector("#footer");
+  footer.style.setProperty("--limbes", limbes);
+  footer.style.color = "#fff";
   //let imageRatio = Math.round((670 / 1534) * 100);
   // let imageRatio = Math.round((581 / 798) * 100);
   let imageRatio = (868 / 900) * 100;
@@ -334,10 +326,10 @@ footer.style.width = `min(100%, 1200px)`;
  * ****************************************************************/
 
 const loadImage = (img) => {
-  if (img.getAttribute('data-srcset')) {
-    img.setAttribute('srcset', img.getAttribute('data-srcset'));
+  if (img.getAttribute("data-srcset")) {
+    img.setAttribute("srcset", img.getAttribute("data-srcset"));
   }
-  img.setAttribute('src', img.getAttribute('data-src'));
+  img.setAttribute("src", img.getAttribute("data-src"));
 };
 
 /*****************************************************************
@@ -345,7 +337,7 @@ const loadImage = (img) => {
  * ****************************************************************/
 
 // TODO: manage multiple lazy containers with content URL from data-href
-const lazyHtmlElement = document.querySelector('.lazy');
+const lazyHtmlElement = document.querySelector(".lazy");
 
 const lazyHtml = () => {
   if (lazyHtmlElement) {
@@ -356,7 +348,7 @@ const lazyHtml = () => {
         lazyHtmlElement.innerHTML = html;
       })
       .catch(function (err) {
-        console.warn('Something went wrong with HTML lazyload.', err);
+        console.warn("Something went wrong with HTML lazyload.", err);
       });
   }
 };
@@ -373,7 +365,7 @@ if (!saveData) {
   if (observable) {
     // Lazyload images
     // ************************************************************/
-    const lazyImages = document.querySelectorAll('img[data-src]');
+    const lazyImages = document.querySelectorAll("img[data-src]");
     const lazyImagesCallback = (changes) => {
       changes.forEach((change) => {
         if (change.isIntersecting) {
@@ -384,12 +376,12 @@ if (!saveData) {
     };
     const lazyImagesOptions = {
       // If the image gets within 300px in the Y axis, start the download.
-      rootMargin: '300px 0px 300px 0px',
+      rootMargin: "300px 0px 300px 0px",
       threshold: 0.01,
     };
     let lazyImagesObserver = new IntersectionObserver(
       lazyImagesCallback,
-      lazyImagesOptions
+      lazyImagesOptions,
     );
     lazyImages.forEach((img) => {
       lazyImagesObserver.observe(img);
@@ -408,12 +400,12 @@ if (!saveData) {
       };
       const lazyHtmlOptions = {
         // If the image gets within 500px in the Y axis, start the download.
-        rootMargin: '500px 0px 0px 0px',
+        rootMargin: "500px 0px 0px 0px",
         threshold: 0.01,
       };
       let lazyHtmlObserver = new IntersectionObserver(
         lazyHtmlCallback,
-        lazyHtmlOptions
+        lazyHtmlOptions,
       );
       lazyHtmlObserver.observe(lazyHtmlElement);
     }
@@ -421,7 +413,7 @@ if (!saveData) {
     // Lazyload footer background
     // ************************************************************/
     if (window.viewport_width > 0) {
-      const lazyFooter = document.querySelector('#footer');
+      const lazyFooter = document.querySelector("#footer");
       const lazyFooterCallback = (changes) => {
         changes.forEach((change) => {
           if (change.isIntersecting) {
@@ -432,12 +424,12 @@ if (!saveData) {
       };
       const lazyFooterOptions = {
         // If the image gets within 500px in the Y axis, start the download.
-        rootMargin: '500px 0px 0px 0px',
+        rootMargin: "500px 0px 0px 0px",
         threshold: 0.01,
       };
       let lazyFooterObserver = new IntersectionObserver(
         lazyFooterCallback,
-        lazyFooterOptions
+        lazyFooterOptions,
       );
       lazyFooterObserver.observe(lazyFooter);
     }
@@ -445,7 +437,7 @@ if (!saveData) {
     // No IntersectionObserver support => no lazyloading
 
     // Load images
-    document.querySelectorAll('img[data-src]').forEach((img) => {
+    document.querySelectorAll("img[data-src]").forEach((img) => {
       loadImage(img);
     });
 
@@ -466,13 +458,13 @@ if (!saveData) {
  * ****************************************************************/
 
 // TODO: use IntersectionObserver to play the video only when visible in the viewport?
-let gifs = document.querySelectorAll('.giphy video');
+let gifs = document.querySelectorAll(".giphy video");
 let gifsNumber = gifs.length;
 
 if (gifsNumber > 0) {
-  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion)');
+  var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion)");
   var prefersReducedMotionNoPreference = window.matchMedia(
-    '(prefers-reduced-motion: no-preference)'
+    "(prefers-reduced-motion: no-preference)",
   );
   function handleReducedMotionChanged() {
     for (let i = 0; i < gifsNumber; ++i) {
@@ -503,38 +495,38 @@ var isOffline = false;
 // check if we're online, set a class on <body> if offline
 function updateConnectivityStatus() {
   var notificationToShow = false;
-  var notificationIcon = '';
-  var notificationType = '';
-  var notificationText = '';
+  var notificationIcon = "";
+  var notificationType = "";
+  var notificationText = "";
 
-  if (typeof navigator.onLine !== 'undefined') {
+  if (typeof navigator.onLine !== "undefined") {
     if (!navigator.onLine) {
       notificationToShow = true;
-      notificationIcon = 'offline';
-      if ('serviceWorker' in navigator) {
+      notificationIcon = "offline";
+      if ("serviceWorker" in navigator) {
         // If the browser supports Service Workers and the Cache API,
         // getting offline should be less stressful. Use a "warning"
         // message instead of an "error and provide a link to content
         // available in cache.
 
         // TODO: check if SW active and some content in cache
-        notificationType = 'warning';
+        notificationType = "warning";
         notificationText =
           'It looks like <strong>the connection is lost</strong>. Continue reading this page, or look at <a href="/offline.html">other contents you can read while offline</a>.';
       } else {
-        notificationType = 'error';
+        notificationType = "error";
         notificationText =
-          'It looks like <strong>the connection is lost</strong>. Continue reading this page, until the connection is back.';
+          "It looks like <strong>the connection is lost</strong>. Continue reading this page, until the connection is back.";
       }
       isOffline = true;
     } else {
       if (isOffline) {
         isOffline = false;
-        notificationIcon = 'online';
+        notificationIcon = "online";
         notificationToShow = true;
-        notificationType = 'success';
+        notificationType = "success";
         notificationText =
-          '<strong>You are back online!</strong> You can resume your navigation on the website.';
+          "<strong>You are back online!</strong> You can resume your navigation on the website.";
       }
     }
 
@@ -551,18 +543,18 @@ function updateConnectivityStatus() {
 
 // listen for future changes in connection
 function checkConnectivity() {
-  window.addEventListener('online', updateConnectivityStatus);
-  window.addEventListener('offline', updateConnectivityStatus);
+  window.addEventListener("online", updateConnectivityStatus);
+  window.addEventListener("offline", updateConnectivityStatus);
   updateConnectivityStatus();
 }
 
 // when the page has finished loading,
-window.addEventListener('load', checkConnectivity);
+window.addEventListener("load", checkConnectivity);
 
 var annytab = annytab || {};
 
 annytab.effects = (function () {
-  'use_strict';
+  "use_strict";
   // Public methods
   return {
     slideDown: function (el, duration, display) {
@@ -572,7 +564,7 @@ annytab.effects = (function () {
       }
       // Set default values for parameters
       duration = duration || 1000;
-      display = display || 'flex';
+      display = display || "flex";
       // Display the element
       el.style.display = display;
       // Create variables
@@ -580,8 +572,8 @@ annytab.effects = (function () {
       var height = el.offsetHeight;
       var overflow = el.style.overflow;
       // Set height and hide overflow
-      el.style.height = '0';
-      el.style.overflow = 'hidden';
+      el.style.height = "0";
+      el.style.overflow = "hidden";
       // Run animation
       function run(timestamp) {
         // Set start time
@@ -589,13 +581,13 @@ annytab.effects = (function () {
         // Calculate progress
         var progress = height * ((timestamp - start) / duration);
         // Set element height
-        el.style.height = Math.min(progress, height) + 'px';
+        el.style.height = Math.min(progress, height) + "px";
         // Check if the animation should end
         if (progress < height) {
           window.requestAnimationFrame(run);
         } else {
           // Reset element
-          el.style.height = '';
+          el.style.height = "";
           el.style.overflow = overflow;
         }
       }
@@ -616,7 +608,7 @@ annytab.effects = (function () {
       var height = el.offsetHeight;
       var overflow = el.style.overflow;
       // Hide overflow
-      el.style.overflow = 'hidden';
+      el.style.overflow = "hidden";
       // Run animation
       function run(timestamp) {
         // Set start time
@@ -624,14 +616,14 @@ annytab.effects = (function () {
         // Calculate progress
         var progress = height - height * ((timestamp - start) / duration);
         // Set element height
-        el.style.height = Math.max(progress, 0) + 'px';
+        el.style.height = Math.max(progress, 0) + "px";
         // Check if the animation should end
         if (progress > 0) {
           window.requestAnimationFrame(run);
         } else {
           // Reset element
-          el.style.display = 'none';
-          el.style.height = '';
+          el.style.display = "none";
+          el.style.height = "";
           el.style.overflow = overflow;
         }
       }
@@ -643,7 +635,7 @@ annytab.effects = (function () {
     slideToggle: function (el, duration, display) {
       // Set default values for parameters
       duration = duration || 1000;
-      display = display || 'inline-block';
+      display = display || "inline-block";
       // Check if we should slide up or slide down
       if (this.isVisible(el) === true) {
         this.slideUp(el, duration);
@@ -660,14 +652,14 @@ annytab.effects = (function () {
       }
       // Set default values for parameters
       duration = duration || 1000;
-      display = display || 'inline-block';
+      display = display || "inline-block";
       // Display the element
       el.style.display = display;
       // Create variables
       var start = null;
       // Set opacity
       el.style.opacity = 0.0;
-      el.style.filter = 'alpha(opacity=0)'; /* For IE8 and earlier */
+      el.style.filter = "alpha(opacity=0)"; /* For IE8 and earlier */
       // Run animation
       function run(timestamp) {
         // Set start time
@@ -677,16 +669,16 @@ annytab.effects = (function () {
         // Set element opacity
         el.style.opacity = Math.min(progress, 100) / 100;
         el.style.filter =
-          'alpha(opacity=' +
+          "alpha(opacity=" +
           Math.min(progress, 100) +
-          ')'; /* For IE8 and earlier */
+          ")"; /* For IE8 and earlier */
         // Check if the animation should end
         if (progress < 100) {
           window.requestAnimationFrame(run);
         } else {
           // Reset element
-          el.style.opacity = '';
-          el.style.filter = ''; /* For IE8 and earlier */
+          el.style.opacity = "";
+          el.style.filter = ""; /* For IE8 and earlier */
         }
       }
       // Start animation
@@ -705,7 +697,7 @@ annytab.effects = (function () {
       var start = null;
       // Set opacity
       el.style.opacity = 1.0;
-      el.style.filter = 'alpha(opacity=100)'; /* For IE8 and earlier */
+      el.style.filter = "alpha(opacity=100)"; /* For IE8 and earlier */
       // Run animation
       function run(timestamp) {
         // Set start time
@@ -715,17 +707,17 @@ annytab.effects = (function () {
         // Set element opacity
         el.style.opacity = Math.max(progress, 0) / 100;
         el.style.filter =
-          'alpha(opacity=' +
+          "alpha(opacity=" +
           Math.max(progress, 0) +
-          ')'; /* For IE8 and earlier */
+          ")"; /* For IE8 and earlier */
         // Check if the animation should end
         if (progress > 0) {
           window.requestAnimationFrame(run);
         } else {
           // Reset element
-          el.style.display = 'none';
-          el.style.opacity = '';
-          el.style.filter = ''; /* For IE8 and earlier */
+          el.style.display = "none";
+          el.style.opacity = "";
+          el.style.filter = ""; /* For IE8 and earlier */
         }
       }
       // Start animation
@@ -736,7 +728,7 @@ annytab.effects = (function () {
     fadeToggle: function (el, duration, display) {
       // Set default values for parameters
       duration = duration || 1000;
-      display = display || 'inline-block';
+      display = display || "inline-block";
       // Check if we should fade out or fade in
       if (this.isVisible(el) === true) {
         this.fadeOut(el, duration);
@@ -747,7 +739,7 @@ annytab.effects = (function () {
       return el;
     },
     isVisible: function (el) {
-      if (typeof el === 'undefined' || el === null) {
+      if (typeof el === "undefined" || el === null) {
         return false;
       }
       return !!(
@@ -760,14 +752,14 @@ annytab.effects = (function () {
 })();
 
 annytab.lightbox = (function () {
-  'use_strict';
+  "use_strict";
   // Constructor
   function lightbox(opts) {
     // Set default values for parameters
     opts = opts || {};
     // Set options
     this.options = {
-      selector: '.annytab-lightbox-popup',
+      selector: ".annytab-lightbox-popup",
       fade_duration: 1000,
       close_click_outside: true,
       slideshow: true,
@@ -813,14 +805,14 @@ annytab.lightbox = (function () {
     for (var i = 0; i < links.length; i++) {
       // Add a click event
       window.onload = links[i].addEventListener(
-        'click',
+        "click",
         function (event) {
           // Prevent default click behaviour
           event.preventDefault();
           // Open the lightbox
           lb.open(this);
         },
-        false
+        false,
       );
     }
   } // End of the addLinkEvents method
@@ -828,31 +820,31 @@ annytab.lightbox = (function () {
   function addContainerEvents(lb) {
     // Add a close event
     window.onload = lb.close_button.addEventListener(
-      'click',
+      "click",
       function (event) {
         // Prevent default click behaviour
         event.preventDefault();
         // Close the lightbox
         lb.close();
       },
-      false
+      false,
     );
 
     window.onload = lb.zoom_button.addEventListener(
-      'click',
+      "click",
       function (event) {
         // Prevent default click behaviour
         event.preventDefault();
         // Close the lightbox
         lb.zoom();
       },
-      false
+      false,
     );
 
     // Add a close event
     if (lb.options.close_click_outside === true) {
       window.onload = lb.container.addEventListener(
-        'click',
+        "click",
         function (event) {
           // Prevent default click behaviour
           if (!event.target.contains(lb.caption_container)) {
@@ -863,17 +855,17 @@ annytab.lightbox = (function () {
             lb.close();
           }
         },
-        false
+        false,
       );
     }
     // Add paging if there is more than 1 slide
     if (lb.last_slide > 0) {
       // Show arrows
-      lb.left_arrow.style.display = 'block';
-      lb.right_arrow.style.display = 'block';
+      lb.left_arrow.style.display = "block";
+      lb.right_arrow.style.display = "block";
       // Add left arrow click event
       window.onload = lb.left_arrow.addEventListener(
-        'click',
+        "click",
         function (event) {
           // Prevent default click behaviour
           event.preventDefault();
@@ -882,11 +874,11 @@ annytab.lightbox = (function () {
           // Turn of the slideshow
           clearInterval(lb.automatic_slideshow);
         },
-        false
+        false,
       );
       // Add right arrow click event
       window.onload = lb.right_arrow.addEventListener(
-        'click',
+        "click",
         function (event) {
           // Prevent default click behaviour
           event.preventDefault();
@@ -895,7 +887,7 @@ annytab.lightbox = (function () {
           // Turn of the slideshow
           clearInterval(lb.automatic_slideshow);
         },
-        false
+        false,
       );
       // Create a slideshow
       if (lb.options.slideshow === true) {
@@ -905,8 +897,8 @@ annytab.lightbox = (function () {
       }
     } else {
       // Hide arrows
-      lb.left_arrow.style.display = 'none';
-      lb.right_arrow.style.display = 'none';
+      lb.left_arrow.style.display = "none";
+      lb.right_arrow.style.display = "none";
     }
   } // End of the addContainerEvents method
   // Show a slide
@@ -921,38 +913,38 @@ annytab.lightbox = (function () {
       this.current_slide = parseInt(this.last_slide);
     }
     // Get slides
-    var slides = this.container.querySelectorAll('.annytab-lightbox-image');
+    var slides = this.container.querySelectorAll(".annytab-lightbox-image");
     var next_slide = this.container.querySelector(
-      'img[data-lightbox-id="' + this.current_slide + '"]'
+      'img[data-lightbox-id="' + this.current_slide + '"]',
     );
     // Set a caption
-    var caption = next_slide.getAttribute('data-lightbox-caption');
+    var caption = next_slide.getAttribute("data-lightbox-caption");
     if (caption !== null) {
       this.caption_container.innerHTML = unescape(caption);
-      this.caption_container.style.display = 'inline-block';
+      this.caption_container.style.display = "inline-block";
     } else {
-      this.caption_container.style.display = 'none';
+      this.caption_container.style.display = "none";
     }
     // Hide slides
     for (var i = 0; i < slides.length; i++) {
-      slides[i].style.display = 'none';
+      slides[i].style.display = "none";
     }
     // Fade in the next slide
     annytab.effects.fadeIn(
       next_slide,
       this.options.fade_duration,
-      'inline-block'
+      "inline-block",
     );
   }; // End of the showSlide method
   // Open a lightbox
   lightbox.prototype.open = function (link) {
     // Get the href attribute
-    var href = link.getAttribute('href');
+    var href = link.getAttribute("href");
     // Get the group
-    var group = link.getAttribute('data-lightbox-group');
+    var group = link.getAttribute("data-lightbox-group");
     // Get the caption
-    var caption = link.getAttribute('data-lightbox-caption');
-    var classes = link.getAttribute('data-lightbox-classes');
+    var caption = link.getAttribute("data-lightbox-caption");
+    var classes = link.getAttribute("data-lightbox-classes");
     // Add the first image
     var source =
       '<img id="lighbox-img" data-lightbox-id="0" src="' +
@@ -960,17 +952,17 @@ annytab.lightbox = (function () {
       '" class="annytab-lightbox-image ' +
       classes +
       '" alt="image" style="display:none;"';
-    source += caption !== null ? ' data-lightbox-caption="' + caption : '';
+    source += caption !== null ? ' data-lightbox-caption="' + caption : "";
     source += '" />';
     // Create a counter
     var counter = 1;
     // Find all images in the group
     var images = document.querySelectorAll(
-      '[data-lightbox-group="' + group + '"]'
+      '[data-lightbox-group="' + group + '"]',
     );
     // Loop images
     for (var i = 0; i < images.length; i++) {
-      var url = images[i].getAttribute('href');
+      var url = images[i].getAttribute("href");
       if (url !== href) {
         source +=
           '<img data-lightbox-id="' +
@@ -981,10 +973,10 @@ annytab.lightbox = (function () {
           classes +
           '" alt="image" style="display:none;"';
         source +=
-          images[i].getAttribute('data-lightbox-caption') !== null
+          images[i].getAttribute("data-lightbox-caption") !== null
             ? ' data-lightbox-caption="' +
-              images[i].getAttribute('data-lightbox-caption')
-            : '';
+              images[i].getAttribute("data-lightbox-caption")
+            : "";
         source += '" />';
         counter += 1;
       }
@@ -994,43 +986,43 @@ annytab.lightbox = (function () {
     this.last_slide = counter - 1;
     this.current_slide = parseInt(-1);
     // Create a lightbox
-    this.container = document.createElement('div');
-    this.container.setAttribute('class', 'annytab-lightbox-container');
+    this.container = document.createElement("div");
+    this.container.setAttribute("class", "annytab-lightbox-container");
     this.container.insertAdjacentHTML(
-      'beforeend',
+      "beforeend",
       '<div class="annytab-lightbox-margin">' +
         '<div class="annytab-lightbox-wrapper">' +
         '<div class="annytab-lightbox-padding" ><div id="lighbox-cont">' +
         source +
         '</div><div class="annytab-lightbox-left-arrow"><i class="fas fa-angle-left"></i></div>' +
         '<div class="annytab-lightbox-right-arrow"><i class="fas fa-angle-right"></i></div>' +
-        '</div></div>' +
+        "</div></div>" +
         '<div class="annytab-lightbox-caption"></div>' +
-        '</div>' +
+        "</div>" +
         '<div class="annytab-lightbox-close"></div >' +
-        '<div class="annytab-lightbox-zoom">+</div >'
+        '<div class="annytab-lightbox-zoom">+</div >',
     );
     document.body.appendChild(this.container);
     // Get references
-    this.padding = this.container.querySelector('.annytab-lightbox-padding');
+    this.padding = this.container.querySelector(".annytab-lightbox-padding");
 
-    this.margin = this.container.querySelector('.annytab-lightbox-margin');
-    this.image0 = this.container.querySelector('.annytab-lightbox-image');
-    this.wrapper = this.container.querySelector('.annytab-lightbox-wrapper');
-    this.close_button = this.container.querySelector('.annytab-lightbox-close');
-    this.zoom_button = this.container.querySelector('.annytab-lightbox-zoom');
+    this.margin = this.container.querySelector(".annytab-lightbox-margin");
+    this.image0 = this.container.querySelector(".annytab-lightbox-image");
+    this.wrapper = this.container.querySelector(".annytab-lightbox-wrapper");
+    this.close_button = this.container.querySelector(".annytab-lightbox-close");
+    this.zoom_button = this.container.querySelector(".annytab-lightbox-zoom");
     this.caption_container = this.container.querySelector(
-      '.annytab-lightbox-caption'
+      ".annytab-lightbox-caption",
     );
     this.left_arrow = this.container.querySelector(
-      '.annytab-lightbox-left-arrow'
+      ".annytab-lightbox-left-arrow",
     );
     this.right_arrow = this.container.querySelector(
-      '.annytab-lightbox-right-arrow'
+      ".annytab-lightbox-right-arrow",
     );
     this.zoomed = false;
     // Fade in the container
-    annytab.effects.fadeIn(this.container, this.options.fade_duration, 'block');
+    annytab.effects.fadeIn(this.container, this.options.fade_duration, "block");
     // Add container events
     addContainerEvents(this);
     // Show the next slide
@@ -1042,7 +1034,7 @@ annytab.lightbox = (function () {
     /*    this.touchControl = new touchScriptController(
         this.image0,   // Image Element
        this.padding );*/
-     /*   {                                       // Options to preset the scale and translate
+    /*   {                                       // Options to preset the scale and translate
             scale: 1,
             translateX: 0,
             translateY: 0
@@ -1071,17 +1063,17 @@ annytab.lightbox = (function () {
       this.touchControl.removePanEvents();
       this.touchContro = null;
       this.zoomed = false;
-      this.image0.setAttribute('style', '');
+      this.image0.setAttribute("style", "");
       //  this.wrapper.setAttribute('style',"width: 100%");
     } else {
       this.zoomed = true;
       //    this.wrapper.setAttribute('style',"width: max-content");
       //this.margin.setAttribute('style',"justify-content: flex-start");
       this.image0.setAttribute(
-        'style',
-        'max-width: max-content;max-height: max-content'
+        "style",
+        "max-width: max-content;max-height: max-content",
       );
-      this.touchControl = new ImageMove('lighbox-cont', 'lighbox-img');
+      this.touchControl = new ImageMove("lighbox-cont", "lighbox-img");
       this.touchControl.addPanEvents();
     }
   };
@@ -1091,7 +1083,7 @@ annytab.lightbox = (function () {
   return lightbox;
 })();
 var lightbox = new annytab.lightbox({
-  selector: '.glightbox',
+  selector: ".glightbox",
   fade_duration: 300,
   close_click_outside: true,
   slideshow: true,
@@ -1277,9 +1269,6 @@ function touchScriptController(element, parentElement, options) {
 
 */
 
-
-
-
 (function (win, doc, DomFunctionalityClass) {
   var domFunctionality = new DomFunctionalityClass(doc),
     imgContainer,
@@ -1306,7 +1295,7 @@ function touchScriptController(element, parentElement, options) {
       thisObjOfimageMove.imgContainerId = imgContainerId;
       thisObjOfimageMove.imgId = imgId;
       thisObjOfimageMove.addPanEvents = function () {
-        thisObjOfimageMove.customeventName = 'pan';
+        thisObjOfimageMove.customeventName = "pan";
         /*
          * Call addCustomEvents in the context of instance of imageMove class.
          * Main reason to do this :
@@ -1318,7 +1307,7 @@ function touchScriptController(element, parentElement, options) {
         addCustomEvents.call(thisObjOfimageMove);
       };
       thisObjOfimageMove.removePanEvents = function () {
-        thisObjOfimageMove.customeventName = 'pan';
+        thisObjOfimageMove.customeventName = "pan";
         removeCustomEvents.call(thisObjOfimageMove);
       };
     },
@@ -1336,7 +1325,7 @@ function touchScriptController(element, parentElement, options) {
         ImageContainerElement = imgContainer.element;
         domFunctionality.addEventFromElement(
           ImageContainerElement,
-          customEventObj
+          customEventObj,
         );
       }, this);
     },
@@ -1344,7 +1333,7 @@ function touchScriptController(element, parentElement, options) {
       var customEventObj = EVENT_MAP[this.customeventName];
       domFunctionality.removeEventFromElement(
         ImageContainerElement,
-        customEventObj
+        customEventObj,
       );
     },
     touchStart = function (event) {
@@ -1352,7 +1341,7 @@ function touchScriptController(element, parentElement, options) {
       event.preventDefault();
       var xpos, ypos;
       event.clientX
-        ? ((xpos = event['clientX']), (ypos = event['clientY']))
+        ? ((xpos = event["clientX"]), (ypos = event["clientY"]))
         : ((xpos = event.touches[0].pageX), (ypos = event.touches[0].pageY));
       DRAGGGING_STARTED = 1;
       LAST_MOUSE_POSITION = {
@@ -1379,7 +1368,7 @@ function touchScriptController(element, parentElement, options) {
         curr_y_pos;
       if (DRAGGGING_STARTED == 1) {
         event.clientX
-          ? ((curr_x_pos = event['clientX']), (curr_y_pos = event['clientY']))
+          ? ((curr_x_pos = event["clientX"]), (curr_y_pos = event["clientY"]))
           : ((curr_x_pos = event.touches[0].pageX),
             (curr_y_pos = event.touches[0].pageY));
         current_mouse_position = {
@@ -1389,8 +1378,8 @@ function touchScriptController(element, parentElement, options) {
         change_x = current_mouse_position.x - LAST_MOUSE_POSITION.x;
         change_y = current_mouse_position.y - LAST_MOUSE_POSITION.y;
         LAST_MOUSE_POSITION = current_mouse_position;
-        img_top = parseInt(imgElement.getSetCss('top'), 10);
-        img_left = parseInt(imgElement.getSetCss('left'), 10);
+        img_top = parseInt(imgElement.getSetCss("top"), 10);
+        img_left = parseInt(imgElement.getSetCss("left"), 10);
         img_top_new = img_top + change_y;
         img_left_new = img_left + change_x;
         // Validate top and left, otherwise white space will be seen.
@@ -1401,8 +1390,8 @@ function touchScriptController(element, parentElement, options) {
         img_left_new < CONTAINER_WIDTH - IMAGE_WIDTH &&
           (img_left_new = CONTAINER_WIDTH - IMAGE_WIDTH);
         imgElement.getSetCss({
-          top: img_top_new + 'px',
-          left: img_left_new + 'px',
+          top: img_top_new + "px",
+          left: img_left_new + "px",
         });
         (event.clientX > CONTAINER_WIDTH || event.clientY > CONTAINER_HEIGHT) &&
           (DRAGGGING_STARTED = 0);
@@ -1419,7 +1408,7 @@ function touchScriptController(element, parentElement, options) {
       },
     };
   // addEventListener ployfill for IE-8
-  typeof win.addEventListener === 'undefined' &&
+  typeof win.addEventListener === "undefined" &&
     (function () {
       var registry = [],
         addEvent = function (type, listner) {
@@ -1438,7 +1427,7 @@ function touchScriptController(element, parentElement, options) {
             target: target,
             type: type,
           });
-          target.attachEvent('on' + type, registry[0].__listener);
+          target.attachEvent("on" + type, registry[0].__listener);
         },
         removeEvent = function (type, listner) {
           for (var index = 0; index < registry.length; index++) {
@@ -1448,8 +1437,8 @@ function touchScriptController(element, parentElement, options) {
               registry[index].listner === listner
             ) {
               return this.detachEvent(
-                'on' + type,
-                registry.splice(index, 1)[0].__listener
+                "on" + type,
+                registry.splice(index, 1)[0].__listener,
               );
             }
           }
@@ -1457,10 +1446,10 @@ function touchScriptController(element, parentElement, options) {
       win.Element.prototype.addEventListener = addEvent;
       win.Element.prototype.removeEventListener = removeEvent;
     })();
-  win['ImageMove'] = imageMove;
+  win["ImageMove"] = imageMove;
 })(
-  typeof window !== 'undefined' ? window : null,
-  typeof document !== 'undefined' ? document : null,
+  typeof window !== "undefined" ? window : null,
+  typeof document !== "undefined" ? document : null,
   function (doc) {
     var globalObj = this,
       exportedObj = {
@@ -1499,19 +1488,19 @@ function touchScriptController(element, parentElement, options) {
         getSetCss: function (value) {
           var element = this.element,
             cssValue;
-          if (typeof value === 'object') {
+          if (typeof value === "object") {
             convertToJSStyleCss(value);
             for (var prop in value) {
               element.style[prop] = value[prop];
             }
           } else {
             cssValue =
-              typeof getComputedStyle !== 'undefined'
+              typeof getComputedStyle !== "undefined"
                 ? getComputedStyle(element)[value]
                 : element.currentStyle[value];
             !isNaN(parseInt(cssValue))
               ? (cssValue = cssValue)
-              : (cssValue = '0px');
+              : (cssValue = "0px");
             return cssValue;
           }
         },
@@ -1521,9 +1510,9 @@ function touchScriptController(element, parentElement, options) {
          * @param {object} context - on which callback function will be executed.
          */
         onready: function (callBack, context) {
-          doc.readyState !== 'complete'
+          doc.readyState !== "complete"
             ? (doc.onreadystatechange = function () {
-                if (doc.readyState == 'complete') {
+                if (doc.readyState == "complete") {
                   callBack.call(context);
                 }
               })
@@ -1547,14 +1536,14 @@ function touchScriptController(element, parentElement, options) {
         },
       },
       convertToUpperCase = function (value) {
-        var arr = value.split('-');
+        var arr = value.split("-");
         if (arr.length === 1) {
           return value;
         } else {
           for (var i = 1; i < arr.length; i++) {
             arr[i] = capitalize(arr[i]);
           }
-          arr = arr.join('');
+          arr = arr.join("");
           return arr;
         }
       },
@@ -1587,5 +1576,5 @@ function touchScriptController(element, parentElement, options) {
         globalObj[item] = exportedObj[item];
       }
     }
-  }
+  },
 );

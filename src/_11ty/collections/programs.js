@@ -2,6 +2,8 @@
 export default function programs(collectionApi) {
   return collectionApi
     .getAll()
-    .filter((item) => /^\.\/src\/programs\/[^/]+\/index\..*$/.test(item.inputPath))
+    .filter((item) =>
+      /^\.\/src\/programs\/[^/]+\/index\..*$/.test(item.inputPath),
+    )
     .sort((a, b) => a.data.order.localeCompare(b.data.order));
 }

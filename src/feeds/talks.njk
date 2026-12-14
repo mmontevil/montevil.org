@@ -16,7 +16,7 @@ eleventyExcludeFromCollections: true
     <name>{{ pkg.author.name }}</name>
     <email>{{ pkg.author.email }}</email>
   </author>
-  {% for entry in collections.talksall | limit(150) %}
+{% for entry in collections.talksall | limit(150) %}
     {% set absoluteEntryUrl %}{{ entry.url | url | absoluteUrl(pkg.homepage) }}{% endset %}
     <entry>
       <title> 💬{{ entry.data.title }}</title>
@@ -25,5 +25,5 @@ eleventyExcludeFromCollections: true
       <id>{{ absoluteEntryUrl }}</id>
       <content type="html">{{ entry.content  |  renderTransforms(post.data.page, metadata.base) }}</content>
     </entry>
-  {% endfor %}
+{% endfor %}
 </feed>

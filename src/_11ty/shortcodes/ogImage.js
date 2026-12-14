@@ -1,12 +1,13 @@
 // Builds a Cloudinary URL that overlays text on the site's background image.
-const BASE = 'https://res.cloudinary.com/mmontevil/image/fetch/w_1200,h_630,c_fill,q_auto,f_auto/';
-const BACKGROUND = '/https://montevil.org/assets/limbes2.jpg';
-const encode = (text) => encodeURIComponent(text).replaceAll('%2C', '%252C');
+const BASE =
+  "https://res.cloudinary.com/mmontevil/image/fetch/w_1200,h_630,c_fill,q_auto,f_auto/";
+const BACKGROUND = "/https://montevil.org/assets/limbes2.jpg";
+const encode = (text) => encodeURIComponent(text).replaceAll("%2C", "%252C");
 
-export default function ogImage(title, tagline = '') {
+export default function ogImage(title, tagline = "") {
   const bottom = tagline
-    ? { box: 'w_1100,c_limit', x: 50, text: tagline }
-    : { box: 'w_600,c_fit', x: 150, text: 'Maël Montévil' };
+    ? { box: "w_1100,c_limit", x: 50, text: tagline }
+    : { box: "w_600,c_fit", x: 150, text: "Maël Montévil" };
 
   return (
     BASE +

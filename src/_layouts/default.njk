@@ -11,19 +11,19 @@
 >
   <a class="quickaccess visually-hidden" href="#main">Jump to main content</a>
 
-  {% include "components/site-header.njk" %}
-  {% include "components/navigation.njk" %}
+{% include "components/site-header.njk" %}
+{% include "components/navigation.njk" %}
 
   <main id="main">
-    {% if title == "Home" %}
-      {% from "macros/overlayToc.njk" import overlayToc %}
+{% if title == "Home" %}
+  {% from "macros/overlayToc.njk" import overlayToc %}
       {{ overlayToc(content, "tocCenter", title, printToc=false, about=true, isFeed=isFeed) | safe }}
-    {% endif %}
+{% endif %}
     {{ content | safe }}
   </main>
 
-  {% include "components/footer.njk" %}
-  {% include "svg-sprite.svg" %}
+{% include "components/footer.njk" %}
+{% include "svg-sprite.svg" %}
 
   <script type="module" src="/js/additional.js"></script>
 </body>

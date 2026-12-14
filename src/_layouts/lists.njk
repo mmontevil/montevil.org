@@ -7,7 +7,7 @@ css: ["page-archives.css"]
   <h1 id="toc-site" class="center">{{ title }}</h1>
   <hr class="wrap">
 
-  {% from "macros/overlayToc.njk" import overlayToc %}
+{% from "macros/overlayToc.njk" import overlayToc %}
   {{ overlayToc(content, tocOver, title, isFeed=isFeed) | safe }}
 </div>
 

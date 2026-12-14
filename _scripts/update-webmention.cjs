@@ -1,24 +1,25 @@
 // https://sia.codes/posts/webmentions-eleventy-in-depth/
 
 //const fetch = require('node-fetch');
-const fetch = (...args) => import('node-fetch').then(({default: fetch}) => fetch(...args));
-const unionBy = require('lodash/unionBy');
-const sanitizeHTML = require('sanitize-html');
-const domain = new URL(require('../package.json').homepage).hostname;
-const { writeToCache, readFromCache } = require('../src/_utils/cache');
+const fetch = (...args) =>
+  import("node-fetch").then(({ default: fetch }) => fetch(...args));
+const unionBy = require("lodash/unionBy");
+const sanitizeHTML = require("sanitize-html");
+const domain = new URL(require("../package.json").homepage).hostname;
+const { writeToCache, readFromCache } = require("../src/_utils/cache");
 
 // Load .env variables with dotenv
-require('dotenv').config();
+require("dotenv").config();
 
 // Define Cache Location and API Endpoint
-const WEBMENTION_URL = 'https://webmention.io/api';
-const WEBMENTION_CACHE = '_cache/webmentions.json';
+const WEBMENTION_URL = "https://webmention.io/api";
+const WEBMENTION_CACHE = "_cache/webmentions.json";
 const WEBMENTION_TOKEN = process.env.WEBMENTION_IO_TOKEN;
 
 async function fetchWebmentions(since, perPage = 10000) {
   // If we dont have a domain name or token, abort
   if (!domain || !WEBMENTION_TOKEN) {
-    console.warn('>>> unable to fetch webmentions: missing domain or token');
+    console.warn(">>> unable to fetch webmentions: missing domain or token");
     return false;
   }
 
@@ -34,7 +35,7 @@ async function fetchWebmentions(since, perPage = 10000) {
   const webmentions = feed.children;
   let cleanedWebmentions = cleanWebmentions(webmentions);
   if (cleanedWebmentions.length === 0) {
-    console.log('[Webmention] No new webmention');
+    console.log("[Webmention] No new webmention");
     return null;
   } else {
     console.log(`[Webmention] ${cleanedWebmentions.length} new webmentions`);
@@ -47,30 +48,30 @@ function cleanWebmentions(webmentions) {
   const sanitize = (entry) => {
     // Sanitize HTML content
     const { content } = entry;
-    if (content && content['content-type'] === 'text/html') {
+    if (content && content["content-type"] === "text/html") {
       let html = content.html;
       html = html
-        .replace(/<a [^>]+><\/a>/gm, '')
+        .replace(/<a [^>]+><\/a>/gm, "")
         .trim()
-        .replace(/\n/g, '<br />');
+        .replace(/\n/g, "<br />");
       html = sanitizeHTML(html, {
         allowedTags: [
-          'b',
-          'i',
-          'em',
-          'strong',
-          'a',
-          'blockquote',
-          'ul',
-          'ol',
-          'li',
-          'code',
-          'pre',
-          'br',
+          "b",
+          "i",
+          "em",
+          "strong",
+          "a",
+          "blockquote",
+          "ul",
+          "ol",
+          "li",
+          "code",
+          "pre",
+          "br",
         ],
         allowedAttributes: {
-          a: ['href', 'rel'],
-          img: ['src', 'alt'],
+          a: ["href", "rel"],
+          img: ["src", "alt"],
         },
         allowedIframeHostnames: [],
       });
@@ -78,8 +79,8 @@ function cleanWebmentions(webmentions) {
     }
 
     // Fix missing publication date
-    if (!entry.published && entry['wm-received']) {
-      entry.published = entry['wm-received'];
+    if (!entry.published && entry["wm-received"]) {
+      entry.published = entry["wm-received"];
     }
 
     return entry;
@@ -93,10 +94,10 @@ function mergeWebmentions(a, b) {
   if (b.length === 0) {
     return a;
   }
-  let union = unionBy(a, b, 'wm-id');
+  let union = unionBy(a, b, "wm-id");
   union.sort((a, b) => {
-    let aDate = new Date(a.published || a['wm-received']);
-    let bDate = new Date(b.published || b['wm-received']);
+    let aDate = new Date(a.published || a["wm-received"]);
+    let bDate = new Date(b.published || b["wm-received"]);
     return aDate - bDate;
   });
   return union;

@@ -1,5 +1,3 @@
-
-
 const timestamp = new Date();
 
 export default {

@@ -2,14 +2,14 @@
 <nav>
   <ul class="older-newer__shortcuts">
     <li class="older-newer__older">
-      {% if olderContent %}
+{% if olderContent %}
         <a href="{{ olderContent.url }}" aria-label="older {{ layout }}">{% icon "older", "Older" %}</a>
-      {% endif %}
+{% endif %}
     </li>
     <li class="older-newer__newer">
-      {% if newerContent %}
+{% if newerContent %}
         <a href="{{ newerContent.url }}" aria-label="newer {{ layout }}">{% icon "newer", "Newer" %}</a>
-      {% endif %}
+{% endif %}
     </li>
     <li class="sidebuttons">
       {% if pubButtons %}{{ pubuttons(pubItem) | safe }}{% endif %}

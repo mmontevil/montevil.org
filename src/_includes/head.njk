@@ -6,23 +6,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  {% if layout =="archives" %}
+{% if layout =="archives" %}
   <meta name="robots" content="noindex" />
 {% endif %}
   
   {{ head.title | safe }}
 
-  {% set cssFilename = "critical.css" %}
-  {% include "add-css.njk" %}
+{% set cssFilename = "critical.css" %}
+{% include "add-css.njk" %}
 {% asyncEach cssFilename in css %}
-    {% include "add-css.njk" %}
+  {% include "add-css.njk" %}
 {% endeach %}
 
 
 
-    {% set criticalJs %}
-    {% include_raw config.dir.dist + '/js/critical.js'  %}
-    {% endset %}
+{% set criticalJs %}
+  {% include_raw config.dir.dist + '/js/critical.js'  %}
+  {% endset %}
     <script>
       {{ criticalJs | replace('//# sourceMappingURL=', '//# sourceMappingURL=/js/') | safe }}
     </script>
@@ -43,13 +43,13 @@
   {% set ogImageTitle = '' %}
   {% set ogImageTagline = '' %}
 
-   {% if excerpt and not excerpt=="" %}
-{% set pageExcerpt =excerpt %}
-{%elif abstract and not abstract==""%}
-  {% set pageExcerpt =abstract %}
-{%else%}
-{% set pageExcerpt = content | excerpt %}
-{%endif%}
+  {% if excerpt and not excerpt=="" %}
+    {% set pageExcerpt =excerpt %}
+  {%elif abstract and not abstract==""%}
+    {% set pageExcerpt =abstract %}
+  {%else%}
+    {% set pageExcerpt = content | excerpt %}
+  {%endif%}
   
   {% if page.url == "/" %}
     {% set ogTitle = pkg.title %}
@@ -91,14 +91,14 @@
   
   {% if illust %}
 {% set srcurl-%}https://montevil.org{{-page.url-}}{{- illust-}}{%-endset%}
-{% endif %}
-{% if illustration and  illustration.src %}
+  {% endif %}
+  {% if illustration and  illustration.src %}
   {% set srcurl-%}{{-illustration.src-}}{%-endset%}
-{% endif %}
+  {% endif %}
   {% set thumbUrl = 'https://image.thum.io/get/width/1200/crop/800/noanimate/' %}
-{% if link %}
+  {% if link %}
   {% set srcurl-%}{{-thumbUrl + link-}}{%-endset%}
-{% endif %}
+  {% endif %}
   {% if not srcurl %}
   {% set srcurl-%}{{-thumbUrl-}}https://montevil.org{{-page.url-}}{%-endset%}
   {% endif %}
@@ -112,7 +112,7 @@
   <meta property="og:video" content="{{video}}" />
   {%endif%}
 {# scholar metatags #}
-{% include "description.njk" %}
+  {% include "description.njk" %}
   {% if category %}
       <meta property="product:category" content="{{category[0]}}" />
   {% endif %}

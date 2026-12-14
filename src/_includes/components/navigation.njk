@@ -22,12 +22,12 @@
         <a href="/all/archives/" id="Item02" aria-current="page">{%- icon "archives", "archives" %}  Archives</a>
         <button type="button" id="btnItem02" class="onclickbutton navButton" aria-controls="SubItem02" aria-expanded="false" aria-label="Show" aria-labelledby="btnItem02 Item02" onclick="toggleSubNav(this.id);">
  
-        {%- icon "chevronUp", "Link" -%}
+{%- icon "chevronUp", "Link" -%}
           </button>
 
-     {% set append="overlay"%} 
-      {% set currentLang = page.url | split("/") | offset(1) | first %}
-    {% set currentType = page.url | split("/") | offset(2) | first %}
+{% set append="overlay"%}
+{% set currentLang = page.url | split("/") | offset(1) | first %}
+{% set currentType = page.url | split("/") | offset(2) | first %}
 {% set currentYear = page.url | split("/") | offset(3) | first %}
 {% set regExpYear = r/^[0-9]{4}$/g %}
 {% if not regExpYear.test(currentYear) %}
@@ -35,7 +35,7 @@
 {% endif %}
      
        <nav  id="SubItem02" style="display:none;"  class="submenu" onclick="toggleSubNav('btnItem02');">
-    {% include  "archiveTOC.njk" %}
+{% include  "archiveTOC.njk" %}
     </nav>
      
       </li>
@@ -47,33 +47,33 @@
         'feeds',
         'about'
       ] %}
-      {% set url = '/' + type + '/' %}
-      {% if type == "feeds" %} {% set url = '/' + type + '/' %}{% endif %}
+{% set url = '/' + type + '/' %}
+{% if type == "feeds" %} {% set url = '/' + type + '/' %}{% endif %}
       
           <li class="navigation__{{ type }}{% if url in page.url %} current" aria-current="page{% endif %}">
           <a href="{{ url }}">
-          {% if type == "programs" %}{% icon "map", "map" %}{%- endif -%}
-          {% if type == "tags" %}{% icon "tags", "tag" %}{%- endif -%}
-           {% if type == "feeds" %}{% icon "rss", "rss" %}{%- endif -%}
+{% if type == "programs" %}{% icon "map", "map" %}{%- endif -%}
+{% if type == "tags" %}{% icon "tags", "tag" %}{%- endif -%}
+{% if type == "feeds" %}{% icon "rss", "rss" %}{%- endif -%}
            {% if type == "about" %}{% icon "user", "about" %}{%- endif %} {{ type |title -}}
         
           </a></li>
-       {% endfor %}
+{% endfor %}
      
      
 
     </ul>
     <ul class="tools" >    
-    {% if upnav and not noToc%}
+{% if upnav and not noToc%}
         <li class="navigation__{{ type }}{% if url in page.url %} current" aria-current="page{% endif %}">
           <span class="normalStyle"  style="cursor: pointer;">Map</span>
           <button  class="onclickbutton navButton" id="navToc">
-          {%- icon "chevronUp", "Link" -%}
+{%- icon "chevronUp", "Link" -%}
           </button>
           
         </li>
         
-        {% endif %}
+{% endif %}
 
       <li class="tools__search">
       <div class="theme-switch-wrapper">

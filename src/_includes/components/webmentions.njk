@@ -30,7 +30,7 @@ or
   {#<details class="mention"> <summary>#} 
     <h3 class="mentionsHeader">{{ likesSize }} like{% if likesSize > 1 %}s{% endif %}</h3>
   {#  </summary> #} 
-    {% include "components/webmentions/likes.njk" %}
+  {% include "components/webmentions/likes.njk" %}
   </details>
 {% endif %}
 
@@ -39,7 +39,7 @@ or
  {# <details class="mention"> <summary>#} 
     <h3 class="mentionsHeader">{{ repostsSize }} repost{% if repostsSize > 1 %}s{% endif %}</h3>
    {# </summary> #} 
-    {% include "components/webmentions/reposts.njk" %}
+  {% include "components/webmentions/reposts.njk" %}
   </details>
 {% endif %}
 
@@ -48,14 +48,14 @@ or
 {% if repliesSize < 0 %}
   <details class="mention"> <summary>
     <h3>{{ repliesSize }} {% if repliesSize > 1 %}replies{% else %}reply{% endif %}</h3></summary> 
-    {% include "components/webmentions/replies.njk" %}
+  {% include "components/webmentions/replies.njk" %}
   </details>
 {% endif %}
 
 {% if mentionsSize < 0 %}
   <details class="mention"> <summary>
     <h3>{{ mentionsSize }} mention{% if mentionsSize > 1 %}s{% endif %}</h3></summary> 
-    {% include "components/webmentions/mentions.njk" %}
+  {% include "components/webmentions/mentions.njk" %}
   </details>
 {% endif %}
 

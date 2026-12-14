@@ -1,29 +1,29 @@
 (function (window) {
   // Change the `no-js` class on <html> to `js`
   window.document.documentElement.className =
-    window.document.documentElement.className.replace('no-js', 'js');
+    window.document.documentElement.className.replace("no-js", "js");
 
   // get device pixel ratio in dppx
   // https://github.com/ryanve/res/blob/master/src/index.js
   window.screen_density =
-    typeof window == 'undefined'
+    typeof window == "undefined"
       ? 0
       : +window.devicePixelRatio ||
         Math.sqrt(screen.deviceXDPI * screen.deviceYDPI) / 96 ||
         0;
   // keep only 3 decimals: https://jsfiddle.net/AsRqx/
-  window.screen_density = +(Math.round(window.screen_density + 'e+3') + 'e-3');
+  window.screen_density = +(Math.round(window.screen_density + "e+3") + "e-3");
 
   // get viewport width
   // https://stackoverflow.com/a/8876069/717195
   window.viewport_width = Math.max(
     document.documentElement.clientWidth,
-    window.innerWidth || 0
+    window.innerWidth || 0,
   );
 
   window.root_font_size = parseFloat(
     window.getComputedStyle(document.documentElement).fontSize,
-    10
+    10,
   );
 
   // See https://www.bram.us/2021/02/23/the-future-of-css-scroll-linked-animations-part-1/
@@ -45,13 +45,10 @@
   // );
 })(window);
 
-const currentTheme = localStorage.getItem('theme')
-  ? localStorage.getItem('theme')
+const currentTheme = localStorage.getItem("theme")
+  ? localStorage.getItem("theme")
   : null;
 
 if (currentTheme) {
-  document.documentElement.setAttribute('data-theme', currentTheme);
+  document.documentElement.setAttribute("data-theme", currentTheme);
 }
-
-
-

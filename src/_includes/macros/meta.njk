@@ -6,86 +6,86 @@
   {% endif %}
   
  
-{% from "macros/publabel2.njk" import publabel2 %}
+  {% from "macros/publabel2.njk" import publabel2 %}
   <ul class="meta"> 
 
   {% if item.data.auteurs %}
   <li class=" meta__item authItem">{% icon "user", "user" %} {{ item.data.auteurs| safe}}
   </li>
-  {% endif %} 
+  {% endif %}
   {{publabel2(item.data)|safe}}
 
   
-    {% if item.data.video %}
+  {% if item.data.video %}
      <li class=" meta__item ">
        <a href="{{-item.url-}}#video"> {% icon "video", "Video" %} Recording available</a>
         </li>
-        {% endif %} 
-    {% if item.data.page.date %}
+  {% endif %}
+  {% if item.data.page.date %}
       <li class="date meta__item meta__date">
-        {% icon "date", "Date" %}
+    {% icon "date", "Date" %}
         <time class="dt-published" datetime="{{ item.data.page.date | formatDateUTC| attributeDate }}">
-        {% if item.data.datepub %}
+    {% if item.data.datepub %}
                {% if item.data.datepub | isSubmitted %} Submitted {% else %}                  
-            {% if item.data.layout == 'talk' %}
+      {% if item.data.layout == 'talk' %}
                   {{ item.data.datepub | formattedDate}} 
-            {% else %}
+      {% else %}
                   {{ item.data.datepub | formattedDateShort}} 
-            {% endif %}  
+      {% endif %}
                
-               {% endif %} 
-            {% else %}
+    {% endif %}
+  {% else %}
           {{ item.data.page.date| formatDateUTC| formattedDate }}  
-        {% endif %}
+  {% endif %}
         </time>
       </li>
-    {% endif %}
-    {% if item.data.location.event  %}
+{% endif %}
+{% if item.data.location.event  %}
       <li class="date meta__item meta__location">
-        {% icon "map", "event" %}
-        {% if item.data.location.url %}
+  {% icon "map", "event" %}
+  {% if item.data.location.url %}
           <a href="{{ item.data.location.url }}" class="metalink">{{ item.data.location.event |safe}}</a>
-        {% else %}
+  {% else %}
           {{ item.data.location.event |safe}}
-        {% endif %}
+  {% endif %}
       </li>
-    {% endif %}
-        {% if item.data.location.name  %}
+{% endif %}
+{% if item.data.location.name  %}
       <li class="date meta__item meta__location">
-        {% icon "location", "Location" %}
-        {% if item.data.location.url2 %}
+  {% icon "location", "Location" %}
+  {% if item.data.location.url2 %}
           <a href="{{ item.data.location.url }}" class="metalink">{{ item.data.location.name |safe}}</a>
-        {% else %}
+  {% else %}
           {{ item.data.location.name |safe}}
-        {% endif %}
+  {% endif %}
       </li>
-    {% endif %}
+{% endif %}
     
-    {% set tagsSize = item.data.tags | length %}
-    {% if tagsSize > 0 %}
+{% set tagsSize = item.data.tags | length %}
+{% if tagsSize > 0 %}
       <li class="tags meta__item card__tags ">
       <span class="nobreak">
-        {% icon "tags", "Tags" %}
-        {% set comma = joiner(", ") %}
-        {%- for tag in item.data.tags -%}
+  {% icon "tags", "Tags" %}
+  {% set comma = joiner(", ") %}
+  {%- for tag in item.data.tags -%}
           {{ comma() }}
           <a href="/tags/{{ tag | slugify }}/" rel="tag" class="p-category metalink">{{ tag }}</a>
           {%- if loop.first%}</span>{%endif-%}
-        {%- endfor -%}
+  {%- endfor -%}
       </li>
-    {% endif %}
-    {% if item.data.allMentionsSize > 0 %}
+{% endif %}
+{% if item.data.allMentionsSize > 0 %}
       <li class="webmentions meta__item meta__count">
-        {% icon "comments", "Webmentions" %}
+  {% icon "comments", "Webmentions" %}
         <a href="{{ item.url }}#webmentions">{{ item.data.allMentionsSize }} mention{% if item.data.allMentionsSize > 1 %}s{% endif %}
         </a>
       </li>
-    {% endif %}
-    {% if permalink %}
+{% endif %}
+{% if permalink %}
       <li class="permalink meta__item">
-        {% icon "link", "Permalink" %}
+  {% icon "link", "Permalink" %}
         <a href="{{ item.url }}" class="u-url metalink">permalink</a>
       </li>
-    {% endif %}
+{% endif %}
   </ul>
 {% endmacro %}

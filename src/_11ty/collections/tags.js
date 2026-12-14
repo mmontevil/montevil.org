@@ -1,15 +1,14 @@
-import fs from 'fs';
-import slugify from '../../_utils/slugify.js';
-import tagFilter from '../../_utils/tagfilter.js';
+import fs from "fs";
+import slugify from "../../_utils/slugify.js";
+import tagFilter from "../../_utils/tagfilter.js";
 
 export function tags(collection) {
-
   const tagsCollection = new Map();
   let max = 0;
 
   for (const item of collection.getAll()) {
     let itemTags = item.data.tags || [];
-    let tagst = item.data.keyword ? item.data.keyword.split(',') : [];
+    let tagst = item.data.keyword ? item.data.keyword.split(",") : [];
     itemTags = [...new Set([...itemTags, ...tagst])];
     itemTags = tagFilter(itemTags);
 
@@ -45,14 +44,14 @@ export function tags(collection) {
 
     const tagContentPath = `src/tags/${tagSlug}.md`;
     if (fs.existsSync(tagContentPath)) {
-      newTag.description = fs.readFileSync(tagContentPath, 'utf8');
+      newTag.description = fs.readFileSync(tagContentPath, "utf8");
     }
 
     tags.push(newTag);
   }
 
   tags.sort((a, b) =>
-    a.tag.localeCompare(b.tag, 'en', { ignorePunctuation: true })
+    a.tag.localeCompare(b.tag, "en", { ignorePunctuation: true }),
   );
 
   return tags;
@@ -64,7 +63,7 @@ export function mainTags(collection) {
   let max = 0;
 
   for (const item of collection.getAll()) {
-    if ('tags' in item.data) {
+    if ("tags" in item.data) {
       for (const tag of item.data.tags) {
         const number = (tagsCollection.get(tag) || 0) + 1;
         max = Math.max(max, number);
@@ -89,7 +88,7 @@ export function mainTags(collection) {
   }
 
   tags.sort((a, b) =>
-    a.tag.localeCompare(b.tag, 'en', { ignorePunctuation: true })
+    a.tag.localeCompare(b.tag, "en", { ignorePunctuation: true }),
   );
 
   return tags;

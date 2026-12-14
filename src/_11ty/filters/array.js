@@ -12,4 +12,3 @@ export const offset = (array, offset) => {
   if (!Array.isArray(array)) return [];
   return array.slice(offset);
 };
-

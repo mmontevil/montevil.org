@@ -1,5 +1,3 @@
-
-
 export default function linkCitations(content) {
   const idMap = {};
   const idCounters = {};
@@ -7,7 +5,7 @@ export default function linkCitations(content) {
   /* ---------------- 0️⃣ NORMALISATION ---------------- */
 
   content = content
-   // .replace(/\s*\n\s*/g, " ")
+    // .replace(/\s*\n\s*/g, " ")
     .replace(/[’‘]/g, "'")
     .replace(/[ \t]+/g, " ")
     .replace(/&amp;/g, "&");
@@ -16,14 +14,9 @@ export default function linkCitations(content) {
 
   // ✅ VERSION CORRIGÉE — NE SPLIT PLUS SUR LES VIRGULES
   function getFirstAuthor(authorText) {
-    authorText = authorText
-      .replace(/&amp;/g, "&")
-      .replace(/[’‘]/g, "'")
-      .trim();
+    authorText = authorText.replace(/&amp;/g, "&").replace(/[’‘]/g, "'").trim();
 
-    const m = authorText.match(
-      /^([A-ZÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ\-']+)/
-    );
+    const m = authorText.match(/^([A-ZÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ\-']+)/);
     return m ? m[1] : authorText;
   }
 
@@ -44,9 +37,7 @@ export default function linkCitations(content) {
     (full, inner) => {
       if (/id=/.test(full)) return full;
 
-      const m = inner.match(
-        /^([\wÀ-ÖØ-öø-ÿ.\-&',\s]+?)\s*\((\d{4}[a-z]?)\)/
-      );
+      const m = inner.match(/^([\wÀ-ÖØ-öø-ÿ.\-&',\s]+?)\s*\((\d{4}[a-z]?)\)/);
       if (!m) return full;
 
       const firstAuthor = getFirstAuthor(m[1]);
@@ -62,36 +53,35 @@ export default function linkCitations(content) {
 
       idMap[firstAuthor + year] = id;
       return `<li class="bibitem" id="${id}">${inner}</li>`;
-    }
+    },
   );
 
   /* ---------------- PROTÉGER LA BIBLIOGRAPHIE ---------------- */
 
   const bibBlocks = [];
-  content = content.replace(
-    /<li class="bibitem"[\s\S]*?<\/li>/g,
-    match => {
-      bibBlocks.push(match);
-      return `@@BIB${bibBlocks.length - 1}@@`;
-    }
-  );
+  content = content.replace(/<li class="bibitem"[\s\S]*?<\/li>/g, (match) => {
+    bibBlocks.push(match);
+    return `@@BIB${bibBlocks.length - 1}@@`;
+  });
 
   /* ---------------- 2️⃣ CITATIONS NON INLINE (PARENTHÈSES) ---------------- */
 
   content = content.replace(/\(([^)]+)\)/g, (full, inner) => {
-
     // 🔹 IGNORER les parenthèses qui contiennent Figures/Figure/Section ou déjà un lien <a>
-    if (/\bFigure\b|\bFigures\b|\bSection\b/i.test(inner) || /<a\b/i.test(inner)) {
+    if (
+      /\bFigure\b|\bFigures\b|\bSection\b/i.test(inner) ||
+      /<a\b/i.test(inner)
+    ) {
       return full;
     }
 
     // 🔑 SUPPRIMER "see" et "see also"
-    inner = inner.replace(/\bsee also\b|\bsee\b|\bvoir\b/gi, '').trim();
+    inner = inner.replace(/\bsee also\b|\bsee\b|\bvoir\b/gi, "").trim();
     const parts = inner.split(/;\s*/);
 
-    const linked = parts.map(part => {
+    const linked = parts.map((part) => {
       const m = part.match(
-        /([\wÀ-ÖØ-öø-ÿ.\-&'\s,]+?(?:et al\.?|and [\wÀ-ÖØ-öø-ÿ.'-]+|& [\wÀ-ÖØ-öø-ÿ.'-]+)?)\s*,?\s*(\d{4}[a-z]?)/i
+        /([\wÀ-ÖØ-öø-ÿ.\-&'\s,]+?(?:et al\.?|and [\wÀ-ÖØ-öø-ÿ.'-]+|& [\wÀ-ÖØ-öø-ÿ.'-]+)?)\s*,?\s*(\d{4}[a-z]?)/i,
       );
       if (!m) return part.trim();
 
@@ -104,14 +94,13 @@ export default function linkCitations(content) {
 
   /* ---------------- 3️⃣ CITATIONS INLINE (Nom (année)) ---------------- */
 
-content = content.replace(
-  /\b([A-ZÀ-ÖØ-öø-ÿ][\wÀ-ÖØ-öø-ÿ.'-]*(?:(?:\s*|\n)\s*(?:&|and)\s*[A-ZÀ-ÖØ-öø-ÿ][\wÀ-ÖØ-öø-ÿ.'-]*|(?:\s*|\n)\s*et al\.?)?)\s*\((\d{4}[a-z]?)\)/g,
-  (full, authorText, year) => {
-    const firstAuthor = getFirstAuthor(authorText);
-    return linkCitation(full, firstAuthor, year);
-  }
-);
-
+  content = content.replace(
+    /\b([A-ZÀ-ÖØ-öø-ÿ][\wÀ-ÖØ-öø-ÿ.'-]*(?:(?:\s*|\n)\s*(?:&|and)\s*[A-ZÀ-ÖØ-öø-ÿ][\wÀ-ÖØ-öø-ÿ.'-]*|(?:\s*|\n)\s*et al\.?)?)\s*\((\d{4}[a-z]?)\)/g,
+    (full, authorText, year) => {
+      const firstAuthor = getFirstAuthor(authorText);
+      return linkCitation(full, firstAuthor, year);
+    },
+  );
 
   /* ---------------- RESTAURER LA BIBLIOGRAPHIE ---------------- */
 

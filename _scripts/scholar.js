@@ -118,7 +118,7 @@ async function safeGet(page, url, retries = 3) {
 
       await page.goto(url, {
         waitUntil: "domcontentloaded",
-        timeout: 30000
+        timeout: 30000,
       });
 
       await adsleep(3000, 7000);
@@ -128,7 +128,6 @@ async function safeGet(page, url, retries = 3) {
       }
 
       return;
-
     } catch (err) {
       // Never reload a page when Google presents a CAPTCHA.
       if (String(err.message).includes("CAPTCHA")) {
@@ -144,7 +143,6 @@ async function safeGet(page, url, retries = 3) {
     }
   }
 }
-
 
 /* ---------------------------------- */
 /* Main                               */
@@ -163,12 +161,15 @@ async function safeGet(page, url, retries = 3) {
   }
   await page.goto("https://google.fr", {
     waitUntil: "domcontentloaded",
-    timeout: 30000
+    timeout: 30000,
   });
   await sleep(12000);
-  
+
   // SETTINGS — set results-per-page to 20
-  await safeGet(page, "https://scholar.google.fr/citations?user=5eOo9hQAAAAJ&hl=en&oi=ao");
+  await safeGet(
+    page,
+    "https://scholar.google.fr/citations?user=5eOo9hQAAAAJ&hl=en&oi=ao",
+  );
   await page.locator("#gs_hdr_mnu").click();
   await adsleep(2000, 4000);
 
@@ -182,7 +183,10 @@ async function safeGet(page, url, retries = 3) {
   await page.locator("[name='save']").click();
   await adsleep(3000, 6000);
 
-  await safeGet(page, "https://scholar.google.fr/citations?user=5eOo9hQAAAAJ&hl=en&oi=ao");
+  await safeGet(
+    page,
+    "https://scholar.google.fr/citations?user=5eOo9hQAAAAJ&hl=en&oi=ao",
+  );
   console.log("✅ Loaded profile page");
 
   // LOAD ALL PUBLICATIONS
@@ -230,7 +234,8 @@ async function safeGet(page, url, retries = 3) {
   // PARSE CITATIONS
   for (const pubItem of updatedList) {
     let targetNb = res.findIndex((r) => r.title === pubItem.title);
-    if (targetNb >= 0) res[targetNb].citenumber = res[targetNb].citing?.length ?? 0;
+    if (targetNb >= 0)
+      res[targetNb].citenumber = res[targetNb].citing?.length ?? 0;
 
     if (targetNb < 0 || res[targetNb]?.citenumber !== pubItem.citenumber) {
       if (targetNb < 0) {
@@ -251,17 +256,23 @@ async function safeGet(page, url, retries = 3) {
             const gid = await item.getAttribute("data-cid");
 
             const pdfEl = item.locator("div.gs_or_ggsm a").first();
-            const pdflink = (await pdfEl.count()) > 0 ? await pdfEl.getAttribute("href") : "";
+            const pdflink =
+              (await pdfEl.count()) > 0 ? await pdfEl.getAttribute("href") : "";
 
             const titleEl = item.locator("h3");
             const title = await titleEl.textContent();
 
             const linkEl = titleEl.locator("a");
-            const mainlink = (await linkEl.count()) > 0 ? await linkEl.getAttribute("href") : "";
+            const mainlink =
+              (await linkEl.count()) > 0
+                ? await linkEl.getAttribute("href")
+                : "";
 
             let metaText = await item.locator("div.gs_a").textContent();
-            metaText=metaText.replace(/\s+/g, ' ').replace(/<\s*_value\s*>/g, '');
-            
+            metaText = metaText
+              .replace(/\s+/g, " ")
+              .replace(/<\s*_value\s*>/g, "");
+
             const authorPart = metaText.split(" - ")[0];
             const authors = authorPart
               .split(", ")
@@ -276,7 +287,9 @@ async function safeGet(page, url, retries = 3) {
                 const txt = (await authorLinkEls[i].textContent()).trim();
                 if (txt === a) {
                   const href = await authorLinkEls[i].getAttribute("href");
-                  id = href ? href.substring(href.indexOf("=") + 1, href.indexOf("&")) : "";
+                  id = href
+                    ? href.substring(href.indexOf("=") + 1, href.indexOf("&"))
+                    : "";
                   i++;
                 }
               }
@@ -292,7 +305,16 @@ async function safeGet(page, url, retries = 3) {
               if (parts.length > 1) journal = parts[0];
             }
 
-            res0.push({ title: title.trim(), authors, authorsid: authorLinks, year, journal, gid, pdflink, mainlink });
+            res0.push({
+              title: title.trim(),
+              authors,
+              authorsid: authorLinks,
+              year,
+              journal,
+              gid,
+              pdflink,
+              mainlink,
+            });
           }
 
           hasNext = false;

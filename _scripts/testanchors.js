@@ -1,7 +1,7 @@
 // file: anchorChecker.js
-import fs from 'fs';
-import path from 'path';
-import { DOMParser } from 'linkedom';
+import fs from "fs";
+import path from "path";
+import { DOMParser } from "linkedom";
 
 /**
  * Recursively get all HTML files in a folder
@@ -18,7 +18,7 @@ export function getAllHtmlFiles(dir) {
 
     if (stat.isDirectory()) {
       results = results.concat(getAllHtmlFiles(fullPath));
-    } else if (file.endsWith('.html')) {
+    } else if (file.endsWith(".html")) {
       results.push(fullPath);
     }
   }
@@ -32,19 +32,19 @@ export function getAllHtmlFiles(dir) {
  * @returns {string[]} array of broken anchor hrefs
  */
 export function checkAnchors(filePath) {
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const doc = new DOMParser().parseFromString(content, 'text/html');
+  const content = fs.readFileSync(filePath, "utf-8");
+  const doc = new DOMParser().parseFromString(content, "text/html");
 
   // Collect all ids
   const ids = new Set();
-  const elementsWithId = doc.querySelectorAll('[id]');
-  elementsWithId.forEach(el => ids.add(el.id));
+  const elementsWithId = doc.querySelectorAll("[id]");
+  elementsWithId.forEach((el) => ids.add(el.id));
 
   // Check all <a href="#...">
   const brokenAnchors = [];
   const anchors = doc.querySelectorAll('a[href^="#"]');
-  anchors.forEach(a => {
-    const href = a.getAttribute('href').slice(1); // remove #
+  anchors.forEach((a) => {
+    const href = a.getAttribute("href").slice(1); // remove #
     if (href && !ids.has(href)) {
       brokenAnchors.push(href);
     }
@@ -59,7 +59,9 @@ export function checkAnchors(filePath) {
  * @param {string} folderPath - path to folder containing HTML files
  * @returns {Object} - { filePath: [brokenHref1, brokenHref2, ...], ... }
  */
-export function checkSiteAnchors(folderPath = path.join(process.cwd(), '_site')) {
+export function checkSiteAnchors(
+  folderPath = path.join(process.cwd(), "_site"),
+) {
   if (!fs.existsSync(folderPath)) {
     throw new Error(`Folder not found: ${folderPath}`);
   }
@@ -67,7 +69,7 @@ export function checkSiteAnchors(folderPath = path.join(process.cwd(), '_site'))
   const allFiles = getAllHtmlFiles(folderPath);
   const report = {};
 
-  allFiles.forEach(file => {
+  allFiles.forEach((file) => {
     const broken = checkAnchors(file);
     if (broken.length > 0) {
       report[file] = broken;
@@ -81,14 +83,14 @@ try {
   const report = checkSiteAnchors(); // defaults to '_site'
 
   if (Object.keys(report).length === 0) {
-    console.log('✅ No broken anchors found in _site!');
+    console.log("✅ No broken anchors found in _site!");
   } else {
-    console.log('🚨 Broken anchors report in _site:');
+    console.log("🚨 Broken anchors report in _site:");
     for (const [file, broken] of Object.entries(report)) {
       console.log(`\n${file}:`);
-      broken.forEach(h => console.log(`  #${h}`));
+      broken.forEach((h) => console.log(`  #${h}`));
     }
   }
 } catch (err) {
-  console.error('Error:', err.message);
+  console.error("Error:", err.message);
 }

@@ -1,9 +1,9 @@
-import { DateTime } from 'luxon';
+import { DateTime } from "luxon";
 
 // Works without a publication date display as "Submitted".
 // Internally they sort as year 2100 (top of newest-first lists).
-export const SUBMITTED = 'Submitted';
-export const SUBMITTED_SORT_DATE = '2100-01-01';
+export const SUBMITTED = "Submitted";
+export const SUBMITTED_SORT_DATE = "2100-01-01";
 
 export const isSubmitted = (value) =>
   !value || value === SUBMITTED || value === SUBMITTED_SORT_DATE;
@@ -18,5 +18,5 @@ export const sortableDate = (datepub) =>
 /** UTC 'YYYY-MM-DD' of a Date object; non-Dates pass through (formatDateUTC). */
 export const utcISODate = (date) => {
   if (!(date instanceof Date)) return date;
-  return DateTime.fromJSDate(date, { zone: 'utc' }).toISODate();
+  return DateTime.fromJSDate(date, { zone: "utc" }).toISODate();
 };

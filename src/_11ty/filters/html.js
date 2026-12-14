@@ -1,7 +1,4 @@
-
-
-
-export  const excerpt =  (content) => {
+export const excerpt = (content) => {
   if (content === undefined) {
     return "";
   }
@@ -13,10 +10,7 @@ export  const excerpt =  (content) => {
   const matches = regex.exec(cleanContent);
 
   if (matches !== null) {
-    excerpt = matches[0].replace(
-      /<p( [^>]*)?>(((?!(<\/p>)).|\n)+)<\/p>/,
-      "$2"
-    );
+    excerpt = matches[0].replace(/<p( [^>]*)?>(((?!(<\/p>)).|\n)+)<\/p>/, "$2");
   }
 
   return excerpt;

@@ -9,15 +9,15 @@
 {# pubItem is built in _layouts/content.njk #}
 {% from "macros/publabel.njk" import publabel %}
 
-  {% if not  (abstract === undefined) and not  (abstract === "")%}
+{% if not  (abstract === undefined) and not  (abstract === "")%}
 <details class=" citation abstract"> 
      <summary> <p class="wrap abstractitle">Abstract</p> </summary>
      <div class="abstract wrap p-summary"> <p>  
      {{ abstract  | safe }}</p >
      
-     {% if not  (keyword === undefined) and not  (keyword === "") %}
+  {% if not  (keyword === undefined) and not  (keyword === "") %}
           <p > <span class="paragraphHead2"><em> Keywords: </em></span>  {{ keyword  | safe }}</p >
-           {% endif %}
+  {% endif %}
   </div>
 </details>
 {% endif %}
@@ -32,14 +32,14 @@
 
 
 
-  {% if seeAlso%}
+{% if seeAlso%}
 <p>{{seeAlso.text}} <a href="{% link_to seeAlso.grub %}">{{seeAlso.textLink}}</a>.</p>
 {%endif%}
   
 {% if  noToc %}
 
 
-  {%else%}
+{%else%}
   
 <nav class="legibilityWidth tableContent">
  <h2 class="titleHead indent" id="toc-site"> Table of contents</h2>
@@ -48,9 +48,9 @@
  
   {% if isFeed %}
   {% else %}
-  {% from "macros/overlayToc.njk" import overlayToc %}
+    {% from "macros/overlayToc.njk" import overlayToc %}
 {{overlayToc(content,"",title)|safe}}
-{% endif %} 
+  {% endif %}
 </nav>  
 <hr> 
- {%endif%}
+{%endif%}

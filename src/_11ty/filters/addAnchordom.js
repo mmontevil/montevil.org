@@ -11,6 +11,7 @@ const anchor = (id) => `
 export default async function addAnchordom(html) {
   return html.replace(
     HEADING,
-    (_, tag, before, id, after, inner) => `<${tag}${before} id="${id}"${after}>${inner}${anchor(id)}</${tag}>`
+    (_, tag, before, id, after, inner) =>
+      `<${tag}${before} id="${id}"${after}>${inner}${anchor(id)}</${tag}>`,
   );
 }

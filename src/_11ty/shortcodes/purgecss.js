@@ -1,13 +1,13 @@
 // purgeCss.js (ESM)
 
-import { PurgeCSS } from 'purgecss';
+import { PurgeCSS } from "purgecss";
 
 export default async function purgeCss(content, cssFiles) {
   const purgecssResult = await new PurgeCSS().purge({
     content: [
       {
         raw: `<html><body>${content}</body></html>`,
-        extension: 'html',
+        extension: "html",
       },
     ],
     css: [{ raw: cssFiles }],
@@ -23,7 +23,7 @@ export default async function purgeCss(content, cssFiles) {
     },
   });
 
-  let cssMerge = '';
+  let cssMerge = "";
 
   if (purgecssResult.length) {
     for (const result of purgecssResult) {
@@ -34,4 +34,3 @@ export default async function purgeCss(content, cssFiles) {
 
   return cssMerge;
 }
-

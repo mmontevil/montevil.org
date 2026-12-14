@@ -1,25 +1,25 @@
-import { clientsClaim, skipWaiting } from 'workbox-core';
+import { clientsClaim, skipWaiting } from "workbox-core";
 import {
   cleanupOutdatedCaches,
   precacheAndRoute,
   matchPrecache,
-} from 'workbox-precaching';
+} from "workbox-precaching";
 import {
   registerRoute,
   setDefaultHandler,
   setCatchHandler,
-} from 'workbox-routing';
-import { CacheableResponsePlugin } from 'workbox-cacheable-response';
+} from "workbox-routing";
+import { CacheableResponsePlugin } from "workbox-cacheable-response";
 import {
   StaleWhileRevalidate,
   NetworkFirst,
   NetworkOnly,
-} from 'workbox-strategies';
-import { ExpirationPlugin } from 'workbox-expiration';
-import { BroadcastUpdatePlugin } from 'workbox-broadcast-update';
+} from "workbox-strategies";
+import { ExpirationPlugin } from "workbox-expiration";
+import { BroadcastUpdatePlugin } from "workbox-broadcast-update";
 //import * as googleAnalytics from 'workbox-google-analytics';
 
-const OFFLINE_FALLBACK = '/offline-fallback.html';
+const OFFLINE_FALLBACK = "/offline-fallback.html";
 
 precacheAndRoute(self.__WB_MANIFEST, {
   // Ignore all URL parameters:
@@ -41,24 +41,24 @@ googleAnalytics.initialize({
 });
 */
 // Never cache ranged requests (videos)
-registerRoute(({ request }) => request.headers.has('range'), new NetworkOnly());
+registerRoute(({ request }) => request.headers.has("range"), new NetworkOnly());
 
 // Pages
 // Try to get fresh HTML from network, but don't wait for more than a few seconds
 registerRoute(
-  ({ request }) => request.destination === 'document',
+  ({ request }) => request.destination === "document",
   new NetworkFirst({
-    cacheName: 'pages',
+    cacheName: "pages",
     networkTimeoutSeconds: 3,
     // plugins: [new BroadcastUpdatePlugin()],
-  })
+  }),
 );
 
 // Images
 registerRoute(
-  ({ request }) => request.destination === 'image',
+  ({ request }) => request.destination === "image",
   new StaleWhileRevalidate({
-    cacheName: 'images',
+    cacheName: "images",
     plugins: [
       new CacheableResponsePlugin({
         statuses: [0, 200],
@@ -68,18 +68,18 @@ registerRoute(
         maxAgeSeconds: 90 * 24 * 60 * 60, // 90 Days
       }),
     ],
-  })
+  }),
 );
 
 setCatchHandler(({ event }) => {
   switch (event.request.destination) {
-    case 'document':
+    case "document":
       return matchPrecache(OFFLINE_FALLBACK);
 
-    case 'image':
+    case "image":
       return new Response(
         '<svg class="svgnofill" role="img" aria-labelledby="offline-title" viewBox="0 0 400 225" xmlns="https://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><title id="offline-title">Offline</title><path fill="rgba(145,145,145,0.5)" d="M0 0h400v225H0z" /><text fill="rgba(0,0,0,0.33)" font-family="Georgia,serif" font-size="27" text-anchor="middle" x="200" y="113" dominant-baseline="central">offline</text></svg>',
-        { headers: { 'Content-Type': 'image/svg+xml' } }
+        { headers: { "Content-Type": "image/svg+xml" } },
       );
 
     default:
@@ -90,9 +90,9 @@ setCatchHandler(({ event }) => {
 // default strategy
 setDefaultHandler(
   new StaleWhileRevalidate({
-    cacheName: 'default',
+    cacheName: "default",
     plugins: [new BroadcastUpdatePlugin()],
-  })
+  }),
 );
 
 // self.addEventListener('message', (event) => {

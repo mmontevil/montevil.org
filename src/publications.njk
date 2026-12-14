@@ -10,14 +10,14 @@ css: ["page-home.css"]
    
        <hr class=" wrap ">
 
-      {% from "macros/alterpubCard.njk" import alterpubCard %}
+{% from "macros/alterpubCard.njk" import alterpubCard %}
 
         <ol class="cards-list">
-    {% for article in (collections.publicationsall| sortByOrder| reverse)  %}
+{% for article in (collections.publicationsall| sortByOrder| reverse)  %}
   
  {{-alterpubCard(article.data)  |safe-}}
 
-    {% endfor %}
+{% endfor %}
     </ol> 
      
  {# </ul>#}

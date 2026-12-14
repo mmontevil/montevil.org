@@ -4,15 +4,15 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {% for page in collections.all %}
+{% for page in collections.all %}
     <url>
       <loc>{{ pkg.homepage }}{{ page.url | url }}</loc>
       <lastmod>{{ page.date| formatDateUTC }}</lastmod>
-      {% if page.url | split('/') | length == 7 %}
+  {% if page.url | split('/') | length == 7 %}
         <changefreq>weekly</changefreq>
-      {% else %}
+  {% else %}
         <changefreq>daily</changefreq>
-      {% endif %}
+  {% endif %}
     </url>
-  {% endfor %}
+{% endfor %}
 </urlset>

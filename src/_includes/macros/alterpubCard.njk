@@ -1,5 +1,5 @@
-    {% from "macros/pubuttons.njk" import pubuttons %}
-   {% from "macros/publabel2.njk" import publabel2 %}
+{% from "macros/pubuttons.njk" import pubuttons %}
+{% from "macros/publabel2.njk" import publabel2 %}
 
 {% macro alterpubCard(itemdata) %}
 
@@ -16,12 +16,12 @@
      <div class="abstract wrap"> <p>  
      {{ itemdata.bibentry.abstract  | safe }}</p >
      
-     {% if not  (itemdata.bibentry.keyword === undefined) %}
+    {% if not  (itemdata.bibentry.keyword === undefined) %}
           <p > <span class="paragraphHead2"><em> Keywords: </em></span>  {{ itemdata.bibentry.keyword  | safe }}</p >
-           {% endif %}
+    {% endif %}
   </div>
 </details>
-{% endif %}
+  {% endif %}
 <div class="smalltext handle">{{pubuttons(itemdata) |safe}}</div>
 
 

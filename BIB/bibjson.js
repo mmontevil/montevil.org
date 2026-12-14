@@ -1,37 +1,37 @@
- import fs from 'fs/promises';
-import parser from 'bib2json';
+import fs from "fs/promises";
+import parser from "bib2json";
 
 // Fonction récursive pour mettre toutes les clés en minuscules
 function changeKeysToLower(obj) {
-    if (typeof obj !== 'object' || obj === null) return obj;
-    return Object.fromEntries(
-        Object.entries(obj).map(([k, v]) => [k.toLowerCase(), changeKeysToLower(v)])
-    );
+  if (typeof obj !== "object" || obj === null) return obj;
+  return Object.fromEntries(
+    Object.entries(obj).map(([k, v]) => [
+      k.toLowerCase(),
+      changeKeysToLower(v),
+    ]),
+  );
 }
 
 async function main() {
-    try {
-        // Lire le fichier BibTeX
-        const bibContent = await fs.readFile('bibconf.bib', 'utf8');
-        
-        // Parser le BibTeX en JSON
-        const bibJSON = parser(bibContent);
+  try {
+    // Lire le fichier BibTeX
+    const bibContent = await fs.readFile("bibconf.bib", "utf8");
 
-        // Transformer les clés et ajuster la syntaxe
-        const result = JSON.stringify(
-            changeKeysToLower(bibJSON.entries),
-            null,
-            4
-        ).replaceAll('[*', '{').replaceAll('*]', '}');
+    // Parser le BibTeX en JSON
+    const bibJSON = parser(bibContent);
 
-        console.log(result);
+    // Transformer les clés et ajuster la syntaxe
+    const result = JSON.stringify(changeKeysToLower(bibJSON.entries), null, 4)
+      .replaceAll("[*", "{")
+      .replaceAll("*]", "}");
 
-        // Si tu veux écrire dans un fichier JSON
-        // await fs.writeFile('bibconf.json', result, 'utf8');
+    console.log(result);
 
-    } catch (err) {
-        console.error('Erreur:', err);
-    }
+    // Si tu veux écrire dans un fichier JSON
+    // await fs.writeFile('bibconf.json', result, 'utf8');
+  } catch (err) {
+    console.error("Erreur:", err);
+  }
 }
 
 // Lancer le script
@@ -63,4 +63,3 @@ const { contents } = processor.processSync(vfile({ contents: html }));
 
 console.log(contents);
 */
-

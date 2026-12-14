@@ -1,26 +1,26 @@
 {% macro tagsCloud(tags) %}
 
-{% set minSize = 0.85 %}
-{% set maxSize = 2.5 %}
-{% set minWeight = 600 %}
-{% set maxWeight = 900 %}
-{% set minOpacity = 1 %}
-{% set maxOpacity = 1 %}
+  {% set minSize = 0.85 %}
+  {% set maxSize = 2.5 %}
+  {% set minWeight = 600 %}
+  {% set maxWeight = 900 %}
+  {% set minOpacity = 1 %}
+  {% set maxOpacity = 1 %}
 <ol class="tagscloud__tags snapper">
-{% for tag in tags %}
+  {% for tag in tags %}
   {% set tagUrl %}/tags/{{ tag.tag | slugify }}/{% endset %}
-  {% set fontSize = (maxSize - minSize) * tag.factor + minSize %}
-  {% set fontWeight = (((maxWeight - minWeight) * tag.factor + minWeight)//100)*100 %}
+    {% set fontSize = (maxSize - minSize) * tag.factor + minSize %}
+    {% set fontWeight = (((maxWeight - minWeight) * tag.factor + minWeight)//100)*100 %}
     {% set fontOpa = (maxOpacity - minOpacity) * tag.factor + minOpacity %}
     {% set marginv = (-0.75) *2* tag.factor*(1-1/2*tag.factor) + 0.75 %}
-     {% set classcolor = "tag1" %}
-{% if tag.factor <0.875 %}{% set classcolor = "tag2" %} {% endif%}
-{% if tag.factor <0.75 %}{% set classcolor = "tag3" %} {% endif%}
- {% if tag.factor <0.625 %}{% set classcolor = "tag4" %} {% endif%}
-  {% if tag.factor <0.5 %}{% set classcolor = "tag5" %} {% endif%}
-      {% if tag.factor <0.375 %}{% set classcolor = "tag6" %} {% endif%}
-  {% if tag.factor <0.25 %}{% set classcolor = "tag7" %} {% endif%}
-  {% if tag.factor <0.125 %}{% set classcolor = "tag8" %} {% endif%}
+    {% set classcolor = "tag1" %}
+    {% if tag.factor <0.875 %}{% set classcolor = "tag2" %} {% endif%}
+    {% if tag.factor <0.75 %}{% set classcolor = "tag3" %} {% endif%}
+    {% if tag.factor <0.625 %}{% set classcolor = "tag4" %} {% endif%}
+    {% if tag.factor <0.5 %}{% set classcolor = "tag5" %} {% endif%}
+    {% if tag.factor <0.375 %}{% set classcolor = "tag6" %} {% endif%}
+    {% if tag.factor <0.25 %}{% set classcolor = "tag7" %} {% endif%}
+    {% if tag.factor <0.125 %}{% set classcolor = "tag8" %} {% endif%}
 
   <li class="tag_item">
     <a href="{{ tagUrl }}" 
@@ -36,7 +36,7 @@
         "
       rel="tag">{{ tag.tag }}</a> 
   </li>
-{% endfor %}
+  {% endfor %}
 </ol>
 
 {% endmacro %}
