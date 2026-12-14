@@ -57,7 +57,17 @@ function isOwnPublication(bibitem) {
 }
 
 // Finds the publication whose title best matches `strip` and returns its URL.
+// Memoized on `strip` (the bibliography is the same object for a whole build).
+const findOriginCache = new Map();
 export function findOrigin(strip, bibM) {
+  const hit = findOriginCache.get(strip);
+  if (hit && hit.bibM === bibM) return hit.res;
+  const res = findOriginUncached(strip, bibM);
+  findOriginCache.set(strip, { bibM, res });
+  return res;
+}
+
+function findOriginUncached(strip, bibM) {
   let similarity = 0;
   let resid = "";
   for (const entry in bibM) {

@@ -129,23 +129,35 @@ export function gsentry(data) {
   let res = {};
   let similarity = 0;
 
-  const entries = Array.isArray(data.scholar2)
-    ? data.scholar2
-    : Object.values(data.scholar2 || {});
+  for (const [entry, entrySlug] of sluggedScholarEntries(data.scholar2)) {
+    if (!entrySlug) continue;
 
-  for (const entry of entries) {
-    if (!entry?.title) continue;
-
-    const test = diceCoefficient(slugify(entry.title.toLowerCase()), titleStr);
+    const test = diceCoefficient(entrySlug, titleStr);
 
     if (test > similarity && test > 0.6) {
       similarity = test;
       res = entry;
     }
   }
-  // console.log(titleStr);
-  //console.log((res?.title?.toLowerCase()));
   return res;
+}
+
+// Slugified scholar titles, computed once per scholar2 object (WeakMap keyed on
+// the data object, so `--serve` rebuilds with fresh data recompute).
+const scholarSlugs = new WeakMap();
+function sluggedScholarEntries(scholar2) {
+  let cached = scholarSlugs.get(scholar2);
+  if (!cached) {
+    const entries = Array.isArray(scholar2)
+      ? scholar2
+      : Object.values(scholar2 || {});
+    cached = entries.map((entry) => [
+      entry,
+      entry?.title ? slugify(entry.title.toLowerCase()) : null,
+    ]);
+    scholarSlugs.set(scholar2, cached);
+  }
+  return cached;
 }
 
 /* ------------------ Mentions ------------------ */

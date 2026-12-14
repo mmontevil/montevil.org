@@ -46,6 +46,9 @@ function createDocumentFromHTML(html) {
 }
 
 const imagesResponsiver = async (html, options = {}) => {
+  // Fast path: no <img> at all -> skip the linkedom parse entirely.
+  if (!/<img[\s>]/i.test(html)) return html;
+
   let globalSettings = options.default
     ? deepmerge(defaultSettings, options.default, {
         arrayMerge: overwriteMerge,
@@ -57,6 +60,9 @@ const imagesResponsiver = async (html, options = {}) => {
   const images = [...document.querySelectorAll(globalSettings.selector)].filter(
     (img) => img.getAttribute("src") !== null && !img.getAttribute("srcset"),
   );
+
+  // Nothing matched: return the original bytes instead of a reserialized document.
+  if (images.length === 0) return html;
 
   // Run all images in parallel for speed
   await Promise.all(
