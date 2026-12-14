@@ -1,31 +1,13 @@
 ---
-upnav: true
 layout: content
+upnav: true
 css: ["page-text.css"]
+headerInclude: components/header-samaDoc.njk
+footerInclude: components/footer-samaDoc.njk
 eleventyComputed:
-    orderDate: "{{-page.date| formatDateUTC | attributeDate-}}"
     title: "SAMA documentation - {{title}}"
 ---
+{% from "macros/overlayToc.njk" import overlayToc %}
+{{ overlayToc(content, "tocCenter", title, printToc=false, about=true, isFeed=isFeed) | safe }}
 
-  {% if isFeed %}
-  {% else %}
- 
-  {% from "macros/overlayToc.njk" import overlayToc %}
-{{overlayToc(content,"tocCenter",title,printToc=false,about=true,isFeed=isFeed)|safe}}
- {% endif %} 
-
-
-
-      {{ content | safe }}
-    
-  
- 
-  
-
-
-
-
-  
-
-
-
+{{ content | safe }}

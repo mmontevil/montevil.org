@@ -2,7 +2,7 @@ import fs from 'fs';
 import slugify from '../../_utils/slugify.js';
 import tagFilter from '../../_utils/tagfilter.js';
 
-export async function tags(collection) {
+export function tags(collection) {
 
   const tagsCollection = new Map();
   let max = 0;
@@ -28,10 +28,7 @@ export async function tags(collection) {
   for (const [tag, number] of tagsCollection.entries()) {
     const factor = (Math.log(number) - minLog) / (maxLog - minLog);
 
-    const tagSlug = await slugify(tag, {
-      decamelize: false,
-      customReplacements: [['%', ' ']],
-    });
+    const tagSlug = slugify(tag); // options live in _utils/slugify.js
 
     const newTag = {
       tag,
@@ -76,7 +73,6 @@ export function mainTags(collection) {
     }
   }
 
-  const minLog = Math.log(minContentsNumber);
   const maxLog = Math.log(max);
 
   const tags = [];

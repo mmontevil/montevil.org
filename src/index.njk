@@ -92,7 +92,7 @@ JSON-LD for:
 </div>
 
 
-  {% from "macros/talkCard.njk" import talkCard %}
+  {% from "macros/itemCard.njk" import itemCard %}
 
 
     <hr class="fade-2">
@@ -100,7 +100,7 @@ JSON-LD for:
   <h2   class="wrap titleDiag titleDiag2" id="Events">Events</h2>
   <ol class="cards-list">
     {% for article in collections.latesteventsall %}
-      {{ talkCard(article,numbers.numbers2) }}
+      {{ itemCard(article, "talk") }}
     {% endfor %}
   </ol>
         <p class="wrap more ">Check <a href="/all/events/">all events</a>…</p>
@@ -112,7 +112,7 @@ JSON-LD for:
   <h2   class="wrap titleDiag titleDiag2" id="latest-publications">Latest Publications</h2>
   <ol class="cards-list">
     {% for article in collections.latestpublicationsall %}
-      {{ pubCard(article,numbers.numbers2) }}
+      {{ pubCard(article) }}
     {% endfor %}
   </ol>
     <p class="wrap more ">Read <a href="/all/publications/">all publications</a>…</p>
@@ -123,7 +123,7 @@ JSON-LD for:
      <h2   class="wrap titleDiag titleDiag2" id="pop-publications">Popular Publications</h2>
   <ol class="cards-list">
     {% for article in collections.publicationsall |topubs  | limit(3)%}
-      {{ pubCard(article,numbers.numbers2) }}
+      {{ pubCard(article) }}
     {% endfor %}
   </ol>
     <p class="wrap more ">Read <a href="/all/publications/">all publications</a>…</p>
@@ -131,14 +131,14 @@ JSON-LD for:
     <hr class="fade-2">
    
    
-   {% from "macros/talkCard.njk" import talkCard %}    
+   {% from "macros/itemCard.njk" import itemCard %}    
     
 {% for article in collections.futureTalks | sortByOrder2%}
     {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="forthcoming-talks">Forthcoming Talks</h2>
          <ol class="cards-list">
     {% endif %}
-    {{ talkCard(article) }}
+    {{ itemCard(article, "talk") }}
 {% if loop.last%}
   </ol>
  {% endif %}
@@ -149,7 +149,7 @@ JSON-LD for:
         <h2   class="wrap titleDiag titleDiag2"  id="latest-videos">Latest videos</h2>
          <ol class="cards-list">
     {% endif %}
-    {{ talkCard(article) }}
+    {{ itemCard(article, "talk") }}
 {% if loop.last%}
   </ol>
  {% endif %}
@@ -163,12 +163,12 @@ JSON-LD for:
  <hr class="fade-2">
 
   
-  {% from "macros/linkCard.njk" import linkCard %}
+  {% from "macros/itemCard.njk" import itemCard %}
 <h2 class="wrap titleDiag" id="recent-links">Recent links</h2>
 <ol class="cards-list">
 <li class="cards-list">
   {% for link in collections.linksall | limit(4) %}
-    {{ linkCard(link) }}
+    {{ itemCard(link, "link") }}
   {% endfor %}
 </li>
 </ol>

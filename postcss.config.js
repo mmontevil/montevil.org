@@ -8,7 +8,7 @@ export default {
     autoprefixer,
     cssnano,
     postcssHash({
-      manifest: './src/_data/hashes_css.json',
+      manifest: './_cache/hashes_css.json',
     }),
   ],
 };

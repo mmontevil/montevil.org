@@ -154,7 +154,7 @@ async function safeGet(page, url, retries = 3) {
 
   const cachePath = path.join(
     path.resolve(__dirname, ".."),
-    "src/_data/scholar2.json",
+    "_cache/scholar2.json",
   );
 
   let res = [];

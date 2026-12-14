@@ -1,47 +1,30 @@
----
-layout: default0
----
+<!DOCTYPE html>
+<html lang="{{ lang or 'en' }}" class="no-js">
+<title>{{ title | safe }}</title>
+{% include "head.njk" %}
+<body
+  itemscope
+  itemtype="https://schema.org/{% if 'about/' in page.inputPath %}AboutPage{% else %}WebPage{% endif %}"
+  data-img-src="{% if layout %}{{ page.inputPath | dirname }}{% else %}src{% endif %}/"
+  data-img-dist="{{ page.outputPath | dirname }}/"
+  {%- if hackwidth %} style="width:{{ hackwidth }}"{% endif %}
+>
+  <a class="quickaccess visually-hidden" href="#main">Jump to main content</a>
 
-    <a class="quickaccess visually-hidden" href="#main">Jump to main content</a>
+  {% include "components/site-header.njk" %}
+  {% include "components/navigation.njk" %}
 
-   
-    
-    <header id="header" >
-      <div class="wrap snapper ">
-        {% if page.url == "/" %}
-          <h1 class="site_title">{{websiteid.titleshort}}</h1>
-        {% else %}
-          <p class="site_title">
-            <a class="" href="/" rel="me" title="Homepage">{{websiteid.titleshort}}</a>
-          </p>
-        {% endif %}
-        <ul class="elsewhere">
-       <li> <a class="u-email " href="mailto:mael.montevil@gmail.com">{% icon "mail", "Email" %}</a></li>
-        {% for entry in websiteid.sameAs %}
-          <li><a rel="me" href="{{entry.url}}" title="{{entry.alt}}"  >{% icon entry.icon, entry.alt %}</a></li>
-          {% endfor %}
-        </ul>
-      </div>
-    </header>
+  <main id="main">
+    {% if title == "Home" %}
+      {% from "macros/overlayToc.njk" import overlayToc %}
+      {{ overlayToc(content, "tocCenter", title, printToc=false, about=true, isFeed=isFeed) | safe }}
+    {% endif %}
+    {{ content | safe }}
+  </main>
 
-    {% include "components/navigation.njk" %}
+  {% include "components/footer.njk" %}
+  {% include "svg-sprite.svg" %}
 
-    <main id="main">
-      {% if title=="Home"%}
-        {% from "macros/overlayToc.njk" import overlayToc %}
-        {{overlayToc(content,"tocCenter",title,printToc=false,about=true,isFeed=isFeed)|safe}}
-        {%endif%}
-        
-        {% block content %}
-        {{ content | safe }}
-        {% endblock %}
-      
-    </main>
- 
-    {% include "components/footer.njk" %}
-    {% include "svg-sprite.svg" %}
-
-    
-    <script  type="module" src="/js/additional.js"></script>
-      {#<script defer nomodule src="/js/additional.js"></script>#}
-
+  <script type="module" src="/js/additional.js"></script>
+</body>
+</html>

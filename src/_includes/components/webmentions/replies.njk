@@ -80,7 +80,7 @@
             <li class="meta__item meta__date">
               {% icon "date", "Date" %}
               <a href="#webmention-{{ webmention['wm-id'] }}">
-                <time class="dt-published" datetime="{{ webmentionDate }}">{{ webmentionDate | date("Do MMMM YYYY, HH:mm") }}</time>
+                <time class="dt-published" datetime="{{ webmentionDate }}">{{ webmentionDate | date("d MMMM yyyy, HH:mm") }}</time>
               </a>
             </li>
           {% endif %}

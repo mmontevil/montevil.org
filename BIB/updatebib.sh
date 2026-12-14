@@ -8,9 +8,9 @@ pandoc -f bibtex -t csljson  bibconf.bib  > bibconf.json
 node bibjson.js   > bibconf2.json
 
 cp -f bibM.bib ../src/assets/bib/bibM.bib
-mv -f bibM.json ../src/_data/bibM.json
-mv -f bibconf.json ../src/_data/bibconf.json
-mv -f bibconf2.json ../src/_data/bibconf2.json
+mv -f bibM.json ../_cache/bibM.json
+mv -f bibconf.json ../_cache/bibconf.json
+mv -f bibconf2.json ../_cache/bibconf2.json
 
 for i in "${array[@]}"; do  
     bibtool  -X "$i"  bibM.bib -o "$i".bib

@@ -2,23 +2,8 @@
 layout: content
 upnav: toc-site
 css: ["page-text.css"]
-eleventyComputed:
-    orderDate: "{{-page.date| formatDateUTC | attributeDate-}}"
 ---
+{% from "macros/overlayToc.njk" import overlayToc %}
+{{ overlayToc(content, "", title, printToc=(talktoc or false), isFeed=isFeed) | safe }}
 
-
-
-    {% from "macros/overlayToc.njk" import overlayToc %}
-    {% if talktoc %}
-        {{overlayToc(content,"",title, printToc=true, isFeed=isFeed)|safe}}
-    {% else %}
-    {{overlayToc(content,"",title, printToc=false, isFeed=isFeed)|safe}}
-    {% endif %}
-    
-    
- 
-    {{ content | safe }}
-
-    {#<p>See slides and additional content on Notist:<br /><a href="{{ notist_url }}">{{ title }}</a>#}
-
-
+{{ content | safe }}

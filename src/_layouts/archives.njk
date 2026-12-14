@@ -4,146 +4,41 @@ title: Archives
 isArchive: true
 css: ["page-archives.css"]
 ---
-
-
 {% from "macros/itemCard.njk" import itemCard %}
 
+{# URL shape: /<lang>/<type>/<year>/ #}
 {% set currentLang = page.url | split("/") | offset(1) | first %}
-
 {% set currentType = page.url | split("/") | offset(2) | first %}
-
 {% set currentYear = page.url | split("/") | offset(3) | first %}
 
-{% if not currentYear %}
-  {% set currentYear = false %}
+{% if currentYear %}
+  {% set items = collections.contentItems | byTypeLang(currentType, currentLang) | inYear(currentYear) %}
+  {% set capped = currentType == "publications" or currentType == "archives" %}
+{% else %}
+  {% set items = collections.contentItems | byTypeLang(currentType, currentLang) %}
+  {% set capped = true %}
 {% endif %}
+{% set shown = (items | limit(20)) if capped else items %}
+{% set truncated = capped and items.length > 20 %}
 
-
-  
-  
-{% block content %}
-
-  <div class="wrap0 archives ">
-
-<header class="wrap0">
-  <h1 class= "wrap">
-    {{title}}
-  </h1>
-  
-
-  
-    <nav  id="filters">
-    {% include  "archiveTOC.njk" %}
+<div class="wrap0 archives">
+  <header class="wrap0">
+    <h1 class="wrap">{{ title }}</h1>
+    <nav id="filters">
+      {% include "archiveTOC.njk" %}
     </nav>
-   
+    {% include "components/search.njk" %}
+  </header>
 
-{#
-{% set append="overlay"%} 
-<aside id="myNav" class=" overlay" >
-  <div class="wrap">
-  <nav class=" overlay-content ">
-  <h2 class="center titleOverToc"> {{title}}</h2>
-    {% include  "archiveTOC.njk" %}
-  </nav>
-</div>  
-</aside>
-#}
+  <ol class="cards-list">
+    {% for item in shown %}
+      {{ itemCard(item) | safe }}
+    {% endfor %}
+  </ol>
 
-<!-- htmlmin:ignore -->
-<link rel="preload" href="https://cdn.jsdelivr.net/npm/@algolia/algoliasearch-netlify-frontend@1/dist/algoliasearchNetlify.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@algolia/algoliasearch-netlify-frontend@1/dist/algoliasearchNetlify.css"></noscript>
-
-<script  src="https://cdn.jsdelivr.net/npm/@algolia/algoliasearch-netlify-frontend@1/dist/algoliasearchNetlify.js" async onload="
-  "
->
-
-</script>
-<script>
-window.addEventListener('load', function (event){
-algoliasearchNetlify({
-    appId: 'FWO1TXJD82',
-    apiKey: '441877879034955305bd5bbcf16a8f15',
-    siteId: '9cdc232a-b341-4608-a689-551b0bcecc7b',
-    branch: 'master',
-    selector: 'div#search', 
-    hitsPerPage: 7, openOnFocus: true,
-    theme: {
-    mark: 'var(--color-emph)',                               // Color of the matching content
-    background: 'var(--color-bg)',                      // Background Color of the input and the panel
-    selected: 'var(--color-primary-lighter-7)',                        // Background Color of the selected item
-    text: 'var(--color-primary-darker-5)',                            // Color of the title of the items
-    colorSourceIcon: 'var(--color-darkgrey)'                 // Color of the icon on the left of results
-  }
-  });
-    let label=document.getElementsByClassName('aa-Autocomplete')[0];
-  label.removeAttribute('role');
-  label.removeAttribute('aria-labelledby');
-  });
-</script>
-
-<style>
-.aa-Item > a:hover {background-color: transparent;}
-li.aa-Item div.aa-ItemDescription{color: var(--color-primary-darker-1);}
-.aa-Autocomplete.aa-Form.aa-InputWrapperPrefix {
- padding-right: 0.5em;}
-.aa-DetachedFormContainer{margin-bottom: 0.7em;}
- .aa-DetachedContainer{padding-top: 5em;}
- .aa-DetachedCancelButton{width: 6em;}
- label.aa-Label{height: auto;}
- 
- 
- :root {
- --aa-muted-color: var(--color-primary-lighter-2);
-  --aa-muted-color-alpha: 0.1;
-
- --aa-background-color: var(--color-primary-lighter-7);
- 
-  --aa-base-unit: var(--font-size-m);
- --aa-font-size: var(--font-size-m);
-  --font-size: var(--font-size-m)!important;
-
- --aa-spacing-factor:1;
- --aa-spacing:calc(var(--aa-base-unit)*var(--aa-spacing-factor)*1px);
- --aa-spacing-half:calc(var(--aa-spacing)/2);
- --aa-icon-size: calc(--aa-base-unit*1.5);
- --aa-primary-color:#3e34d3;
- --aa-panel-max-height: 750px!important;
- --color-source-icon: var(--color-primary)!important;
- }.aa-ItemDescription,.aa-ItemHierarchy{font-size: var(--font-size-s)!important;line-height: 1.5!important;}.aa-ItemTitle,.aa-Input,.aa-SubmitButton{font-size: var(--font-size-m)!important;line-height: 1.5!important;}.aa-Item,.aa-ItemDescription,.aa-ItemTitle{  padding-bottom: 0.2em!important;}.aa-Autocomplete{--color-input-icon: var(--color-darkgrey);}.aa-ItemIcon{margin-right: 0.5em!important;}.aa-SubmitIcon{width: auto!important;}
-</style>
-
-<div id="search" class="wrap" style="height:32px;"> </div> 
-<!-- htmlmin:ignore -->
-</header>
-      
-        <ol class="cards-list">
-
-          {% if currentYear %}
-          {% if currentType === "publications" or  currentType === "archives" %}
-            {% for item in collections[currentType +currentLang + 'ByYear'][currentYear] | limit(20) %}
-                {{ itemCard(item,numbers.numbers2)| safe }}
-            {% endfor %}
-       </ol>       
-            {% if (collections[currentType  +currentLang + 'ByYear'][currentYear].length > 20) and (currentType=== "archives") %}
-              <p class= "wrap"><a href="#dates-menu">Filter by type to see more {{ currentType }} from year {{ currentYear }}.</a></p>
-            {% endif %}
-            {% else %}
-            {% for item in collections[currentType +currentLang + 'ByYear'][currentYear]  %}
-                {{ itemCard(item,numbers.numbers2)  | safe}}
-            {% endfor %}
-      </ol>  
-          {% endif %}
-          {% else %}
-            {% for item in collections[currentType+currentLang ] | limit(20) %}
-                {{ itemCard(item,numbers.numbers2) | safe}}
-            {% endfor %}
-        </ol>    
-            {% if collections[currentType+currentLang].length > 20 %}
-              <p class= "wrap"> <a href="#dates-menu">Filter by year to see more {{ currentType }}.</a></p>
-            {% endif %}
-          {% endif %}
-  </div>       
-    
-
-
-{% endblock %}
+  {% if truncated and not currentYear %}
+    <p class="wrap"><a href="#dates-menu">Filter by year to see more {{ currentType }}.</a></p>
+  {% elif truncated and currentType == "archives" %}
+    <p class="wrap"><a href="#dates-menu">Filter by type to see more {{ currentType }} from year {{ currentYear }}.</a></p>
+  {% endif %}
+</div>

@@ -1,7 +1,3 @@
-export const size = (array) => {
-  return Array.isArray(array) ? array.length : 0;
-};
-
 export const split = (string, separator) => {
   if (typeof string !== "string") return [];
   return string.split(separator);
@@ -17,7 +13,3 @@ export const offset = (array, offset) => {
   return array.slice(offset);
 };
 
-export const isnotin = (el, array) => {
-  if (!Array.isArray(array)) return true;
-  return !array.includes(el);
-};

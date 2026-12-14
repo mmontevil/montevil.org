@@ -1,9 +1,9 @@
  
  
-{% if currentLang | isnotin(["all","fr","en"]) %} 
+{% if currentLang not in ["all", "fr", "en"] %} 
 {% set currentLang = "all"%}
 {%endif%}
- {% if currentType | isnotin(pubtypes.types) %} 
+ {% if currentType not in pubtypes.types %} 
 {% set currentType = "archives"%}
 {%endif%}
 
@@ -13,7 +13,7 @@
        <div class="ais-Panel-header">Language</div>
         <ul class="ais-HierarchicalMenu-list">
             {%- for lang in ["all","fr","en"] -%}
-            {% if 0 === collections[currentType+lang] | length -%}
+            {% if 0 === (collections.contentItems | byTypeLang(currentType, lang) | length) -%}
                             <li class="ais-HierarchicalMenu-item">
                 
                   {{ lang }}
@@ -25,7 +25,7 @@
                 <li class="ais-HierarchicalMenu-item "> 
                   <a href="/{{lang}}/{{ currentType }}/">{{ lang }}</a>
               {%- endif -%}{%- endif -%}
-                <span class="ais-RefinementList-count">{{ collections[currentType+lang] | length }}</span>
+                <span class="ais-RefinementList-count">{{ collections.contentItems | byTypeLang(currentType, lang) | length }}</span>
                 </li>
                 {% endfor -%}
         </ul>
@@ -36,7 +36,7 @@
           <ul class="no-ais-RefinementList-list pubTypes">
             {% for type in pubtypes.types %}
                <li class="ais-HierarchicalMenu-item {% if type in pubtypes.subtypes  -%}  ais-HierarchicalMenu-item2   {% endif %} ">
-            {% if 0 === collections[type+currentLang] | length -%}
+            {% if 0 === (collections.contentItems | byTypeLang(type, currentLang) | length) -%}
                          
                 
                   {{ type }}
@@ -50,7 +50,7 @@
                 
                   <a href="/{{ currentLang}}/{{ type }}/">{{ type }}</a>
               {%- endif -%}{%- endif -%}
-                <span class="ais-RefinementList-count">{{ collections[type+currentLang] | length }}</span>
+                <span class="ais-RefinementList-count">{{ collections.contentItems | byTypeLang(type, currentLang) | length }}</span>
                 </li>
             {% endfor %}
           </ul>
@@ -66,7 +66,7 @@
             <div class="ais-Panel-header">Dates</div>
             
               <ul class="ais-HierarchicalMenu-list">
-                {% for year in collections["yearsWith" + currentType +currentLang ] %}
+                {% for year in collections.contentItems | byTypeLang(currentType, currentLang) | yearsOf %}
                   
                     <li class="ais-HierarchicalMenu-item ais-HierarchicalMenu-item--parent">
                       <div>
@@ -75,7 +75,7 @@
                         {% else %}
                         <a class="ais-HierarchicalMenu-link" href="/{{currentLang}}/{{ currentType }}/{{ year }}/">{{ year }}</a>
                         {% endif %}
-                        <span class="ais-RefinementList-count">{{ collections[currentType+currentLang  + 'ByYear'][year] | length }}</span>
+                        <span class="ais-RefinementList-count">{{ collections.contentItems | byTypeLang(currentType, currentLang) | inYear(year) | length }}</span>
                       </div>
                     </li>
 

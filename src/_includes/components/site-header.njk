@@ -1,0 +1,17 @@
+<header id="header">
+  <div class="wrap snapper">
+    {% if page.url == "/" %}
+      <h1 class="site_title">{{ websiteid.titleshort }}</h1>
+    {% else %}
+      <p class="site_title">
+        <a href="/" rel="me" title="Homepage">{{ websiteid.titleshort }}</a>
+      </p>
+    {% endif %}
+    <ul class="elsewhere">
+      <li><a class="u-email" href="mailto:mael.montevil@gmail.com">{% icon "mail", "Email" %}</a></li>
+      {% for entry in websiteid.sameAs %}
+        <li><a rel="me" href="{{ entry.url }}" title="{{ entry.alt }}">{% icon entry.icon, entry.alt %}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</header>

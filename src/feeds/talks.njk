@@ -10,7 +10,7 @@ eleventyExcludeFromCollections: true
   <link href="{{ pkg.homepage }}/feeds/talks.xml" rel="self"/>
   <link href="{{ pkg.homepage }}/all/talks/"/>
   <link rel="hub" href="http://pubsubhubbub.superfeedr.com/" />
-  <updated>{{ collections.talkssall | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+  <updated>{{ collections.talksall | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
   <id>{{ pkg.homepage }}/talks/</id>
   <author>
     <name>{{ pkg.author.name }}</name>

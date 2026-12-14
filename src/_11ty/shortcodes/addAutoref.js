@@ -2,9 +2,6 @@
 import { DOMParser } from 'linkedom';
 import fs from 'fs';
 import {diceCoefficient} from 'dice-coefficient';
-import { Cite, plugins } from '@citation-js/core'
-import '@citation-js/plugin-csl'
-
 import memoize from 'memoize';
 
 
@@ -26,19 +23,6 @@ function clean(text) {
     .replace(/figure/g, '');
 }
 
-// Citation
-const config = plugins.config.get('@csl');
-const templateName = 'chicago';
-const cite00 = function(jsonentry) {
-  const cite = new Cite(JSON.stringify(jsonentry));
-  return cite.format('bibliography', {
-    format: 'text',
-    style: templateName,
-    lang: 'en-US',
-  });
-};
-const cite0 = memoize(cite00);
-
 // Map ID to URL
 function idToUrl0(id) {
   let res = '';
@@ -52,84 +36,60 @@ function idToUrl0(id) {
 const idToUrl = memoize(idToUrl0);
 
 
-// Test function
-function testmoi(bibitem) {
-  let item = bibitem;
+// Is this bibliography entry one of my own publications?
+const OWN_DOI = 'j.pbiomolbio.2016.07.006';
+const normalize = (text) =>
+  text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
-  while (
-    item?.previousElementSibling &&
-    (item.innerHTML.includes('—')||item.innerHTML.includes('—')||item.innerHTML.includes('_'))
-  ) {
+function isOwnPublication(bibitem) {
+  // Entries starting with a dash ("———") repeat the previous entry's authors.
+  let item = bibitem;
+  while (item?.previousElementSibling && /[—_]/.test(item.innerHTML)) {
     item = item.previousElementSibling;
   }
-
-  const normalized = item.innerHTML
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase();
- let title="j.pbiomolbio.2016.07.006";
- title=title.normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase();
-  return (normalized.includes('montevil') || normalized.includes(title));
+  const text = normalize(item.innerHTML);
+  return text.includes('montevil') || text.includes(OWN_DOI);
 }
 
-export function findOrigin(strip,bibM) {
-      let similarity = 0;
-      let resultat = '';
-      let resid = '';
-      let strip2= strip.toLowerCase();
-      for (const entry in bibM) {
-        const txt = bibM[entry].title.toLowerCase()+bibM[entry]?.["container-title"]?.toLowerCase();//cite0(bibM[entry]);
-        const test = diceCoefficient(clean(txt), strip2);
-        if (test > similarity) {
-          resultat = txt;
-          similarity = test;
-          resid = bibM[entry].id;
-        }
-      }
-      //console.log("--------");
-      //console.log(strip);
-      //console.log(resultat);
-      // Special overrides
-      if (resid === '2014-LM-ScalingScaleSymmetries') resid = '2014-LM-Perspectives-Organisms';
-      if (resid === '2018-ML-Big-Data-Biology-ISLS') resid = '2018-ML-Big-Data-Biology';
+// Finds the publication whose title best matches `strip` and returns its URL.
+export function findOrigin(strip, bibM) {
+  let similarity = 0;
+  let resid = '';
+  for (const entry in bibM) {
+    const txt = bibM[entry].title.toLowerCase() + bibM[entry]?.['container-title']?.toLowerCase();
+    const test = diceCoefficient(clean(txt), strip.toLowerCase());
+    if (test > similarity) {
+      similarity = test;
+      resid = bibM[entry].id;
+    }
+  }
+  // Special overrides
+  if (resid === '2014-LM-ScalingScaleSymmetries') resid = '2014-LM-Perspectives-Organisms';
+  if (resid === '2018-ML-Big-Data-Biology-ISLS') resid = '2018-ML-Big-Data-Biology';
 
-
-      return idToUrl(resid);
+  return idToUrl(resid);
 }
+
 export const anchorSvg ='<svg  class="svgnofill icon svgleft" role="img" focusable="false" aria-label="Anchor"><use xlink:href="#symbol-anchor" /></svg>';
 
-// Main async function
+// Adds a link to the matching article page after each of my own bibliography entries.
 async function addAutoref(html, bibM) {
-  if (html.includes('bibitem')||html.includes('citedbyitem')){
+  if (!html.includes('bibitem') && !html.includes('citedbyitem')) return html;
+
   const document = new DOMParser().parseFromString(html, 'text/html');
-  const selector = 'li.bibitem,li.citedbyitem';
 
-  [...document.querySelectorAll(selector)].forEach((bibitem) => {
-    if (testmoi(bibitem)) {
-      let res = '';
-      bibitem.querySelectorAll('a').forEach((link) => {
-        if (link.getAttribute('href')?.includes('http')) res = link.getAttribute('href');
-      });
+  for (const bibitem of document.querySelectorAll('li.bibitem,li.citedbyitem')) {
+    if (!isOwnPublication(bibitem)) continue;
 
-      const strip = clean(bibitem.innerHTML);
- 
-      const link = document.createElement('a');
-      link.setAttribute('href', findOrigin(strip,bibM));
-      link.setAttribute('class', 'anchorlink');
-      link.innerHTML =anchorSvg;
-      const p = bibitem.querySelector(':scope > p');
-const target = p ?? bibitem;
-target.appendChild(link);
-    }
-  });
+    const link = document.createElement('a');
+    link.setAttribute('href', findOrigin(clean(bibitem.innerHTML), bibM));
+    link.setAttribute('class', 'anchorlink');
+    link.innerHTML = anchorSvg;
 
-  return await document.toString();
-  }else{
-    return html;
+    (bibitem.querySelector(':scope > p') ?? bibitem).appendChild(link);
   }
+
+  return document.toString();
 }
 
-// Export as default
 export default addAutoref;

@@ -5,10 +5,10 @@ upnav: true
 css: ["page-archives.css","page-text.css"]
 ---
 
-{% from "macros/postCard.njk" import postCard %} 
+{% from "macros/itemCard.njk" import itemCard %} 
  <ol class="cards-list">
 
 {% for p in collections.programs %}
- {{ postCard(p) }}
+ {{ itemCard(p, "post") }}
 {% endfor %}
 </ol>

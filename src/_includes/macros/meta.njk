@@ -26,7 +26,7 @@
         {% icon "date", "Date" %}
         <time class="dt-published" datetime="{{ item.data.page.date | formatDateUTC| attributeDate }}">
         {% if item.data.datepub %}
-               {% if item.data.datepub == "Submitted" %} Submitted {% else %}                  
+               {% if item.data.datepub | isSubmitted %} Submitted {% else %}                  
             {% if item.data.layout == 'talk' %}
                   {{ item.data.datepub | formattedDate}} 
             {% else %}
@@ -61,7 +61,7 @@
       </li>
     {% endif %}
     
-    {% set tagsSize = item.data.tags | size %}
+    {% set tagsSize = item.data.tags | length %}
     {% if tagsSize > 0 %}
       <li class="tags meta__item card__tags ">
       <span class="nobreak">
@@ -74,18 +74,6 @@
         {%- endfor -%}
       </li>
     {% endif %}
-    {# TODO: optimize with add number to the computed FM data? #}
-    {% set comments = item.url | getCommentsForUrl %}
-    {% set commentsSize = comments | size %}
-    {% if commentsSize > 0 %}
-      <li class="comments meta__item meta__count">
-        {% icon "comments", "Comments" %}
-        <a href="{{ item.url }}#comments">{{ commentsSize }} comment{% if commentsSize > 1 %}s{% endif %}
-        </a>
-      </li>
-    {% endif %}
-  
-    
     {% if item.data.allMentionsSize > 0 %}
       <li class="webmentions meta__item meta__count">
         {% icon "comments", "Webmentions" %}

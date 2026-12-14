@@ -3,12 +3,17 @@ import fs from 'fs';
 import axios from 'axios';
 import memoize from 'memoize';
 import slugify from '@sindresorhus/slugify';
-import {anchorSvg ,findOrigin } from './addAutoref.js';
+import { anchorSvg, findOrigin } from './addAutoref.js';
+import { readFromCache, writeToCache } from '../../_utils/cache.js';
 
 if (!globalThis.__cachedPeople__) {
   globalThis.__cachedPeople__ = {};
 }
-let cachedPeople = globalThis.__cachedPeople__ ;
+const cachedPeople = globalThis.__cachedPeople__;
+
+const PEOPLE_CACHE = '_cache/people.json';
+export const loadPeopleCache = () => Object.assign(cachedPeople, readFromCache(PEOPLE_CACHE, {}));
+export const savePeopleCache = () => writeToCache(cachedPeople, PEOPLE_CACHE);
 
 
 
@@ -124,7 +129,6 @@ const downloadAvatar = async (url) => {
   if (affiliation) sep = ', ';
   tooltip += `${fullName}${sep}${affiliation}"`;
   if ( authorPic === '/assets/avatars/gs/dummy.jpg') {
-      authorPic="https://ui-avatars.com/api/?name="+slugify(name)+"&background=691449&color=ede1e6&size=48";
       authorPic=initialsAvatar( name);
     }
   // Build HTML

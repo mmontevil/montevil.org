@@ -7,7 +7,7 @@ import '@citation-js/plugin-csl'
 import memoize from 'memoize';
 
 // Read CSL template
-const template = fs.readFileSync("assets/chicago-author-date.csl", "utf8");
+const template = fs.readFileSync("build-assets/chicago-author-date.csl", "utf8");
 const templateName = "chicago";
 
 // Register CSL template

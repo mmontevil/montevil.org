@@ -1,5 +1,5 @@
 ---
-layout: pageprog
+layout: page
 upnav: true
 css: ["page-archives.css","page-text.css"]
 order: ccc 
@@ -19,7 +19,7 @@ Il s'agit donc d’inventer collectivement de nouvelles pratiques éducatives po
 
 ---
 
-{% from "macros/talkCard.njk" import talkCard %} 
+{% from "macros/itemCard.njk" import itemCard %} 
 {% for article in collections.talksall| sortByOrder2| reverse%}
     {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Current">Current</h2>
@@ -27,7 +27,7 @@ Il s'agit donc d’inventer collectivement de nouvelles pratiques éducatives po
     {% endif %}
     {% if article.data.inscriptprogram === "CC"%}
     {% if article.data.now === "now" %}
-        {{ talkCard(article) }}
+        {{ itemCard(article, "talk") }}
     {% endif %}
     {% endif %}
 {% if loop.last%}
@@ -35,14 +35,14 @@ Il s'agit donc d’inventer collectivement de nouvelles pratiques éducatives po
  {% endif %}
 {% endfor %}
 
-{% from "macros/linkCard.njk" import linkCard %} 
+{% from "macros/itemCard.njk" import itemCard %} 
 {% for article in collections.linksall| sortByOrder2| reverse%}
     {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Composantes">Composantes</h2>
          <ol class="cards-list">
     {% endif %}
     {% if article.data.inscriptprogram === "CC"%}
-        {{ linkCard(article) }}
+        {{ itemCard(article, "link") }}
     {% endif %}
 {% if loop.last%}
   </ol>
@@ -57,7 +57,7 @@ Il s'agit donc d’inventer collectivement de nouvelles pratiques éducatives po
     {% endif %}
     {% if article.data.inscriptprogram === "CC" %}
     
-        {{ talkCard(article) }}
+        {{ itemCard(article, "talk") }}
     
     {% endif %}
 {% if loop.last%}

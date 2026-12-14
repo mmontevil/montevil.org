@@ -17,7 +17,7 @@ const getEntryPoints = (directory) =>
 
 export default {
   mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
-  entry: () => getEntryPoints('assets/js'),
+  entry: () => getEntryPoints('build-assets/js'),
   module: {
     rules: [
       {

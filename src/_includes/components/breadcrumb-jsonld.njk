@@ -1,0 +1,23 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@id": "{{ websiteid.url }}/{{ layout }}s/{{ date | formatDateUTC | date('YYYY') }}/",
+        "name": "{{ date | formatDateUTC | date('YYYY') }}"
+      }
+    }, {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@id": "{{ pkg.homepage }}{{ page.url }}",
+        "name": "{{ headline or title }}"
+      }
+    }
+  ]
+}
+</script>

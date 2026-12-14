@@ -1,5 +1,5 @@
 ---
-layout: pageprog
+layout: page
 upnav: true
 css: ["page-archives.css","page-text.css"]
 order: aaa 
@@ -74,7 +74,7 @@ Plus généralement, pour accomplir ce travail, l’approche du programme sera r
 </section>
 
 
-{% from "macros/talkCard.njk" import talkCard %} 
+{% from "macros/itemCard.njk" import itemCard %} 
 {% for article in collections.talksall| sortByOrder2| reverse%}
     {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Current">Current</h2>
@@ -82,7 +82,7 @@ Plus généralement, pour accomplir ce travail, l’approche du programme sera r
     {% endif %}
     {% if article.data.inscriptprogram === "TFB"%}
     {% if article.data.now === "now" %}
-        {{ talkCard(article) }}
+        {{ itemCard(article, "talk") }}
     {% endif %}
     {% endif %}
 {% if loop.last%}
@@ -97,7 +97,7 @@ Plus généralement, pour accomplir ce travail, l’approche du programme sera r
     {% endif %}
     {% if article.data.inscriptprogram === "TFB" %}
     {% if article.data.typep === "eve" %}
-        {{ talkCard(article) }}
+        {{ itemCard(article, "talk") }}
     {% endif %}
     {% endif %}
 {% if loop.last%}
@@ -115,7 +115,7 @@ Plus généralement, pour accomplir ce travail, l’approche du programme sera r
     {% endif %}
     {% if article.data.inscriptprogram === "TFB"%}
     {% if article.data.typep === "sem" %}
-        {{ talkCard(article) }}
+        {{ itemCard(article, "talk") }}
     {% endif %}
     {% endif %}
 {% if loop.last%}

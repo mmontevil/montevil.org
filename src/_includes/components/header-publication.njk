@@ -6,29 +6,8 @@
 
 
 {% from "macros/pubuttons.njk" import pubuttons %}
-{% set item = {
-
-pdfoutSup: pdfoutSup,
-hasSup: hasSup,
-      pdfout: pdfout,
-      bibout: bibout,
-      hasPDF: hasPDF,
-   
-      hasFullText: hasFullText,       
-      peerReview: peerReview,
-      type: type,
-      typepub: typepub,
-      lang: lang,
-      page: {
-          url: page.url
-          },
-      bibentry: {
-          DOI: bibentry.DOI,
-          URL: bibentry.URL
-          }
-      }
-%}
-   {% from "macros/publabel.njk" import publabel %}
+{# pubItem is built in _layouts/content.njk #}
+{% from "macros/publabel.njk" import publabel %}
 
   {% if not  (abstract === undefined) and not  (abstract === "")%}
 <details class=" citation abstract"> 
@@ -47,7 +26,7 @@ hasSup: hasSup,
   {% icon "reference", "reference" %} {{ bibentry | bibcite2|safe}}</p>
   
 
-  <div class="handle notop"> {{pubuttons(item) |safe}}</div>
+  <div class="handle notop"> {{pubuttons(pubItem) |safe}}</div>
   </aside>
 
 

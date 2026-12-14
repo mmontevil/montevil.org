@@ -1,45 +1,41 @@
-// filters.mjs  (ESM, Eleventy-compatible)
+// Global computed data. Every NAMED export is a computed key available on all pages.
+// Anything that is only a helper must therefore stay un-exported.
 
 import tagFilter from '../_utils/tagfilter.js';
 import {diceCoefficient} from  'dice-coefficient';
 import slugify from '../_utils/slugify.js';
 import { readFromCache } from '../_utils/cache.js';
+import { SUBMITTED } from '../_utils/dates.js';
 const WEBMENTION_CACHE = '_cache/webmentions.json';
 
 /* ------------------ Webmentions ------------------ */
 
-export async function getExtWebmentions() {
-  return readFromCache(WEBMENTION_CACHE);
+// Cache written by `npm run webmention`: { lastFetched, webmentions: [...] }
+let webmentionCache;
+const loadWebmentions = () =>
+  (webmentionCache ??= readFromCache(WEBMENTION_CACHE, { webmentions: [] }).webmentions ?? []);
+
+// Same page whatever the scheme, `www.`, case or trailing slash.
+const normalizeUrl = (url = '') =>
+  url.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[#?].*$/, '').replace(/\/$/, '');
+
+// Every webmention targeting the current page. Only computed for pages whose
+// layout sets `computeMentions` (content.njk); `likes`, `reposts`, ... derive from it.
+export function allMentions(data) {
+  if (!data.computeMentions) return [];
+  const homepage = data.pkg?.homepage ?? data.websiteid?.url ?? '';
+  const self = normalizeUrl(homepage + data.page.url);
+  return loadWebmentions().filter((m) => normalizeUrl(m['wm-target']) === self);
 }
 
 /* ------------------ Dates ------------------ */
-
-const dtf = {
-  en: new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }),
-  fr: new Intl.DateTimeFormat('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }),
-};
-
-const dtfDigits = new Intl.DateTimeFormat('en-GB', {
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-});
-
-function attributeDateRaw(date) {
-  if (!(date instanceof Date) || isNaN(date)) return '';
-  return dtfDigits.format(date).split('/').reverse().join('-');
-}
-
-function formattedDateRaw(lang, date) {
-  return dtf[lang === 'fr' || lang === 'en' ? lang : 'en'].format(date);
-}
-
-
-
+// Date formatting lives in _11ty/filters/dates.js (luxon) and _utils/dates.js;
+// the `formattedDate` template filter is the one entry point. "Submitted"
+// handling is centralized in _utils/dates.js.
 
 /* ------------------ Authors ------------------ */
 
-export function textAuthors(data) {
+function textAuthors(data) {
   let text = '';
   if (data.layout === 'link' && Array.isArray(data.authors)) {
     data.authors.forEach((author, i) => {
@@ -51,24 +47,6 @@ export function textAuthors(data) {
   return text;
 }
 
-export function htmlAuthors(data) {
-  let html = '';
-  if (data.layout === 'link' && Array.isArray(data.authors)) {
-    data.authors.forEach((author, i) => {
-      if (author.twitter) {
-        html += `<img class="u-photo avatar" src="https://res.cloudinary.com/mmontevil/image/twitter_name/${author.twitter}" alt="${author.name} avatar" loading="lazy" width="48" height="48" /> `;
-      }
-      html += `<b class="p-name">${author.name}</b>`;
-      if (author.twitter) {
-        html += ` <a class="author__twitter" href="https://twitter.com/${author.twitter}" aria-label="@${author.twitter} on Twitter"><svg><use xlink:href="#symbol-twitter" /></svg></a>`;
-      }
-      if (i < data.authors.length - 2) html += ', ';
-      if (i === data.authors.length - 2) html += ' and ';
-    });
-  }
-  return html;
-}
-
 /* ------------------ Metadata ------------------ */
 
 function titleRaw(data) {
@@ -76,13 +54,6 @@ function titleRaw(data) {
     return `${textAuthors(data)}:\n“${data.title}”`;
   }
   return data.title || '???';
-}
-
-export function headTitle(data) {
-  if (data.page.url === '/') {
-    return `<title itemprop="name">${data.pkg.title}</title>`;
-  }
-  return `<title>${titleRaw(data)} - ${data.pkg.author.name}</title>`;
 }
 
 /* ------------------ OpenGraph ------------------ */
@@ -178,12 +149,12 @@ export function gsentry(data) {
 
 /* ------------------ Mentions ------------------ */
 
-export function webmentionsByType(mentions, type) {
+function webmentionsByType(mentions, type) {
   if (!Array.isArray(mentions)) return [];
   return mentions.filter(m => m['wm-property'] === type);
 }
 
-export function uniqByKeepLast(arr, key) {
+function uniqByKeepLast(arr, key) {
   if (!Array.isArray(arr)) return [];
 
   return [...new Map(
@@ -221,7 +192,7 @@ export const mentionsSize = d => d.mentions.length;
 
 /* ------------------ Tags & Category ------------------ */
 
-export function tagToHashtag(tag = '') {
+function tagToHashtag(tag = '') {
   const words = String(tag).replace(/[-\.]/g, ' ').split(' ').filter(Boolean);
   if (words.length === 0) return '';
   return words[0] + words.slice(1).map(w => w[0].toUpperCase() + w.slice(1)).join('');
@@ -254,15 +225,12 @@ export function category(data) {
 
 /* ------------------ Utils ------------------ */
 
-export function removeEmojis(content = '') {
+function removeEmojis(content = '') {
   return String(content).replace(
     /(?:[\u2700-\u27bf]|[\ud800-\udfff][\udc00-\udfff]|[\u2600-\u26FF])/g,
     ''
   );
 }
-
-/* ------------------ Eleventy Export (CRITICAL) ------------------ */
-
 
 // Language
 export const lang = (data) => {
@@ -272,9 +240,6 @@ export const lang = (data) => {
   }
   return language === 'fr' || language === 'en' ? language : 'en';
 };
-
-// Formatted date
-export const formattedDate = (data) => formattedDateRaw(data.lang, data.page.date);
 
 // Attribute date
 export const attributeDate = (data) => data.page.date;
@@ -311,14 +276,10 @@ export const auteurssimple = (data) => {
   return res;
 };
 
-export const nbAuteurs = (data) => {
-  if (data.layout == 'publication') {
-    return data?.bibentry?.author?.length
-  }
-};
 export const auteurs = async (data) => {
-    data.bibentry;
-      data.entry;
+  // These reads declare dependencies, so Eleventy computes bibentry/entry first.
+  data.bibentry;
+  data.entry;
    let databib;
 if (data.layout === 'publication')  databib=data.bibentry;
 if (data.layout === 'talk')  databib=data.entry;
@@ -363,18 +324,8 @@ if (data.layout === 'talk')  databib=data.entry;
 };
 
 
-/*
-export const orderDate = (data) => {
-  data.datepub;
-  if (data.layout !== 'publication') return;
-
-  return data.datepub == 'Submitted'
-    ? '2100-01-01'
-    : data.datepub;
-};*/
-
 export const datepub = (data) => {
-  data.bibentry;
+  data.bibentry; // dependency declaration, see `auteurs`
   data.entry;
   if (!((data.layout === 'publication')||(data.layout === 'talk'))) return ;
   let databib;
@@ -384,7 +335,7 @@ if (data.layout === 'talk')  databib=data.entry;
   const parts = databib?.issued?.['date-parts'][0];
 
   if (!Array.isArray(parts) || !parts[0]) {
-    return 'Submitted';
+    return SUBMITTED;
   }
 
   const [year, month, day] = parts;
@@ -413,11 +364,3 @@ export default {
     },
   },
 };
-
-/*  
-       auteurs: "{%- for auth in entry.author -%}{%-set authname-%}{%-if auth.given[0]-%}{{-auth.given | initials }} {{auth.family-}}{%-else-%}{{-auth.literal-}}{%-endif-%}{%-endset-%}{%-set fullauthname-%}{%-if auth.given[0]-%}{{-auth.given }} {{auth.family-}}{%-else-%}{{-auth.literal-}}{%-endif-%}{%-endset-%}{%- author authname, '', people,true, nbAuteurs, fullauthname -%}{%- if loop.revindex >2 -%}, {%endif-%}{%- if loop.revindex ===2 %} & {%endif-%}{%-endfor-%}",
- 
- 
-   datepub: "{%- set date0 = bibentry.issued['date-parts'][0] -%}{%- if  date0 -%}{{- 0 if date0[0]<10  -}}{{- date0[0] if date0[0] else 2021 -}}-{{- 0 if (date0[1]<10 or not date0[2])  -}}{{- date0[1] if date0[1] else 01 -}}-{{- 0 if (date0[2]<10 or not date0[2])  -}}{{- date0[2] if date0[2] else 01 -}}{%- else -%}Submitted{%- endif -%}"
- 
-*/

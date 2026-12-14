@@ -21,6 +21,6 @@ css: ["page-home.css"]
 
   <ol class="cards-list">
     {% for article in collections.publicationsall |randomPost|limit(3)%}
-      {{ pubCard(article,numbers.numbers2) }}
+      {{ pubCard(article) }}
     {% endfor %}
   </ol>

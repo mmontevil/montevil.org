@@ -1,6 +1,6 @@
 ---
 layout: content
+eleventyComputed:
+    headline: "Note from {{ page.date | formatDateUTC | formattedDate }}"
 ---
-
-
 {{ content | safe }}

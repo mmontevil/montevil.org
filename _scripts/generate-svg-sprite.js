@@ -6,7 +6,7 @@ import path from 'path';
 const ICONS_FOLDERS = {
   feather: 'node_modules/feather-icons/dist/icons/',
   simple: 'node_modules/simple-icons/icons/',
-  local: 'assets/svg/',
+  local: 'build-assets/svg/',
 };
 
 // Which icons do I need for the sprite?
