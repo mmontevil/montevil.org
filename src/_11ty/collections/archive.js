@@ -4,35 +4,67 @@ const LATEST_COUNT = 3;
 
 /* ---------------- Pure helpers (also registered as template filters) ---------------- */
 
-export const orderDate = (item) => item.data?.orderDate ?? "";
+// Per-item metadata, memoized: reading item.data goes through Eleventy's
+// data proxy and was a hotspot in dev builds.
+const metaCache = new WeakMap();
+const metaOf = (item) => {
+  let m = metaCache.get(item);
+  if (!m) {
+    m = {
+      categories: item.data?.category ?? [],
+      lang: item.data?.lang ?? "all",
+      orderDate: item.data?.orderDate ?? "",
+    };
+    metaCache.set(item, m);
+  }
+  return m;
+};
+
+export const orderDate = (item) => metaOf(item).orderDate;
 export const yearOf = (item) => date(orderDate(item), "YYYY");
 const sortKey = (item) =>
   parseInt(orderDate(item).replace(/-/g, "") || "0", 10);
 
 export function matchesTypeLang(item, type, lang) {
-  const categories = item.data?.category ?? [];
+  const { categories, lang: itemLang } = metaOf(item);
   const typeOk =
     type === "archives" ? Boolean(categories[0]) : categories.includes(type);
-  return typeOk && (lang === "all" || item.data.lang === lang);
+  return typeOk && (lang === "all" || itemLang === lang);
 }
 
+// Filter results are memoized per input array (collections are stable
+// during a build): archiveTOC re-filters the same lists on every page.
+const byTypeLangCache = new WeakMap();
 /** Items of one type ("archives" = any categorized item) and language, keeping the input order. */
-export const byTypeLang = (items, type, lang) =>
-  Array.isArray(items)
-    ? items.filter((item) => matchesTypeLang(item, type, lang))
-    : [];
+export const byTypeLang = (items, type, lang) => {
+  if (!Array.isArray(items)) return [];
+  let m = byTypeLangCache.get(items);
+  if (!m) {
+    m = new Map();
+    byTypeLangCache.set(items, m);
+  }
+  const key = `${type}|${lang}`;
+  if (!m.has(key))
+    m.set(key, items.filter((item) => matchesTypeLang(item, type, lang)));
+  return m.get(key);
+};
 
+const groupCache = new WeakMap();
 /** { '2024': [items], 'Submitted': [items], ... } */
 export const groupByYear = (items) => {
-  const groups = {};
-  if (!Array.isArray(items)) return groups;
-  for (const item of items) (groups[yearOf(item)] ??= []).push(item);
+  if (!Array.isArray(items)) return {};
+  let groups = groupCache.get(items);
+  if (!groups) {
+    groups = {};
+    for (const item of items) (groups[yearOf(item)] ??= []).push(item);
+    groupCache.set(items, groups);
+  }
   return groups;
 };
 
 /** Years that have content, in the order they first appear. */
 export const yearsOf = (items) =>
-  Array.isArray(items) ? [...new Set(items.map(yearOf))] : [];
+  Array.isArray(items) ? Object.keys(groupByYear(items)) : [];
 
 /** Items of one year, from an already filtered list. */
 export const inYear = (items, year) => groupByYear(items)[year] ?? [];
