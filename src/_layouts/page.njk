@@ -1,6 +1,6 @@
 ---
 layout: default
-permalink: "{% if locale.code == 'fr' %}/fr{% endif %}{{ page.filePathStem }}.html"
+permalink: "{{ (page.filePathStem ~ '.html') | vurl(locale.prefix) }}"
 ---
 {% if abstract or illustration %}
 <article class="main" lang="{{ lang }}">

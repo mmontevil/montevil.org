@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: "{% if locale.code == 'fr' %}/fr{% endif %}/feeds/talks.xml"
+permalink: "{{ '/feeds/talks.xml' | vurl(locale.prefix) }}"
 isFeed: true
 eleventyExcludeFromCollections: true
 ---

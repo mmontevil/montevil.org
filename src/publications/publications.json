@@ -12,5 +12,5 @@
     "size": 1,
     "alias": "locale"
   },
-  "permalink": "{% if locale.code == 'fr' %}/fr{% endif %}{{ (page.filePathStem ~ '/') | replace('/index/', '/') }}"
+  "permalink": "{{ page.filePathStem | vpath(locale) }}"
 }

@@ -7,7 +7,7 @@ pagination:
   data: locales
   size: 1
   alias: locale
-permalink: "{% if locale.code == 'fr' %}/fr/{% else %}/{% endif %}"
+permalink: "{{ '/' | vurl(locale.prefix) }}"
 upnav: true
 ---
  

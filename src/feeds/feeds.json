@@ -4,5 +4,5 @@
     "size": 1,
     "alias": "locale"
   },
-  "permalink": "{% if locale.code == 'fr' %}/fr{% endif %}{{ page.filePathStem }}.html"
+  "permalink": "{{ (page.filePathStem ~ '.html') | vurl(locale.prefix) }}"
 }

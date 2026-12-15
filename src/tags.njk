@@ -5,7 +5,7 @@ pagination:
   data: locales
   size: 1
   alias: locale
-permalink: "{% if locale.code == 'fr' %}/fr{% endif %}/tags/index.html"
+permalink: "{{ '/tags/index.html' | vurl(locale.prefix) }}"
 css: ["page-tagscloud.css"]
 ---
 
