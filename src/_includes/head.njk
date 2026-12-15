@@ -12,11 +12,7 @@
   
   {{ head.title | safe }}
 
-{% set cssFilename = "critical.css" %}
 {% include "add-css.njk" %}
-{% asyncEach cssFilename in css %}
-  {% include "add-css.njk" %}
-{% endeach %}
 
 
 

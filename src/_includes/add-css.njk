@@ -1,12 +1,20 @@
+{# All page styles in one block: in production the combined CSS is purged in
+   a single PurgeCSS run (one CSS parse per page instead of one per file). #}
 {% if build.env == 'production' %}
-  {% set css0 %}
-    {%- include_raw config.dir.dist + "/css/" + hashes_css[cssFilename] -%}
-    {% endset %}
-    {%if nopurge%}
-      <style>{{-  css0 | safe -}}</style>
-    {%else%}
-        <style>{%- purgeCss content, css0 -%}</style>
-    {%endif%}
+  {% set allCss %}
+    {%- include_raw config.dir.dist + "/css/" + hashes_css["critical.css"] -%}
+    {%- for cssFilename in css -%}
+      {%- include_raw config.dir.dist + "/css/" + hashes_css[cssFilename] -%}
+    {%- endfor -%}
+  {% endset %}
+  {% if nopurge %}
+  <style>{{- allCss | safe -}}</style>
   {% else %}
-  <link rel="stylesheet" href="/css/{{ cssFilename }}" />
+  <style>{%- purgeCss content, allCss -%}</style>
   {% endif %}
+{% else %}
+  <link rel="stylesheet" href="/css/critical.css" />
+  {%- for cssFilename in css %}
+  <link rel="stylesheet" href="/css/{{ cssFilename }}" />
+  {%- endfor %}
+{% endif %}

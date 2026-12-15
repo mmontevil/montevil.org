@@ -67,17 +67,32 @@ export function findOrigin(strip, bibM) {
   return res;
 }
 
+// Cleaned, lowercased titles per bibliography, computed once per build
+// (findOrigin runs per citation strip, and this loop is O(strips × entries)).
+const cleanedBibCache = new WeakMap();
+function cleanedBibEntries(bibM) {
+  let arr = cleanedBibCache.get(bibM);
+  if (!arr) {
+    arr = Object.values(bibM).map((e) => ({
+      txt: clean(
+        e.title.toLowerCase() + e?.["container-title"]?.toLowerCase(),
+      ),
+      id: e.id,
+    }));
+    cleanedBibCache.set(bibM, arr);
+  }
+  return arr;
+}
+
 function findOriginUncached(strip, bibM) {
   let similarity = 0;
   let resid = "";
-  for (const entry in bibM) {
-    const txt =
-      bibM[entry].title.toLowerCase() +
-      bibM[entry]?.["container-title"]?.toLowerCase();
-    const test = diceCoefficient(clean(txt), strip.toLowerCase());
+  const needle = strip.toLowerCase();
+  for (const { txt, id } of cleanedBibEntries(bibM)) {
+    const test = diceCoefficient(clean(txt), needle);
     if (test > similarity) {
       similarity = test;
-      resid = bibM[entry].id;
+      resid = id;
     }
   }
   // Special overrides
