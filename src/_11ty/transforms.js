@@ -5,6 +5,37 @@ import imagesResponsiverConfig from "./images-responsiver-config.js";
 
 const isHtml = (outputPath) => outputPath?.endsWith(".html");
 
+// Paths that exist only at the site root (assets, files served as-is), so they
+// must not be prefixed with /fr on the French version of a page.
+const ROOT_ONLY_PREFIX = /^(assets|css|js)\//;
+const ROOT_ONLY_FILE =
+  /^(\.well-known\/|(favicon|manifest\.webmanifest|sitemap\.xml|_redirects|_headers|robots\.txt|humans\.txt|opensearch\.xml|service-worker\.js(\.map)?|workbox-[^/]*|404\.html|offline(-fallback)?\.html)$)/;
+const ASSET_EXT = /\.(jpg|jpeg|png|gif|svg|ico|webmanifest|xml|txt|map|js|woff2?|ttf|pdf|webp|mov|kmz|zip|csv|gz|bib|r|htm)$/i;
+const isRootOnly = (path) =>
+  ROOT_ONLY_PREFIX.test(path) ||
+  ROOT_ONLY_FILE.test(path) ||
+  (!path.includes("/") && ASSET_EXT.test(path));
+
+// On the French version of a page (/fr/…), point internal links to the /fr/
+// version of the target page.
+export function prefixFrLinks(content, pageUrl) {
+  if (!pageUrl?.startsWith("/fr/") || !content.includes('href="/')) {
+    return content;
+  }
+  return content.replace(/href="\/(?!fr\/)([^"]*)"/g, (match, path) =>
+    isRootOnly(path) ? match : `href="/fr/${path}"`,
+  );
+}
+
+// Registered on every build (see eleventy.config.js): prefix internal links
+// with /fr on the French version of each page.
+export function registerFrVersionLinks(eleventyConfig) {
+  eleventyConfig.addTransform("frVersionLinks", function (content) {
+    if (!isHtml(this.page.outputPath)) return content;
+    return prefixFrLinks(content, this.page.url);
+  });
+}
+
 export function registerProductionTransforms(eleventyConfig) {
   eleventyConfig.addTransform("htmlmin", async function (content) {
     if (!isHtml(this.page.outputPath)) return content;

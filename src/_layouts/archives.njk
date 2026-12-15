@@ -6,10 +6,13 @@ css: ["page-archives.css"]
 ---
 {% from "macros/itemCard.njk" import itemCard %}
 
-{# URL shape: /<lang>/<type>/<year>/ #}
-{% set currentLang = page.url | split("/") | offset(1) | first %}
-{% set currentType = page.url | split("/") | offset(2) | first %}
-{% set currentYear = page.url | split("/") | offset(3) | first %}
+{# URL shape: [/fr]/archive/<lang>/<type>/<year>/ #}
+{% set urlSeg = page.url | split("/") %}
+{% if urlSeg[1] == "fr" %}{% set urlSeg = urlSeg | offset(1) %}{% endif %}
+{% if urlSeg[1] == "archive" %}{% set urlSeg = urlSeg | offset(1) %}{% endif %}
+{% set currentLang = urlSeg | offset(1) | first %}
+{% set currentType = urlSeg | offset(2) | first %}
+{% set currentYear = urlSeg | offset(3) | first %}
 
 {% if currentYear %}
   {% set items = collections.contentItems | byTypeLang(currentType, currentLang) | inYear(currentYear) %}

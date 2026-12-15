@@ -1,7 +1,11 @@
 ---
 title: Tags
 layout: page
-permalink: "/tags/index.html"
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{% if locale.code == 'fr' %}/fr{% endif %}/tags/index.html"
 css: ["page-tagscloud.css"]
 ---
 

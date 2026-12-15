@@ -36,8 +36,8 @@ permalink: /tags/{{ tag.slug }}/
 
 <ol class="cards-list">
 {% set contentItems = collections['archivesall'] |hasTag(tag.tag) |reverse%}
-{% for item in contentItems | reverse %}
-    {{ itemCard(item) }}
+{% for contentItem in contentItems | reverse %}
+    {{ itemCard(contentItem) }}
 {% endfor %}
 </ol>
 <p class="more wrap">See <a href="/tags/">all tags</a>.</p>

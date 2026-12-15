@@ -3,6 +3,11 @@ layout: default
 title: Home
 css: ["page-home.css","page-tagscloud.css"]
 eleventyExcludeFromCollections: true
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{% if locale.code == 'fr' %}/fr/{% else %}/{% endif %}"
 upnav: true
 ---
  
@@ -103,7 +108,7 @@ JSON-LD for:
       {{ itemCard(article, "talk") }}
 {% endfor %}
   </ol>
-        <p class="wrap more ">Check <a href="/all/events/">all events</a>…</p>
+        <p class="wrap more ">Check <a href="/archive/all/events/">all events</a>…</p>
 
 {% from "macros/pubCard.njk" import pubCard %}
 
@@ -115,7 +120,7 @@ JSON-LD for:
       {{ pubCard(article) }}
 {% endfor %}
   </ol>
-    <p class="wrap more ">Read <a href="/all/publications/">all publications</a>…</p>
+    <p class="wrap more ">Read <a href="/archive/all/publications/">all publications</a>…</p>
    
     <hr class="fade-2">
 
@@ -126,7 +131,7 @@ JSON-LD for:
       {{ pubCard(article) }}
 {% endfor %}
   </ol>
-    <p class="wrap more ">Read <a href="/all/publications/">all publications</a>…</p>
+    <p class="wrap more ">Read <a href="/archive/all/publications/">all publications</a>…</p>
    
     <hr class="fade-2">
    
@@ -154,7 +159,7 @@ JSON-LD for:
   </ol>
   {% endif %}
 {% endfor %}
-    <p class="wrap more ">See <a href="/all/talks/">all talks</a>…</p>
+    <p class="wrap more ">See <a href="/archive/all/talks/">all talks</a>…</p>
 
 
 
@@ -172,7 +177,7 @@ JSON-LD for:
 {% endfor %}
 </li>
 </ol>
-<p class="more wrap">Discover <a href="/all/links/">all links</a>…</p>
+<p class="more wrap">Discover <a href="/archive/all/links/">all links</a>…</p>
 
 
 

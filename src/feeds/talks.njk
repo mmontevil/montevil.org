@@ -1,23 +1,23 @@
 ---
 layout: null
-permalink: /feeds/talks.xml
+permalink: "{% if locale.code == 'fr' %}/fr{% endif %}/feeds/talks.xml"
 isFeed: true
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>{{websiteid.name}} - Talks</title>
-  <link href="{{ pkg.homepage }}/feeds/talks.xml" rel="self"/>
-  <link href="{{ pkg.homepage }}/all/talks/"/>
+  <link href="{{ pkg.homepage }}{{ vprefix }}/feeds/talks.xml" rel="self"/>
+  <link href="{{ pkg.homepage }}{{ vprefix }}/archive/all/talks/"/>
   <link rel="hub" href="http://pubsubhubbub.superfeedr.com/" />
   <updated>{{ collections.talksall | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
-  <id>{{ pkg.homepage }}/talks/</id>
+  <id>{{ pkg.homepage }}{{ vprefix }}/talks/</id>
   <author>
     <name>{{ pkg.author.name }}</name>
     <email>{{ pkg.author.email }}</email>
   </author>
 {% for entry in collections.talksall | limit(150) %}
-    {% set absoluteEntryUrl %}{{ entry.url | url | absoluteUrl(pkg.homepage) }}{% endset %}
+    {% set absoluteEntryUrl %}{{ entry.url | vurl(vprefix) | url | absoluteUrl(pkg.homepage) }}{% endset %}
     <entry>
       <title> 💬{{ entry.data.title }}</title>
       <link href="{{ absoluteEntryUrl }}"/>

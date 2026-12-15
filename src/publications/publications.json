@@ -2,7 +2,15 @@
   "illustClass": "noDarkFilter",
   "layout": "publication",
   "lang": "en",
-  "category": ["publications"],
+  "category": [
+    "publications"
+  ],
   "hasPDF": true,
-  "hasFullText": true
+  "hasFullText": true,
+  "pagination": {
+    "data": "locales",
+    "size": 1,
+    "alias": "locale"
+  },
+  "permalink": "{% if locale.code == 'fr' %}/fr{% endif %}{{ (page.filePathStem ~ '/') | replace('/index/', '/') }}"
 }

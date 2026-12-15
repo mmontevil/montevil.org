@@ -269,6 +269,18 @@ export const lang = (data) => {
 // Attribute date
 export const attributeDate = (data) => data.page.date;
 
+// Site-version prefix of the current page ("/fr" on French-version pages).
+export const vprefix = (data) =>
+  (data.page?.url ?? "").startsWith("/fr/") ? "/fr" : "";
+
+// hreflang pair for the current page: { en, fr }.
+export const altUrls = (data) => {
+  const url = data.page?.url ?? "/";
+  return url.startsWith("/fr/")
+    ? { en: url.slice(3) || "/", fr: url }
+    : { en: url, fr: "/fr" + url };
+};
+
 // Bibentry configuration
 export const bibentryconf = (data) => {
   let res = {};

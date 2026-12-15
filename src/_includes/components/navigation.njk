@@ -19,16 +19,19 @@
      
      
      <li class="selected tools__search navigation_archives{% if 'archives' in page.url %} current" aria-current="page{% endif %}">
-        <a href="/all/archives/" id="Item02" aria-current="page">{%- icon "archives", "archives" %}  {{ "nav.archives" | t(lang) }}</a>
+        <a href="/archive/all/archives/" id="Item02" aria-current="page">{%- icon "archives", "archives" %}  {{ "nav.archives" | t(lang) }}</a>
         <button type="button" id="btnItem02" class="onclickbutton navButton" aria-controls="SubItem02" aria-expanded="false" aria-label="{{ "nav.show" | t(lang) }}" aria-labelledby="btnItem02 Item02" onclick="toggleSubNav(this.id);">
  
 {%- icon "chevronUp", "Link" -%}
           </button>
 
 {% set append="overlay"%}
-{% set currentLang = page.url | split("/") | offset(1) | first %}
-{% set currentType = page.url | split("/") | offset(2) | first %}
-{% set currentYear = page.url | split("/") | offset(3) | first %}
+{% set urlSeg = page.url | split("/") %}
+{% if urlSeg[1] == "fr" %}{% set urlSeg = urlSeg | offset(1) %}{% endif %}
+{% if urlSeg[1] == "archive" %}{% set urlSeg = urlSeg | offset(1) %}{% endif %}
+{% set currentLang = urlSeg | offset(1) | first %}
+{% set currentType = urlSeg | offset(2) | first %}
+{% set currentYear = urlSeg | offset(3) | first %}
 {% set regExpYear = r/^[0-9]{4}$/g %}
 {% if not regExpYear.test(currentYear) %}
   {% set currentYear = false %}
@@ -75,6 +78,13 @@
         
 {% endif %}
 
+{% if locale %}
+      <li class="tools__search lang-switch">
+        <a href="{{ pkg.homepage }}{{ altUrls.en | lower }}" hreflang="en" lang="en">EN</a>
+        <span aria-hidden="true">|</span>
+        <a href="{{ pkg.homepage }}{{ altUrls.fr | lower }}" hreflang="fr" lang="fr">FR</a>
+      </li>
+{% endif %}
       <li class="tools__search">
       <div class="theme-switch-wrapper">
     <label class=" tools__search  theme-switch" for="checkbox" title="{{ "nav.nightTitle" | t(lang) }}">

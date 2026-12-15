@@ -39,12 +39,17 @@ export const inYear = (items, year) => groupByYear(items)[year] ?? [];
 
 /* ---------------- Collections ---------------- */
 
+// The French site version (/fr/…) mirrors every page; collections count the
+// English version only, so archive views and feeds are not doubled.
+export const isMainVersion = (item) => !(item.url ?? "").startsWith("/fr/");
+
 /** Every item whose date is not in the future, newest first. Single source for the archive views. */
 export function contentItems(collectionApi) {
   const now = Date.now();
   return collectionApi
     .getAll()
     .filter((item) => item.date?.getTime() <= now)
+    .filter(isMainVersion)
     .sort((a, b) => sortKey(b) - sortKey(a));
 }
 
@@ -68,19 +73,22 @@ export const latestvideoall = latest("video");
 export const latestpublicationsall = latest("publications");
 export const latesteventsall = latest("events");
 
-// "<lang>/<category>[/<year>]" for every combination that has content,
-// used to generate the archive pages (see src/index-years.njk).
+// Archive URL keys: "archive/<contentLang>/<category>[/<year>]" for every
+// combination that has content (see src/index-years.njk), where the mega
+// archive of all types uses the "archives" category. The site-version prefix
+// (/fr) is added by the permalink, not here.
 export function allKeys(collectionApi) {
   const keys = new Set();
   collectionApi.getAllSorted().forEach((item) => {
+    if (!isMainVersion(item)) return;
     const year = date(orderDate(item), "YYYY");
     const lang = item.data?.lang ?? "all";
-    for (const category of item.data?.category ?? []) {
-      for (const l of ["all", lang]) {
-        keys.add(`${l}/archives`);
-        keys.add(`${l}/archives/${year}`);
-        keys.add(`${l}/${category}`);
-        keys.add(`${l}/${category}/${year}`);
+    for (const l of ["all", lang]) {
+      for (const category of item.data?.category ?? []) {
+        keys.add(`archive/${l}/archives`);
+        keys.add(`archive/${l}/archives/${year}`);
+        keys.add(`archive/${l}/${category}`);
+        keys.add(`archive/${l}/${category}/${year}`);
       }
     }
   });
@@ -90,6 +98,7 @@ export function allKeys(collectionApi) {
 const yyyymmdd = (value) => parseInt(date(value, "YYYYMMDD"), 10);
 export function futureTalks(collectionApi) {
   return collectionApi.getAll().filter((item) => {
+    if (!isMainVersion(item)) return false;
     const isTalk = item.data?.category?.includes("talks") ?? false;
     const announced = item.data?.bibentryconf?.fields?.annonce ?? false;
     return (

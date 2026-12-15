@@ -3,7 +3,7 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {% for page in collections.all %}
     <url>
       <loc>{{ pkg.homepage }}{{ page.url | url }}</loc>
@@ -12,6 +12,19 @@ eleventyExcludeFromCollections: true
         <changefreq>weekly</changefreq>
   {% else %}
         <changefreq>daily</changefreq>
+  {% endif %}
+  {% if page.data.locale %}
+    {%- set firstSeg = page.url | split('/') | offset(1) | first -%}
+    {%- if firstSeg == 'fr' -%}
+      {%- set enUrl = page.url | replace('/fr/', '/') -%}
+      <xhtml:link rel="alternate" hreflang="fr" href="{{ pkg.homepage }}{{ page.url | url }}" />
+      <xhtml:link rel="alternate" hreflang="en" href="{{ pkg.homepage }}{{ enUrl | url }}" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="{{ pkg.homepage }}{{ enUrl | url }}" />
+    {%- else -%}
+      <xhtml:link rel="alternate" hreflang="en" href="{{ pkg.homepage }}{{ page.url | url }}" />
+      <xhtml:link rel="alternate" hreflang="fr" href="{{ pkg.homepage }}/fr{{ page.url | url }}" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="{{ pkg.homepage }}{{ page.url | url }}" />
+    {%- endif -%}
   {% endif %}
     </url>
 {% endfor %}

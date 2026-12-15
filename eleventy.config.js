@@ -9,7 +9,10 @@ import linkToPlugin from "eleventy-plugin-link_to";
 
 import config from "./pack11ty.config.js";
 import createMarkdown from "./src/_11ty/markdown.js";
-import { registerProductionTransforms } from "./src/_11ty/transforms.js";
+import {
+  registerFrVersionLinks,
+  registerProductionTransforms,
+} from "./src/_11ty/transforms.js";
 import { loadGeneratedData } from "./src/_utils/generated.js";
 
 // collections
@@ -153,6 +156,7 @@ export default async function (eleventyConfig) {
   );
 
   /* ---------------- Transforms ---------------- */
+  registerFrVersionLinks(eleventyConfig);
   if (process.env.NODE_ENV === "production") {
     registerProductionTransforms(eleventyConfig);
   }

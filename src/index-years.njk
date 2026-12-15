@@ -6,15 +6,18 @@ pagination:
   alias: pathKey
 permalink: "{{pathKey}}/"
 eleventyComputed:
-  title: '{%- set currentLang = page.url | split("/") | offset(1) | first -%}
-{%- set currentType = page.url | split("/") | offset(2) | first -%}
-{%- set currentYear = page.url | split("/") | offset(3) | first -%}
+  title: '{%- set seg = page.url | split("/") -%}
+{%- if seg[1] === "fr" -%}{%- set seg = seg | offset(1) -%}{%- endif -%}
+{%- if seg[1] === "archive" -%}{%- set seg = seg | offset(1) -%}{%- endif -%}
+{%- set currentLang = seg | offset(1) | first -%}
+{%- set currentType = seg | offset(2) | first -%}
+{%- set currentYear = seg | offset(3) | first -%}
 {{- currentType |capitalize-}}
 {%- set regExpYear = r/^[0-9]{4}/g -%}
 {%- if not currentYear -%}
   {%- set currentYear = false -%}
   {%-else%} {% if regExpYear.test(currentYear) -%} of {%- endif %}  {{currentYear-}}
-{%- endif -%} 
+{%- endif -%}
 {%- if currentLang ==="fr" %} in french
 {%- elif currentLang ==="en" %} in english
 {%-endif-%}'

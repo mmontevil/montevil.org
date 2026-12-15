@@ -1,12 +1,14 @@
 import fs from "fs";
 import slugify from "../../_utils/slugify.js";
 import tagFilter from "../../_utils/tagfilter.js";
+import { isMainVersion } from "./archive.js";
 
 export function tags(collection) {
   const tagsCollection = new Map();
   let max = 0;
 
   for (const item of collection.getAll()) {
+    if (!isMainVersion(item)) continue;
     let itemTags = item.data.tags || [];
     let tagst = item.data.keyword ? item.data.keyword.split(",") : [];
     itemTags = [...new Set([...itemTags, ...tagst])];
@@ -63,6 +65,7 @@ export function mainTags(collection) {
   let max = 0;
 
   for (const item of collection.getAll()) {
+    if (!isMainVersion(item)) continue;
     if ("tags" in item.data) {
       for (const tag of item.data.tags) {
         const number = (tagsCollection.get(tag) || 0) + 1;

@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /feeds/publications.xml
+permalink: "{% if locale.code == 'fr' %}/fr{% endif %}/feeds/publications.xml"
 isFeed: true
 eleventyExcludeFromCollections: true
 ---
@@ -8,17 +8,17 @@ eleventyExcludeFromCollections: true
 <feed xmlns="http://www.w3.org/2005/Atom">
 {%- from "macros/pubCard.njk" import pubCard -%}
   <title>{{websiteid.name}} - Publications</title>
-  <link href="{{ pkg.homepage }}/feeds/publications.xml" rel="self"/>
-  <link href="{{ pkg.homepage }}/all/publications/"/>
+  <link href="{{ pkg.homepage }}{{ vprefix }}/feeds/publications.xml" rel="self"/>
+  <link href="{{ pkg.homepage }}{{ vprefix }}/archive/all/publications/"/>
   <link rel="hub" href="http://pubsubhubbub.superfeedr.com/" />
   <updated>{{ collections.publicationsall | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
-  <id>{{ pkg.homepage }}/publications/</id>
+  <id>{{ pkg.homepage }}{{ vprefix }}/publications/</id>
   <author>
     <name>{{ pkg.author.name }}</name>
     <email>{{ pkg.author.email }}</email>
   </author>
 {% asyncEach entry in collections.publicationsall | limit(50) %}
-    {% set absoluteEntryUrl %}{{ entry.url | url | absoluteUrl(pkg.homepage) }}{% endset %}
+    {% set absoluteEntryUrl %}{{ entry.url | vurl(vprefix) | url | absoluteUrl(pkg.homepage) }}{% endset %}
     <entry>
       <title>🖋 {{ entry.data.title }}</title>
       <link href="{{ absoluteEntryUrl }}"/>

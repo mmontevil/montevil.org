@@ -2,7 +2,11 @@
 layout: lists
 title: Raw publication list
 tocOver: tocCenter2
-permalink: /publications.html
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{% if locale.code == 'fr' %}/fr{% endif %}/publications.html"
 css: ["page-home.css"]
 ---
 
