@@ -17,14 +17,18 @@ const isRootOnly = (path) =>
   (!path.includes("/") && ASSET_EXT.test(path));
 
 // On the French version of a page (/fr/…), point internal links to the /fr/
-// version of the target page.
+// version of the target page. Anchors marked data-noprefix (e.g. the EN|FR
+// switcher, which links to the *other* language version) are left alone.
 export function prefixFrLinks(content, pageUrl) {
   if (!pageUrl?.startsWith("/fr/") || !content.includes('href="/')) {
     return content;
   }
-  return content.replace(/href="\/(?!fr\/)([^"]*)"/g, (match, path) =>
-    isRootOnly(path) ? match : `href="/fr/${path}"`,
-  );
+  return content.replace(/<a\b([^>]*)>/g, (tag, attrs) => {
+    if (attrs.includes("data-noprefix")) return tag;
+    return tag.replace(/href="\/(?!fr\/)([^"]*)"/, (match, path) =>
+      isRootOnly(path) ? match : `href="/fr/${path}"`,
+    );
+  });
 }
 
 // Registered on every build (see eleventy.config.js): prefix internal links

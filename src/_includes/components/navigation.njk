@@ -80,9 +80,9 @@
 
 {% if locale %}
       <li class="tools__search lang-switch">
-        <a href="{{ pkg.homepage }}{{ altUrls.en | lower }}" hreflang="en" lang="en">EN</a>
+        <a href="{{ altUrls.en | lower }}" hreflang="en" lang="en" data-noprefix>EN</a>
         <span aria-hidden="true">|</span>
-        <a href="{{ pkg.homepage }}{{ altUrls.fr | lower }}" hreflang="fr" lang="fr">FR</a>
+        <a href="{{ altUrls.fr | lower }}" hreflang="fr" lang="fr" data-noprefix>FR</a>
       </li>
 {% endif %}
       <li class="tools__search">

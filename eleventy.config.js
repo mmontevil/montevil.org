@@ -5,7 +5,7 @@ import pluginRss from "@11ty/eleventy-plugin-rss";
 import embedYouTube from "eleventy-plugin-youtube-embed";
 import readingTime from "eleventy-plugin-reading-time";
 import pluginTOC from "eleventy-plugin-nesting-toc";
-import linkToPlugin from "eleventy-plugin-link_to";
+import linkToPlugin from "./src/_11ty/linkTo.js";
 
 import config from "./pack11ty.config.js";
 import createMarkdown from "./src/_11ty/markdown.js";

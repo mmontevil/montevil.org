@@ -20,7 +20,7 @@
   {% else %}        {% if lang == currentLang -%}
                 <li class="ais-HierarchicalMenu-item ">
                 
-                  <a class=" selected-A" href="{{ vprefix }}/archive/all/{{ currentType}}/{% if currentYear %}{{ currentYear}}/{% endif %}{% if currentMonth %}{{ currentMonth}}/{% endif %}">{{ lang }}</a>
+                  <a class=" selected-A" href="{{ vprefix }}/archive/{{ currentLang }}/{{ currentType}}/{% if currentYear %}{{ currentYear}}/{% endif %}{% if currentMonth %}{{ currentMonth}}/{% endif %}">{{ lang }}</a>
     {% else %}
                 <li class="ais-HierarchicalMenu-item "> 
                   <a href="{{ vprefix }}/archive/{{lang}}/{{ currentType }}/">{{ lang }}</a>
