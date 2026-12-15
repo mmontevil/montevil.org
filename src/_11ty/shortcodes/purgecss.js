@@ -2,6 +2,9 @@
 
 import { PurgeCSS } from "purgecss";
 
+// Purge page-specific `cssFiles` against the page `content`. Only call this
+// with page CSS — critical.css (layout chrome: navigation, .submenu, .overlay)
+// is inlined unpurged, since `content` does not include the layout markup.
 export default async function purgeCss(content, cssFiles) {
   const purgecssResult = await new PurgeCSS().purge({
     content: [
@@ -29,7 +32,6 @@ export default async function purgeCss(content, cssFiles) {
     for (const result of purgecssResult) {
       cssMerge += result.css;
     }
-    return cssMerge;
   }
 
   return cssMerge;

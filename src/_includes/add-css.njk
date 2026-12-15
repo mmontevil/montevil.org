@@ -1,17 +1,27 @@
-{# All page styles in one block: in production the combined CSS is purged in
-   a single PurgeCSS run (one CSS parse per page instead of one per file). #}
+{# Page styles in one block. In production only the page-specific CSS files are
+   purged (against `content`); critical.css — which holds the layout chrome
+   (navigation, .submenu, .overlay, ...) — is inlined unpurged, because head.njk
+   renders before the navigation include, so `content` never contains those
+   classes and purging them would break the nav dropdowns. #}
 {% if build.env == 'production' %}
-  {% set allCss %}
-    {%- include_raw config.dir.dist + "/css/" + hashes_css["critical.css"] -%}
+  {% set pageCss %}
     {%- for cssFilename in css -%}
       {%- include_raw config.dir.dist + "/css/" + hashes_css[cssFilename] -%}
     {%- endfor -%}
   {% endset %}
-  {% if nopurge %}
-  <style>{{- allCss | safe -}}</style>
-  {% else %}
-  <style>{%- purgeCss content, allCss -%}</style>
-  {% endif %}
+  {% set criticalCss %}
+    {%- include_raw config.dir.dist + "/css/" + hashes_css["critical.css"] -%}
+  {% endset %}
+  {# Raw chrome templates: `content` lacks the layout markup (navigation,
+     overlay, ...), so without this the page CSS rules for it (.overlay, ...)
+     would be purged and the nav dropdowns would break. #}
+  {% set chrome %}
+    {%- include_raw "src/_includes/components/navigation.njk" -%}
+    {%- include_raw "src/_includes/components/site-header.njk" -%}
+    {%- include_raw "src/_includes/components/footer.njk" -%}
+    {%- include_raw "src/_includes/macros/overlayToc.njk" -%}
+  {% endset %}
+  <style>{{- criticalCss | safe -}}{%- if nopurge %}{{- pageCss | safe -}}{% else %}{%- purgeCss content ~ chrome, pageCss -%}{% endif %}</style>
 {% else %}
   <link rel="stylesheet" href="/css/critical.css" />
   {%- for cssFilename in css %}
