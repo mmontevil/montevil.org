@@ -32,6 +32,7 @@
     "webmention": "node ./_scripts/update-webmention.cjs",
     "build:epub": " NODE_ENV=epub npm-run-all --sequential clean --parallel  build:js  build:sass --sequential build:eleventy ",
     "sprite": "node ./_scripts/generate-svg-sprite.js",
+    "translate": "node ./_scripts/make-bilingual.mjs",
     "scholar": "node ./_scripts/scholar.js",
     "people": "node ./_scripts/updateAuthors.js",
     "addlink": "node ./_scripts/addInternalCitations.js",
