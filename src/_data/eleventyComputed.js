@@ -2,7 +2,7 @@
 // Anything that is only a helper must therefore stay un-exported.
 
 import tagFilter from "../_utils/tagfilter.js";
-import { diceCoefficient } from "dice-coefficient";
+import { makeDiceIndex, bestDiceMatch } from "../_utils/dice.js";
 import slugify from "../_utils/slugify.js";
 import { readFromCache } from "../_utils/cache.js";
 import { SUBMITTED } from "../_utils/dates.js";
@@ -126,24 +126,20 @@ export function gsentry(data) {
 
   const titleStr = slugify(baseTitle.toLowerCase());
 
-  let res = {};
-  let similarity = 0;
+  const { entries, slugs, dice } = sluggedScholarEntries(data.scholar2);
+  const { index: best, score } = bestDiceMatch(titleStr, dice);
 
-  for (const [entry, entrySlug] of sluggedScholarEntries(data.scholar2)) {
-    if (!entrySlug) continue;
-
-    const test = diceCoefficient(entrySlug, titleStr);
-
-    if (test > similarity && test > 0.6) {
-      similarity = test;
-      res = entry;
-    }
+  // Entries without a title sit at the end of `dice` with an empty slug and
+  // can never win (score NaN), matching the old `if (!entrySlug) continue`.
+  if (best >= 0 && score > 0.6) {
+    return entries[best];
   }
-  return res;
+  return {};
 }
 
-// Slugified scholar titles, computed once per scholar2 object (WeakMap keyed on
-// the data object, so `--serve` rebuilds with fresh data recompute).
+// Slugified scholar titles + bigram index, computed once per scholar2 object
+// (WeakMap keyed on the data object, so `--serve` rebuilds with fresh data
+// recompute). Entries without a title get an empty slug, which scores NaN.
 const scholarSlugs = new WeakMap();
 function sluggedScholarEntries(scholar2) {
   let cached = scholarSlugs.get(scholar2);
@@ -151,10 +147,10 @@ function sluggedScholarEntries(scholar2) {
     const entries = Array.isArray(scholar2)
       ? scholar2
       : Object.values(scholar2 || {});
-    cached = entries.map((entry) => [
-      entry,
-      entry?.title ? slugify(entry.title.toLowerCase()) : null,
-    ]);
+    const slugs = entries.map((entry) =>
+      entry?.title ? slugify(entry.title.toLowerCase()) : "",
+    );
+    cached = { entries, slugs, dice: makeDiceIndex(slugs) };
     scholarSlugs.set(scholar2, cached);
   }
   return cached;

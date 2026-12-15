@@ -1,8 +1,8 @@
 // utils/addAutoref.mjs
 import { DOMParser } from "linkedom";
 import fs from "fs";
-import { diceCoefficient } from "dice-coefficient";
 import memoize from "memoize";
+import { makeDiceIndex, bestDiceMatch } from "../../_utils/dice.js";
 
 // Strip HTML tags
 const stripHTMLTags = (str) => str.replace(/<[^>]*>/g, "");
@@ -67,34 +67,30 @@ export function findOrigin(strip, bibM) {
   return res;
 }
 
-// Cleaned, lowercased titles per bibliography, computed once per build
-// (findOrigin runs per citation strip, and this loop is O(strips × entries)).
+// Cleaned, lowercased titles + bigram index per bibliography, computed once
+// per build (findOrigin runs per citation strip, and this loop is
+// O(strips × entries)).
 const cleanedBibCache = new WeakMap();
 function cleanedBibEntries(bibM) {
   let arr = cleanedBibCache.get(bibM);
   if (!arr) {
-    arr = Object.values(bibM).map((e) => ({
+    const entries = Object.values(bibM).map((e) => ({
       txt: clean(
         e.title.toLowerCase() + e?.["container-title"]?.toLowerCase(),
       ),
       id: e.id,
     }));
+    arr = { entries, dice: makeDiceIndex(entries.map((e) => e.txt)) };
     cleanedBibCache.set(bibM, arr);
   }
   return arr;
 }
 
 function findOriginUncached(strip, bibM) {
-  let similarity = 0;
-  let resid = "";
+  const { entries, dice } = cleanedBibEntries(bibM);
   const needle = strip.toLowerCase();
-  for (const { txt, id } of cleanedBibEntries(bibM)) {
-    const test = diceCoefficient(clean(txt), needle);
-    if (test > similarity) {
-      similarity = test;
-      resid = id;
-    }
-  }
+  const { index: best } = bestDiceMatch(needle, dice);
+  let resid = best >= 0 ? entries[best].id : "";
   // Special overrides
   if (resid === "2014-LM-ScalingScaleSymmetries")
     resid = "2014-LM-Perspectives-Organisms";
