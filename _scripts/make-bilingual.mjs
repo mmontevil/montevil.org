@@ -8,7 +8,9 @@
 //   strings are not template-rendered, computed ones are):
 //     eleventyComputed:
 //       key: "{% if locale.code == 'fr' %}***a traduire***{% else %}<original>{% endif %}"
-// - body: wrapped in the same if/else, fr branch = placeholder
+// - body: wrapped block by block (paragraphs, headings, list items, md
+//   blocks; container tags hoisted out of the wrapper), fr branch =
+//   placeholder per block. --whole-body keeps the old single-wrap behavior.
 // - if the file is not paginated (no pagination in its front matter and
 //   none in its directory data file), the standard locales pagination is
 //   added; a permalink without vurl/vpath is reported as needing one.
@@ -131,7 +133,108 @@ if (!hasPagination && !dirDataPaginates) {
 
 const permalinkOk = !/^\s*permalink:/m.test(fm) || /vurl|vpath/.test(fm);
 
-const out = `---\n${fm}\n---\n{% if locale.code == 'fr' %}\n${PLACEHOLDER}\n{% else %}\n${body}{% endif %}\n`;
+// --- body: wrap block by block (paragraphs, headings, list items, md
+// blocks), not the whole body. Container tags (div, ul, …) are hoisted out
+// of the wrapper so the HTML structure is preserved in both languages.
+const CONTENT_TAGS = [
+  "p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "blockquote", "pre",
+  "figcaption", "hr", "dt", "dd", "tr",
+];
+const CONTAINER_TAGS = [
+  "div", "section", "article", "ul", "ol", "table", "thead", "tbody", "dl",
+  "main", "nav", "aside", "header", "footer", "figure", "form", "fieldset",
+];
+const tagOf = (line) => {
+  const m = line.trim().match(/^<\/?([a-zA-Z][\w-]*)/);
+  return m ? m[1].toLowerCase() : null;
+};
+const isContainerLine = (line, closing = false) => {
+  const t = line.trim();
+  const m = t.match(/^<\/?([a-zA-Z][\w-]*)/);
+  return (
+    !!m &&
+    CONTAINER_TAGS.includes(m[1].toLowerCase()) &&
+    t.endsWith(">") &&
+    t.startsWith(closing ? "</" : "<")
+  );
+};
+const isContentStart = (line, isMd) => {
+  const t = line.trim();
+  const tag = tagOf(line);
+  if (tag && CONTENT_TAGS.includes(tag) && t.startsWith("<") && !t.startsWith("</")) return true;
+  if (isMd && /^(#{1,6}\s|[-*+]\s|\d+\.\s|>)/.test(t)) return true;
+  return false;
+};
+
+// Split the body into chunks, preserving every byte (chunks joined with ""
+// reproduce the original). md: one chunk per paragraph (blank-line separated).
+// njk/html: additionally split at content block-tag lines, but never inside
+// a {% for %}/{% if %}/… block.
+function splitBlocks(body, isMd) {
+  const parts = body.split(/(\n[ \t]*\n)/); // keep blank-line separators
+  const chunks = [];
+  const push = (s) => chunks.push(s);
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (i % 2 === 1) {
+      // blank separator: attach to the previous chunk (or standalone)
+      if (chunks.length) chunks[chunks.length - 1] += part;
+      else push(part);
+      continue;
+    }
+    if (!part) continue;
+    if (isMd) {
+      push(part);
+      continue;
+    }
+    const lines = part.split(/(?<=\n)/);
+    let cur = "";
+    let depth = 0;
+    for (const line of lines) {
+      const opens = (
+        line.match(/{%[-+]?\s*(if|for|macro|block|filter|raw|call)\b/g) || []
+      ).length;
+      const closes = (
+        line.match(/{%[-+]?\s*end(if|for|macro|block|filter|raw|call)\b/g) || []
+      ).length;
+      if (depth === 0 && cur && isContentStart(line, false)) {
+        push(cur);
+        cur = "";
+      }
+      cur += line;
+      depth += opens - closes;
+    }
+    push(cur);
+  }
+  return chunks;
+}
+
+// Wrap one chunk. Leading container-open / trailing container-close lines
+// stay outside the if/else so the HTML structure survives in the fr version.
+// The wrapper tags use whitespace control, so the en branch renders to the
+// chunk byte-identically.
+const wrapChunk = (chunk) => {
+  const lines = chunk.split(/(?<=\n)/);
+  let start = 0;
+  while (start < lines.length && isContainerLine(lines[start])) start++;
+  let end = lines.length;
+  while (end > start && isContainerLine(lines[end - 1], true)) end--;
+  const before = lines.slice(0, start).join("");
+  const middle = lines.slice(start, end).join("");
+  const after = lines.slice(end).join("");
+  if (!middle.trim()) return chunk; // blank or container-only chunk
+  return `${before}{% if locale.code == 'fr' -%}${PLACEHOLDER}{% else %}${middle}{% endif %}${after}`;
+};
+
+let bodyOut;
+if (args.includes("--whole-body") || body.includes(PLACEHOLDER)) {
+  bodyOut = `{% if locale.code == 'fr' %}\n${PLACEHOLDER}\n{% else %}\n${body}{% endif %}\n`;
+} else {
+  const isMd = /\.md$/i.test(file);
+  bodyOut = splitBlocks(body, isMd).map(wrapChunk).join("");
+}
+
+const out = `---\n${fm}\n---\n${bodyOut}`;
 
 if (inPlace) {
   fs.writeFileSync(file, out);
@@ -142,5 +245,8 @@ console.error(
   `${file}: translated keys: ${changed.join(", ") || "(none found)"}` +
     (skipped.length ? `, skipped: ${skipped.join(", ")}` : "") +
     (addedPagination ? ", added locales pagination" : "") +
+    (bodyOut.includes(PLACEHOLDER) && !body.includes(PLACEHOLDER)
+      ? `, ${bodyOut.split(PLACEHOLDER).length - 1} body blocks wrapped`
+      : "") +
     (!permalinkOk ? ", WARNING: permalink is not locale-aware (use vurl/vpath)" : ""),
 );
