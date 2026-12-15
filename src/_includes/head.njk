@@ -72,13 +72,13 @@
 
   <meta property="og:title" content="{{ opengraph.title }}" />
 <meta name="description" property="og:description" content="{{ ogDescription}}" />
-  <link rel="canonical" href="{{ pkg.homepage + page.url | lower }}"  />
+  <link rel="canonical" href="{{ pkg.homepage + page.url }}"  />
 {% if locale %}
-  <link rel="alternate" hreflang="en" href="{{ pkg.homepage }}{{ altUrls.en | lower }}" />
-  <link rel="alternate" hreflang="fr" href="{{ pkg.homepage }}{{ altUrls.fr | lower }}" />
-  <link rel="alternate" hreflang="x-default" href="{{ pkg.homepage }}{{ altUrls.en | lower }}" />
+  <link rel="alternate" hreflang="en" href="{{ pkg.homepage }}{{ altUrls.en }}" />
+  <link rel="alternate" hreflang="fr" href="{{ pkg.homepage }}{{ altUrls.fr }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ pkg.homepage }}{{ altUrls.en }}" />
 {% endif %}
-  <meta property="og:url" content="{{ pkg.homepage + page.url | lower }}" />
+  <meta property="og:url" content="{{ pkg.homepage + page.url }}" />
 
   <meta property="og:type" content="{{ opengraph.type }}" />
   {% if opengraph.type == "article" %}

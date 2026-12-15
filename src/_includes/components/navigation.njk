@@ -8,12 +8,11 @@
    
    
    
-      <li class="navigation__home{% if page.url == '/' %} current" aria-current="page{% endif %}">
+      <li class="navigation__home{% if page.url == '/' %} current" aria-current="page{% endif %}" data-nav-prio="3">
 
-      
-      
-      
-        <a href="/">{{ "nav.home" | t(lang) }}</a>
+
+
+        <a href="/"><span class="nav-label">{{ "nav.home" | t(lang) }}</span></a>
       </li>
         
      
@@ -53,12 +52,12 @@
 {% set url = '/' + type + '/' %}
 {% if type == "feeds" %} {% set url = '/' + type + '/' %}{% endif %}
       
-          <li class="navigation__{{ type }}{% if url in page.url %} current" aria-current="page{% endif %}">
+          <li class="navigation__{{ type }}{% if url in page.url %} current" aria-current="page{% endif %}" data-nav-prio="{{ { 'about': 1, 'programs': 2, 'tags': 4, 'feeds': 5 }[type] }}">
           <a href="{{ url }}">
 {% if type == "programs" %}{% icon "map", "map" %}{%- endif -%}
 {% if type == "tags" %}{% icon "tags", "tag" %}{%- endif -%}
 {% if type == "feeds" %}{% icon "rss", "rss" %}{%- endif -%}
-           {% if type == "about" %}{% icon "user", "about" %}{%- endif %} {{ ("nav." + type) | t(lang) -}}
+           {% if type == "about" %}{% icon "user", "about" %}{%- endif %} <span class="nav-label">{{ ("nav." + type) | t(lang) }}</span>
         
           </a></li>
 {% endfor %}
@@ -80,9 +79,11 @@
 
 {% if locale %}
       <li class="tools__search lang-switch">
-        <a href="{{ altUrls.en | lower }}" hreflang="en" lang="en" data-noprefix>EN</a>
-        <span aria-hidden="true">|</span>
-        <a href="{{ altUrls.fr | lower }}" hreflang="fr" lang="fr" data-noprefix>FR</a>
+        {%- if locale.code == "fr" -%}
+        <a href="{{ altUrls.en }}" hreflang="en" lang="en" data-noprefix>EN</a>
+        {%- else -%}
+        <a href="{{ altUrls.fr }}" hreflang="fr" lang="fr" data-noprefix>FR</a>
+        {%- endif -%}
       </li>
 {% endif %}
       <li class="tools__search">

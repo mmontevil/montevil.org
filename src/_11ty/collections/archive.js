@@ -62,9 +62,15 @@ export const groupByYear = (items) => {
   return groups;
 };
 
-/** Years that have content, in the order they first appear. */
-export const yearsOf = (items) =>
-  Array.isArray(items) ? Object.keys(groupByYear(items)) : [];
+/** Years that have content, most recent first ("Submitted" etc. last).
+ * Not insertion order: integer-like object keys always iterate ascending. */
+export const yearsOf = (items) => {
+  if (!Array.isArray(items)) return [];
+  const years = Object.keys(groupByYear(items));
+  const numeric = years.filter((y) => /^\d{4}$/.test(y)).sort((a, b) => b - a);
+  const other = years.filter((y) => !/^\d{4}$/.test(y));
+  return [...numeric, ...other];
+};
 
 /** Items of one year, from an already filtered list. */
 export const inYear = (items, year) => groupByYear(items)[year] ?? [];

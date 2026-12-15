@@ -25,6 +25,7 @@
   
   .menu, .tools {
     display: inline-flex;
+    flex-shrink: 0; // keep content width, so JS can measure real overflow
     gap: var(--gap-xs);
     justify-content: space-between;
     
@@ -73,8 +74,8 @@
       padding-left: var(--gap-s);
       padding-right: var(--gap-s);
       margin-left: -3.8em;
-    } 
-  } 
+    }
+  }
   
   
   
@@ -83,60 +84,12 @@
   
   .menu>li, .tools>li{
     margin: 0;
-    padding: 0;}
+    padding: 0;
+    white-space: nowrap;}
     
     li {
-      
-      &.navigation__archives,
-      &.navigation__home,
-      &.navigation__tags,
-      &.navigation__publications,
-      &.navigation__posts,
-      &.navigation__links,
-      &.navigation__notes,
-      &.navigation__talks,
-      &.navigation__feeds {
-        display: none;
-        
-        @media (min-width: 62em) {
-          display: block;
-        }
-      }
-      &.navigation__tags {
-        @media (min-width: 57em) {
-          display: block;
-        }
-      }
-      &.navigation__feeds {
-        @media (min-width: 50em) {
-          display: block;
-        }
-      }
-      &.navigation__home {
-        @media (min-width: 35em) {
-          display: block;
-        }
-      }
-      
-      
-      &.navigation__publications {
-        
-        display: block;
-        
-      }
-      &.navigation__talks {
-        display: block;
-        
-      }
-      &.navigation__posts {
-        display: block;
-        
-      }
-      &.navigation__links {
-        display: block;
-        
-      }
-      
+      // Visibility of overflowing items is handled by JS (priority+):
+      // items carry data-nav-prio and are hidden when the nav would overflow.
       a, .cat,
       a:link,
       a:visited {
@@ -145,7 +98,7 @@
         margin: var(--border-width) 0 0 0;
         padding: 0 var(--gap-4xs) 0;
         
-        // white-space: nowrap;
+        white-space: nowrap;
         //   text-decoration: none;
       }
       
@@ -179,8 +132,16 @@
         stroke: currentColor;
         stroke-width: 2px;
       }
+      .lang-switch {
+        display: flex;
+        align-items: center;
+        gap: var(--gap-4xs);
+        white-space: nowrap;
+      }
     }
 }
+
+
 
 
 

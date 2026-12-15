@@ -163,6 +163,56 @@ if (normalStyle && navToc0) {
 
 var pNav = document.getElementById("Nav");
 
+/*****************************************************************
+ * nav priority+: hide overflowing menu items, lowest priority first
+ * ****************************************************************/
+(function () {
+  var wrap = document.querySelector(".navigation .wrap");
+  var menu = document.querySelector(".navigation .menu");
+  var tools = document.querySelector(".navigation .tools");
+  if (!wrap || !menu || !tools) return;
+  // Higher data-nav-prio = hidden first. Home/archives have no prio and stay.
+  var items = [...menu.querySelectorAll("li[data-nav-prio]")].sort(
+    (a, b) => +b.dataset.navPrio - +a.dataset.navPrio,
+  );
+  // Overflow = menu + tools content wider than the wrap. The menu/tools have
+  // flex-shrink: 0, so their scrollWidth is the true content width (the
+  // absolutely-positioned submenu doesn't count, its containing block is the
+  // nav, not the menu).
+  function overflows() {
+    return menu.scrollWidth + tools.scrollWidth > wrap.clientWidth + 1;
+  }
+  var raf = 0;
+  function fit() {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      // reset
+      items.forEach((li) => {
+        li.style.display = "";
+        const label = li.querySelector(".nav-label");
+        if (label) label.style.display = "";
+      });
+      // stage 1: strip labels (icons stay, items remain accessible)
+      for (const li of items) {
+        if (!overflows()) break;
+        const label = li.querySelector(".nav-label");
+        if (label) label.style.display = "none";
+      }
+      // stage 2: hide whole items, lowest priority last
+      for (const li of items) {
+        if (!overflows()) break;
+        li.style.display = "none";
+      }
+    });
+  }
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(fit).observe(wrap);
+  }
+  window.addEventListener("resize", fit);
+  if (document.fonts?.ready) document.fonts.ready.then(fit);
+  fit();
+})();
+
 window.toggleSubNav = function (eID) {
   try {
     // Get all the top-level items and get the buttons

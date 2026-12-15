@@ -313,6 +313,11 @@ h6 {
   vertical-align: super;
 }
 
+// ...but not on the EN|FR switcher itself
+.navigation .lang-switch :link[hreflang]::after {
+  content: none;
+}
+
 // ************************************************************
 // General styles
 // ************************************************************
