@@ -231,6 +231,8 @@ try {
     // entry keeps its key as <span id="key"> in the HTML
     let tex = fs.readFileSync(src, "utf8");
     tex = tex.replace(/\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}/g, "\\bibitem{$1}\\hypertarget{$1}{}");
+    // pandoc drops \paragraph blocks; keep the label as bold text instead
+    tex = tex.replace(/\\paragraph\{([^}]*)\}/g, "\\textbf{$1} ");
     const base = path.basename(src).replace(/\.tex$/i, "");
     fs.writeFileSync(path.join(tmp, base + ".tex"), tex);
     // resolve \bibliography{...} against the source dir so citeproc can
