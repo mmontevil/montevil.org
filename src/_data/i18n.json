@@ -1,7 +1,5 @@
-// UI strings per language. Chrome (nav, footer, TOC, pager) follows the page's
-// computed `lang`; missing keys fall back to English (see the `t` filter).
-export default {
-  en: {
+{
+  "en": {
     "nav.home": "Home",
     "nav.archives": "Archives",
     "nav.programs": "Programs",
@@ -17,14 +15,13 @@ export default {
     "toc.dates": "Dates",
     "toc.pubByCategory": "Complete Publication list by category",
     "toc.pubByYear": "Complete Publication list by year",
-    "footer.edit":
-      "If you want to share an error or suggest an enhancement of this content, please edit",
+    "footer.edit": "If you want to share an error or suggest an enhancement of this content, please edit",
     "footer.source": "the source on GitHub",
     "footer.built": "Built with Eleventy",
     "pager.older": "older",
-    "pager.newer": "newer",
+    "pager.newer": "newer"
   },
-  fr: {
+  "fr": {
     "nav.home": "Accueil",
     "nav.archives": "Archives",
     "nav.programs": "Programmes",
@@ -40,11 +37,10 @@ export default {
     "toc.dates": "Dates",
     "toc.pubByCategory": "Liste complète des publications par catégorie",
     "toc.pubByYear": "Liste complète des publications par année",
-    "footer.edit":
-      "Si vous souhaitez signaler une erreur ou proposer une amélioration de ce contenu, veuillez modifier",
+    "footer.edit": "Si vous souhaitez signaler une erreur ou proposer une amélioration de ce contenu, veuillez modifier",
     "footer.source": "la source sur GitHub",
     "footer.built": "Construit avec Eleventy",
     "pager.older": "précédent",
-    "pager.newer": "suivant",
-  },
-};
+    "pager.newer": "suivant"
+  }
+}

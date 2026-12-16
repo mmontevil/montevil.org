@@ -1,4 +1,6 @@
-import i18n from '../../_utils/i18n.js';
+// The dictionary lives in src/_data/i18n.json (also loaded as the `i18n`
+// global data), so it can be edited as plain data and is watched in dev.
+import i18n from '../../_data/i18n.json' with { type: 'json' };
 
 // {{ "nav.home" | t(lang) }} — falls back to English, then to the key itself.
 export const t = (key, lang) => i18n[lang]?.[key] ?? i18n.en[key] ?? key;
