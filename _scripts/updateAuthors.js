@@ -1,4 +1,4 @@
-import { Builder, By, Key, until } from "selenium-webdriver";
+import { chromium } from "patchright";
 import { promises as fs } from "fs";
 import syncFs from "fs";
 import path from "path";
@@ -31,10 +31,16 @@ const cachePath = path.join(appRoot, "_cache", "people.json");
 let res = {};
 
 (async function example() {
-  const driver = await new Builder().forBrowser("firefox").build();
-
-  const documentInitialised = () =>
-    driver.executeScript("return 'initialised'");
+  // Persistent profile so a manually solved captcha / cookies are kept between runs
+  // (same setup as scholar.js).
+  const profilePath = path.join(process.cwd(), "chrome-profile");
+  const context = await chromium.launchPersistentContext(profilePath, {
+    headless: false, // visible, so you can solve captchas yourself
+    viewport: null,
+    locale: "fr-FR",
+    timezoneId: "Europe/Paris",
+  });
+  const page = context.pages()[0] || (await context.newPage());
 
   try {
     const file = await fs.readFile(cachePath, "utf8");
@@ -54,42 +60,40 @@ let res = {};
       if (gsid && gsid !== "" && !outdated.includes(gsid)) {
         console.log("https://scholar.google.fr/citations?user=" + gsid);
 
-        await driver.get("https://scholar.google.fr/citations?user=" + gsid);
-        await driver.wait(() => documentInitialised(), 12000);
+        await page.goto("https://scholar.google.fr/citations?user=" + gsid);
+        await page.waitForLoadState("domcontentloaded");
         await sleep(3110);
 
-        const titre = await driver.getTitle();
+        const titre = await page.title();
 
         if (titre !== "Error 404 (Not Found)!!1") {
-          const urls = await driver.findElements(
-            By.xpath("//div[@id='gsc_prf_ivh']/a"),
-          );
+          const urls = await page
+            .locator("xpath=//div[@id='gsc_prf_ivh']/a")
+            .all();
 
           for (const url of urls) {
             const urlRes = await url.getAttribute("href");
             res[slugify(entry.shortname)].url = urlRes;
           }
 
-          const nameel = await driver.findElement(
-            By.xpath("//div[@id='gsc_prf_in']"),
-          );
+          const nameel = page.locator("xpath=//div[@id='gsc_prf_in']");
 
           res[slugify(entry.shortname)].fullName = (
-            await nameel.getText()
+            (await nameel.textContent()) || ""
           ).replaceAll('"', "");
 
-          const affiliationel = await driver.findElement(
-            By.xpath("//div[@id='gsc_prf_i']/div[@class='gsc_prf_il']"),
+          const affiliationel = page.locator(
+            "xpath=//div[@id='gsc_prf_i']/div[@class='gsc_prf_il']",
           );
 
           res[slugify(entry.shortname)].affiliation = (
-            await affiliationel.getText()
+            (await affiliationel.textContent()) || ""
           ).replaceAll('"', "");
         }
       }
     }
   } finally {
-    await driver.quit();
+    await context.close();
     const likeJSON = JSON.stringify(res, null, 2);
     syncFs.writeFileSync(cachePath, likeJSON);
   }
