@@ -1,6 +1,6 @@
 // utils/authors.mjs
 import fs from "fs";
-import axios from "axios";
+import fetch from "node-fetch";
 import memoize from "memoize";
 import slugify from "@sindresorhus/slugify";
 import { anchorSvg, findOrigin } from "./addAutoref.js";
@@ -17,17 +17,17 @@ export const loadPeopleCache = () =>
 export const savePeopleCache = () => writeToCache(cachedPeople, PEOPLE_CACHE);
 
 async function download(url, filename) {
-  try {
-    const response = await axios.get(url, { responseType: "arraybuffer" });
-    await fs.promises.writeFile(filename, response.data);
-    return true;
-  } catch (err) {
-    if (err.response?.status === 404) {
-      console.warn(`[authors] 404 for ${url} (target: ${filename}), skipping`);
-      return false;
-    }
-    throw err; // other errors (network, 500, disk) should still fail the build
+  const response = await fetch(url);
+  if (response.status === 404) {
+    console.warn(`[authors] 404 for ${url} (target: ${filename}), skipping`);
+    return false;
   }
+  if (!response.ok) throw new Error(`GET ${url}: ${response.status}`);
+  await fs.promises.writeFile(
+    filename,
+    Buffer.from(await response.arrayBuffer()),
+  );
+  return true;
 }
 
 const downloadAuthor0 = async (id) => {
