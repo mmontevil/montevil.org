@@ -68,6 +68,10 @@ const addAll = (add, namespace) =>
   Object.entries(namespace).forEach(([name, fn]) => add(name, fn));
 
 export default async function (eleventyConfig) {
+  // src/assets/avatars/mentions/ contains byte-identical files differing only
+  // by case (Wikipedia-logo.png / wikipedia-logo.png); fine on Linux.
+  eleventyConfig.configureErrorReporting({ caseCollisions: "allow" });
+
   /* ---------------- Build lifecycle ---------------- */
   eleventyConfig.on("eleventy.before", () => {
     loadPeopleCache();

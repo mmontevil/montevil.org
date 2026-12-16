@@ -1,5 +1,5 @@
 ---
-date: 2021-12-20 21:52:17 +02:00
+date: 2021-12-20T21:52:17+02:00
 title: "Raisonnons nos écrans (RNE)"
 lang: fr
 link: https://tac93.fr/activities/rne/

@@ -1,5 +1,5 @@
 ---
-date: 2020-12-12 21:52:17 +02:00
+date: 2020-12-12T21:52:17+02:00
 title: "Groupe cardano"
 lang: fr
 link: https://cardano.visions-des-sciences.eu/

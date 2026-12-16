@@ -1,5 +1,5 @@
 ---
-date: 2020-12-20 21:52:17 +02:00
+date: 2020-12-20T21:52:17+02:00
 title: "Philosophy World Democracy"
 lang: fr
 link: https://www.philosophy-world-democracy.org/
