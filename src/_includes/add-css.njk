@@ -1,27 +1,24 @@
-{# Page styles in one block. In production only the page-specific CSS files are
-   purged (against `content`); critical.css — which holds the layout chrome
-   (navigation, .submenu, .overlay, ...) — is inlined unpurged, because head.njk
-   renders before the navigation include, so `content` never contains those
-   classes and purging them would break the nav dropdowns. #}
+{# In production, critical.css (layout chrome: navigation, .submenu, .overlay,
+   ...) is loaded as an external hashed file — identical on every page, so
+   cacheable — plus preload; only the small page-specific CSS is inlined,
+   purged against `content` + raw chrome templates (head.njk renders before the
+   navigation include, so `content` alone lacks the chrome classes). #}
 {% if build.env == 'production' %}
   {% set pageCss %}
     {%- for cssFilename in css -%}
       {%- include_raw config.dir.dist + "/css/" + hashes_css[cssFilename] -%}
     {%- endfor -%}
   {% endset %}
-  {% set criticalCss %}
-    {%- include_raw config.dir.dist + "/css/" + hashes_css["critical.css"] -%}
-  {% endset %}
-  {# Raw chrome templates: `content` lacks the layout markup (navigation,
-     overlay, ...), so without this the page CSS rules for it (.overlay, ...)
-     would be purged and the nav dropdowns would break. #}
+  {# Raw chrome templates for the purge input, see above. #}
   {% set chrome %}
     {%- include_raw "src/_includes/components/navigation.njk" -%}
     {%- include_raw "src/_includes/components/site-header.njk" -%}
     {%- include_raw "src/_includes/components/footer.njk" -%}
     {%- include_raw "src/_includes/macros/overlayToc.njk" -%}
   {% endset %}
-  <style>{{- criticalCss | safe -}}{%- if nopurge %}{{- pageCss | safe -}}{% else %}{%- purgeCss content ~ chrome, pageCss -%}{% endif %}</style>
+  <link rel="preload" as="style" href="/css/{{ hashes_css["critical.css"] }}" />
+  <link rel="stylesheet" href="/css/{{ hashes_css["critical.css"] }}" />
+  <style>{%- if nopurge %}{{- pageCss | safe -}}{% else %}{%- purgeCss content ~ chrome, pageCss -%}{% endif %}</style>
 {% else %}
   <link rel="stylesheet" href="/css/critical.css" />
   {%- for cssFilename in css %}
