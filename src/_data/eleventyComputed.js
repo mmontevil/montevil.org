@@ -63,11 +63,12 @@ function titleRaw(data) {
 
 /* ------------------ OpenGraph ------------------ */
 
+// Layouts that count as articles for og:type / og:image.
+const ARTICLE_LAYOUTS = new Set(["publication", "post", "link", "note", "talk"]);
+const isArticle = (data) => ARTICLE_LAYOUTS.has(data.layout);
+
 function ogType(data) {
-  if (["publication", "post", "link", "note", "talk"].includes(data.layout)) {
-    return "article";
-  }
-  return "website";
+  return isArticle(data) ? "article" : "website";
 }
 
 function ogTitle(data) {
@@ -77,10 +78,7 @@ function ogTitle(data) {
 
 function ogImageTitle(data) {
   if (data.page.url === "/") return data.pkg.title;
-  if (["publication", "post", "link", "note", "talk"].includes(data.layout)) {
-    return removeEmojis(titleRaw(data));
-  }
-  return "";
+  return isArticle(data) ? removeEmojis(titleRaw(data)) : "";
 }
 
 function ogTags(data) {
@@ -91,22 +89,16 @@ function ogTags(data) {
 
 function ogImageTagline(data) {
   if (data.page.url === "/") return "";
-  if (["publication", "post", "link", "note", "talk"].includes(data.layout)) {
-    return ogTags(data);
-  }
-  return "";
+  return isArticle(data) ? ogTags(data) : "";
 }
 
 /* ------------------ Bibliography ------------------ */
 
 export function bibentry(data) {
-  let res = {};
-  for (const entry in data.bibM) {
-    if (data.bibM[entry].id === data.page.fileSlug) {
-      res = data.bibM[entry];
-    }
-  }
-  return res;
+  return (
+    Object.values(data.bibM || {}).find((e) => e.id === data.page.fileSlug) ||
+    {}
+  );
 }
 
 export function gsentry(data) {
@@ -181,20 +173,24 @@ export function mentionsScore(data) {
   return (data.mentionsSize / 3 / 175 + data.citationSize) / 175;
 }
 
+// Mentions of type `type` on this page; likes are deduped per author URL.
+const mentionOf = (type) => (d) => webmentionsByType(d.allMentions, type);
+const sizeOf = (getter) => (d) => getter(d).length;
+
 export function likes(data) {
   return uniqByKeepLast(
     webmentionsByType(data.allMentions, "like-of"),
     (x) => x.author.url,
   );
 }
+export const reposts = mentionOf("repost-of");
+export const replies = mentionOf("in-reply-to");
+export const mentions = mentionOf("mention-of");
 
-export const likesSize = (d) => d.likes.length;
-export const reposts = (d) => webmentionsByType(d.allMentions, "repost-of");
-export const repostsSize = (d) => d.reposts.length;
-export const replies = (d) => webmentionsByType(d.allMentions, "in-reply-to");
-export const repliesSize = (d) => d.replies.length;
-export const mentions = (d) => webmentionsByType(d.allMentions, "mention-of");
-export const mentionsSize = (d) => d.mentions.length;
+export const likesSize = sizeOf((d) => d.likes);
+export const repostsSize = sizeOf((d) => d.reposts);
+export const repliesSize = sizeOf((d) => d.replies);
+export const mentionsSize = sizeOf((d) => d.mentions);
 
 /* ------------------ Tags & Category ------------------ */
 
@@ -278,17 +274,11 @@ export const altUrls = (data) => {
 };
 
 // Bibentry configuration
-export const bibentryconf = (data) => {
-  let res = {};
-  if (data.entry) {
-    for (const e in data.bibconf2) {
-      if (data.bibconf2[e].entrykey === data.entry.id) {
-        res = data.bibconf2[e];
-      }
-    }
-  }
-  return res;
-};
+export const bibentryconf = (data) =>
+  (data.entry &&
+    Object.values(data.bibconf2 || {}).find(
+      (e) => e.entrykey === data.entry.id,
+    )) || {};
 
 // Title
 export const title = (data) =>
@@ -306,13 +296,18 @@ export const auteurssimple = (data) => {
   return res;
 };
 
+// The bib record behind a publication/talk page. Reading data.bibentry and
+// data.entry here declares them as computed-data dependencies, so Eleventy
+// computes them first.
+const bibRecord = (data) => {
+  void data.bibentry;
+  void data.entry;
+  if (data.layout === "publication") return data.bibentry;
+  if (data.layout === "talk") return data.entry;
+};
+
 export const auteurs = async (data) => {
-  // These reads declare dependencies, so Eleventy computes bibentry/entry first.
-  data.bibentry;
-  data.entry;
-  let databib;
-  if (data.layout === "publication") databib = data.bibentry;
-  if (data.layout === "talk") databib = data.entry;
+  const databib = bibRecord(data);
   const authors = databib?.author;
   if (!Array.isArray(authors) || authors.length === 0) {
     return "";
@@ -354,14 +349,10 @@ export const auteurs = async (data) => {
 };
 
 export const datepub = (data) => {
-  data.bibentry; // dependency declaration, see `auteurs`
-  data.entry;
-  if (!(data.layout === "publication" || data.layout === "talk")) return;
-  let databib;
-  if (data.layout === "publication") databib = data.bibentry;
-  if (data.layout === "talk") databib = data.entry;
+  const databib = bibRecord(data);
+  if (!databib) return;
 
-  const parts = databib?.issued?.["date-parts"][0];
+  const parts = databib?.issued?.["date-parts"]?.[0];
 
   if (!Array.isArray(parts) || !parts[0]) {
     return SUBMITTED;
