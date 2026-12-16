@@ -60,7 +60,7 @@ import {
   loadPeopleCache,
   savePeopleCache,
 } from "./src/_11ty/shortcodes/authors.js";
-import addAutoref from "./src/_11ty/shortcodes/addAutoref.js";
+import addAutoref, { saveAutorefCache } from "./src/_11ty/shortcodes/addAutoref.js";
 import purgeCss from "./src/_11ty/shortcodes/purgecss.js";
 import { ebookShortcode } from "./src/_11ty/shortcodes/ebook.js";
 
@@ -72,7 +72,10 @@ export default async function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", () => {
     loadPeopleCache();
   });
-  eleventyConfig.on("eleventy.after", savePeopleCache);
+  eleventyConfig.on("eleventy.after", () => {
+    savePeopleCache();
+    saveAutorefCache();
+  });
 
   eleventyConfig.addGlobalData(
     "NODE_ENV",
