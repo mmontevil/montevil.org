@@ -99,7 +99,7 @@ export function findOrigin(strip, bibM) {
   const entry = findOriginEntry(strip, bibM);
   const res = entry ? idToUrl(entry.id) : "";
   findOriginCache.set(strip, { bibM, res });
-  if (res) learned.set(strip, { doi: entry.doi, url: res });
+  if (res) learned.set(strip, { doi: entry.doi, title: entry.title, url: res });
   return res;
 }
 
@@ -116,6 +116,7 @@ function cleanedBibEntries(bibM) {
       ),
       id: e.id,
       doi: e.DOI || e.doi || null,
+      title: e.title || null, // kept so _cache/autoref.json is reviewable
     }));
     arr = { entries, dice: makeDiceIndex(entries.map((e) => e.txt)) };
     cleanedBibCache.set(bibM, arr);
