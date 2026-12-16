@@ -2,7 +2,7 @@
 // Generate a publication page (src/publications/<type>/<slug>/index.njk)
 // from a Word (.docx) or LaTeX (.tex) source file.
 //
-//   npm run fromdoc -- [--make4ht] <file.docx|file.tex> <articles|books|chapters|varia> [slug]
+//   npm run fromdoc -- [--make4ht] <file.docx|file.odt|file.tex> <articles|books|chapters|varia> [slug]
 //
 // Conversion (pandoc by default, make4ht with --make4ht for .tex):
 //   .docx -> pandoc -f docx -t html --mathml --extract-media
@@ -30,13 +30,13 @@ const useMake4ht = args.includes("--make4ht");
 const [src, type, slugArg] = args.filter((a) => a !== "--make4ht");
 if (!src || !type || !TYPES.includes(type)) {
   console.error(
-    "usage: npm run fromdoc -- [--make4ht] <file.docx|file.tex> <" +
+    "usage: npm run fromdoc -- [--make4ht] <file.docx|file.odt|file.tex> <" +
       TYPES.join("|") +
       "> [slug]",
   );
   process.exit(1);
 }
-const slug = slugArg || path.basename(src).replace(/\.(tex|docx)$/i, "");
+const slug = slugArg || path.basename(src).replace(/\.(tex|docx|odt)$/i, "");
 const outdir = path.join("src", "publications", type, slug);
 if (fs.existsSync(outdir)) {
   console.error(`${outdir} already exists (pass a different slug or remove it)`);
@@ -72,8 +72,14 @@ function cleanup(body) {
 
   // unwrap junk spans: only a class attribute, and no known CSS class
   for (const span of root.querySelectorAll("span[class]")) {
+    // pandoc's missing-image markers: empty of elements -> drop entirely
+    if (/\bplaceholder\b/.test(span.getAttribute("class")) && !span.children.length) {
+      span.remove();
+      continue;
+    }
     const attrs = [...span.attributes].map((a) => a.name);
     if (attrs.length !== 1) continue;
+    if (!span.childNodes.length) { span.remove(); continue; }
     const classes = span.getAttribute("class").split(/\s+/);
     if (classes.every((c) => knownClasses.has(c))) continue;
     span.replaceWith(...span.childNodes);
@@ -122,10 +128,10 @@ function cleanup(body) {
 let body;
 const tmp = fs.mkdtempSync("fromdoc-"); // inside repo: same fs, removed below
 try {
-  if (/\.docx$/i.test(src)) {
+  if (/\.(docx|odt)$/i.test(src)) {
     execFileSync(
       "pandoc",
-      [path.resolve(src), "-f", "docx", "-t", "html", "--mathml", "--extract-media=media", "-o", "index.njk"],
+      [path.resolve(src), "-f", /\.odt$/i.test(src) ? "odt" : "docx", "-t", "html", "--mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "index.njk"],
       { stdio: "inherit", cwd: outdir },
     );
     body = fs.readFileSync(path.join(outdir, "index.njk"), "utf8");
@@ -166,11 +172,21 @@ try {
     tex = tex.replace(/\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}/g, "\\bibitem{$1}\\hypertarget{$1}{}");
     const base = path.basename(src).replace(/\.tex$/i, "");
     fs.writeFileSync(path.join(tmp, base + ".tex"), tex);
-    execFileSync(
-      "pandoc",
-      [base + ".tex", "-f", "latex", "-t", "html", "--mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "body.html"],
-      { stdio: "inherit", cwd: tmp },
-    );
+    // resolve \bibliography{...} against the source dir so citeproc can
+    // render citations and the reference list with keys as ids
+    const bibs = [...tex.matchAll(/\\bibliography\{([^}]+)\}/g)]
+      .flatMap((m) => m[1].split(","))
+      .map((b) => {
+        const p2 = path.resolve(path.dirname(src), b.endsWith(".bib") ? b : b + ".bib");
+        return fs.existsSync(p2) ? p2 : null;
+      })
+      .filter(Boolean);
+    const pandocArgs = [base + ".tex", "-f", "latex", "-t", "html", "--mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "body.html"];
+    if (bibs.length) {
+      pandocArgs.push("--citeproc", "--csl", path.resolve("build-assets/chicago-author-date.csl"));
+      for (const b of bibs) pandocArgs.push("--bibliography", b);
+    }
+    execFileSync("pandoc", pandocArgs, { stdio: "inherit", cwd: tmp });
     body = fs.readFileSync(path.join(tmp, "body.html"), "utf8");
     const m = body.match(/<body[^>]*>([\s\S]*)<\/body>/i);
     if (m) body = m[1];
