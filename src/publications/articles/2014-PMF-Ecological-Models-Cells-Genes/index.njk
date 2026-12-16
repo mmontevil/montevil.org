@@ -10,7 +10,7 @@ illustClass:  darkFilter
   construction, non-genetic inheritance, and
   ecosystem perturbations
 </p>
-<div class="authors"> Arnaud Pocheville <br class="and" /> M. Montévil <br class="and" /> R. Ferrière </div>
+<div class="authors"> Arnaud Pocheville <br /> M. Montévil <br /> R. Ferrière </div>
 
 <div class="abstract">
 <h3 class="abstract">Abstract</h3>
@@ -25,8 +25,8 @@ illustClass:  darkFilter
   deficiency; severe combined immunodeficiency; ADA-SCID
 </p>
 
-<h2 class="likesectionHead" id="introduction">Introduction</h2>
-<p class="noindent">
+<h2 id="introduction">Introduction</h2>
+<p>
   In this second article, we will study the impacts of niche construction by genetically
   modified cells on cell populations dynamics. This will enable us to propose some
   recommendations and new empirical questions to the practitioner. We will
@@ -57,7 +57,7 @@ et al</a> (<a href="#Xcavazzana2004future">2004</a>, <a href="#Xcavazzana2005
   suboptimal in the long term. Last, gene therapy enables to restore the immune
   and metabolic function, with a complete restoration in the best cases, even
   without preliminary myeloablation <a href="#Xaiuti2003structured">Aiuti and Giovannetti</a> (<a href="#Xaiuti2003structured">2003</a>); <a href="#Xaiuti2007multilineage">Aiuti
-et al</a> (<a href="#Xaiuti2007multilineage">2007</a>)<span class="footnote-mark"><a href="#fn1x0" id="fn1x0-bk"><sup class="textsuperscript">[1]</sup></a></span>
+et al</a> (<a href="#Xaiuti2007multilineage">2007</a>)<span class="footnote-mark"><a href="#fn1x0" id="fn1x0-bk"><sup>[1]</sup></a></span>
 </p>
 <p class="indent">
   When a patient, who is initially receiving enzyme therapy, receives an injection of
@@ -65,14 +65,14 @@ et al</a> (<a href="#Xaiuti2007multilineage">2007</a>)<span class="footnote-ma
   treatment that enables to maintain a high level of plasmatic ADA, and discontinuing
   the enzyme treatment with the aim of procuring a selective advantage to modified
   cells, possibly due to their own enzyme production, to favor engraftment <a href="#Xaiuti2002immune">Aiuti
-et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><a href="#fn2x0" id="fn2x0-bk"><sup class="textsuperscript">[2]</sup></a></span>.
+et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><a href="#fn2x0" id="fn2x0-bk"><sup>[2]</sup></a></span>.
   The modeling aim of the present work is to investigate the conditions for engraftment
   from an intra-organismal point of view and the impact enzyme injections can have on
   cell population dynamics.
 </p>
 
-<h2 class="sectionHead" id="1-first-order-model"><span class="titlemark" id="x1-30001">1 </span>First order model</h2>
-<p class="noindent">
+<h2 id="1-first-order-model"><span id="x1-30001">1 </span>First order model</h2>
+<p>
   We now modify the general first order system (Equations 4-5, first article) to model in
   particular the intra-organismal ecological dynamics of a ADA-SCID gene therapy (see
   introduction). We consider that non-modified cells (i.e. the autochthons, hereafter noted
@@ -97,10 +97,10 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
   </math>.
 </p>
 <p class="indent">
-  <span class="cmti-10">G </span>cells are supposed to have a normal dynamics <a href="#Xcassani2009integration">Cassani et al</a> (<a href="#Xcassani2009integration">2009</a>), as
+  <em>G </em>cells are supposed to have a normal dynamics <a href="#Xcassani2009integration">Cassani et al</a> (<a href="#Xcassani2009integration">2009</a>), as
   described by Equation 4 (first article). To facilitate model interpretation, we
-  separate the cost of enzyme production (noted <span class="cmti-10">c) from the intrinsic mortality</span>
-  <span class="cmti-10">(m),</span>
+  separate the cost of enzyme production (noted <em>c) from the intrinsic mortality</em>
+  <em>(m),</em>
 </p>
 <table class="equation-star">
   <tbody>
@@ -122,7 +122,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -130,13 +130,13 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
             </mrow>
             <mrow>
               <mi>A</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>G</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>c</mi>
         </math>
       </td>
@@ -144,17 +144,17 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
   </tbody>
 </table>
 <p class="indent">
-  <span class="cmti-10">A </span>cells follow the same dynamics than <span class="cmti-10">G </span>cells, but they do not pay the cost of
-  enzyme production. In contrast, when the enzyme is missing in the environment, <span class="cmti-10">A</span>
-  cells undergo an additional mortality <span class="cmti-10">d </span>due to the accumulation of intracellular
+  <em>A </em>cells follow the same dynamics than <em>G </em>cells, but they do not pay the cost of
+  enzyme production. In contrast, when the enzyme is missing in the environment, <em>A</em>
+  cells undergo an additional mortality <em>d </em>due to the accumulation of intracellular
   metabolites. The presence of the enzyme lowers the additional mortality, times a
-  scale factor denoted <span class="cmti-10">b</span>. We consider that <span class="cmti-10">A </span>cell detoxification by the enzyme
-  depends on the enzyme plasmatic concentration, and not on the <span class="cmti-10">per capita</span>
-  quantity, which is assumed to be negligibly modified by the interaction with <span class="cmti-10">A</span>
-  cells<span class="footnote-mark"><a href="#fn3x0" id="fn3x0-bk"><sup class="textsuperscript" id="x1-3001f3">[3]</sup></a></span>.
+  scale factor denoted <em>b</em>. We consider that <em>A </em>cell detoxification by the enzyme
+  depends on the enzyme plasmatic concentration, and not on the <em>per capita</em>
+  quantity, which is assumed to be negligibly modified by the interaction with <em>A</em>
+  cells<span class="footnote-mark"><a href="#fn3x0" id="fn3x0-bk"><sup id="x1-3001f3">[3]</sup></a></span>.
   Notice that now, the model is not scale-independent anymore: multiplying the
-  quantity <span class="cmti-10">G, A, E </span>by a given factor will lower the additional mortality of <span class="cmti-10">A </span>due to the
-  increase in enzyme concentration. The dynamics for <span class="cmti-10">A </span>becomes:
+  quantity <em>G, A, E </em>by a given factor will lower the additional mortality of <em>A </em>due to the
+  increase in enzyme concentration. The dynamics for <em>A </em>becomes:
 </p>
 <table class="equation">
   <tbody>
@@ -176,7 +176,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -184,27 +184,27 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
             </mrow>
             <mrow>
               <mi>A</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>G</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mfrac>
             <mrow>
               <mi>d</mi>
             </mrow>
             <mrow>
               <mn>1</mn>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>b</mi>
               <mi>E</mi>
             </mrow>
           </mfrac>
         </math>
       </td>
-      <td class="eq-no">(1)</td>
+      <td>(1)</td>
     </tr>
   </tbody>
 </table>
@@ -244,9 +244,9 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
   by a Dirac comb 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>i</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>t</mi>
-    <mo class="MathClass-close">)</mo>
+    <mo>)</mo>
   </math>.
 </p>
 <table class="equation-star">
@@ -268,10 +268,10 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mn>1</mn>
             </mrow>
             <mrow>
@@ -286,9 +286,9 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
             </mrow>
           </mfrac>
           <mi>E</mi>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>i</mi>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>e</mi>
           <mi>G</mi>
         </math>
@@ -301,8 +301,8 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
   below):
 </p>
 
-<ol class="enumerate1">
-  <li class="enumerate" id="x1-3004x1">
+<ol>
+  <li id="x1-3004x1">
     In absence of both 
     <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
       <mi>A</mi>
@@ -318,10 +318,10 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
           <mi>E</mi>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∗</mo>
+          <mo>∗</mo>
         </mrow>
       </msup>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mi>i</mi>
       <msub>
         <mrow>
@@ -339,20 +339,20 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
   myeloablation, before the injection of modified cells.
 </p>
 
-<ol class="enumerate1">
-  <li class="enumerate" id="x1-3006x1">
+<ol>
+  <li id="x1-3006x1">
     
     <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
       <mi>G</mi>
-      <mo class="MathClass-bin">∗</mo>
-      <mo class="MathClass-rel">=</mo>
+      <mo>∗</mo>
+      <mo>=</mo>
       <mn>0</mn>
     </math>,
     
     <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
       <mi>E</mi>
-      <mo class="MathClass-bin">∗</mo>
-      <mo class="MathClass-rel">=</mo>
+      <mo>∗</mo>
+      <mo>=</mo>
       <mi>i</mi>
       <msub>
         <mrow>
@@ -376,10 +376,10 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
               <mi>A</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -387,14 +387,14 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
             </mrow>
             <mrow>
               <mi>m</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mfrac>
                 <mrow>
                   <mi>d</mi>
                 </mrow>
                 <mrow>
                   <mn>1</mn>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <mi>b</mi>
                   <mi>i</mi>
                   <msub>
@@ -414,7 +414,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
     </tr>
   </tbody>
 </table>
-<p class="noindent">
+<p>
   This is the hypothetical equilibrium before gene therapy or after
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
@@ -423,13 +423,13 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
   have been eliminated if the graft fails.
 </p>
 
-<ol class="enumerate1">
-  <li class="enumerate" id="x1-3008x1">
+<ol>
+  <li id="x1-3008x1">
     
     <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
       <mi>A</mi>
-      <mo class="MathClass-bin">∗</mo>
-      <mo class="MathClass-rel">=</mo>
+      <mo>∗</mo>
+      <mo>=</mo>
       <mn>0</mn>
     </math>,
     and:
@@ -445,10 +445,10 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
               <mi>G</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -456,7 +456,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
             </mrow>
             <mrow>
               <mi>m</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>c</mi>
             </mrow>
           </mfrac>
@@ -475,10 +475,10 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
               <mi>E</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msub>
             <mrow>
               <mi>τ</mi>
@@ -492,7 +492,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
             <mo fence="true" form="prefix">(</mo>
             <mrow>
               <mi>i</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>e</mi>
               <mfrac>
                 <mrow>
@@ -501,7 +501,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
                 </mrow>
                 <mrow>
                   <mi>m</mi>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <mi>c</mi>
                 </mrow>
               </mfrac>
@@ -527,20 +527,20 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
   cells.
 </p>
 
-<ol class="enumerate1">
-  <li class="enumerate" id="x1-3010x1">
+<ol>
+  <li id="x1-3010x1">
     
     <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
       <mi>A</mi>
-      <mo class="MathClass-bin">∗</mo>
-      <mo class="MathClass-rel">≠</mo>
+      <mo>∗</mo>
+      <mo>≠</mo>
       <mn>0</mn>
     </math>,
     
     <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
       <mi>G</mi>
-      <mo class="MathClass-bin">∗</mo>
-      <mo class="MathClass-rel">≠</mo>
+      <mo>∗</mo>
+      <mo>≠</mo>
       <mn>0</mn>
     </math>,
     then:
@@ -556,10 +556,10 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
               <mi>E</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mn>1</mn>
@@ -579,7 +579,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
                   <mi>c</mi>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mn>1</mn>
             </mrow>
             <mo fence="true" form="postfix">)</mo>
@@ -589,30 +589,30 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
     </tr>
   </tbody>
 </table>
-<p class="noindent">
+<p>
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>E</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math> when
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>d</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mi>c</mi>
   </math>. If
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>d</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mi>c</mi>
   </math>, there
   is no coexistence: non-modified autochthons always win. From a biological point of
   view, 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>d</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mi>c</mi>
   </math>
   would mean that even in the absence of enzyme, the additional mortality
@@ -621,12 +621,12 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>E</mi>
-    <mo class="MathClass-bin">∗</mo>
+    <mo>∗</mo>
   </math> gives
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>G</mi>
-    <mo class="MathClass-bin">∗</mo>
+    <mo>∗</mo>
   </math>
   :
 </p>
@@ -640,10 +640,10 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
               <mi>G</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mn>1</mn>
@@ -662,7 +662,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
                       <mi>E</mi>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">∗</mo>
+                      <mo>∗</mo>
                     </mrow>
                   </msup>
                 </mrow>
@@ -677,7 +677,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
                   </msub>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mi>i</mi>
             </mrow>
             <mo fence="true" form="postfix">)</mo>
@@ -695,7 +695,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
         <mi>E</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -706,7 +706,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>, we
@@ -717,10 +717,10 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>
   when:
@@ -757,12 +757,12 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
                   <mi>c</mi>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mn>1</mn>
             </mrow>
             <mo fence="true" form="postfix">)</mo>
           </mrow>
-          <mo class="MathClass-rel">&gt;</mo>
+          <mo>&gt;</mo>
           <mi>i</mi>
         </math>
       </td>
@@ -781,7 +781,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -796,7 +796,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>:
@@ -811,10 +811,10 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
               <mi>A</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -822,17 +822,17 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
             </mrow>
             <mrow>
               <mi>m</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>c</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <msup>
             <mrow>
               <mi>G</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
         </math>
@@ -848,29 +848,29 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
         <mi>A</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math> when
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>a</mi>
     <mi>φ</mi>
-    <mo class="MathClass-bin">∕</mo>
-    <mo class="MathClass-open">(</mo>
+    <mo>∕</mo>
+    <mo>(</mo>
     <mi>m</mi>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>c</mi>
-    <mo class="MathClass-close">)</mo>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>)</mo>
+    <mo>&gt;</mo>
     <msup>
       <mrow>
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math> : the coexistence
@@ -894,7 +894,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
         <mi>E</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math> does not depend on
@@ -910,7 +910,7 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>, because of competition
@@ -919,11 +919,11 @@ et al</a> (<a href="#Xaiuti2002immune">2002b</a>)<span class="footnote-mark"><
     <mi>A</mi>
   </math>
   cells (also observed by <a href="#Xaiuti2002immune">Aiuti et al</a> (<a href="#Xaiuti2002immune">2002b</a>)). From a therapeutical point of view,
-  enzyme injection is thus counterproductive <span class="cmti-10">at the equilibrium</span>.
+  enzyme injection is thus counterproductive <em>at the equilibrium</em>.
 </p>
 <figure class="figure">
-    <img src="fig9.png" alt="PIC" class="zoom darkFilter darkFilterT" width="500" />
-  <figcaption class="caption"><span class="id">Figure 1:</span><span class="content">First order niche construction model (i.e.
+    <img src="fig9.png" alt="PIC" class="darkFilter darkFilterT" width="500" />
+  <figcaption><span class="id">Figure 1:</span><span class="content">First order niche construction model (i.e.
 with enzyme synthesis). Smooth curve: enzyme
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>E</mi>
@@ -936,24 +936,24 @@ cells. Stars curve: <math xmlns="http://www.w3.org/1998/Math/MathML" display="in
       </math>
 cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>d</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>6</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>b</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>c</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>5</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>e</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>1</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
@@ -965,52 +965,52 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
             <mi>E</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>5</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>i</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>a</mi>
         <mi>φ</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>1</mn>
         <mn>0</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>m</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>5</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>A</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mn>0</mn>
-        <mo class="MathClass-close">)</mo>
-        <mo class="MathClass-rel">=</mo>
+        <mo>)</mo>
+        <mo>=</mo>
         <mn>5</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>G</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mn>0</mn>
-        <mo class="MathClass-close">)</mo>
-        <mo class="MathClass-rel">=</mo>
+        <mo>)</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>5</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>E</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mn>0</mn>
-        <mo class="MathClass-close">)</mo>
-        <mo class="MathClass-rel">=</mo>
+        <mo>)</mo>
+        <mo>=</mo>
         <mn>0</mn>
       </math>.</span></figcaption>
 </figure>
@@ -1039,8 +1039,8 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     </msub>
   </math>.
 </p>
-<h2 class="sectionHead" id="2-second-order-model"><span class="titlemark" id="x1-40002">2 </span>Second order model</h2>
-<p class="noindent">
+<h2 id="2-second-order-model"><span id="x1-40002">2 </span>Second order model</h2>
+<p>
   In this section, we modify the first-order model into a second-order model following the
   reasoning exposed for the general model, to be able to investigate the therapeutic impacts
   of a potential time-scale non-separability between the per capita growth rate dynamics
@@ -1048,7 +1048,7 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>d</mi>
     <mi>r</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <mi>t</mi>
   </math>) and the population
@@ -1056,11 +1056,11 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>d</mi>
     <mi>N</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>N</mi>
     <mi>d</mi>
     <mi>t</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>r</mi>
   </math>).
   The second order system is given by:
@@ -1090,7 +1090,7 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -1098,20 +1098,20 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
             </mrow>
             <mrow>
               <mi>A</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>G</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mfrac>
             <mrow>
               <mi>d</mi>
             </mrow>
             <mrow>
               <mn>1</mn>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>b</mi>
               <mi>E</mi>
             </mrow>
@@ -1146,7 +1146,7 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -1154,13 +1154,13 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
             </mrow>
             <mrow>
               <mi>A</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>G</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>c</mi>
         </math>
       </td>
@@ -1187,10 +1187,10 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mn>1</mn>
             </mrow>
             <mrow>
@@ -1205,9 +1205,9 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
             </mrow>
           </mfrac>
           <mi>E</mi>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>i</mi>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>e</mi>
           <mi>G</mi>
         </math>
@@ -1235,19 +1235,19 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>E</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>i</mi>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>e</mi>
     <mi>G</mi>
-    <mo class="MathClass-close">)</mo>
+    <mo>)</mo>
   </math>.
   (In ecological terms, this amounts to suppose that
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>G</mi>
   </math>
-  cells do not have any posthumous phenotypes, <span class="cmti-10">sensu </span><a href="#Xlehmann2008adaptive">Lehmann</a> (<a href="#Xlehmann2008adaptive">2008</a>).)
+  cells do not have any posthumous phenotypes, <em>sensu </em><a href="#Xlehmann2008adaptive">Lehmann</a> (<a href="#Xlehmann2008adaptive">2008</a>).)
   The system has the same equilibria. Linearizing near the equilibrium, it
   turns out that the system can either oscillate around the equilibrium, or
   diverge with amplified oscillations (see appendix <a href="#x1-160005e2">5.2</a>). Injection quantity
@@ -1258,12 +1258,12 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
   the system when 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>d</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>m</mi>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>c</mi>
-    <mo class="MathClass-close">)</mo>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>)</mo>
+    <mo>&lt;</mo>
     <mn>4</mn>
     <msup>
       <mrow>
@@ -1278,13 +1278,13 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>d</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mi>c</mi>
   </math>, and that,
-  <span class="cmti-10">a priori</span>, 
+  <em>a priori</em>, 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>m</mi>
-    <mo class="MathClass-rel">≫</mo>
+    <mo>≫</mo>
     <mi>c</mi>
   </math>
   (that is, synthesizing the enzyme is only a minor fraction of the metabolic work of a
@@ -1296,8 +1296,8 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
   values.
 </p>
 <figure class="figure">
-    <img src="fig10.png" alt="PIC" class="zoom darkFilter darkFilterT" width="500" />
-  <figcaption class="caption"><span class="id">Figure 2:</span><span class="content">Second order niche construction model with a
+    <img src="fig10.png" alt="PIC" class="darkFilter darkFilterT" width="500" />
+  <figcaption><span class="id">Figure 2:</span><span class="content">Second order niche construction model with a
 time-scale separation of the enzyme dynamics. Square curve:
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>G</mi>
@@ -1307,79 +1307,79 @@ cells. Stars curve: <math xmlns="http://www.w3.org/1998/Math/MathML" display="in
       </math>
 cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>A</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mn>0</mn>
-        <mo class="MathClass-close">)</mo>
-        <mo class="MathClass-rel">=</mo>
+        <mo>)</mo>
+        <mo>=</mo>
         <mn>9</mn>
       </math>,
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>d</mi>
         <mi>A</mi>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mi>d</mi>
         <mi>t</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>1</mn>
       </math>,
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>G</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mn>0</mn>
-        <mo class="MathClass-close">)</mo>
-        <mo class="MathClass-rel">=</mo>
+        <mo>)</mo>
+        <mo>=</mo>
         <mn>4</mn>
       </math>,
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>d</mi>
         <mi>G</mi>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mi>d</mi>
         <mi>t</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
       </math>,
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>a</mi>
         <mi>φ</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>3</mn>
         <mn>0</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>c</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>5</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>m</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>b</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>1</mn>
         <mn>0</mn>
       </math>,
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>d</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
         <mn>0</mn>
       </math>,
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>i</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
       </math>,
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>e</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>1</mn>
       </math>,
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
@@ -1391,7 +1391,7 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
             <mi>E</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>1</mn>
       </math>.</span></figcaption>
 </figure>
@@ -1426,7 +1426,7 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -1434,25 +1434,25 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
             </mrow>
             <mrow>
               <mi>A</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>G</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mfrac>
             <mrow>
               <mi>d</mi>
             </mrow>
             <mrow>
               <mn>1</mn>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>b</mi>
               <mi>E</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>f</mi>
           <msub>
             <mrow>
@@ -1492,7 +1492,7 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -1500,15 +1500,15 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
             </mrow>
             <mrow>
               <mi>A</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>G</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>c</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>f</mi>
           <msub>
             <mrow>
@@ -1524,8 +1524,8 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
   </tbody>
 </table>
 <figure class="figure">
-    <img src="fig11.png" alt="PIC" class="zoom darkFilter darkFilterT" width="500" />
-  <figcaption class="caption"><span class="id">Figure 3:</span><span class="content">Second order niche construction model without
+    <img src="fig11.png" alt="PIC" class="darkFilter darkFilterT" width="500" />
+  <figcaption><span class="id">Figure 3:</span><span class="content">Second order niche construction model without
 friction. Oscillations are amplified. Smooth curve: enzyme
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>E</mi>
@@ -1538,43 +1538,43 @@ cells. Stars curve: <math xmlns="http://www.w3.org/1998/Math/MathML" display="in
       </math>
 cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>d</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>5</mn>
-      </math><span class="cmti-10">;</span>
+      </math><em>;</em>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>b</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
-      </math><span class="cmti-10">;</span>
+      </math><em>;</em>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>c</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>5</mn>
-      </math><span class="cmti-10">;</span>
+      </math><em>;</em>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>e</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
-      </math><span class="cmti-10">;</span>
+      </math><em>;</em>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>i</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-      </math><span class="cmti-10">;</span>
+      </math><em>;</em>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>a</mi>
         <mi>φ</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>3</mn>
         <mn>0</mn>
-      </math><span class="cmti-10">;</span>
+      </math><em>;</em>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>m</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>1</mn>
-      </math><span class="cmti-10">;</span>
+      </math><em>;</em>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <msub>
           <mrow>
@@ -1584,20 +1584,20 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
             <mi>E</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>2</mn>
-      </math><span class="cmti-10">;</span>
+      </math><em>;</em>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>f</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-      </math><span class="cmti-10">.</span></span></figcaption>
+      </math><em>.</em></span></figcaption>
 </figure>
 <figure class="figure">
-    <img src="fig12.png" alt="PIC" class="zoom darkFilter darkFilterT" width="500" />
-  <figcaption class="caption"><span class="id">Figure 4:</span><span class="content">Second order niche construction model with friction. Here
+    <img src="fig12.png" alt="PIC" class="darkFilter darkFilterT" width="500" />
+  <figcaption><span class="id">Figure 4:</span><span class="content">Second order niche construction model with friction. Here
 friction is weak but oscillations are damped. Smooth curve: enzyme
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>E</mi>
@@ -1610,41 +1610,41 @@ cells. Stars curve: <math xmlns="http://www.w3.org/1998/Math/MathML" display="in
       </math>
 cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>d</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>5</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>b</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>c</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>5</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>e</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>i</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>a</mi>
         <mi>φ</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>3</mn>
         <mn>0</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>m</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>1</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
@@ -1656,23 +1656,23 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
             <mi>E</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>2</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>f</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>1</mn>
       </math>
 (same parameters than in figure <a href="#x1-40002">2</a>, friction excepted).</span></figcaption>
 </figure>
 <figure class="figure">
-    <img src="fig13.png" alt="PIC" class="zoom darkFilter darkFilterT" width="500" />
-  <figcaption class="caption"><span class="id">Figure 5:</span><span class="content">Second order niche construction model with friction. Here
+    <img src="fig13.png" alt="PIC" class="darkFilter darkFilterT" width="500" />
+  <figcaption><span class="id">Figure 5:</span><span class="content">Second order niche construction model with friction. Here
 friction is weak, but the enzyme lifetime has been increased. The
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>G</mi>
@@ -1689,41 +1689,41 @@ cells. Stars curve: <math xmlns="http://www.w3.org/1998/Math/MathML" display="in
       </math>
 cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>d</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>5</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>b</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>c</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>5</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>e</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>i</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>a</mi>
         <mi>φ</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>3</mn>
         <mn>0</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>m</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>1</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
@@ -1735,14 +1735,14 @@ cells. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
             <mi>E</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
       </math>;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
         <mi>f</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>1</mn>
       </math>
 (same parameters than in figure <a href="#x1-40002">2</a> but for
@@ -1778,10 +1778,10 @@ which has been multiplied by ten).</span></figcaption>
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mn>1</mn>
             </mrow>
             <mrow>
@@ -1796,9 +1796,9 @@ which has been multiplied by ten).</span></figcaption>
             </mrow>
           </mfrac>
           <mi>E</mi>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>i</mi>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>e</mi>
           <mi>G</mi>
         </math>
@@ -1825,7 +1825,7 @@ which has been multiplied by ten).</span></figcaption>
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mn>1</mn>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>τ</mi>
@@ -1865,7 +1865,7 @@ which has been multiplied by ten).</span></figcaption>
   and 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mn>1</mn>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>τ</mi>
@@ -1885,7 +1885,7 @@ which has been multiplied by ten).</span></figcaption>
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mn>1</mn>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>τ</mi>
@@ -1907,7 +1907,7 @@ which has been multiplied by ten).</span></figcaption>
   fast dynamics (
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mn>1</mn>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>τ</mi>
@@ -1923,16 +1923,16 @@ which has been multiplied by ten).</span></figcaption>
     <mi>f</mi>
   </math>).
 </p>
-<h2 class="sectionHead" id="3-gene-therapy-model-discussion"><span class="titlemark">3 </span>Gene therapy model: discussion</h2>
-<p class="noindent">
+<h2 id="3-gene-therapy-model-discussion">3 Gene therapy model: discussion</h2>
+<p>
   This work seeks to investigate the possible perturbations of cell population dynamics
   with a therapeutic aim. From the therapeutic point of view, such a modeling work
   can be considered as a mean to optimize the research of relevant empirical
   variables.
 </p>
 
-<h3 class="subsectionHead" id="31-therapeutic-perspectives"><span class="titlemark">3.1 </span>Therapeutic perspectives</h3>
-<p class="noindent">
+<h3 id="31-therapeutic-perspectives">3.1 Therapeutic perspectives</h3>
+<p>
   When considering the first order model, it appears that enzyme injection is
   counterproductive for ADA-SCID gene therapy, in the sense that within
   a stable coexistence equilibrium, injections do not increase the quantity
@@ -1943,7 +1943,7 @@ which has been multiplied by ten).</span></figcaption>
         <mi>E</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math> of enzyme and
@@ -1954,7 +1954,7 @@ which has been multiplied by ten).</span></figcaption>
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -1962,26 +1962,26 @@ which has been multiplied by ten).</span></figcaption>
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>𝜃</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>E</mi>
-    <mo class="MathClass-close">)</mo>
+    <mo>)</mo>
   </math> the
   increase in mortality of non-modified cells due to the lack of enzyme (in our model,
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>𝜃</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>E</mi>
-    <mo class="MathClass-close">)</mo>
-    <mo class="MathClass-rel">=</mo>
+    <mo>)</mo>
+    <mo>=</mo>
     <mi>d</mi>
-    <mo class="MathClass-bin">∕</mo>
-    <mo class="MathClass-open">(</mo>
+    <mo>∕</mo>
+    <mo>(</mo>
     <mn>1</mn>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>b</mi>
     <mi>E</mi>
-    <mo class="MathClass-close">)</mo>
+    <mo>)</mo>
   </math>); we also write
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
@@ -1995,9 +1995,9 @@ which has been multiplied by ten).</span></figcaption>
 </p>
 
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mtable columnalign="left" class="align-star">
+  <mtable columnalign="left">
     <mtr>
-      <mtd columnalign="right" class="align-odd">
+      <mtd columnalign="right">
         <mfrac>
           <mrow>
             <mstyle mathvariant="italic">
@@ -2014,30 +2014,30 @@ which has been multiplied by ten).</span></figcaption>
           </mrow>
         </mfrac>
       </mtd>
-      <mtd class="align-even">
-        <mo class="MathClass-rel">=</mo>
+      <mtd>
+        <mo>=</mo>
         <mi>f</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mi>a</mi>
         <mi>φ</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>A</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mi>G</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>m</mi>
-        <mo class="MathClass-close">)</mo>
-        <mo class="MathClass-bin">−</mo>
+        <mo>)</mo>
+        <mo>−</mo>
         <mi>c</mi>
         <mspace width="2em"></mspace>
       </mtd>
-      <mtd columnalign="right" class="align-label"></mtd>
-      <mtd class="align-label">
+      <mtd columnalign="right"></mtd>
+      <mtd>
         <mspace width="2em"></mspace>
       </mtd>
     </mtr>
     <mtr>
-      <mtd columnalign="right" class="align-odd">
+      <mtd columnalign="right">
         <mfrac>
           <mrow>
             <mstyle mathvariant="italic">
@@ -2054,33 +2054,33 @@ which has been multiplied by ten).</span></figcaption>
           </mrow>
         </mfrac>
       </mtd>
-      <mtd class="align-even">
-        <mo class="MathClass-rel">=</mo>
+      <mtd>
+        <mo>=</mo>
         <mi>f</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mi>a</mi>
         <mi>φ</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>A</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mi>G</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>m</mi>
-        <mo class="MathClass-close">)</mo>
-        <mo class="MathClass-bin">−</mo>
+        <mo>)</mo>
+        <mo>−</mo>
         <mi>𝜃</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mi>E</mi>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
         <mspace width="2em"></mspace>
       </mtd>
-      <mtd columnalign="right" class="align-label"></mtd>
-      <mtd class="align-label">
+      <mtd columnalign="right"></mtd>
+      <mtd>
         <mspace width="2em"></mspace>
       </mtd>
     </mtr>
     <mtr>
-      <mtd columnalign="right" class="align-odd">
+      <mtd columnalign="right">
         <mfrac>
           <mrow>
             <mstyle mathvariant="italic">
@@ -2096,12 +2096,12 @@ which has been multiplied by ten).</span></figcaption>
           </mrow>
         </mfrac>
       </mtd>
-      <mtd class="align-even">
-        <mo class="MathClass-rel">=</mo>
+      <mtd>
+        <mo>=</mo>
         <mi>h</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mi>E</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <msub>
           <mrow>
             <mi>τ</mi>
@@ -2110,17 +2110,17 @@ which has been multiplied by ten).</span></figcaption>
             <mi>E</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>i</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>e</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>G</mi>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
         <mspace width="2em"></mspace>
       </mtd>
-      <mtd columnalign="right" class="align-label"></mtd>
-      <mtd class="align-label">
+      <mtd columnalign="right"></mtd>
+      <mtd>
         <mspace width="2em"></mspace>
       </mtd>
     </mtr>
@@ -2131,26 +2131,26 @@ which has been multiplied by ten).</span></figcaption>
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>𝜃</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <msup>
       <mrow>
         <mi>E</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-close">)</mo>
-    <mo class="MathClass-rel">=</mo>
+    <mo>)</mo>
+    <mo>=</mo>
     <mi>c</mi>
   </math>. When the equation
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>𝜃</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>E</mi>
-    <mo class="MathClass-close">)</mo>
-    <mo class="MathClass-rel">=</mo>
+    <mo>)</mo>
+    <mo>=</mo>
     <mi>c</mi>
   </math> cannot be satisfied
   whatever the value of 
@@ -2165,10 +2165,10 @@ which has been multiplied by ten).</span></figcaption>
   when 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>𝜃</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>E</mi>
-    <mo class="MathClass-close">)</mo>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>)</mo>
+    <mo>&lt;</mo>
     <mi>c</mi>
   </math>,
   
@@ -2178,10 +2178,10 @@ which has been multiplied by ten).</span></figcaption>
   when 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>𝜃</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>E</mi>
-    <mo class="MathClass-close">)</mo>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>)</mo>
+    <mo>&gt;</mo>
     <mi>c</mi>
   </math>.
 </p>
@@ -2190,13 +2190,13 @@ which has been multiplied by ten).</span></figcaption>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>d</mi>
     <mi>𝜃</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>E</mi>
-    <mo class="MathClass-close">)</mo>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>)</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <mi>E</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>.
   This condition means that for the equilibrium to be stable, the increase in mortality
@@ -2207,16 +2207,16 @@ which has been multiplied by ten).</span></figcaption>
   Under coexistence, 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>𝜃</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <msup>
       <mrow>
         <mi>E</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-close">)</mo>
+    <mo>)</mo>
   </math>
   determines 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
@@ -2225,7 +2225,7 @@ which has been multiplied by ten).</span></figcaption>
         <mi>E</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>, which
@@ -2236,7 +2236,7 @@ which has been multiplied by ten).</span></figcaption>
         <mi>E</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -2247,16 +2247,16 @@ which has been multiplied by ten).</span></figcaption>
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-  </math> <span class="cmti-10">via</span>
+  </math> <em>via</em>
   the function 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>h</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>E</mi>
-    <mo class="MathClass-punc">,</mo>
+    <mo>,</mo>
     <msub>
       <mrow>
         <mi>τ</mi>
@@ -2265,13 +2265,13 @@ which has been multiplied by ten).</span></figcaption>
         <mi>E</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-punc">,</mo>
+    <mo>,</mo>
     <mi>i</mi>
-    <mo class="MathClass-punc">,</mo>
+    <mo>,</mo>
     <mi>e</mi>
-    <mo class="MathClass-punc">,</mo>
+    <mo>,</mo>
     <mi>G</mi>
-    <mo class="MathClass-close">)</mo>
+    <mo>)</mo>
   </math>. If
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
@@ -2288,7 +2288,7 @@ which has been multiplied by ten).</span></figcaption>
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math> (which seems
@@ -2299,7 +2299,7 @@ which has been multiplied by ten).</span></figcaption>
         <mi>E</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -2318,7 +2318,7 @@ which has been multiplied by ten).</span></figcaption>
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>,
@@ -2337,7 +2337,7 @@ which has been multiplied by ten).</span></figcaption>
                   <mi>E</mi>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msup>
             </mrow>
@@ -2346,9 +2346,9 @@ which has been multiplied by ten).</span></figcaption>
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mn>0</mn>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>∂</mi>
@@ -2361,7 +2361,7 @@ which has been multiplied by ten).</span></figcaption>
           </mfrac>
           <mi>d</mi>
           <mi>i</mi>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mfrac>
             <mrow>
               <mi>∂</mi>
@@ -2374,7 +2374,7 @@ which has been multiplied by ten).</span></figcaption>
                   <mi>G</mi>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msup>
             </mrow>
@@ -2385,7 +2385,7 @@ which has been multiplied by ten).</span></figcaption>
               <mi>G</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
         </math>
@@ -2407,7 +2407,7 @@ which has been multiplied by ten).</span></figcaption>
                   <mi>G</mi>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msup>
             </mrow>
@@ -2416,10 +2416,10 @@ which has been multiplied by ten).</span></figcaption>
               <mi>i</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mfrac>
                 <mrow>
                   <mi>∂</mi>
@@ -2444,7 +2444,7 @@ which has been multiplied by ten).</span></figcaption>
                       <mi>G</mi>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">∗</mo>
+                      <mo>∗</mo>
                     </mrow>
                   </msup>
                 </mrow>
@@ -2461,27 +2461,27 @@ which has been multiplied by ten).</span></figcaption>
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>∂</mi>
     <mi>h</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>∂</mi>
     <mi>i</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>
   and 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>∂</mi>
     <mi>h</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>∂</mi>
     <msup>
       <mrow>
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>
   according to our biological hypotheses, it turns out that
@@ -2493,13 +2493,13 @@ which has been multiplied by ten).</span></figcaption>
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <mi>i</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>. Thus
   
@@ -2509,12 +2509,12 @@ which has been multiplied by ten).</span></figcaption>
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>i</mi>
-    <mo class="MathClass-close">)</mo>
+    <mo>)</mo>
   </math> is
   decreasing, and can eventually become negative. From a biological point of view,
   this means that above a given injection threshold, engraftment of modified
@@ -2551,8 +2551,8 @@ which has been multiplied by ten).</span></figcaption>
   is decreased in presence of the enzyme.
 </p>
 
-<h4 class="subsubsectionHead" id="311-generalization-to-other-gene-therapies"><span class="titlemark">3.1.1 </span>Generalization to other gene therapies</h4>
-<p class="noindent">
+<h4 id="311-generalization-to-other-gene-therapies">3.1.1 Generalization to other gene therapies</h4>
+<p>
   In this study, we focused on a permanent gene therapy. However, the perspective of
   gene therapies also concerns transitory gene therapies. For instance, in case of a bone
   fracture, it is possible to modify cells in such a way that they produce osteogenic
@@ -2582,9 +2582,9 @@ Lieberman</a> (<a href="#Xbaltzer2004regional">2004</a>). In this case, the aim
 </p>
 
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mtable columnalign="left" class="align-star">
+  <mtable columnalign="left">
     <mtr>
-      <mtd columnalign="right" class="align-odd">
+      <mtd columnalign="right">
         <mfrac>
           <mrow>
             <mstyle mathvariant="italic">
@@ -2601,28 +2601,28 @@ Lieberman</a> (<a href="#Xbaltzer2004regional">2004</a>). In this case, the aim
           </mrow>
         </mfrac>
       </mtd>
-      <mtd class="align-even">
-        <mo class="MathClass-rel">=</mo>
+      <mtd>
+        <mo>=</mo>
         <mi>f</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mi>a</mi>
         <mi>φ</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>A</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mi>G</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>m</mi>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
         <mspace width="2em"></mspace>
       </mtd>
-      <mtd columnalign="right" class="align-label"></mtd>
-      <mtd class="align-label">
+      <mtd columnalign="right"></mtd>
+      <mtd>
         <mspace width="2em"></mspace>
       </mtd>
     </mtr>
     <mtr>
-      <mtd columnalign="right" class="align-odd">
+      <mtd columnalign="right">
         <mfrac>
           <mrow>
             <mstyle mathvariant="italic">
@@ -2639,25 +2639,25 @@ Lieberman</a> (<a href="#Xbaltzer2004regional">2004</a>). In this case, the aim
           </mrow>
         </mfrac>
       </mtd>
-      <mtd class="align-even">
-        <mo class="MathClass-rel">=</mo>
+      <mtd>
+        <mo>=</mo>
         <mi>f</mi>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mi>a</mi>
         <mi>φ</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>A</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mi>G</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>m</mi>
-        <mo class="MathClass-close">)</mo>
-        <mo class="MathClass-bin">−</mo>
+        <mo>)</mo>
+        <mo>−</mo>
         <mi>c</mi>
         <mspace width="2em"></mspace>
       </mtd>
-      <mtd columnalign="right" class="align-label"></mtd>
-      <mtd class="align-label">
+      <mtd columnalign="right"></mtd>
+      <mtd>
         <mspace width="2em"></mspace>
       </mtd>
     </mtr>
@@ -2667,7 +2667,7 @@ It turns out that the relaxation time is of the magnitude of
 
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
   <mn>1</mn>
-  <mo class="MathClass-bin">∕</mo>
+  <mo>∕</mo>
   <mi>c</mi>
 </math>,
 where 
@@ -2683,8 +2683,8 @@ is the cost of growth factor synthesis by the cell.
   wanted (see the review by <a href="#Xdwyer2010advances">Dwyer et al</a> (<a href="#Xdwyer2010advances">2010</a>)).
 </p>
 
-<h4 class="subsubsectionHead" id="312-demographic-inertia-and-populations-fluctuations"><span class="titlemark">3.1.2 </span>Demographic inertia and populations fluctuations</h4>
-<p class="noindent">
+<h4 id="312-demographic-inertia-and-populations-fluctuations">3.1.2 Demographic inertia and populations fluctuations</h4>
+<p>
   To our knowledge, the available data do not enable to conclude with respect to the
   importance of demographic inertia in the case of intraorganismal cell population
   dynamics. Demographic inertia, in particular inertia due to maternal effects,
@@ -2715,8 +2715,8 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   Notice however that in intraorganismal ecology, we could expect that the
   organism exerts a friction on potential oscillations of cell populations to be
   able to maintain a certain homeostasis. This friction would result from cell
-  relationships with their environment and would be thus difficult to isolate <span class="cmti-10">in</span>
-  <span class="cmti-10">vitro.</span>
+  relationships with their environment and would be thus difficult to isolate <em>in</em>
+  <em>vitro.</em>
 </p>
 <p class="indent">
   The demographic inertia, if proven, could be of importance for cell
@@ -2736,7 +2736,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   values of the parameters. (Notice however that this conclusion holds for relatively
   frequent injections, as more sporadic injections should be modeled by a Dirac comb,
   and could still lead to resonance effects with cell population dynamics, possibly to be
-  optimized<span class="footnote-mark"><a href="#fn4x0" id="fn4x0-bk"><sup class="textsuperscript">[4]</sup></a></span>.)
+  optimized<span class="footnote-mark"><a href="#fn4x0" id="fn4x0-bk"><sup>[4]</sup></a></span>.)
 </p>
 <p class="indent">
   Generally speaking, even in the absence of external perturbations like enzyme
@@ -2793,8 +2793,8 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
-          <mo class="MathClass-bin">−</mo>
+          <mo>=</mo>
+          <mo>−</mo>
           <mfrac>
             <mrow>
               <mn>1</mn>
@@ -2824,7 +2824,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
               </mstyle>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>e</mi>
           <mfrac>
             <mrow>
@@ -2861,7 +2861,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>d</mi>
     <mi>E</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <mi>t</mi>
   </math>
@@ -2877,7 +2877,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
       </mrow>
     </msup>
     <mi>E</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <msup>
       <mrow>
@@ -2919,8 +2919,8 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
               </msup>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
-          <mo class="MathClass-bin">−</mo>
+          <mo>=</mo>
+          <mo>−</mo>
           <mfrac>
             <mrow>
               <mn>1</mn>
@@ -2944,7 +2944,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
               <mi>E</mi>
             </mrow>
           </msub>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>e</mi>
           <mi>G</mi>
           <msub>
@@ -2971,7 +2971,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
         <mi>E</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>τ</mi>
@@ -2993,7 +2993,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
       </mrow>
     </msup>
     <mi>E</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <msup>
       <mrow>
@@ -3023,7 +3023,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>P</mi>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <msup>
       <mrow>
         <mi>X</mi>
@@ -3032,7 +3032,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-close">)</mo>
+    <mo>)</mo>
   </math>.
 </p>
 <p class="indent">
@@ -3103,13 +3103,13 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>G</mi>
   </math>
-  cells<span class="footnote-mark"><a href="#fn5x0" id="fn5x0-bk"><sup class="textsuperscript">[5]</sup></a></span>.
+  cells<span class="footnote-mark"><a href="#fn5x0" id="fn5x0-bk"><sup>[5]</sup></a></span>.
 </p>
 
-<h2 class="sectionHead" id="4-conclusion"><span class="titlemark">4 </span>Conclusion</h2>
+<h2 id="4-conclusion">4 Conclusion</h2>
 
-<h3 class="subsectionHead" id="41-non-equilibrium-ecology"><span class="titlemark">4.1 </span>Non-equilibrium ecology</h3>
-<p class="noindent">
+<h3 id="41-non-equilibrium-ecology">4.1 Non-equilibrium ecology</h3>
+<p>
   In this paper, we investigated the impact of a cell niche construction activity (the
   synthesis of a missing enzyme) that would not be time-scale separable from the cell
   population dynamics. This drove us to focus on the importance of transitory
@@ -3138,14 +3138,14 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   this program.
 </p>
 
-<h3 class="subsectionHead" id="42-from-enrichment-by-ecology-to-ecology-enrichment"><span class="titlemark">4.2 </span>From enrichment by ecology to ecology enrichment</h3>
-<p class="noindent">
+<h3 id="42-from-enrichment-by-ecology-to-ecology-enrichment">4.2 From enrichment by ecology to ecology enrichment</h3>
+<p>
   In this paper, we have chosen to describe the lymphocyte population with the
   minimal model of an unstructured population. However, the populations of interest
   (lymphocyte strains) are, from an ecological point of view, metapopulations that are
   structured in source-sink populations because of cell differentiation, which might also
-  be correlated to cell age (<span class="cmti-10">e.g.</span>, hematopoietic stem cell <span class="tcrm-1000">→ </span>lymphoid progenitor <span class="tcrm-1000">→</span>
-  lymphoblast <span class="tcrm-1000">→ </span>prolymphocyte <span class="tcrm-1000">→ </span>lymphocyte <span class="tcrm-1000">→ </span>T-lymphocyte, to mention just one
+  be correlated to cell age (<em>e.g.</em>, hematopoietic stem cell → lymphoid progenitor →
+  lymphoblast → prolymphocyte → lymphocyte → T-lymphocyte, to mention just one
   strain). The fact that differentiated cells can de-differentiate could be modelled in a
   structurally homologous way than migration occuring from a sink population in
   ecology.
@@ -3154,11 +3154,11 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   Most probably, such a highly structured cell fate, contrained by the cellular
   environment posed by the organism, should have major dynamical effects.
   Then “the organism [would be] an ecosystem, but [would be] more than an
-  ecosystem”<span class="footnote-mark"><a href="#fn6x0" id="fn6x0-bk"><sup class="textsuperscript">[6]</sup></a></span>,
+  ecosystem”<span class="footnote-mark"><a href="#fn6x0" id="fn6x0-bk"><sup>[6]</sup></a></span>,
   and intra-organismal ecology would have to be not just an application, but also a
   true extension of classical ecology.
 </p>
-<p class="noindent">
+<p>
   <span class="paragraphHead">Acknowledgements</span>
   This work is based on notes written up by Regis Ferrière in 2004 after a project
   started at the CEMRACS 2004, whose participants were Antonio Cappucio, Etienne
@@ -3179,7 +3179,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   DIM-ISC.
 </p>
 
-<h2 class="likesectionHead" id="references">References</h2>
+<h2 id="references">References</h2>
 <ol class="thebibliography" start="1">
   <li class="bibitem" id="Xaiuti2002advances">Aiuti A 2002 Advances in gene therapy for ADA‑deficient SCID; <em>Current Opinion in Molecular Therapeutics</em> 4(5):515–522 <!-- DOI not found — likely none assigned for this review --> </li>
 
@@ -3246,13 +3246,13 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
 
 
 
-<h2 class="sectionHead" id="5-appendices"><span class="titlemark">5 </span>Appendices</h2>
+<h2 id="5-appendices">5 Appendices</h2>
 
-<h3 class="subsectionHead" id="51-linearized-first-order-model-with-two-species-and-niche-construction-enzyme-synthesis">
-  <span class="titlemark" id="x1-150005e1">5.1 </span> Linearized first order model, with two species and niche construction
+<h3 id="51-linearized-first-order-model-with-two-species-and-niche-construction-enzyme-synthesis">
+  <span id="x1-150005e1">5.1 </span> Linearized first order model, with two species and niche construction
   (enzyme synthesis)
 </h3>
-<p class="noindent">
+<p>
   After linearization, we seek for the eigenvalues of the system (of dimension 3). These
   eigenvalues are roots of the characteristic polynomial:
 </p>
@@ -3269,7 +3269,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
               <mn>3</mn>
             </mrow>
           </msup>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <msup>
             <mrow>
               <mi>X</mi>
@@ -3282,7 +3282,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
             <mo fence="true" form="prefix">(</mo>
             <mrow>
               <mi>M</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mfrac>
                 <mrow>
                   <mn>1</mn>
@@ -3301,7 +3301,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
             </mrow>
             <mo fence="true" form="postfix">)</mo>
           </mrow>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>X</mi>
           <mfrac>
             <mrow>
@@ -3318,7 +3318,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
               </msub>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>B</mi>
           <mi>e</mi>
           <mfrac>
@@ -3346,9 +3346,9 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   where 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>M</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>m</mi>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>c</mi>
   </math>
   and:
@@ -3359,7 +3359,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
       <td>
         <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="equation">
           <mi>B</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>M</mi>
           <mfrac>
             <mrow>
@@ -3382,13 +3382,13 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
                   <mi>M</mi>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <msup>
                 <mrow>
                   <mi>G</mi>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msup>
             </mrow>
@@ -3404,12 +3404,12 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   possible:
 </p>
 
-<ol class="enumerate1">
-  <li class="enumerate" id="x1-15002x1">
+<ol>
+  <li id="x1-15002x1">
     The polynomial has three negative roots: in this case the system converges
     exponentially toward equilibrium
   </li>
-  <li class="enumerate" id="x1-15004x2">
+  <li id="x1-15004x2">
     or the polynomial has a negative root and two conjugated complex
     solutions. In this case the system is stable or unstable according to the
     sign of the real part of the roots. In the case where the system is stable,
@@ -3421,11 +3421,11 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   expression of the solutions is too complicated to be informative.
 </p>
 
-<h3 class="subsectionHead" id="52-linearized-second-order-system-with-two-species-enzyme-construction-and-time-scale-separation-on-the-enzyme-dynamics">
-  <span class="titlemark" id="x1-160005e2">5.2 </span>Linearized second order system with two species, enzyme construction, and
+<h3 id="52-linearized-second-order-system-with-two-species-enzyme-construction-and-time-scale-separation-on-the-enzyme-dynamics">
+  <span id="x1-160005e2">5.2 </span>Linearized second order system with two species, enzyme construction, and
   time-scale separation on the enzyme dynamics
 </h3>
-<p class="noindent">The following characteristic polynomial obtains:</p>
+<p>The following characteristic polynomial obtains:</p>
 <table class="equation-star">
   <tbody>
     <tr>
@@ -3439,12 +3439,12 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
               <mn>2</mn>
             </mrow>
           </msup>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mstyle mathvariant="italic">
             <mi>M</mi>
             <mi>X</mi>
           </mstyle>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>B</mi>
           <mi>c</mi>
           <mfrac>
@@ -3464,9 +3464,9 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   where 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>M</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>m</mi>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>c</mi>
   </math>
   and:
@@ -3477,7 +3477,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
       <td>
         <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="equation">
           <mi>B</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>M</mi>
           <mfrac>
             <mrow>
@@ -3500,13 +3500,13 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
                   <mi>M</mi>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <msup>
                 <mrow>
                   <mi>G</mi>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msup>
             </mrow>
@@ -3528,10 +3528,10 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
               <mi>G</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mn>1</mn>
@@ -3560,9 +3560,9 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
                   <mi>c</mi>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mn>1</mn>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mi>b</mi>
               <mi>i</mi>
               <msub>
@@ -3592,7 +3592,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
       <td>
         <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="equation">
           <mi>Δ</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
               <mi>M</mi>
@@ -3601,7 +3601,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
               <mn>2</mn>
             </mrow>
           </msup>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mn>4</mn>
           <mi>B</mi>
           <mi>c</mi>
@@ -3625,7 +3625,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
       <td>
         <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="equation">
           <mi>Δ</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
               <mi>M</mi>
@@ -3638,7 +3638,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
             <mo fence="true" form="prefix">(</mo>
             <mrow>
               <mn>1</mn>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mn>4</mn>
               <mi>c</mi>
               <mfrac>
@@ -3663,13 +3663,13 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
                       <mi>M</mi>
                     </mrow>
                   </mfrac>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <msup>
                     <mrow>
                       <mi>G</mi>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">∗</mo>
+                      <mo>∗</mo>
                     </mrow>
                   </msup>
                 </mrow>
@@ -3687,7 +3687,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   If 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>Δ</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>,
   then:
@@ -3698,12 +3698,12 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
       <td>
         <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="equation">
           <mi>X</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mi>M</mi>
-              <mo class="MathClass-bin">±</mo>
+              <mo>±</mo>
               <msqrt>
                 <mrow>
                   <mi>Δ</mi>
@@ -3725,18 +3725,18 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>a</mi>
     <mi>φ</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>M</mi>
-    <mo class="MathClass-bin">−</mo>
+    <mo>−</mo>
     <msup>
       <mrow>
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>,
   then these two roots are negative and the system has oscillations near the
@@ -3746,7 +3746,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   If 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>Δ</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>,
   then :
@@ -3755,12 +3755,12 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mi>X</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mfrac>
       <mrow>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <mi>M</mi>
-        <mo class="MathClass-bin">±</mo>
+        <mo>±</mo>
         <mi>j</mi>
         <msqrt>
           <mrow>
@@ -3783,8 +3783,8 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">=</mo>
-    <mo class="MathClass-bin">−</mo>
+    <mo>=</mo>
+    <mo>−</mo>
     <mn>1</mn>
   </math>.
 </p>
@@ -3792,12 +3792,12 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   In this case the eigenvectors have a dynamics in a
   
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
-    <mi class="qopname">exp</mi>
+    <mi>exp</mi>
     <mo> ⁡ </mo>
-    <mo class="MathClass-open">(</mo>
+    <mo>(</mo>
     <mi>Z</mi>
     <mi>t</mi>
-    <mo class="MathClass-close">)</mo>
+    <mo>)</mo>
   </math> form,
   where 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
@@ -3809,7 +3809,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>X</mi>
   </math>.
   However, the real part of the roots is negative, thus for each root one of the
@@ -3832,7 +3832,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
         <mi>G</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -3847,7 +3847,7 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   instability closer. If 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
     <mn>1</mn>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>4</mn>
     <msup>
       <mrow>
@@ -3857,11 +3857,11 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-bin">∕</mo>
-    <mo class="MathClass-open">(</mo>
+    <mo>∕</mo>
+    <mo>(</mo>
     <mi>d</mi>
     <mi>M</mi>
-    <mo class="MathClass-close">)</mo>
+    <mo>)</mo>
   </math>,
   then increasing 
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
@@ -3879,29 +3879,29 @@ et al</a> (<a href="#Xhirayama2003cyclic">2003</a>); <a href="#Xxiao2003perio
   survive, which in particular depends on the initial conditions.
 </p>
 <aside class="footnotes">
-  <p class="indent"><span class="footnote-mark"><a href="#fn1x0-bk" id="fn1x0"><sup class="textsuperscript">1</sup></a></span>On the subject of gene therapy to treat ADA-SCID, see <a href="#Xaiuti2002advances">Aiuti</a> (<a href="#Xaiuti2002advances">2002</a>); <a href="#Xaiuti2003structured">Aiuti
+  <p class="indent"><span class="footnote-mark"><a href="#fn1x0-bk" id="fn1x0"><sup>1</sup></a></span>On the subject of gene therapy to treat ADA-SCID, see <a href="#Xaiuti2002advances">Aiuti</a> (<a href="#Xaiuti2002advances">2002</a>); <a href="#Xaiuti2003structured">Aiuti
 and Giovannetti</a> (<a href="#Xaiuti2003structured">2003</a>); <a href="#Xaiuti2007multilineage">Aiuti et al</a> (<a href="#Xaiuti2007multilineage">2007</a>); <a href="#XCappell">Cappell and Aiuti</a> (<a href="#XCappell">2010</a>), and the reviews
     <a href="#Xcavazzana2004future">Cavazzana-Calvo et al</a> (<a href="#Xcavazzana2004future">2004</a>); <a href="#Xgaspar2009treat">Gaspar et al</a> (<a href="#Xgaspar2009treat">2009</a>); <a href="#Xsauer2009new">Sauer and Aiuti</a> (<a href="#Xsauer2009new">2009</a>).
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn2x0-bk" id="fn2x0"><sup class="textsuperscript">2</sup></a></span>A similar selective advantage of modified cells has been observed for a gene therapy of
+  <p class="indent"><span class="footnote-mark"><a href="#fn2x0-bk" id="fn2x0"><sup>2</sup></a></span>A similar selective advantage of modified cells has been observed for a gene therapy of
     another pathology of hematopoïesis, the Wiksott-Aldrich Syndrom (WAS) <a href="#Xmarangoni2009evidence">Marangoni
 et al</a> (<a href="#Xmarangoni2009evidence">2009</a>)
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn3x0-bk" id="fn3x0"><sup class="textsuperscript">3</sup></a></span>This hypothesis amounts to posit that the limiting factor is the
-    enzyme <span class="cmti-10">concentration</span> in a large compartment, on which enzyme use by
+  <p class="indent"><span class="footnote-mark"><a href="#fn3x0-bk" id="fn3x0"><sup>3</sup></a></span>This hypothesis amounts to posit that the limiting factor is the
+    enzyme <em>concentration</em> in a large compartment, on which enzyme use by
     
     <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
       <mi>A</mi>
     </math> cells
     has little effect. Using a per capita effect would amount to posit that the limiting factor is the
-    enzyme <span class="cmti-10">quantity</span> (say, in a local compartment).
+    enzyme <em>quantity</em> (say, in a local compartment).
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn4x0-bk" id="fn4x0"><sup class="textsuperscript">4</sup></a></span>The importance of taking the dynamical aspects into account to optimize the therapeutics
+  <p class="indent"><span class="footnote-mark"><a href="#fn4x0-bk" id="fn4x0"><sup>4</sup></a></span>The importance of taking the dynamical aspects into account to optimize the therapeutics
     has already been shown as regards cancer <a href="#Xnetti1995time">Netti et al</a> (<a href="#Xnetti1995time">1995</a>); <a href="#Xsangalli2001vitro">Sangalli et al</a> (<a href="#Xsangalli2001vitro">2001</a>).
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn5x0-bk" id="fn5x0"><sup class="textsuperscript">5</sup></a></span>An explicit spatial description would require to use partial differential equations that
+  <p class="indent"><span class="footnote-mark"><a href="#fn5x0-bk" id="fn5x0"><sup>5</sup></a></span>An explicit spatial description would require to use partial differential equations that
     are less tractable, and to know the exact geometry of the space we would be dealing
     with.
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn6x0-bk" id="fn6x0"><sup class="textsuperscript">6</sup></a></span>Giuseppe Longo, oral remark, IHPST, Paris, 28/11/2013.</p>
+  <p class="indent"><span class="footnote-mark"><a href="#fn6x0-bk" id="fn6x0"><sup>6</sup></a></span>Giuseppe Longo, oral remark, IHPST, Paris, 28/11/2013.</p>
 </aside>

@@ -32,7 +32,7 @@ tags:
   cells. This circularity strongly differs from classical linear causality. Finally, our approach opens up the study of causal determination to multilevel explanations rather than to reductive ones involving only molecules in general and
   genes in particular.
 </p>
-<h2 class="sectionHead" id="a__1_Introduction">1  Introduction</h2>
+<h2 id="a__1_Introduction">1  Introduction</h2>
 <p class="indent">
   The proper understanding of epithelial morphogenesis and aberrant morphogenesis, for example in the case of cancer, requires an appropriate theoretical framework. Such a theoretical framework should take place within a theory of
   organisms that encompasses life cycles. This theory aims to provide a framework for both experiments and mathematical modeling of organisms and their parts. The role of theory that we describe here is similar to an extent with the
@@ -54,10 +54,10 @@ tags:
 </p>
 <p class="indent">
   In this essay, we will present some elements of context on epithelial morphogenesis. In particular, we will emphasize the role of the stroma on the basis of experimental results. We will then present a model of cell culture in 3D
-  collagen gels where morphogenesis takes place in a similar manner than in mammary glands <span class="cmti-10">in situ</span>. Last, we discuss how we frame the situation theoretically and emphasize the manner in which we discuss cellular
+  collagen gels where morphogenesis takes place in a similar manner than in mammary glands <em>in situ</em>. Last, we discuss how we frame the situation theoretically and emphasize the manner in which we discuss cellular
   behaviors.
 </p>
-<h2 class="sectionHead"  id="a__2_Stroma_and_morphogenesis">2  Stroma and morphogenesis</h2>
+<h2  id="a__2_Stroma_and_morphogenesis">2  Stroma and morphogenesis</h2>
 <p class="indent">
   Morphogenesis, and more generally development, should not be conceived as the unfolding of a program contained in specific parts but as a result of the interplay of parts. Among them, we would like to emphasize the reciprocal
   interactions between the stroma and the epithelium. These interactions are of biophysical, in particular biomechanical, and biochemical nature, and the two aspects are often coupled, for example when a chemical compound induces changes
@@ -81,14 +81,14 @@ tags:
   relevant example of these events. We emphasize the effects of the extracellular matrix of the stroma on the epithelium among their reciprocal interactions because these effects are generally underestimated. However, we will see below
   that it is really their reciprocal interactions that enable us to understand a specific biological situation.
 </p>
-<h2 class="sectionHead"  id="a__3_Biological_model">3  Biological model</h2>
+<h2  id="a__3_Biological_model">3  Biological model</h2>
 
   <figure class="figure" id="Image9" >
 
-      <img alt="Acinus and ducts in 3d culture in a collagen and matrigel gel" src="acini-duct.png"  class="zoom"/>
+      <img alt="Acinus and ducts in 3d culture in a collagen and matrigel gel" src="acini-duct.png" />
 
-<figcaption class="caption" id="BMfig_structure">
-  <span class="cmti-10">Figure </span><span class="cmti-10">1</span><span class="cmti-10">: Epithelial structures observed by confocal microscopy.</span> The images are a projection of 3D stacks. In red, we observe cells by carmine staining. In green, we observe collagen-I fibers
+<figcaption id="BMfig_structure">
+  <em>Figure </em><em>1</em><em>: Epithelial structures observed by confocal microscopy.</em> The images are a projection of 3D stacks. In red, we observe cells by carmine staining. In green, we observe collagen-I fibers
 by reflective confocal microscopy [see also figure
 <a href="#BMfig_colla">2</a>]. All images come from the same collagen gel with 5% basement membrane protein (matrigel) which is known to lead to two kinds of structures. On the left side, cells from the MCF10A breast epithelial cell
   line form an acinus. On the right side, instead, they form elongated structures similar to ducts in vivo. Note that in the latter, we can see two elongated structures which are not connected, even though they are partially superposed.
@@ -105,12 +105,12 @@ by reflective confocal microscopy [see also figure
 </p>
 <p class="indent">
   Matrigel is a mixture of basement membrane proteins that can be added to collagen to obtain a gel with different properties than pure collagen gels. In a gel with 1mg/ml collagen and 50% (v/v) matrigel, MCF10A cells form spherical
-  structurese close to the acini <span class="cmti-10">in vivo</span>. The morphogenetic process with matrigel is thus distinct from the one without matrigel. With less matrigel (5%), cells form both spherical and elongated structures as
+  structurese close to the acini <em>in vivo</em>. The morphogenetic process with matrigel is thus distinct from the one without matrigel. With less matrigel (5%), cells form both spherical and elongated structures as
   illustrated in figure <a href="#BMfig_structure">1</a>.
 </p>
 <figure class="figure">
-      <img  id="Image5" alt="Epithelial structure and collagen orientation" src="duct2.jpg"  class="zoom"/>
-<figcaption class="caption" id="BMfig_colla">
+      <img  id="Image5" alt="Epithelial structure and collagen orientation" src="duct2.jpg" />
+<figcaption id="BMfig_colla">
   Figure
   2:Collagen orientation around an epithelial structure. Here, we represent in blue the average orientation of collagen fibers for each element of an arbitrary grid, using the method described in [12]. Collagen is oriented in the
 same direction than the tip of the elongated structure. This image exemplifies the fact that epithelial cells remodel collagen during the morphogenetic process.
@@ -125,7 +125,7 @@ addition of matrigel leads to a more globular matrix, where fibers are less acce
   specifically, to the remodeling of the fibrilar matrix of collagen.Note that it is possible to refine this biological model to include other cell types such as fibroblasts or to change the initial conditions of the cells, or the
   mechanical constraints on the gel.
 </p>
-<h2 class="sectionHead"  id="a__4_Theoretical_principles">4  Theoretical principles</h2>
+<h2  id="a__4_Theoretical_principles">4  Theoretical principles</h2>
 <p class="indent">
   One crucial difficulty in modeling biological systems is the lack of established theoretical principles to frame cellular behaviors. Cells are sometimes informally considered to be stimulated by “signals”, which are usually chemicals
   and would “command” them to behave in a certain way, for example, by making them proliferate or move [12, 15]. In other models, cellular proliferation or motility are assumed to be spontaneous but may be prevented by constraints such as
@@ -134,9 +134,9 @@ addition of matrigel leads to a more globular matrix, where fibers are less acce
 </p>
 <figure class="figure">
  
- <img id="Image6" alt="Theoretical articulation of cells and collagen for mathematical modeling" src="schema.jpg" class="zoom darkFilter darkFilterT"/>
+ <img id="Image6" alt="Theoretical articulation of cells and collagen for mathematical modeling" src="schema.jpg" class="darkFilter darkFilterT"/>
    
-<figcaption class="caption" id="BMfig_diag"><span class="cmti-10">Figure </span><span class="cmti-10">3</span><span class="cmti-10">: Diagram of the different interacting elements of the biological model.</span> We separate the components of the system on the basis of the principles that provide the theoretical framework
+<figcaption id="BMfig_diag"><em>Figure </em><em>3</em><em>: Diagram of the different interacting elements of the biological model.</em> We separate the components of the system on the basis of the principles that provide the theoretical framework
 to describe them. Classical mechanics and chemistry for collagen fibers, for example, and our default state for cells. These two kinds of elements are in continual interaction.</figcaption></figure>
 <p class="indent">
   This brief overview shows that a general theoretical frame to understand cellular behavior is missing. In [<a href="#BIB_lomososo2015">2</a>, 17], we have proposed to build such a frame on the basis of an analogy
@@ -154,8 +154,8 @@ to describe them. Classical mechanics and chemistry for collagen fibers, for exa
   several existing mathematical models [12, 16], and transforms local hypotheses into a general principle.
 </p>
 <figure class="figure" >
-      <img id="Image1" alt="Results of the simulation of duct morphogenesis" src="duct1.png" class="zoom darkFilter darkFilterT" width="700"/>
-<figcaption class="caption" id="BMfig_simu"><span class="cmti-10">Figure </span><span class="cmti-10">4</span><span class="cmti-10">: Two different runs of a simulation of 3D cell culture of breast epithelial cells in collagen gels. </span>In green we represent cells and in orange we represent the lumen. The model is
+      <img id="Image1" alt="Results of the simulation of duct morphogenesis" src="duct1.png" class="darkFilter darkFilterT" width="700"/>
+<figcaption id="BMfig_simu"><em>Figure </em><em>4</em><em>: Two different runs of a simulation of 3D cell culture of breast epithelial cells in collagen gels. </em>In green we represent cells and in orange we represent the lumen. The model is
 described in [21]. Note that branching occurs in the first run (left) while it does not on the second (right). These different behaviors stem from different values in the parameter representing the ability of cells to remodel
 collagen.</figcaption></figure>
 <p class="indent">
@@ -168,7 +168,7 @@ the interplay between these two components [see figure
   generating and applying these forces epithelial cells organize the collagen around them and constrain each other. These constraints lead to the formation of a dominant direction which is a typically non-linear phenomenon. In particular,
   cells that are in the middle of the tube cannot migrate or proliferate towards the exterior mostly because of the mechanical strain along the direction of the tube
 </p>
-<h2 class="sectionHead"  id="a__5_Conclusion">5  Conclusion</h2>
+<h2  id="a__5_Conclusion">5  Conclusion</h2>
 <p class="indent">
   In this brief overview on mammary gland epithelial morphogenesis, we emphasize the role of the hypotheses and principles that we use to understand a system. We  illustrate the idea that the interplay between the stroma, here
   represented by the extracellular matrix, and the epithelium is a crucial determinant of epithelial morphogenesis, including pathological morphogenesis as in the case of cancer. We also emphasize the need of a proper theoretical
@@ -180,72 +180,72 @@ the interplay between these two components [see figure
   understand tissues and their genesis. The default state of cells is a fundamental principle in the sense that the default state defines a causal structure: the default state does not need to be explained while a departure from it
   requires a causal explanation.
 </p>
-<h3 class="subsectionHead"  id="a__Acknowledgements">Acknowledgements</h3>
+<h3  id="a__Acknowledgements">Acknowledgements</h3>
 <p class="indent">
   This work was conducted as part of the research project ‘Addressing biological organization in the post-genomic era’, which is supported by the International Blaise Pascal Chairs, Region Ile de France. AMS was the Blaise Pascal Chair of
   Biology 2013-15 at the École Normale Supérieure. Additional support was provided by Award Number R01ES08314 (P.I. AMS) from the National Institute of Environmental Health Sciences. The funders had no role in the study design, data
   collection and analysis, decision to publish, or preparation of the manuscript. Maël Montévil is supported by Labex "Who am I?", laboratory of Excellence No. ANR-11-LABX-0071. CS is a member of the Centre Cavaillès at the École Normale Supérieure, Paris France.
 </p>
-<h2 class="sectionHead thebibilography" id="references">References</h2>
+<h2 id="references">References</h2>
 <ol class="thebibliography">
-<li class="bibitem" id="BIB_longomont">[1] Longo G and Montévil M. <span class="cmti-10">Perspectives on Organisms: Biological time, symmetries and singularities</span>. Lecture Notes in Morphogenesis. Springer, Dordrecht, 2014 doi: <a href="https://doi.org/10.1007/978-3-642-35938-5">10.1007/978-3-642-35938-5</a>.</li>
-<li class="bibitem" id="BIB_lomososo2015"> [2] Longo G, Montévil M, Sonnenschein C, and Soto AM. In search of principles for a theory of organisms. <span class="cmti-10">Journal of Biosciences</span>, pages 1–14, 2015 doi: <a href="https://doi.org/10.1007/s12038-015-9574-9">10.1007/s12038-015-9574-9</a>.</li>
-<li class="bibitem" id="BIB_longo13"> [3] Longo G and Montévil M. Extended criticality, phase spaces and enablement in biology. <span class="cmti-10">Chaos, Solitons &amp; Fractals</span>, page 64-79, 2013 doi: <a href="https://doi.org/10.1016/j.chaos.2013.03.008">10.1016/j.chaos.2013.03.008</a>.</li>
+<li class="bibitem" id="BIB_longomont">[1] Longo G and Montévil M. <em>Perspectives on Organisms: Biological time, symmetries and singularities</em>. Lecture Notes in Morphogenesis. Springer, Dordrecht, 2014 doi: <a href="https://doi.org/10.1007/978-3-642-35938-5">10.1007/978-3-642-35938-5</a>.</li>
+<li class="bibitem" id="BIB_lomososo2015"> [2] Longo G, Montévil M, Sonnenschein C, and Soto AM. In search of principles for a theory of organisms. <em>Journal of Biosciences</em>, pages 1–14, 2015 doi: <a href="https://doi.org/10.1007/s12038-015-9574-9">10.1007/s12038-015-9574-9</a>.</li>
+<li class="bibitem" id="BIB_longo13"> [3] Longo G and Montévil M. Extended criticality, phase spaces and enablement in biology. <em>Chaos, Solitons &amp; Fractals</em>, page 64-79, 2013 doi: <a href="https://doi.org/10.1016/j.chaos.2013.03.008">10.1016/j.chaos.2013.03.008</a>.</li>
 <li class="bibitem" id="BIB_longo2011c"> [4]
- Longo G and Montévil M. From physics to biology by extending criticality and symmetry breakings. <span class="cmti-10">Progress in Biophysics and Molecular Biology</span>, 106(2):340 – 347, 2011. Invited paper, special issue:
+ Longo G and Montévil M. From physics to biology by extending criticality and symmetry breakings. <em>Progress in Biophysics and Molecular Biology</em>, 106(2):340 – 347, 2011. Invited paper, special issue:
 Systems Biology and Cancer doi: <a href="https://doi.org/10.1016/j.pbiomolbio.2011.03.005">10.1016/j.pbiomolbio.2011.03.005</a>.</li>
 <li class="bibitem" >[5] Dinicola S, Fabrizi G, Masiello MG, Proietti S,  Palombo A, Minini M,  Harrath AH, Alwasel SH, Ricci G, Catizone A, Cucina A, Bizzarri M, Inositol induces mesenchymal-epithelial reversion
 in breast cancer cells through cytoskeleton rearrangement,
-<span class="cmti-10">Experimental Cell Research</span>, Volume 345, Issue 1, 1 July 2016, Pages 37-50, ISSN 0014-4827, doi: <a href="https://doi.org/10.1016/j.yexcr.2016.05.007">10.1016/j.yexcr.2016.05.007.</a></li>
+<em>Experimental Cell Research</em>, Volume 345, Issue 1, 1 July 2016, Pages 37-50, ISSN 0014-4827, doi: <a href="https://doi.org/10.1016/j.yexcr.2016.05.007">10.1016/j.yexcr.2016.05.007.</a></li>
 <li class="bibitem" id="BIB_Sakakura421"> [6]
- Sakakura T, Kusano I, Kusakabe M, Inaguma Y, and Nishizuka Y. Biology of mammary fat pad in fetal mouse: capacity to support development of various fetal epithelia in vivo. <span class="cmti-10">Development</span>,
+ Sakakura T, Kusano I, Kusakabe M, Inaguma Y, and Nishizuka Y. Biology of mammary fat pad in fetal mouse: capacity to support development of various fetal epithelia in vivo. <em>Development</em>,
 100(3):421–430, 1987.
 </li>
-<li class="bibitem" id="BIB_Engler2006677"> [7] Engler AJ, Sen S, Lee Sweeney H, and  Discher DE. Matrix elasticity directs stem cell lineage specification. <span class="cmti-10">Cell</span>, 126(4):677 – 689, 2006.
+<li class="bibitem" id="BIB_Engler2006677"> [7] Engler AJ, Sen S, Lee Sweeney H, and  Discher DE. Matrix elasticity directs stem cell lineage specification. <em>Cell</em>, 126(4):677 – 689, 2006.
 </li>
-<li class="bibitem" id="BIB_Maffini15032004"> [8] Maffini MV, Soto AM, Calabro JM, Ucci AA, and Sonnenschein C. The stroma as a crucial target in rat mammary gland carcinogenesis. <span class="cmti-10">Journal of Cell Science</span>, 117(8):1495–1502, 2004.
+<li class="bibitem" id="BIB_Maffini15032004"> [8] Maffini MV, Soto AM, Calabro JM, Ucci AA, and Sonnenschein C. The stroma as a crucial target in rat mammary gland carcinogenesis. <em>Journal of Cell Science</em>, 117(8):1495–1502, 2004.
 </li>
 <li class="bibitem" id="BIB_duda2010malignant"> [9]
- Duda DG, Duyverman A, Kohno M, Snuderl M, Steller E, Fukumura D, and Jain RK. Malignant cells facilitate lung metastasis by bringing their own soil. <span class="cmti-10">Proceedings of the National Academy of Sciences</span>,
+ Duda DG, Duyverman A, Kohno M, Snuderl M, Steller E, Fukumura D, and Jain RK. Malignant cells facilitate lung metastasis by bringing their own soil. <em>Proceedings of the National Academy of Sciences</em>,
 107(50):21677–21682, 2010.
 </li>
 <li class="bibitem" id="BIB_Lucia_2014"> [10]
  Barnes C, Speroni L, Quinn K, Montévil M, Saetzler K, Bode-Animashaun G, McKerr G, Georgakoudi I, Downes S, Sonnenschein C, Howard V, and Soto AM. From single cells to tissues: Interactions between the matrix and human
-breast cells in real time. <span class="cmti-10">PLoS ONE</span>, 9(4):e93325, 04 2014 doi: <a href="https://doi.org/10.1371/journal.pone.0093325">10.1371/journal.pone.0093325</a>.</li>
+breast cells in real time. <em>PLoS ONE</em>, 9(4):e93325, 04 2014 doi: <a href="https://doi.org/10.1371/journal.pone.0093325">10.1371/journal.pone.0093325</a>.</li>
 <li class="bibitem" id="BIB_krause2008novel"> [11]
- Krause S, Maffini MV, Soto AM, and Sonnenschein C. A novel 3d in vitro culture model to study stromal-epithelial interactions in the mammary gland. <span class="cmti-10">Tissue Engineering Part C: Methods</span>, 14(3):261–271,
+ Krause S, Maffini MV, Soto AM, and Sonnenschein C. A novel 3d in vitro culture model to study stromal-epithelial interactions in the mammary gland. <em>Tissue Engineering Part C: Methods</em>, 14(3):261–271,
 2008.
 </li>
 <li class="bibitem" id="BIB_Rejniak2dacini"> [12]
- Rejniak KA and  Anderson ARA. A computational study of the development of epithelial acini: Ii.necessary conditions for structure and lumen stability. <span class="cmti-10">Bulletin of Mathematical Biology</span>,
+ Rejniak KA and  Anderson ARA. A computational study of the development of epithelial acini: Ii.necessary conditions for structure and lumen stability. <em>Bulletin of Mathematical Biology</em>,
 70(5):1450–1479, 2008.
 </li>
-<li class="bibitem" id="BIB_dhimolea2010role"> [13] Dhimolea E, Maffini MV, Soto AM, and Sonnenschein C. The role of collagen reorganization on mammary epithelial morphogenesis in a 3d culture model. <span class="cmti-10">Biomaterials</span>, 31:3622–3630, 2010.
+<li class="bibitem" id="BIB_dhimolea2010role"> [13] Dhimolea E, Maffini MV, Soto AM, and Sonnenschein C. The role of collagen reorganization on mammary epithelial morphogenesis in a 3d culture model. <em>Biomaterials</em>, 31:3622–3630, 2010.
 </li>
 <li class="bibitem" id="BIB_Wang20142592"> [14]
- Wang H, Abhilash AS, Chen CS, Wells RG, and Shenoy VB. Long-range force transmission in fibrous matrices enabled by tension-driven alignment of fibers. <span class="cmti-10">Biophysical Journal</span>, 107(11):2592 – 2603,
+ Wang H, Abhilash AS, Chen CS, Wells RG, and Shenoy VB. Long-range force transmission in fibrous matrices enabled by tension-driven alignment of fibers. <em>Biophysical Journal</em>, 107(11):2592 – 2603,
 2014.
 </li>
 <li class="bibitem" id="BIB_Grantreactiondiffusion"> [15]
  Grant MR, Hunt CA, Xia L, Fata JE, and Bissell MJ. Modeling mammary gland morphogenesis as a reaction-diffusion process. In
-<span class="cmti-10">Engineering in Medicine and Biology Society, 2004. IEMBS ’04. 26th Annual International Conference of the IEEE</span>, volume 1, pages 679–682, Sept 2004.
+<em>Engineering in Medicine and Biology Society, 2004. IEMBS ’04. 26th Annual International Conference of the IEEE</em>, volume 1, pages 679–682, Sept 2004.
 </li>
-<li class="bibitem" id="BIB_Harjantoremodeling"> [16] Harjanto D and Zaman MH. Modeling extracellular matrix reorganization in 3d environments. <span class="cmti-10">PLoS ONE</span>, 8(1):1–11, 01 2013.
+<li class="bibitem" id="BIB_Harjantoremodeling"> [16] Harjanto D and Zaman MH. Modeling extracellular matrix reorganization in 3d environments. <em>PLoS ONE</em>, 8(1):1–11, 01 2013.
 </li>
 <li class="bibitem" id="BIB_chapterdefault"> [17]
  Soto AM, Sonnenschein C, Montévil M, and Longo G. The biological default state of  cell proliferation with variation and motility, a fundamental principle for a theory of organisms.
-<span class="cmti-10">Prog Biophys Mol Biol.</span> doi: <a href="https://doi.org/10.1016/j.pbiomolbio.2016.06.006">10.1016/j.pbiomolbio.2016.06.006</a>, 2016.
+<em>Prog Biophys Mol Biol.</em> doi: <a href="https://doi.org/10.1016/j.pbiomolbio.2016.06.006">10.1016/j.pbiomolbio.2016.06.006</a>, 2016.
 </li>
-<li class="bibitem" id="BIB_NYASNYAS412"> [18] Soto AM and Sonnenschein C. Regulation of cell proliferation: The negative control perspectivea. <span class="cmti-10">Annals of the New York Academy of Sciences</span>, 628(1):412–418, 1991.
+<li class="bibitem" id="BIB_NYASNYAS412"> [18] Soto AM and Sonnenschein C. Regulation of cell proliferation: The negative control perspectivea. <em>Annals of the New York Academy of Sciences</em>, 628(1):412–418, 1991.
 </li>
-<li class="bibitem" id="BIB_Society"> [19] Sonnenschein C and Soto AM. <span class="cmti-10">The society of cells: cancer and control of cell proliferation</span>. Springer Verlag, New York, 1999.
+<li class="bibitem" id="BIB_Society"> [19] Sonnenschein C and Soto AM. <em>The society of cells: cancer and control of cell proliferation</em>. Springer Verlag, New York, 1999.
 </li>
 <li class="bibitem" id="BIB_Sonnenschein1996147"> [20]
  Sonnenschein C, Soto AM, and Michaelson CL. Human serum albumin shares the properties of estrocolyone-i, the inhibitor of the proliferation of estrogen-target cells.
-<span class="cmti-10">The Journal of Steroid Biochemistry and Molecular Biology</span>, 59(2):147 – 154, 1996.
+<em>The Journal of Steroid Biochemistry and Molecular Biology</em>, 59(2):147 – 154, 1996.
 </li>
 <li class="bibitem" id="BIB_chapterconstraints"> [21]
  Montévil M, Speroni L, Sonnenschein C, and Soto AM. Modeling mammary organogenesis from biological first principles: cells and their physical constraints.
-<span class="cmti-10">Prog Biophys Mol Biol.</span> doi: <a href="https://doi.org/10.1016/j.pbiomolbio.2016.08.004">10.1016/j.pbiomolbio.2016.08.004</a>, 2016.
+<em>Prog Biophys Mol Biol.</em> doi: <a href="https://doi.org/10.1016/j.pbiomolbio.2016.08.004">10.1016/j.pbiomolbio.2016.08.004</a>, 2016.
 </li>
 </ol>

@@ -34,6 +34,7 @@
     "sprite": "node ./_scripts/generate-svg-sprite.js",
     "translate": "node ./_scripts/make-bilingual.mjs",
     "fromdoc": "node _scripts/from-doc.mjs",
+    "clean-classes": "node _scripts/clean-classes.mjs",
     "autoref:apply": "node ./_scripts/apply-autoref.mjs",
     "scholar": "node ./_scripts/scholar.js",
     "people": "node ./_scripts/updateAuthors.js",

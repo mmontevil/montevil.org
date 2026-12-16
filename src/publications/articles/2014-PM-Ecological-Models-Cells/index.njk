@@ -6,9 +6,9 @@ illustClass: darkFilter
 
 <!--CompileMaths-->
 
-<p class="titleHead"  id="ecological-models-for-gene-therapy-1-models-for-intraorganismal-ecology"><span class="ecbx-1200x-x-108">Ecological models for gene therapy 1: models for</span> <span class="ecbx-1200x-x-108">intraorganismal ecology</span></p>
+<p class="titleHead"  id="ecological-models-for-gene-therapy-1-models-for-intraorganismal-ecology">Ecological models for gene therapy 1: models for intraorganismal ecology</p>
 
-<p class="noindent authors" >
+<p class="authors" >
   Arnaud Pocheville ⋅ Maël Montévil
 
 </p>
@@ -21,82 +21,82 @@ illustClass: darkFilter
   affecting the derivative of the growth rate (that is, the population acceleration), possibly through an impact on non-genetically inherited factors. Second order models might be thought of as analogous to Galilean physics.
 <br>
 In the joint paper, we apply these ideas to a situation of gene therapy.</p>
-<p class="noindent">
+<p>
   <span class="keywords">Keywords: </span>Intra-organismal ecology 
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="MathClass-bin">⋅</mo>
+    <mo>⋅</mo>
   </math> niche construction 
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="MathClass-bin">⋅</mo>
+    <mo>⋅</mo>
   </math> ecosystem engineering 
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="MathClass-bin">⋅</mo>
+    <mo>⋅</mo>
   </math> non-genetic inheritance 
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="MathClass-bin">⋅</mo>
+    <mo>⋅</mo>
   </math> inertial dynamics
 </p>
-<h2 class="noindent" id="introduction">Introduction</h2>
+<h2 id="introduction">Introduction</h2>
 <p class="indent">The organism can be seen as a biome, composed of organs that are ecosystems where are played ecological and evolutionary drama <a href="#Xkupiec2003ni">Kupiec and Sonigo</a> (<a href="#Xkupiec2003ni">2003</a>).</p>
 <p class="indent">
-  This perspective draws back to the speculations of <a href="#Xroux1881kampf">Roux</a> (<a href="#Xroux1881kampf">1881</a>) and <a href="#Xweismann1904vortrage">Weismann</a> (<a href="#Xweismann1904vortrage">1904</a>)<span class="footnote-mark"><a href="#fn1x0" id="fn1x0-bk"><sup class="textsuperscript">[1]</sup></a></span>) on selection occurring inside the organism. More recently, eco-evolutionary processes between cells within an organism have been considered, both to explain the existence of protection mechanisms against the
+  This perspective draws back to the speculations of <a href="#Xroux1881kampf">Roux</a> (<a href="#Xroux1881kampf">1881</a>) and <a href="#Xweismann1904vortrage">Weismann</a> (<a href="#Xweismann1904vortrage">1904</a>)<span class="footnote-mark"><a href="#fn1x0" id="fn1x0-bk"><sup>[1]</sup></a></span>) on selection occurring inside the organism. More recently, eco-evolutionary processes between cells within an organism have been considered, both to explain the existence of protection mechanisms against the
   proliferation of cancer cells within an organism <a href="#Xcairns2006mutation">Cairns</a> (<a href="#Xcairns2006mutation">1975</a>); <a href="#Xnowak2003linear">Nowak et al</a> (
   <a href="#Xnowak2003linear">2003</a>), to predict the spread of resistant phenotypes within cell populations during cancer treatments <a href="#Xnowell1976clonal">Nowell</a> (<a href="#Xnowell1976clonal">1976</a>); 
   <a href="#Xmerlo2006cancer">Merlo et al</a> (<a href="#Xmerlo2006cancer">2006</a>), to describe intra-host dynamics of infectious diseases or cancers as predator-prey interactions between viruses and the immune system
-  <a href="#Xnowak2000virus">Nowak and May</a> (<a href="#Xnowak2000virus">2000</a>); <a href="#Xmerlo2006cancer">Merlo et al</a> (<a href="#Xmerlo2006cancer">2006</a>)<span class="footnote-mark"><a href="#fn2x0" id="fn2x0-bk"><sup class="textsuperscript">[2]</sup></a></span>, or to apply the neutral theory of biodiversity <a href="#Xhubbell2001unified">Hubbell</a> (<a href="#Xhubbell2001unified">2001</a>) to gut or skin flora communities (e.g.
+  <a href="#Xnowak2000virus">Nowak and May</a> (<a href="#Xnowak2000virus">2000</a>); <a href="#Xmerlo2006cancer">Merlo et al</a> (<a href="#Xmerlo2006cancer">2006</a>)<span class="footnote-mark"><a href="#fn2x0" id="fn2x0-bk"><sup>[2]</sup></a></span>, or to apply the neutral theory of biodiversity <a href="#Xhubbell2001unified">Hubbell</a> (<a href="#Xhubbell2001unified">2001</a>) to gut or skin flora communities (e.g.
   <a href="#Xturnbaugh2007human">Turnbaugh et al</a> (<a href="#Xturnbaugh2007human">2007</a>); <a href="#Xroth1988microbial">Roth and James</a> (<a href="#Xroth1988microbial">1988</a>, 
   <a href="#Xroth1989microbiology">1989</a>)).
 </p>
 <p class="indent">
   This paper takes place in such an intra-organismal eco-evolutionary perspective. The topic we are interested in is the study of a gene therapy. Gene therapy aims at correcting a physiological dysfunction whose origin is the inadequate
-  expression of a defective gene. In practice, patient cells are genetically modified <span class="cmti-10">in vitro </span>by inserting a given gene, and then re-injected to the patient, with the aim that these modified cells replace
+  expression of a defective gene. In practice, patient cells are genetically modified <em>in vitro </em>by inserting a given gene, and then re-injected to the patient, with the aim that these modified cells replace
   the resident cells, or at least that they durably persist within patient’s body: that is, that cells be successfully engrafted <a href="#Xaiuti2003structured">Aiuti and Giovannetti</a> (
   <a href="#Xaiuti2003structured">2003</a>); <a href="#Xcavazzana2005gene">Cavazzana-Calvo et al</a> (<a href="#Xcavazzana2005gene">2005</a>). From an ecological point of view, the prospective replacement of a cellular
   strain by another is similar to a competitive exclusion or a drift, while modification of the cellular environment, for instance by producing a missing enzyme, is similar to ecosystem engineering
   <a href="#Xjones1996organisms">Jones et al</a> (<a href="#Xjones1996organisms">1994</a>) or, in other terms, to niche construction (<a href="#Xodling2003niche">Odling-Smee et al</a> (
-  <a href="#Xodling2003niche">2003</a>), chap.5)<span class="footnote-mark"><a href="#fn3x0" id="fn3x0-bk"><sup class="textsuperscript">[3]</sup></a></span>. Successful or unsuccessful engraftment qua species invasion will then depend on the details of the ecological interaction <a href="#Xgonzalez2008does">Gonzalez et al</a> (
+  <a href="#Xodling2003niche">2003</a>), chap.5)<span class="footnote-mark"><a href="#fn3x0" id="fn3x0-bk"><sup>[3]</sup></a></span>. Successful or unsuccessful engraftment qua species invasion will then depend on the details of the ecological interaction <a href="#Xgonzalez2008does">Gonzalez et al</a> (
   <a href="#Xgonzalez2008does">2008</a>). The aim of the present work is to determine the conditions of successful engraftment.
 </p>
 <p class="indent">
   To this aim, we will study a family of ecological models describing the dynamics of cell populations within an organism. In the first part, we will present the family of models of competition between cells in the general,
   non-pathological, case. This will enable us to more easily discuss those aspects of the models that are not limited to the particular case of gene therapy.
 </p>
-<h3 class="noindent" id="general-model-of-cell-population-dynamics">General model of cell population dynamics</h3>
+<h3 id="general-model-of-cell-population-dynamics">General model of cell population dynamics</h3>
 <p class="indent">
   We consider that cells proliferate inasmuch as limiting constraints enable them to. More specifically, we will assume here that the population dynamics directly depends from a limiting factor
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>.
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
-  may, in principle, be any kind of quantity that is extensive (<span class="cmti-10">i.e. </span>proportional to the size of the system) and restricts the tendency of cells to proliferate: available space, fluxes of nutrients, oxygen,
+  may, in principle, be any kind of quantity that is extensive (<em>i.e. </em>proportional to the size of the system) and restricts the tendency of cells to proliferate: available space, fluxes of nutrients, oxygen,
   growth factors, etc. In the following models, we will not specify
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   ’s dynamics, in particular, we will consider that
@@ -104,11 +104,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   is not modified by cell populations (e.g. there is no stock or consumption dynamics), and that it is determined by factors that are external to the considered organ. Thus,
@@ -116,40 +116,40 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
-  forces<span class="footnote-mark"><a href="#fn4x0" id="fn4x0-bk"><sup class="textsuperscript">[4]</sup></a></span> the dynamics. This hypothesis could be relaxed by modeling
+  forces<span class="footnote-mark"><a href="#fn4x0" id="fn4x0-bk"><sup>[4]</sup></a></span> the dynamics. This hypothesis could be relaxed by modeling
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   as a prey within a predator-prey system, but this generalization is not necessary at this step.
 </p>
 <p class="indent" id="x1-7r1"></p>
-<h2 class="noindent" id="1-first-order-model">1 First order model</h2>
+<h2 id="1-first-order-model">1 First order model</h2>
 <p class="indent">
   We consider that the limiting factor
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   is instantaneously equitably shared among cells. This hypothesis is similar to the ratio-dependence hypothesis in predator-prey models (<a href="#Xarditi1989coupling">Arditi and Ginzburg</a> (
@@ -162,11 +162,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   are limiting. The per capita growth rate
@@ -186,7 +186,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math id="x1-8r1" class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>r</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>d</mi>
@@ -198,7 +198,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -208,11 +208,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>N</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
         </math>
       </td>
-      <td class="eq-no">(1)</td>
+      <td>(1)</td>
     </tr>
   </tbody>
 </table>
@@ -234,10 +234,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>N</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -254,9 +254,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
 </table>
 <hr class="figure" />
 <figure class="figure">
-  <img alt=" Relaxation toward the equilibrium in the first order model." src="fig1.png" width="700" class="zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
-    <span class="ecbx-0800">Fig.</span><span class="ecbx-0800"> 1 </span>Relaxation toward the equilibrium in the first order model. Abscisses: time. Ordinates: 
+  <img alt=" Relaxation toward the equilibrium in the first order model." src="fig1.png" width="700" class="darkFilter darkFilterT" />
+  <figcaption>
+    Fig. 1 Relaxation toward the equilibrium in the first order model. Abscisses: time. Ordinates: 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>N</mi>
     </math>.
@@ -264,46 +264,46 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>a</mi>
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>m</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>N</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>3</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>2</mn>
     </math>
     (arbitrary units).</span>
   </figcaption>
 </figure>
-<hr class="endfigure" />
+<hr />
 <p class="indent">
   The system relaxes towards the equilibrium with a characteristic time
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>τ</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>1</mn>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>m</mi>
   </math> (figure <a href="#x1-7r1">1</a>). This
   equilibrium requires
@@ -311,11 +311,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   to have a sufficiently slow dynamics to allow us to consider the limiting factor as locally constant. We can then consider that at the scale of
@@ -323,11 +323,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   variations the system follows its equilibrium value in function of
@@ -335,11 +335,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   :
@@ -351,23 +351,23 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>N</mi>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>t</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
-          <mo class="MathClass-rel">≃</mo>
+          <mo>≃</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
               <mi>φ</mi>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
             <mrow>
@@ -385,11 +385,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   is constant at the scale of
@@ -397,11 +397,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>N</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   variations. To ease reading, we will write it
@@ -410,7 +410,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <mi>φ</mi>
   </math>.
 </p>
-<h2 class="noindent" id="2-second-order-model">2 Second order model </h2>
+<h2 id="2-second-order-model">2 Second order model </h2>
 <p class="indent">
   We now turn to a different type of modeling, following the works of Ginzburg and colleagues on demographic inertia <a href="#Xginzburg2004ecological">Ginzburg et al</a> (<a href="#Xginzburg2004ecological">2004</a>). We
   consider that the per capita growth rate now shows a certain inertia (comparable to inertia in Newtonian physics) that is perceptible at the scale of population dynamics. Put it differently, we will not separate the time-scales of the
@@ -454,7 +454,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -464,11 +464,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>N</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
         </math>
       </td>
-      <td class="eq-no">(2)</td>
+      <td>(2)</td>
     </tr>
   </tbody>
 </table>
@@ -477,7 +477,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>r</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math> and
   
@@ -487,17 +487,17 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>a</mi>
     <mi>φ</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>m</mi>
   </math>. The equilibrium is stable.
 </p>
-<h3 class="noindent" id="21-a-note-on-the-analogy-with-physics">2.1 A note on the analogy with physics </h3>
+<h3 id="21-a-note-on-the-analogy-with-physics">2.1 A note on the analogy with physics </h3>
 <p class="indent">
   In this model, demographic factors (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -511,7 +511,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>d</mi>
     <mi>r</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <mi>t</mi>
   </math> and not the speed
@@ -520,16 +520,16 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <mi>r</mi>
   </math> of demographic change. This conceptual change is worth discussing at some length, as it will enable to reveal some of the deep theoretical assumptions
   that lie behind modeling choices. This will lead us to discuss ideal, default states in population dynamics, with the proviso that the aim of a theory is to describe the deviations from the default state (
-  <span class="cmti-10">e.g.</span>, zero force case).
+  <em>e.g.</em>, zero force case).
 </p>
 <p class="indent">
   According to equation <a href="#x1-11r2">2</a>, in the idealized case where
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>m</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>, the population grows (or decreases) at a constant pace that
   depends on initial conditions, which is equivalent to the uniform straight movement of a body on which no force is exerted in Newtonian physics. By contrast, the first-order, non-inertial model (equation
@@ -541,7 +541,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>r</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msub>
       <mrow>
         <mi>r</mi>
@@ -569,27 +569,27 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>v</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mn>0</mn>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   and not on the properties of a physical body such as its mass). Ginzburg’s interpretation of what the default dynamics should be is similar to Lotka’s (1925) in his first order equation
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi mathvariant="italic">dN</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi mathvariant="italic">Ndt</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>r</mi>
     <mfenced close=")" open="(" separators>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <mi>N</mi>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mi>K</mi>
       </mrow>
     </mfenced>
@@ -609,7 +609,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>d</mi>
     <mi>N</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>N</mi>
     <mi>d</mi>
     <mi>t</mi>
@@ -625,7 +625,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>d</mi>
     <mi>r</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <mi>t</mi>
   </math>, and we should accept to ignore metabolism to produce an idealization comparable to
@@ -634,11 +634,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>r</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mn>0</mn>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   and not the property
@@ -662,24 +662,24 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   sharing among offspring, and see how it radically modifies the dynamics
 </p>
  
-<h3 class="noindent" id="22-differences-between-inertial-and-non-inertial-dynamics-accelerated-death-overshoot"><span id="x1-13r2">2.2 Differences between inertial and non-inertial dynamics: accelerated death, overshoot </span></h3>
+<h3 id="22-differences-between-inertial-and-non-inertial-dynamics-accelerated-death-overshoot"><span id="x1-13r2">2.2 Differences between inertial and non-inertial dynamics: accelerated death, overshoot </span></h3>
 <hr class="figure" />
 <figure class="figure">
   <img alt="Comparison between the exponential
-        death (straight line) and the accelerated death (curved line)." src="fig2.png" width="700" class="zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
-    <span class="ecbx-0800">Fig.</span><span class="ecbx-0800"> 2 </span>Comparison between the exponential death (straight line)
+        death (straight line) and the accelerated death (curved line)." src="fig2.png" width="700" class="darkFilter darkFilterT" />
+  <figcaption>
+    Fig. 2 Comparison between the exponential death (straight line)
     and the accelerated death (curved line). Abscissa: time. Ordinates:
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>l</mi>
       <mi>n</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>N</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>. Squares: first order model (Equation <a href="#x1-8r1">1
 </a>). Stars: second order (Equation <a href="#x1-11r2">2
@@ -691,74 +691,74 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     </math> is set to zero at 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>t</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
       <mn>5</mn>
     </math>.
     Death is exponential (i.e. linear with 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-      <mo class="qopname">ln</mo>
+      <mo>ln</mo>
       
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>N</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>) in the first order model, and accelerated (that is, faster than an exponential) in the second order model.
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>a</mi>
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
       <mn>0</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>m</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>N</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>5</mn>
     </math>
     (arbitrary units).
   </figcaption>
 </figure>
-<hr class="endfigure" />
+<hr />
 <p class="indent">
   In the inertial model (equation <a href="#x1-11r2">2</a>), death is accelerated when the limiting factor is the strongest (i.e. set to zero): the per capita growth rate decreases and can tend towards
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="MathClass-bin">−</mo>
+    <mo>−</mo>
     <mi>∞</mi>
   </math> (that is, death rate tends to be instantaneous). By contrast, in the non-inertial model (equation
   <a href="#x1-8r1">1</a>), in the absence of the limiting factor the per capita growth rate remains constant (and negative:
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math> implies
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>r</mi>
-    <mo class="MathClass-rel">=</mo>
-    <mo class="MathClass-bin">−</mo>
+    <mo>=</mo>
+    <mo>−</mo>
     <mi>m</mi>
   </math>) (figure <a href="#x1-13r2">2.2</a>). At the level
   of organisms population dynamics, accelerated death is empirically observed <a href="#Xakccakaya1988theory">Akçakaya et al</a> (<a href="#Xakccakaya1988theory">1988</a>); 
@@ -766,9 +766,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
 </p>
 <hr class="figure" />
 <figure class="figure">
-  <img alt="Demographic dynamics in the second order model (equation 2)." src="fig3.png" width="700" class="zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
-    <span class="ecbx-0800">Fig.</span><span class="ecbx-0800"> 3 </span>Demographic dynamics in the second order model (equation <a href="#x1-11r2">2
+  <img alt="Demographic dynamics in the second order model (equation 2)." src="fig3.png" width="700" class="darkFilter darkFilterT" />
+  <figcaption>
+    Fig. 3 Demographic dynamics in the second order model (equation <a href="#x1-11r2">2
 </a>). Stars:
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -777,7 +777,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>d</mi>
       <mi>N</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>N</mi>
       <mi>d</mi>
       <mi>t</mi>
@@ -786,79 +786,79 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>a</mi>
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>m</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>N</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>d</mi>
       <mi>N</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>N</mi>
       <mi>d</mi>
       <mi>t</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>1</mn>
     </math>
     (arbitrary units).
   </figcaption>
 </figure>
-<hr class="endfigure" />
+<hr />
 <hr class="figure" />
 <figure class="figure">
   <img alt="Trajectories within the second order model
-        (Equation 2) in the state phase (N,dN∕Ndt), and the bassin of attraction of the stable equilibrium" src="fig4.png" width="700" class="zoom darkFilter darkFilterT" />
+        (Equation 2) in the state phase (N,dN∕Ndt), and the bassin of attraction of the stable equilibrium" src="fig4.png" width="700" class="darkFilter darkFilterT" />
   
-  <figcaption class="caption">
-    <span class="ecbx-0800">Fig.</span><span class="ecbx-0800"> 4 </span>Trajectories within the second order model (Equation <a href="#x1-11r2">2
+  <figcaption>
+    Fig. 4 Trajectories within the second order model (Equation <a href="#x1-11r2">2
 </a>) in the state phase
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>N</mi>
-          <mo class="MathClass-punc">,</mo>
+          <mo>,</mo>
           <mi>d</mi>
           <mi>N</mi>
-          <mo class="MathClass-bin">∕</mo>
+          <mo>∕</mo>
           <mi>N</mi>
           <mi>d</mi>
           <mi>t</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>, and the bassin of attraction of the stable equilibrium. Abscisses:
     
@@ -868,7 +868,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>d</mi>
       <mi>N</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>d</mi>
       <mi>t</mi>
     </math>.
@@ -887,59 +887,59 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>a</mi>
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
     </math>
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>m</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>d</mi>
       <mi>N</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>N</mi>
       <mi>d</mi>
       <mi>t</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
     </math>, 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>n</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">;</mo>
+      <mo>;</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>4</mn>
-      <mo class="MathClass-punc">;</mo>
+      <mo>;</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>8</mn>
     </math>
     (arbitrary units).
   </figcaption>
 </figure>
-<hr class="endfigure" />
+<hr />
 <p class="indent">
   An inertial dynamics also allows to overshoot the demographic equilibrium value of the population (figure <a href="#x1-13r2">2.2</a>, figure <a href="#x1-13r2">2.2</a>). Overshoot leads to
   demographic oscillations around the equilibrium value with a pulsation
@@ -954,10 +954,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>T</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>2</mn>
     <mi>π</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msqrt>
       <mrow>
         <mi>m</mi>
@@ -967,7 +967,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   (see appendix <a href="#x1-54r3">5.3</a>). In biological terms, metabolism accelerates the pulsation, which can be interpreted as an acceleration of biological time
   <a href="#Xbailly20112">Bailly et al</a> (<a href="#Xbailly20112">2011</a>).
 </p>
-<h3 class="noindent" id="23-friction-antifriction"><span id="x1-17r3">2.3 Friction, antifriction</span></h3>
+<h3 id="23-friction-antifriction"><span id="x1-17r3">2.3 Friction, antifriction</span></h3>
 <p class="indent">
   In the model described by equation <a href="#x1-11r2">2</a>, oscillations around the equilibrium value are neither damped nor amplified. Such a behavior is structurally unstable: small modifications of the model
   lead to the convergence toward stable equilibrium or to divergence <a href="#Xmay1973stability">May</a> (<a href="#Xmay1973stability">1973</a>); <a href="#Xnowak2000virus">Nowak and May</a> (
@@ -977,12 +977,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   From a biological point of view, oscillations are damped when good quality cells (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>r</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>) tend to waste their intracellular resources more and/or when poor quality cells (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>r</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>) spare their resources. Also, when cells share their resources during a division between daughter cells,
   there is a negative impact of
@@ -992,12 +992,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   </math> on itself, through cell quality, which leads to oscillation damping. By contrast, oscillations would be amplified if good quality (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>r</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>) entailed a virtuous circle improving cell organization and quality, and poor quality (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>r</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>) entailed a vicious cycle leading to even more decreased
   
@@ -1007,12 +1007,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   simple phenomenological function that represents friction (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>f</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>) or antifriction (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>f</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>).
 </p>
@@ -1029,7 +1029,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -1039,14 +1039,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>N</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>f</mi>
           <mi>r</mi>
         </math>
       </td>
-      <td class="eq-no">(3)</td>
+      <td>(3)</td>
     </tr>
   </tbody>
 </table>
@@ -1055,13 +1055,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>r</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msup>
       <mrow>
         <mi>r</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -1077,10 +1077,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>r</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mn>1</mn>
@@ -1100,7 +1100,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mi>N</mi>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mi>m</mi>
             </mrow>
           </mfenced>
@@ -1117,14 +1117,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>r</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
   corresponds to the limiting speed due to friction (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>f</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>,
   
@@ -1134,14 +1134,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>r</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
   is a stable equilibrium) or antifriction (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>f</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>,
   
@@ -1151,7 +1151,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>r</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -1161,18 +1161,18 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   In particular, in the case of a free fall (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>N</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>∞</mi>
   </math> or
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>) with friction (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>f</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>),
   
@@ -1186,13 +1186,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>r</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">=</mo>
-    <mo class="MathClass-bin">−</mo>
+    <mo>=</mo>
+    <mo>−</mo>
     <mi>m</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>f</mi>
   </math>. In this case, the per capita growth rate is given by two intrinsic cellular properties, metabolism and friction. This limiting speed is analogous to the limiting speed of a body in free fall in a medium with non-null viscosity, which
   is also given by medium and body properties.
@@ -1203,7 +1203,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>d</mi>
     <mi>r</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <mi>t</mi>
   </math>) with a phenomenological term of friction. However, the limiting speed (per capita) of a
@@ -1211,28 +1211,28 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>N</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msup>
       <mrow>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-  </math>, which is not a property of the cells<span class="footnote-mark"><a href="#fn5x0" id="fn5x0-bk"><sup class="textsuperscript">[5]</sup></a></span>.
+  </math>, which is not a property of the cells<span class="footnote-mark"><a href="#fn5x0" id="fn5x0-bk"><sup>[5]</sup></a></span>.
 </p>
 <p class="indent">
   Close to the equilibrium, the system with friction (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>f</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>) can follow three different regimes depending on the sign of
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>Δ</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msup>
       <mrow>
         <mi>f</mi>
@@ -1241,18 +1241,18 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mn>4</mn>
-    <mo class="MathClass-bin">−</mo>
+    <mo>−</mo>
     <mi>m</mi>
   </math>
   (figure <a href="#x1-17r3">2.3</a> &amp; <a href="#x1-17r3">2.3</a>, see calculations in appendix <a href="#x1-54r3">5.3</a>):
 </p>
 <hr class="figure" />
 <figure class="figure">
-  <img alt="    Second order model with friction." src="fig5.png" width="700" class="zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
-    <span class="ecbx-0800">Fig.</span><span class="ecbx-0800"> 5 </span>Second order model with friction. Abscisses: time. Ordinates: <span class="cmti-10">N</span>. Smooth curve: pseudoperiodical regime. Stars curve: critical regime. Square curve: aperiodical regime. In
+  <img alt="    Second order model with friction." src="fig5.png" width="700" class="darkFilter darkFilterT" />
+  <figcaption>
+    Fig. 5 Second order model with friction. Abscisses: time. Ordinates: <em>N</em>. Smooth curve: pseudoperiodical regime. Stars curve: critical regime. Square curve: aperiodical regime. In
     the pseudoperiodical regime, friction being small, it takes time for the system to dissipate
     its “kinetic energy”. In the aperiodical regime, friction being strong, it takes time for the
     system to grow to the equilibrium. In the critical regime, the system converges more quickly.
@@ -1260,32 +1260,32 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>a</mi>
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>4</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>m</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>f</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>4</mn>
     </math>
     (oscillations), 2 (critical regime), 3 (aperiodical regime).
   </figcaption>
 </figure>
-<hr class="endfigure" />
+<hr />
 <hr class="figure" />
 <figure class="figure">
-  <img alt="Phase portrait of the pseudoperiodical regime in the second order model with friction" src="fig6.png" width="700" class="zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
-     <span class="ecbx-0800">Fig.</span><span class="ecbx-0800"> 6 </span>Phase portrait of the pseudoperiodical regime in the
+  <img alt="Phase portrait of the pseudoperiodical regime in the second order model with friction" src="fig6.png" width="700" class="darkFilter darkFilterT" />
+  <figcaption>
+     Fig. 6 Phase portrait of the pseudoperiodical regime in the
     second order model with friction (Equation <a href="#x1-18r3">3
 </a>). Abscisses:
     
@@ -1295,7 +1295,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>d</mi>
       <mi>N</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>N</mi>
       <mi>d</mi>
       <mi>t</mi>
@@ -1305,55 +1305,55 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>a</mi>
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>4</mn>
-    </math><span class="cmti-10">,</span>
+    </math><em>,</em>
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>m</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
-    </math><span class="cmti-10">,</span>
+    </math><em>,</em>
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>f</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>4</mn>
-    </math><span class="cmti-10">,</span>
+    </math><em>,</em>
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>l</mi>
       <mi>n</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>N</mi>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mn>0</mn>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>.
   </figcaption>
 </figure>
-<hr class="endfigure" />
-<ol class="enumerate1">
-  <li class="enumerate" id="x1-23x1">
+<hr />
+<ol>
+  <li id="x1-23x1">
     pseudoperiodical regime with damped oscillations (
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>Δ</mi>
-      <mo class="MathClass-rel">&lt;</mo>
+      <mo>&lt;</mo>
       <mn>0</mn>
     </math>): the pulsation is given by
     
@@ -1366,11 +1366,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <td>
             <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
               <mi>ω</mi>
-              <mo class="MathClass-rel">=</mo>
+              <mo>=</mo>
               <msqrt>
                 <mrow>
                   <mi>m</mi>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <mfrac>
                     <mrow>
                       <msup>
@@ -1393,15 +1393,15 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         </tr>
       </tbody>
     </table>
-    <p class="noindent">
+    <p>
       The period is given by
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>T</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>2</mn>
         <mi>π</mi>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mi>ω</mi>
       </math>. The relaxation time is given by
       
@@ -1415,7 +1415,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <td>
             <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
               <mi>τ</mi>
-              <mo class="MathClass-rel">=</mo>
+              <mo>=</mo>
               <mfrac>
                 <mrow>
                   <mn>2</mn>
@@ -1430,27 +1430,27 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       </tbody>
     </table>
   </li>
-  <li class="enumerate" id="x1-25x2">
+  <li id="x1-25x2">
     critical regime (
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>Δ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
     </math>): the system shows no oscillations and relaxes with a characteristic time
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>τ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>2</mn>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>f</mi>
     </math>.
   </li>
-  <li class="enumerate" id="x1-27x3">
+  <li id="x1-27x3">
     aperiodical regime (
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>Δ</mi>
-      <mo class="MathClass-rel">&gt;</mo>
+      <mo>&gt;</mo>
       <mn>0</mn>
     </math>): the systems returns to equilibrium with a relaxation time
     
@@ -1463,14 +1463,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <td>
             <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
               <mi>τ</mi>
-              <mo class="MathClass-rel">=</mo>
+              <mo>=</mo>
               <mfrac>
                 <mrow>
                   <mn>2</mn>
                 </mrow>
                 <mrow>
                   <mi>f</mi>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <mn>2</mn>
                   <msqrt>
                     <mrow>
@@ -1489,7 +1489,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                           <mn>4</mn>
                         </mrow>
                       </mfrac>
-                      <mo class="MathClass-bin">−</mo>
+                      <mo>−</mo>
                       <mi>m</mi>
                     </mrow>
                   </msqrt>
@@ -1500,30 +1500,30 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         </tr>
       </tbody>
     </table>
-    <p class="noindent">Note that relaxation is slower than in the damped oscillation regime, because now friction also opposes to the return to equilibrium.</p>
+    <p>Note that relaxation is slower than in the damped oscillation regime, because now friction also opposes to the return to equilibrium.</p>
   </li>
 </ol>
 <p class="indent">We will see how, from a theoretical point of view, the existence of friction in cell population dynamics can have therapeutic implications.</p>
-<h2 class="noindent" id="3-model-with-two-species">3 Model with two species</span></h2>
+<h2 id="3-model-with-two-species">3 Model with two species</span></h2>
 <p class="indent">
   In this section we derive the models of sections 1.1 and 1.2 to describe the case of an interaction between two species (in our case, two cellular strains). These are the models we will use in the next part. Though we describe the
   dynamics from a general point of view in this section (that is, without making any symmetry assumption about the species in presence) we will be able to drastically reduce the number of parameters in the following part assuming that the
   cellular strains (genetically modified and non-modified) are identical in most respect.
 </p>
  
-<h3 class="noindent" id="31-first-order-model"><span id="x1-29r1">3.1 First order model</span></h3>
+<h3 id="31-first-order-model"><span id="x1-29r1">3.1 First order model</span></h3>
 <p class="indent">
   We suppose that the two species interact in a competitive way via their dependency to the limiting factor
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
-  </math>. We described the interaction by making a superposition hypothesis (<span class="cmti-10">i.e., </span>of linear competition) comparable to the one
+  </math>. We described the interaction by making a superposition hypothesis (<em>i.e., </em>of linear competition) comparable to the one
   used in the Lotka-Volterra interspecific competition model.
 </p>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-  <mtable class="align" columnalign="left">
+  <mtable columnalign="left">
     <mtr>
-      <mtd class="align-odd" columnalign="right">
+      <mtd columnalign="right">
         <mfrac>
           <mrow>
             <mi>d</mi>
@@ -1550,8 +1550,8 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           </mrow>
         </mfrac>
       </mtd>
-      <mtd class="align-even">
-        <mo class="MathClass-rel">=</mo>
+      <mtd>
+        <mo>=</mo>
         <mfrac>
           <mrow>
             <msub>
@@ -1573,14 +1573,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                 <mn>1</mn>
               </mrow>
             </msub>
-            <mo class="MathClass-bin">+</mo>
+            <mo>+</mo>
             <msub>
               <mrow>
                 <mi>q</mi>
               </mrow>
               <mrow>
                 <mn>2</mn>
-                <mo class="MathClass-rel">→</mo>
+                <mo>→</mo>
                 <mn>1</mn>
               </mrow>
             </msub>
@@ -1594,7 +1594,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </msub>
           </mrow>
         </mfrac>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <msub>
           <mrow>
             <mi>m</mi>
@@ -1605,15 +1605,15 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         </msub>
         <mspace width="2em"></mspace>
       </mtd>
-      <mtd class="align-label" columnalign="right">
-        <mstyle class="label" id="x1-30r4"></mstyle>
-        <mstyle class="maketag">
+      <mtd columnalign="right">
+        <mstyle id="x1-30r4"></mstyle>
+        <mstyle>
           <mtext>(4)</mtext>
         </mstyle>
       </mtd>
     </mtr>
     <mtr>
-      <mtd class="align-odd" columnalign="right">
+      <mtd columnalign="right">
         <mfrac>
           <mrow>
             <msub>
@@ -1640,8 +1640,8 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           </mrow>
         </mfrac>
       </mtd>
-      <mtd class="align-even">
-        <mo class="MathClass-rel">=</mo>
+      <mtd>
+        <mo>=</mo>
         <mfrac>
           <mrow>
             <msub>
@@ -1663,14 +1663,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                 <mn>2</mn>
               </mrow>
             </msub>
-            <mo class="MathClass-bin">+</mo>
+            <mo>+</mo>
             <msub>
               <mrow>
                 <mi>q</mi>
               </mrow>
               <mrow>
                 <mn>1</mn>
-                <mo class="MathClass-rel">→</mo>
+                <mo>→</mo>
                 <mn>2</mn>
               </mrow>
             </msub>
@@ -1684,7 +1684,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </msub>
           </mrow>
         </mfrac>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <msub>
           <mrow>
             <mi>m</mi>
@@ -1695,9 +1695,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         </msub>
         <mspace width="2em"></mspace>
       </mtd>
-      <mtd class="align-label" columnalign="right">
-        <mstyle class="label" id="x1-31r5"></mstyle>
-        <mstyle class="maketag">
+      <mtd columnalign="right">
+        <mstyle id="x1-31r5"></mstyle>
+        <mstyle>
           <mtext>(5)</mtext>
         </mstyle>
       </mtd>
@@ -1713,7 +1713,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       </mrow>
       <mrow>
         <mi>i</mi>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <mi>j</mi>
       </mrow>
     </msub>
@@ -1730,13 +1730,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>q</mi>
-    <mo class="MathClass-rel">≥</mo>
+    <mo>≥</mo>
     <mn>0</mn>
   </math>, that is, in the case of competition. If
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>q</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>, the interaction corresponds to facilitation and the hypothesis of superposition is not adequate anymore
   (we should then introduce for instance a reciprocal saturation term between
@@ -1766,9 +1766,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
 </p>
 <hr class="figure" />
 <figure class="figure">
-  <img alt="Competitive results in the parameter space." src="fig7.png" width="400" class="zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
-    <span class="ecbx-0800">Fig.</span><span class="ecbx-0800"> 7 </span>Competitive results in the parameter space. To ease reading, we write
+  <img alt="Competitive results in the parameter space." src="fig7.png" width="400" class="darkFilter darkFilterT" />
+  <figcaption>
+    Fig. 7 Competitive results in the parameter space. To ease reading, we write
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <msub>
@@ -1779,7 +1779,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mn>1</mn>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <msub>
         <mrow>
           <mi>a</mi>
@@ -1789,7 +1789,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         </mrow>
       </msub>
       <mi>φ</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <msub>
         <mrow>
           <mi>m</mi>
@@ -1809,7 +1809,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mn>2</mn>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <msub>
         <mrow>
           <mi>a</mi>
@@ -1819,7 +1819,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         </mrow>
       </msub>
       <mi>φ</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <msub>
         <mrow>
           <mi>m</mi>
@@ -1838,7 +1838,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     </math>.
   </figcaption>
 </figure>
-<hr class="endfigure" />
+<hr />
 <p class="indent">
   The behavior of the system, and in particular the stability of the equilibra in the space of parameters is shown in figure <a href="#x1-29r1">3.1</a>. The system has three equilibria: two equilibria correspond to
   the loss of a least one species and reduce to the monospecific case, one corresponds to the coexistence between populations
@@ -1863,10 +1863,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msubsup>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>
   and
@@ -1880,10 +1880,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msubsup>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msub>
       <mrow>
         <mi>a</mi>
@@ -1893,7 +1893,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       </mrow>
     </msub>
     <mi>φ</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>m</mi>
@@ -1914,10 +1914,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msubsup>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>
   and
@@ -1931,10 +1931,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msubsup>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msub>
       <mrow>
         <mi>a</mi>
@@ -1944,7 +1944,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       </mrow>
     </msub>
     <mi>φ</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>m</mi>
@@ -1960,7 +1960,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">{</mo>
+      <mo>{</mo>
       <mrow>
         <msubsup>
           <mrow>
@@ -1970,10 +1970,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             <mn>1</mn>
           </mrow>
           <mrow>
-            <mo class="MathClass-bin">∗</mo>
+            <mo>∗</mo>
           </mrow>
         </msubsup>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <msubsup>
           <mrow>
             <mi>N</mi>
@@ -1982,11 +1982,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             <mn>2</mn>
           </mrow>
           <mrow>
-            <mo class="MathClass-bin">∗</mo>
+            <mo>∗</mo>
           </mrow>
         </msubsup>
       </mrow>
-      <mo class="MathClass-close">}</mo>
+      <mo>}</mo>
     </mrow>
   </math>, when
   
@@ -2009,16 +2009,16 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">≠</mo>
+    <mo>≠</mo>
     <mn>1</mn>
   </math>
   :
 </p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align-star" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <msubsup>
             <mrow>
               <mi>N</mi>
@@ -2027,12 +2027,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mn>1</mn>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msubsup>
         </mtd>
-        <mtd class="align-even">
-          <mo class="MathClass-rel">=</mo>
+        <mtd>
+          <mo>=</mo>
           <mfenced close=")" open="(" separators>
             <mrow>
               <mfrac>
@@ -2041,7 +2041,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                 </mrow>
                 <mrow>
                   <mn>1</mn>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <msub>
                     <mrow>
                       <mi>q</mi>
@@ -2089,7 +2089,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   </msub>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
@@ -2126,13 +2126,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           </mfenced>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right"></mtd>
-        <mtd class="align-label">
+        <mtd columnalign="right"></mtd>
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
       </mtr>
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <msubsup>
             <mrow>
               <mi>N</mi>
@@ -2141,12 +2141,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mn>2</mn>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msubsup>
         </mtd>
-        <mtd class="align-even">
-          <mo class="MathClass-rel">=</mo>
+        <mtd>
+          <mo>=</mo>
           <mfenced close=")" open="(" separators>
             <mrow>
               <mfrac>
@@ -2155,7 +2155,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                 </mrow>
                 <mrow>
                   <mn>1</mn>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <msub>
                     <mrow>
                       <mi>q</mi>
@@ -2203,7 +2203,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   </msub>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
@@ -2240,8 +2240,8 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           </mfenced>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right"></mtd>
-        <mtd class="align-label">
+        <mtd columnalign="right"></mtd>
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
       </mtr>
@@ -2260,10 +2260,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msubsup>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>
   and
@@ -2277,10 +2277,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msubsup>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>. There is never coexistence if
   
@@ -2303,7 +2303,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>1</mn>
   </math>, except in the particular case where
   
@@ -2316,7 +2316,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>m</mi>
@@ -2325,7 +2325,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msub>
       <mrow>
         <mi>q</mi>
@@ -2343,7 +2343,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>m</mi>
@@ -2363,7 +2363,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <msub>
       <mrow>
         <mi>q</mi>
@@ -2381,7 +2381,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msub>
       <mrow>
         <mi>a</mi>
@@ -2391,7 +2391,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       </mrow>
     </msub>
     <mi>φ</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>m</mi>
@@ -2403,13 +2403,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   </math>
   is true.
 </p>
-<h3 class="noindent" id="32-second-order-model"><span id="x1-33r2">3.2 Second order model</span></h3>
-<p class="indent">We similarly extend the second order monospecific model to the two-species case by doing the same assumptions about the competitive interaction between <span class="cmti-10">1 </span>and <span class="cmti-10">2</span>:</p>
+<h3 id="32-second-order-model"><span id="x1-33r2">3.2 Second order model</span></h3>
+<p class="indent">We similarly extend the second order monospecific model to the two-species case by doing the same assumptions about the competitive interaction between <em>1 </em>and <em>2</em>:</p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mfrac>
             <mrow>
               <msub>
@@ -2426,8 +2426,8 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
           </mfrac>
         </mtd>
-        <mtd class="align-even">
-          <mo class="MathClass-rel">=</mo>
+        <mtd>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -2449,7 +2449,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
               </msub>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
@@ -2469,7 +2469,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msub>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <msub>
             <mrow>
               <mi>m</mi>
@@ -2480,15 +2480,15 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           </msub>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-34r6"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-34r6"></mstyle>
+          <mstyle>
             <mtext>(6)</mtext>
           </mstyle>
         </mtd>
       </mtr>
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mfrac>
             <mrow>
               <msub>
@@ -2505,8 +2505,8 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
           </mfrac>
         </mtd>
-        <mtd class="align-even">
-          <mo class="MathClass-rel">=</mo>
+        <mtd>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -2528,7 +2528,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>2</mn>
                 </mrow>
               </msub>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
@@ -2548,7 +2548,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msub>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <msub>
             <mrow>
               <mi>m</mi>
@@ -2559,9 +2559,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           </msub>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-35r7"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-35r7"></mstyle>
+          <mstyle>
             <mtext>(7)</mtext>
           </mstyle>
         </mtd>
@@ -2584,7 +2584,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msub>
       <mrow>
         <mi>r</mi>
@@ -2593,7 +2593,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>). The stability of the equilibrium is given by the sign of the highest eigenvalue (here noted
   
@@ -2607,13 +2607,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math> the fixed point
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">{</mo>
+      <mo>{</mo>
       <mrow>
         <msubsup>
           <mrow>
@@ -2623,10 +2623,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             <mn>1</mn>
           </mrow>
           <mrow>
-            <mo class="MathClass-bin">∗</mo>
+            <mo>∗</mo>
           </mrow>
         </msubsup>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <msubsup>
           <mrow>
             <mi>N</mi>
@@ -2635,18 +2635,18 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             <mn>2</mn>
           </mrow>
           <mrow>
-            <mo class="MathClass-bin">∗</mo>
+            <mo>∗</mo>
           </mrow>
         </msubsup>
       </mrow>
-      <mo class="MathClass-close">}</mo>
+      <mo>}</mo>
     </mrow>
   </math>
   is unstable and one of the two populations is eliminated. If
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>, then
   
@@ -2677,7 +2677,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msqrt>
       <mrow>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <mi>μ</mi>
       </mrow>
     </msqrt>
@@ -2687,7 +2687,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msqrt>
       <mrow>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <mi>ν</mi>
       </mrow>
     </msqrt>
@@ -2696,24 +2696,24 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
 </p>
 <hr class="figure" />
 <figure class="figure">
-  <img alt="Superposed oscillations in the second order model with two species." src="fig8.png" width="700" class="zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
-    <span class="ecbx-0800">Fig.</span><span class="ecbx-0800"> 8 </span>Superposed oscillations in the second order model with two species.
+  <img alt="Superposed oscillations in the second order model with two species." src="fig8.png" width="700" class="darkFilter darkFilterT" />
+  <figcaption>
+    Fig. 8 Superposed oscillations in the second order model with two species.
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>a</mi>
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>m</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>,
     
@@ -2727,9 +2727,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mn>1</mn>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>8</mn>
     </math>,
     
@@ -2743,9 +2743,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mn>2</mn>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>9</mn>
     </math>,
     
@@ -2759,15 +2759,15 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         </mrow>
       </msub>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>6</mn>
     </math>
     (upper curve), 
@@ -2781,17 +2781,17 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mn>1</mn>
         </mrow>
       </msub>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>d</mi>
       <mi>t</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
     </math>,
     
@@ -2805,13 +2805,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         </mrow>
       </msub>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
     </math>
     (lower curve), 
@@ -2825,45 +2825,45 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mn>2</mn>
         </mrow>
       </msub>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>d</mi>
       <mi>t</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>3</mn>
     </math>
     ; with 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>n</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mi>l</mi>
       <mi>n</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>N</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>.
   </figcaption>
 </figure>
-<hr class="endfigure" />
-<h3 class="noindent" id="33-second-order-model-with-friction">3.3 Second order model with friction</h3>
+<hr />
+<h3 id="33-second-order-model-with-friction">3.3 Second order model with friction</h3>
 <p class="indent">We now add friction to the two-species model:</p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mfrac>
             <mrow>
               <msub>
@@ -2879,7 +2879,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -2901,14 +2901,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
               </msub>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
                 </mrow>
                 <mrow>
                   <mn>2</mn>
-                  <mo class="MathClass-rel">→</mo>
+                  <mo>→</mo>
                   <mn>1</mn>
                 </mrow>
               </msub>
@@ -2922,7 +2922,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msub>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <msub>
             <mrow>
               <mi>m</mi>
@@ -2931,7 +2931,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mn>1</mn>
             </mrow>
           </msub>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <msub>
             <mrow>
               <mi>f</mi>
@@ -2949,18 +2949,18 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
           </msub>
         </mtd>
-        <mtd class="align-even">
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-38r8"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-38r8"></mstyle>
+          <mstyle>
             <mtext>(8)</mtext>
           </mstyle>
         </mtd>
       </mtr>
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mfrac>
             <mrow>
               <msub>
@@ -2976,7 +2976,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -2998,14 +2998,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>2</mn>
                 </mrow>
               </msub>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
                 </mrow>
                 <mrow>
                   <mn>1</mn>
-                  <mo class="MathClass-rel">→</mo>
+                  <mo>→</mo>
                   <mn>2</mn>
                 </mrow>
               </msub>
@@ -3019,7 +3019,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msub>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <msub>
             <mrow>
               <mi>m</mi>
@@ -3028,7 +3028,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mn>2</mn>
             </mrow>
           </msub>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <msub>
             <mrow>
               <mi>f</mi>
@@ -3046,12 +3046,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
           </msub>
         </mtd>
-        <mtd class="align-even">
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-39r9"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-39r9"></mstyle>
+          <mstyle>
             <mtext>(9)</mtext>
           </mstyle>
         </mtd>
@@ -3071,7 +3071,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msub>
       <mrow>
         <mi>f</mi>
@@ -3080,13 +3080,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>f</mi>
   </math>. In this case, it can be shown that the conditions for local stability are not affected by friction (see appendix <a href="#x1-57r6">5.6</a>). In the stable case the dynamics corresponds to the linear
   superposition of two dynamics following equation <a href="#x1-18r3">3</a>, thus showing the same kind of behaviors. The main difference with the introduction of friction is that the system now tends towards its
   equilibrium, and near the equilibrium it relaxes towards equilibrium with damped oscillations.
 </p>
-<h2 class="noindent" id="4-discussion">4 Discussion</h2>
+<h2 id="4-discussion">4 Discussion</h2>
 <p class="indent">
   A model of population dynamics should exhibit three essential behaviors: decline in absence of resources, growth in non-limiting situations (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -3100,14 +3100,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>x</mi>
       </mrow>
     </msub>
-  </math>)<span class="footnote-mark"><a href="#fn6x0" id="fn6x0-bk"><sup class="textsuperscript">[6]</sup></a></span>, and the potential existence of a carrying capacity (
+  </math>)<span class="footnote-mark"><a href="#fn6x0" id="fn6x0-bk"><sup>[6]</sup></a></span>, and the potential existence of a carrying capacity (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msup>
       <mrow>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>) due to limiting factors (nutrients or space). These three behaviors can be biologically linked: for instance, an increase in mortality can affect both
@@ -3132,7 +3132,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>. In contrast, they can be biologically independent: for instance, if
@@ -3143,7 +3143,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -3169,13 +3169,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>.
 </p>
 <p class="indent">
-  It is impossible to represent the possible actions on these three independent behaviors with only two parameters (<span class="cmti-10">e.g.,</span>
+  It is impossible to represent the possible actions on these three independent behaviors with only two parameters (<em>e.g.,</em>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>a</mi>
@@ -3200,7 +3200,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -3218,7 +3218,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       </mrow>
     </msub>
   </math>
-  with first order equations (Ginzburg 1992)<span class="footnote-mark"><a href="#fn7x0" id="fn7x0-bk"><sup class="textsuperscript">[7]</sup></a></span>.
+  with first order equations (Ginzburg 1992)<span class="footnote-mark"><a href="#fn7x0" id="fn7x0-bk"><sup>[7]</sup></a></span>.
 </p>
 <p class="indent">
   Under these constraints, and to favor parsimony which is essential to our application on gene therapy (next section), we have sacrificed the behavior of the population far from the
@@ -3229,11 +3229,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
-  (<span class="cmti-10">i.e., </span>we did not introduce any
+  (<em>i.e., </em>we did not introduce any
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
@@ -3261,9 +3261,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">Ndt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>a</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi mathvariant="italic">bN</mi>
         </math>
       </td>
@@ -3284,12 +3284,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">Ndt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>r</mi>
           <mfenced close=")" open="(" separators>
             <mrow>
               <mn>1</mn>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mfrac>
                 <mrow>
                   <mi>N</mi>
@@ -3306,8 +3306,8 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   </tbody>
 </table>
 <p class="indent">We did not choose this model for the following reasons:</p>
-<ol class="enumerate1">
-  <li class="enumerate" id="x1-44x1">
+<ol>
+  <li id="x1-44x1">
     The difficulty of interpreting the parameters <a href="#XOlson1992">Olson</a> (<a href="#Xodling2003niche">1992</a>). First,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -3337,12 +3337,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mi>N</mi>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∗</mo>
+          <mo>∗</mo>
         </mrow>
       </msup>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mi>a</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>b</mi>
     </math>
     in Verhulst’s equation and thus depends on
@@ -3358,7 +3358,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mi>x</mi>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mi>a</mi>
     </math>
     ; conversly,
@@ -3369,10 +3369,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mi>N</mi>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∗</mo>
+          <mo>∗</mo>
         </mrow>
       </msup>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mi>K</mi>
     </math>
     and is independent from
@@ -3383,7 +3383,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>r</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>K</mi>
     </math>). Second,
     
@@ -3393,18 +3393,18 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <a href="#Xberryman1992orgins">1992</a>). In other terms, in the logistic equation the inflexion point is a center of symmetry between growth when the population is small, and growth near the equilibrium, which does not seem to have
     any obvious biological basis <a href="#Xwinsor1932gompertz">Winsor</a> (<a href="#Xwinsor1932gompertz">1932</a>).
   </li>
-  <li class="enumerate" id="x1-46x2">
+  <li id="x1-46x2">
     The unrealistic form of the density dependence <a href="#Xgetz1996hypothesis">Getz</a> (<a href="#Xgetz1996hypothesis">1996</a>), when
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>N</mi>
-      <mo class="MathClass-rel">≪</mo>
+      <mo>≪</mo>
       <msup>
         <mrow>
           <mi>N</mi>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∗</mo>
+          <mo>∗</mo>
         </mrow>
       </msup>
     </math>
@@ -3413,13 +3413,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>N</mi>
-      <mo class="MathClass-rel">≫</mo>
+      <mo>≫</mo>
       <msup>
         <mrow>
           <mi>N</mi>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∗</mo>
+          <mo>∗</mo>
         </mrow>
       </msup>
     </math>
@@ -3427,20 +3427,20 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>N</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <msup>
         <mrow>
           <mi>N</mi>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∗</mo>
+          <mo>∗</mo>
         </mrow>
       </msup>
     </math>, and not to a property of the biological system in the absence of resources (death by food shortage for instance). This behavior comes from the fact that Verhulst’s equation is a truncated Taylor series. We find this same behavior
     in the inertial model of <a href="#Xginzburg2004ecological">Ginzburg et al</a> (<a href="#Xginzburg2004ecological">2004</a>) p90 which has the same form (but at the second order).
   </li>
 </ol>
-<p class="noindent">
+<p>
   We have chosen here to model the dynamics for situations where
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -3453,22 +3453,22 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>. The rationale for this hypothesis comes from our interest in modeling cell populations within an organism (see companion paper), that can be supposed to undergo only small or slow variations because of constraints posed by the
-  organism. We have privileged a density-dependence that is less abrupt (<span class="cmti-10">sensu </span><a href="#Xgetz1996hypothesis">Getz</a> (<a href="#Xgetz1996hypothesis">1996</a>)) than the one of the logistic equation
+  organism. We have privileged a density-dependence that is less abrupt (<em>sensu </em><a href="#Xgetz1996hypothesis">Getz</a> (<a href="#Xgetz1996hypothesis">1996</a>)) than the one of the logistic equation
   when
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>N</mi>
-    <mo class="MathClass-rel">≫</mo>
+    <mo>≫</mo>
     <msup>
       <mrow>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>, in particular, we have priviledged a free fall speed that is a property of the individuals, and not a function of the distance between
@@ -3483,7 +3483,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>. Such attention to the form of density dependence could turn out to be crucial in niche construction cases where the modification of the
@@ -3494,13 +3494,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
   is the focal behavior (<a href="#Xodling2003niche">Odling-Smee et al</a> (<a href="#Xodling2003niche">2003</a>), <a href="#XPocheville2010">Pocheville</a> (<a href="#XPocheville2010">2010</a>) chap.2). It would be most
   instructive to empirically study the form of the density-dependence that is better adapted to intra-organismal ecology: should chemical constraints (resources, signals, toxins) lead to a less abrupt density-dependence than physical
-  constraints (mechanical constraints and limiting space)? Do these forms of density-dependence have the same time-scales, or do the spatial constraints rather impact the first order dynamics, and the chemical constraints the second order<span class="footnote-mark"><a href="#fn8x0" id="fn8x0-bk"><sup class="textsuperscript">[8]</sup></a></span> ?
+  constraints (mechanical constraints and limiting space)? Do these forms of density-dependence have the same time-scales, or do the spatial constraints rather impact the first order dynamics, and the chemical constraints the second order<span class="footnote-mark"><a href="#fn8x0" id="fn8x0-bk"><sup>[8]</sup></a></span> ?
 </p>
 <p class="indent">
   In this work, we limited ourselves to the ecological dimension of the cellular niche, that is, to the impact of density on competition. However, in intra-organismal ecology density-dependence has effect that are unknown in organism
@@ -3508,14 +3508,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <a href="#Xmohr20063">Mohr et al</a> (<a href="#Xmohr20063">2006</a>); <a href="#Xstevens2007stem">Stevens et al</a> (<a href="#Xstevens2007stem">2007</a>) as well as to affect the malignant phenotype and the
   response to treatments in the case of cancer <a href="#Xingber1985cells">Ingber and Jamieson</a> (<a href="#Xingber1985cells">1985</a>); <a href="#Xhuang2005cell">Huang and Ingber</a> (
   <a href="#Xhuang2005cell">2005</a>); <a href="#Xpaszek2005tensional">Paszek et al</a> (<a href="#Xpaszek2005tensional">XXXX</a>) and <a href="#Xschwartz2004cancer">Schwartz</a> (
-  <a href="#Xschwartz2004cancer">2004</a>) chap.15. This is a new behavior by comparison with organism ecology, where the most similar behaviors would be migration and metamorphosis<span class="footnote-mark"><a href="#fn9x0" id="fn9x0-bk"><sup class="textsuperscript">[9]</sup></a></span>.
+  <a href="#Xschwartz2004cancer">2004</a>) chap.15. This is a new behavior by comparison with organism ecology, where the most similar behaviors would be migration and metamorphosis<span class="footnote-mark"><a href="#fn9x0" id="fn9x0-bk"><sup>[9]</sup></a></span>.
 </p>
 <p class="indent">
   Last, in classical population ecology, populations, once lost, do not reappear if there is no migration nor dormant propagule bank in the environment. Thus,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>N</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math> can be a biologically stable equilibrium, even when this equilibrium is described as mathematically
   unstable, as for instance in the paradigmatic Lotka-Volterra model - this is a limitation intrinsic to this formalism, that has been originally developed to deal with physical problems where small fluctuations always make sense
@@ -3523,7 +3523,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>N</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math> is a biologically unstable equilibrium if there is any de-differentiation
   <a href="#Xniwa2000quantitative">Niwa et al</a> (<a href="#Xniwa2000quantitative">2000</a>); <a href="#Xfu2001dedifferentiation">Fu et al</a> (<a href="#Xfu2001dedifferentiation">2001</a>); 
@@ -3562,49 +3562,49 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>d</mi>
     <mi>r</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <mi>t</mi>
   </math>) and the population dynamics (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>d</mi>
     <mi>N</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>N</mi>
     <mi>d</mi>
     <mi>t</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>r</mi>
   </math>). In effect, starting from equation
   <a href="#x1-18r3">3</a>, it is clear that the second order dynamics can be transformed into the first order dynamics of equation <a href="#x1-8r1">1</a> if we assume that
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="MathClass-rel">|</mo>
+    <mo>|</mo>
     <mi>d</mi>
     <mi>r</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <mi>t</mi>
-    <mo class="MathClass-rel">|</mo>
-    <mo class="MathClass-rel">≪</mo>
-    <mo class="MathClass-rel">|</mo>
+    <mo>|</mo>
+    <mo>≪</mo>
+    <mo>|</mo>
     <mi>f</mi>
     <mi>r</mi>
-    <mo class="MathClass-rel">|</mo>
+    <mo>|</mo>
   </math>, that is,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="MathClass-rel">|</mo>
+    <mo>|</mo>
     <mi>d</mi>
     <mi>r</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>d</mi>
     <mi>t</mi>
-    <mo class="MathClass-rel">|</mo>
-    <mo class="MathClass-rel">≪</mo>
-    <mo class="MathClass-rel">|</mo>
+    <mo>|</mo>
+    <mo>≪</mo>
+    <mo>|</mo>
     <mi>r</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>τ</mi>
@@ -3613,24 +3613,24 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>f</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">|</mo>
+    <mo>|</mo>
   </math>.
 </p>
 <p class="indent">
-  The diversity of empirical results in population dynamics makes it difficult to <span class="cmti-10">a priori </span>choose between the first and second order models. Qualitative results of the first
+  The diversity of empirical results in population dynamics makes it difficult to <em>a priori </em>choose between the first and second order models. Qualitative results of the first
   order model are in concordance with some empirical results as regards the growth of an organ or of the quality of a cell (see e.g. resp. <a href="#Xkooijman2000dynamic">Kooijman</a> (<a href="#Xkooijman2000dynamic">2000</a>)
   p33:fig.2.5 and p2:fig.1.1). However the second order model is in concordance with demographic oscillations (damped, amplified, or not) and accelerated death observed in organism ecology (see the review by
   <a href="#Xginzburg2004ecological">Ginzburg et al</a> (<a href="#Xginzburg2004ecological">2004</a>) p92-93), and in intra-organismal ecology (<a href="#XHEP510360211">Corbin et al</a> (
   <a href="#XHEP510360211">2002</a>), see also companion paper).
 </p>
 <p class="indent">
-  <strong><span class="ecbx-0800">Acknowledgements</span></strong>: This work is based on notes written up by Regis Ferrière in 2004 after a project started at the CEMRACS 2004, whose participants were Antonio Cappucio, Etienne Couturier, Michel de Lara, Regis Ferriè re, Olivier Sester, Pierre Sonigo, Christian et Carlo. The authors also whish to thank the organizers and participants of the StabEco workshop, held at the Laboratory Ecology and Evolution, University of Paris 6, on the 17/12/2010. Philippe Huneman and Minus van Baalen provided invaluable comments on earlier versions of the manuscript.
+  <strong>Acknowledgements</strong>: This work is based on notes written up by Regis Ferrière in 2004 after a project started at the CEMRACS 2004, whose participants were Antonio Cappucio, Etienne Couturier, Michel de Lara, Regis Ferriè re, Olivier Sester, Pierre Sonigo, Christian et Carlo. The authors also whish to thank the organizers and participants of the StabEco workshop, held at the Laboratory Ecology and Evolution, University of Paris 6, on the 17/12/2010. Philippe Huneman and Minus van Baalen provided invaluable comments on earlier versions of the manuscript.
 </p>
 <p class="indent">
   This work consists in an update of a previous work in French <a href="#XPocheville2010">Pocheville</a> (
   <a href="#XPocheville2010">2010</a>), chap. 3, realized while both A.P and M.M. were benefiting from a funding from the Frontiers in Life Sciences PhD Program and from the Liliane Bettencourt Doctoral Program. Manuscript was written while A.P was benefiting from a Postdoctoral Fellowship from the Center for Philosophy of Science, Uni- versity of Pittsburgh. M.M. is currently benefiting from a Postdoctoral Fellowship from the Region Ile-de-France, DIM-ISC.
 </p>
-<h2 class="noindent" id="references">References</h2>
+<h2 id="references">References</h2>
 <ol class="thebibliography">
   <li class="bibitem" id="Xaiuti2003structured">Aiuti F, Giovannetti A 2003 Structured interruptions of therapy: looking for the best protocol; <em>AIDS</em> 17(15):2257–2258</li>
 
@@ -3775,8 +3775,8 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
 </ol>
 
 
-<h2 class="noindent" id="5-appendices">5 Appendices</h2>
-<h3 class="noindent" id="x1-50r1">
+<h2 id="5-appendices">5 Appendices</h2>
+<h3 id="x1-50r1">
   5.1 Model of a limiting maximal per capita growth rate
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -3807,7 +3807,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -3817,7 +3817,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>N</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
         </math>
       </td>
@@ -3825,7 +3825,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   </tbody>
 </table>
 <p class="indent">
-  Here the per capita growth rate tends toward infinity when <span class="cmti-10">N(t)/</span>
+  Here the per capita growth rate tends toward infinity when <em>N(t)/</em>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
@@ -3843,7 +3843,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       </mrow>
     </msub>
   </math>
-  in non-limiting conditions. This saturation is observed <span class="cmti-10">in vitro </span>(<span class="cmti-10">e.g. </span>Norris 1970:263, Yufera &amp; Navarro 1995). We can introduce a simple phenomenological function:
+  in non-limiting conditions. This saturation is observed <em>in vitro </em>(<em>e.g. </em>Norris 1970:263, Yufera &amp; Navarro 1995). We can introduce a simple phenomenological function:
 </p>
 <table class="equation">
   <tbody>
@@ -3859,7 +3859,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -3867,16 +3867,16 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
             <mrow>
               <mi>N</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>b</mi>
               <mi>φ</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
         </math>
       </td>
-      <td class="eq-no">(10)</td>
+      <td>(10)</td>
     </tr>
   </tbody>
 </table>
@@ -3901,13 +3901,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>N</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>φ</mi>
   </math>
   tends toward zero:
@@ -3925,7 +3925,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">max</mi>
             </mrow>
           </msub>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -3934,7 +3934,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>b</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
         </math>
       </td>
@@ -3976,7 +3976,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>s</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msubsup>
   </math>
@@ -3988,7 +3988,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>N</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
   </math>
@@ -4020,10 +4020,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">bis</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msubsup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfenced close=")" open="(" separators>
             <mrow>
               <mfrac>
@@ -4034,12 +4034,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mi>m</mi>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mi>b</mi>
             </mrow>
           </mfenced>
           <mi>φ</mi>
-          <mo class="MathClass-rel">≈</mo>
+          <mo>≈</mo>
           <mfenced close=")" open="(" separators>
             <mrow>
               <mfrac>
@@ -4053,13 +4053,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
           </mfenced>
           <mi>φ</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
               <mi>N</mi>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">∗</mo>
+              <mo>∗</mo>
             </mrow>
           </msup>
         </math>
@@ -4076,17 +4076,17 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>b</mi>
-    <mo class="MathClass-rel">≪</mo>
+    <mo>≪</mo>
     <mi>a</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>m</mi>
   </math>. This condition implies
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>m</mi>
-    <mo class="MathClass-rel">≪</mo>
+    <mo>≪</mo>
     <mi>a</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>b</mi>
   </math>, that is:
   
@@ -4101,16 +4101,16 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mi>x</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>, a condition without which the model modification cannot make sense.
 </p>
 <hr class="figure" />
 <figure class="figure">
   <img alt="Comparison between the
-        models without per capita growth rate saturation (upper curve, Equation 1) and with saturation" src="fig9.png" width="700" class="zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
-    <span class="ecbx-0800">Fig.</span><span class="ecbx-0800"> 9 </span>Comparison between the models without per capita growth rate saturation (upper curve, Equation <a  href="#x1-8r1">1</a>) and with saturation (lower curve, Equation <a href="#x1-51r10">10
+        models without per capita growth rate saturation (upper curve, Equation 1) and with saturation" src="fig9.png" width="700" class="darkFilter darkFilterT" />
+  <figcaption>
+    Fig. 9 Comparison between the models without per capita growth rate saturation (upper curve, Equation <a  href="#x1-8r1">1</a>) and with saturation (lower curve, Equation <a href="#x1-51r10">10
 </a>, see appendix
     <a href="#x1-50r1">5.1
 </a>). With per capita growth rate saturation, the model is qualitatively equivalent to Verhulst’s and Lotka-Volterra’s model.
@@ -4118,57 +4118,57 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>a</mi>
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>b</mi>
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>m</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>n</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>0</mn>
       <mn>1</mn>
     </math>.
   </figcaption>
 </figure>
-<hr class="endfigure" />
-<p class="indent">The behavior of model (1 <span class="cmti-10">bis</span>) is very similar to the classical logistic model (figure <a href="#x1-50r1">5.1</a>).</p>
-<h3 class="noindent" id="52-linearized-monospecific-first-order-system">5.2 Linearized monospecific first order system</h3>
+<hr />
+<p class="indent">The behavior of model (1 <em>bis</em>) is very similar to the classical logistic model (figure <a href="#x1-50r1">5.1</a>).</p>
+<h3 id="52-linearized-monospecific-first-order-system">5.2 Linearized monospecific first order system</h3>
 <p class="indent">
   See the two species system, with
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>q</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>.
 </p>
-<h3 class="noindent" id="x1-54r3">5.3 Linearized monospecific second order system</h3>
+<h3 id="x1-54r3">5.3 Linearized monospecific second order system</h3>
 <p class="indent">We have:</p>
 <table class="equation-star">
   <tbody>
@@ -4196,7 +4196,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </mfrac>
             </mrow>
           </mfenced>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi mathvariant="italic">dr</mi>
@@ -4205,7 +4205,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -4215,9 +4215,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>N</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>f</mi>
           <mi>r</mi>
         </math>
@@ -4230,15 +4230,15 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>n</mi>
-    <mo class="MathClass-rel">=</mo>
-    <mo class="qopname"> ln</mo>
+    <mo>=</mo>
+    <mo> ln</mo>
     
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>N</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   :
@@ -4271,7 +4271,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msup>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -4280,7 +4280,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             <mrow>
               <msup>
                 <mrow>
-                  <mo class="qopname">e</mo>
+                  <mo>e</mo>
                   
                 </mrow>
                 <mrow>
@@ -4289,9 +4289,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msup>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>m</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>f</mi>
           <mfrac>
             <mrow>
@@ -4314,7 +4314,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
@@ -4323,12 +4323,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mi>n</mi>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msup>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>a</mi>
@@ -4348,10 +4348,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>n</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>n</mi>
-    <mo class="MathClass-bin">∗</mo>
-    <mo class="MathClass-bin">+</mo>
+    <mo>∗</mo>
+    <mo>+</mo>
     <mi>Δ</mi>
     <mi>n</mi>
   </math>. We have:
@@ -4385,12 +4385,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msup>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
-          <mo class="MathClass-bin">−</mo>
+          <mo>=</mo>
+          <mo>−</mo>
           <mi>m</mi>
           <mi>Δ</mi>
           <mi>n</mi>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mi>f</mi>
           <mfrac>
             <mrow>
@@ -4415,24 +4415,24 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>Δ</mi>
           <mi>n</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>g</mi>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>t</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
               <mfrac>
                 <mrow>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <mi>f</mi>
                 </mrow>
                 <mrow>
@@ -4476,7 +4476,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msup>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>g</mi>
           <mfenced close=")" open="(" separators>
             <mrow>
@@ -4489,7 +4489,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>4</mn>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mi>m</mi>
             </mrow>
           </mfenced>
@@ -4503,9 +4503,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>Δ</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <msup>
           <mrow>
@@ -4515,12 +4515,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             <mn>2</mn>
           </mrow>
         </msup>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mn>4</mn>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <mi>m</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   the equation has the following solutions:
@@ -4530,9 +4530,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>Δ</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
-  </math><span class="cmti-10">:</span>
+  </math><em>:</em>
 </p>
 <table class="equation-star">
   <tbody>
@@ -4540,39 +4540,39 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>g</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>A</mi>
-          <mo class="qopname">cos</mo>
+          <mo>cos</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>t</mi>
               <msqrt>
                 <mrow>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <mi>Δ</mi>
                 </mrow>
               </msqrt>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>B</mi>
-          <mo class="qopname">sin</mo>
+          <mo>sin</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>t</mi>
               <msqrt>
                 <mrow>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <mi>Δ</mi>
                 </mrow>
               </msqrt>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </math>
       </td>
@@ -4586,16 +4586,16 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>Δ</mi>
           <mi>n</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
               <mfrac>
                 <mrow>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <mi>f</mi>
                 </mrow>
                 <mrow>
@@ -4606,43 +4606,43 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
           </msup>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>A</mi>
-              <mo class="qopname">cos</mo>
+              <mo>cos</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
                   <msqrt>
                     <mrow>
-                      <mo class="MathClass-bin">−</mo>
+                      <mo>−</mo>
                       <mi>Δ</mi>
                     </mrow>
                   </msqrt>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>B</mi>
-              <mo class="qopname">sin</mo>
+              <mo>sin</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
                   <msqrt>
                     <mrow>
-                      <mo class="MathClass-bin">−</mo>
+                      <mo>−</mo>
                       <mi>Δ</mi>
                     </mrow>
                   </msqrt>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </math>
       </td>
@@ -4655,7 +4655,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msqrt>
       <mrow>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <mi>Δ</mi>
       </mrow>
     </msqrt>
@@ -4666,7 +4666,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>Δ</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>
 </p>
@@ -4676,10 +4676,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>g</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>A</mi>
           <mi>t</mi>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>B</mi>
         </math>
       </td>
@@ -4693,16 +4693,16 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>Δ</mi>
           <mi>n</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
               <mfrac>
                 <mrow>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <mi>f</mi>
                 </mrow>
                 <mrow>
@@ -4713,14 +4713,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
           </msup>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>A</mi>
               <mi>t</mi>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>B</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </math>
       </td>
@@ -4732,7 +4732,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>Δ</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>
 </p>
@@ -4742,12 +4742,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>g</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>A</mi>
-          <mo class="qopname">cosh</mo>
+          <mo>cosh</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>t</mi>
               <msqrt>
@@ -4756,14 +4756,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                 </mrow>
               </msqrt>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>B</mi>
-          <mo class="qopname">sinh</mo>
+          <mo>sinh</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>t</mi>
               <msqrt>
@@ -4772,7 +4772,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                 </mrow>
               </msqrt>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </math>
       </td>
@@ -4786,16 +4786,16 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>Δ</mi>
           <mi>n</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
               <mfrac>
                 <mrow>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <mi>f</mi>
                 </mrow>
                 <mrow>
@@ -4806,13 +4806,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
           </msup>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>A</mi>
-              <mo class="qopname">cosh</mo>
+              <mo>cosh</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
                   <msqrt>
@@ -4821,14 +4821,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </msqrt>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>B</mi>
-              <mo class="qopname">sinh</mo>
+              <mo>sinh</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
                   <msqrt>
@@ -4837,24 +4837,24 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </msqrt>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>O</mi>
           <mfenced close=")" open="(" separators>
             <mrow>
               <msup>
                 <mrow>
-                  <mo class="qopname">e</mo>
+                  <mo>e</mo>
                   
                 </mrow>
                 <mrow>
                   <mfrac>
                     <mrow>
-                      <mo class="MathClass-bin">−</mo>
+                      <mo>−</mo>
                       <mi>f</mi>
                     </mrow>
                     <mrow>
@@ -4862,7 +4862,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </mfrac>
                   <mi>t</mi>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <mi>t</mi>
                   <msqrt>
                     <mrow>
@@ -4891,13 +4891,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   and the relaxation time by the inverse of
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="MathClass-bin">−</mo>
+    <mo>−</mo>
     <mi>f</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mn>2</mn>
   </math>
 </p>
-<h3 class="noindent" id="54-linearized-two-species-first-order-system">5.4 Linearized two species first order system</h3>
+<h3 id="54-linearized-two-species-first-order-system">5.4 Linearized two species first order system</h3>
 <table class="equation-star">
   <tbody>
     <tr>
@@ -4926,7 +4926,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -4948,14 +4948,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
               </msub>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
                 </mrow>
                 <mrow>
                   <mn>2</mn>
-                  <mo class="MathClass-rel">→</mo>
+                  <mo>→</mo>
                   <mn>1</mn>
                 </mrow>
               </msub>
@@ -4969,7 +4969,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msub>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <msub>
             <mrow>
               <mi>m</mi>
@@ -5011,7 +5011,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -5033,14 +5033,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>2</mn>
                 </mrow>
               </msub>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
                 </mrow>
                 <mrow>
                   <mn>1</mn>
-                  <mo class="MathClass-rel">→</mo>
+                  <mo>→</mo>
                   <mn>2</mn>
                 </mrow>
               </msub>
@@ -5054,7 +5054,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msub>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <msub>
             <mrow>
               <mi>m</mi>
@@ -5073,38 +5073,38 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>n</mi>
-    <mo class="MathClass-rel">=</mo>
-    <mo class="qopname"> ln</mo>
+    <mo>=</mo>
+    <mo> ln</mo>
     
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>N</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   and
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>n</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msup>
       <mrow>
         <mi>n</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>Δ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>n</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>.
 </p>
@@ -5121,10 +5121,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mn>1</mn>
             </mrow>
           </msub>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
@@ -5138,10 +5138,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msub>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
@@ -5153,10 +5153,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msubsup>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>Δ</mi>
               <msub>
                 <mrow>
@@ -5168,10 +5168,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msub>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
@@ -5183,14 +5183,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msubsup>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mn>1</mn>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <mi>Δ</mi>
                   <msub>
                     <mrow>
@@ -5201,7 +5201,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </msub>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
           </msup>
@@ -5223,10 +5223,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mn>2</mn>
             </mrow>
           </msub>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
@@ -5240,10 +5240,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msub>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
@@ -5255,10 +5255,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>2</mn>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msubsup>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mi>Δ</mi>
               <msub>
                 <mrow>
@@ -5270,10 +5270,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               </msub>
             </mrow>
           </msup>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
-              <mo class="qopname">e</mo>
+              <mo>e</mo>
               
             </mrow>
             <mrow>
@@ -5285,14 +5285,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>2</mn>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msubsup>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mn>1</mn>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <mi>Δ</mi>
                   <msub>
                     <mrow>
@@ -5303,7 +5303,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </msub>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
           </msup>
@@ -5335,7 +5335,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -5349,10 +5349,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>φ</mi>
             </mrow>
             <mrow>
-              <mo class="qopname">exp</mo>
+              <mo>exp</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msubsup>
                     <mrow>
@@ -5362,14 +5362,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>1</mn>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">∗</mo>
+                      <mo>∗</mo>
                     </mrow>
                   </msubsup>
                   <mrow>
-                    <mo class="MathClass-open">(</mo>
+                    <mo>(</mo>
                     <mrow>
                       <mn>1</mn>
-                      <mo class="MathClass-bin">+</mo>
+                      <mo>+</mo>
                       <mi>Δ</mi>
                       <msub>
                         <mrow>
@@ -5380,12 +5380,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                         </mrow>
                       </msub>
                     </mrow>
-                    <mo class="MathClass-close">)</mo>
+                    <mo>)</mo>
                   </mrow>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
@@ -5395,10 +5395,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
               </msub>
-              <mo class="qopname">exp</mo>
+              <mo>exp</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msubsup>
                     <mrow>
@@ -5408,14 +5408,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>2</mn>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">∗</mo>
+                      <mo>∗</mo>
                     </mrow>
                   </msubsup>
                   <mrow>
-                    <mo class="MathClass-open">(</mo>
+                    <mo>(</mo>
                     <mrow>
                       <mn>1</mn>
-                      <mo class="MathClass-bin">+</mo>
+                      <mo>+</mo>
                       <mi>Δ</mi>
                       <msub>
                         <mrow>
@@ -5426,14 +5426,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                         </mrow>
                       </msub>
                     </mrow>
-                    <mo class="MathClass-close">)</mo>
+                    <mo>)</mo>
                   </mrow>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <msub>
             <mrow>
               <mi>m</mi>
@@ -5470,14 +5470,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
-          <mo class="MathClass-bin">−</mo>
+          <mo>=</mo>
+          <mo>−</mo>
           <mfrac>
             <mrow>
-              <mo class="qopname">exp</mo>
+              <mo>exp</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msubsup>
                     <mrow>
@@ -5487,11 +5487,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>1</mn>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">∗</mo>
+                      <mo>∗</mo>
                     </mrow>
                   </msubsup>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
               <mi>Δ</mi>
               <msub>
@@ -5502,7 +5502,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
               </msub>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
@@ -5512,10 +5512,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
               </msub>
-              <mo class="qopname">exp</mo>
+              <mo>exp</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msubsup>
                     <mrow>
@@ -5525,11 +5525,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>2</mn>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">∗</mo>
+                      <mo>∗</mo>
                     </mrow>
                   </msubsup>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
               <mi>Δ</mi>
               <msub>
@@ -5592,8 +5592,8 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi mathvariant="italic">dt</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
-          <mo class="MathClass-bin">−</mo>
+          <mo>=</mo>
+          <mo>−</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -5605,10 +5605,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>2</mn>
                 </mrow>
               </msub>
-              <mo class="qopname">exp</mo>
+              <mo>exp</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msubsup>
                     <mrow>
@@ -5618,11 +5618,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>1</mn>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">∗</mo>
+                      <mo>∗</mo>
                     </mrow>
                   </msubsup>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
               <mi>Δ</mi>
               <msub>
@@ -5633,11 +5633,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
               </msub>
-              <mo class="MathClass-bin">+</mo>
-              <mo class="qopname"> exp</mo>
+              <mo>+</mo>
+              <mo> exp</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msubsup>
                     <mrow>
@@ -5647,11 +5647,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>2</mn>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">∗</mo>
+                      <mo>∗</mo>
                     </mrow>
                   </msubsup>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
               <mi>Δ</mi>
               <msub>
@@ -5703,10 +5703,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-bin">−</mo>
+    <mo>−</mo>
     <mi>T</mi>
     <mi>X</mi>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>D</mi>
   </math>
 </p>
@@ -5724,7 +5724,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mn>1</mn>
             </mrow>
           </msub>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <msubsup>
@@ -5751,10 +5751,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>φ</mi>
             </mrow>
           </mfrac>
-          <mo class="qopname">exp</mo>
+          <mo>exp</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <msubsup>
                 <mrow>
@@ -5764,11 +5764,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msubsup>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </math>
       </td>
@@ -5788,7 +5788,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mn>2</mn>
             </mrow>
           </msub>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <msubsup>
@@ -5815,10 +5815,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mi>φ</mi>
             </mrow>
           </mfrac>
-          <mo class="qopname">exp</mo>
+          <mo>exp</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <msubsup>
                 <mrow>
@@ -5828,11 +5828,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>2</mn>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">∗</mo>
+                  <mo>∗</mo>
                 </mrow>
               </msubsup>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </math>
       </td>
@@ -5846,10 +5846,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>T</mi>
-          <mo class="MathClass-rel">=</mo>
-          <mo class="MathClass-bin">−</mo>
+          <mo>=</mo>
+          <mo>−</mo>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <msub>
                 <mrow>
@@ -5859,7 +5859,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                   <mn>1</mn>
                 </mrow>
               </msub>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msub>
                 <mrow>
                   <mi>B</mi>
@@ -5869,7 +5869,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                 </mrow>
               </msub>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </math>
       </td>
@@ -5882,7 +5882,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>D</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msub>
             <mrow>
               <mi>B</mi>
@@ -5900,10 +5900,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
           </msub>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mn>1</mn>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
@@ -5923,7 +5923,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                 </mrow>
               </msub>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </math>
       </td>
@@ -5943,11 +5943,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>Δ</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msub>
                     <mrow>
@@ -5957,7 +5957,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>1</mn>
                     </mrow>
                   </msub>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <msub>
                     <mrow>
                       <mi>B</mi>
@@ -5967,14 +5967,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </msub>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
             <mrow>
               <mn>2</mn>
             </mrow>
           </msup>
-          <mo class="MathClass-bin">−</mo>
+          <mo>−</mo>
           <mn>4</mn>
           <msub>
             <mrow>
@@ -5993,10 +5993,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
             </mrow>
           </msub>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mn>1</mn>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
@@ -6016,7 +6016,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                 </mrow>
               </msub>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </math>
       </td>
@@ -6030,11 +6030,11 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>Δ</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msub>
                     <mrow>
@@ -6044,7 +6044,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>1</mn>
                     </mrow>
                   </msub>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <msub>
                     <mrow>
                       <mi>B</mi>
@@ -6054,14 +6054,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </msub>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
             <mrow>
               <mn>2</mn>
             </mrow>
           </msup>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mn>4</mn>
           <msub>
             <mrow>
@@ -6107,7 +6107,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>Δ</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>.
 </p>
@@ -6118,12 +6118,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>μ</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msub>
                     <mrow>
@@ -6133,7 +6133,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>1</mn>
                     </mrow>
                   </msub>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <msub>
                     <mrow>
                       <mi>B</mi>
@@ -6143,9 +6143,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </msub>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <msqrt>
                 <mrow>
                   <mi>Δ</mi>
@@ -6168,12 +6168,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>ν</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msub>
                     <mrow>
@@ -6183,7 +6183,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>1</mn>
                     </mrow>
                   </msub>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <msub>
                     <mrow>
                       <mi>B</mi>
@@ -6193,9 +6193,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </msub>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msqrt>
                 <mrow>
                   <mi>Δ</mi>
@@ -6216,12 +6216,12 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
     <tr>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msub>
                     <mrow>
@@ -6231,7 +6231,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>1</mn>
                     </mrow>
                   </msub>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <msub>
                     <mrow>
                       <mi>B</mi>
@@ -6241,15 +6241,15 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </msub>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msqrt>
                 <mrow>
                   <msup>
                     <mrow>
                       <mrow>
-                        <mo class="MathClass-open">(</mo>
+                        <mo>(</mo>
                         <mrow>
                           <msub>
                             <mrow>
@@ -6259,7 +6259,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                               <mn>1</mn>
                             </mrow>
                           </msub>
-                          <mo class="MathClass-bin">+</mo>
+                          <mo>+</mo>
                           <msub>
                             <mrow>
                               <mi>B</mi>
@@ -6269,14 +6269,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                             </mrow>
                           </msub>
                         </mrow>
-                        <mo class="MathClass-close">)</mo>
+                        <mo>)</mo>
                       </mrow>
                     </mrow>
                     <mrow>
                       <mn>2</mn>
                     </mrow>
                   </msup>
-                  <mo class="MathClass-bin">−</mo>
+                  <mo>−</mo>
                   <mn>4</mn>
                   <msub>
                     <mrow>
@@ -6295,10 +6295,10 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                     </mrow>
                   </msub>
                   <mrow>
-                    <mo class="MathClass-open">(</mo>
+                    <mo>(</mo>
                     <mrow>
                       <mn>1</mn>
-                      <mo class="MathClass-bin">−</mo>
+                      <mo>−</mo>
                       <msub>
                         <mrow>
                           <mi>q</mi>
@@ -6318,7 +6318,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                         </mrow>
                       </msub>
                     </mrow>
-                    <mo class="MathClass-close">)</mo>
+                    <mo>)</mo>
                   </mrow>
                 </mrow>
               </msqrt>
@@ -6337,16 +6337,16 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math> when
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <msub>
           <mrow>
             <mi>q</mi>
@@ -6366,25 +6366,25 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           </mrow>
         </msub>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>
   and
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math> when
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <msub>
           <mrow>
             <mi>q</mi>
@@ -6404,9 +6404,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           </mrow>
         </msub>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>.
 </p>
@@ -6415,7 +6415,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math> the fixed point is unstable. Biologically this means that competition is too important and one of the two
   populations gets excluded, whatever the initial conditions.
@@ -6425,13 +6425,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math> then the fixed point is stable and the relaxation time is given by
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mn>1</mn>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>ν</mi>
   </math>.
 </p>
@@ -6440,7 +6440,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>, then
   
@@ -6463,7 +6463,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>1</mn>
   </math>, which is excluded because
   
@@ -6476,7 +6476,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msubsup>
   </math>
@@ -6491,7 +6491,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∗</mo>
+        <mo>∗</mo>
       </mrow>
     </msubsup>
   </math>
@@ -6519,7 +6519,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>1</mn>
   </math>, we are facing three different situations according to the sign of
   
@@ -6533,7 +6533,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       </mrow>
     </msub>
     <mi>φ</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <msub>
       <mrow>
         <mi>m</mi>
@@ -6542,7 +6542,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-bin">−</mo>
+    <mo>−</mo>
     <msub>
       <mrow>
         <mi>a</mi>
@@ -6552,9 +6552,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       </mrow>
     </msub>
     <mi>φ</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <msub>
           <mrow>
@@ -6574,19 +6574,19 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           </mrow>
         </msub>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   : if this term is positive the species 1 wins, if it is negative the species 2 wins, if it is nul, then coexistence is neutral.
 </p>
-<h3 class="noindent" id="x1-56r5">5.5 Linearized two species second order model (without friction)</h3>
+<h3 id="x1-56r5">5.5 Linearized two species second order model (without friction)</h3>
 <p class="indent">The calculus is identical to the first order system, but the interpretation differs.</p>
 <p class="indent">
   When
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math> the fixed point is unstable and one of the two populations is eliminated
 </p>
@@ -6595,7 +6595,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>, then
   
@@ -6628,7 +6628,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msqrt>
       <mrow>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <mi>μ</mi>
       </mrow>
     </msqrt>
@@ -6638,13 +6638,13 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msqrt>
       <mrow>
-        <mo class="MathClass-bin">−</mo>
+        <mo>−</mo>
         <mi>ν</mi>
       </mrow>
     </msqrt>
   </math>.
 </p>
-<h3 class="noindent" id="x1-57r6">5.6 Linearized two species second order system (with friction)</h3>
+<h3 id="x1-57r6">5.6 Linearized two species second order system (with friction)</h3>
 <p class="indent">
   We consider the case where
   
@@ -6657,7 +6657,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>1</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msub>
       <mrow>
         <mi>f</mi>
@@ -6666,7 +6666,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>f</mi>
   </math>. The behavior of the system is given by the
   
@@ -6680,7 +6680,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>X</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msup>
             <mrow>
               <mi>Z</mi>
@@ -6689,7 +6689,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
               <mn>2</mn>
             </mrow>
           </msup>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>f</mi>
           <mi>Z</mi>
         </math>
@@ -6702,7 +6702,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>X</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>μ</mi>
   </math> or
   
@@ -6721,7 +6721,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
       <td>
         <math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>Z</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mn>1</mn>
@@ -6732,9 +6732,9 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           </mfrac>
           <mfenced close=")" open="(" separators>
             <mrow>
-              <mo class="MathClass-bin">−</mo>
+              <mo>−</mo>
               <mi>f</mi>
-              <mo class="MathClass-bin">±</mo>
+              <mo>±</mo>
               <msqrt>
                 <mrow>
                   <msup>
@@ -6745,7 +6745,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
                       <mn>2</mn>
                     </mrow>
                   </msup>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <mn>4</mn>
                   <mi>X</mi>
                 </mrow>
@@ -6760,37 +6760,37 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
 <hr class="figure" />
 <figure class="figure">
   <img alt="Two-species second order model with friction, case of a linear divergence in the critical
-    case." src="fig10.png" width="700" class="zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
-      <span class="ecbx-0800">Fig.</span><span class="ecbx-0800"> 10 </span>Two-species second order model with friction,
+    case." src="fig10.png" width="700" class="darkFilter darkFilterT" />
+  <figcaption>
+      Fig. 10 Two-species second order model with friction,
     case of a linear divergence in the critical case.
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>ν</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>a</mi>
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>5</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>m</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>2</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>f</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>1</mn>
     </math>,
     
@@ -6804,7 +6804,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mn>1</mn>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <msub>
         <mrow>
           <mi>q</mi>
@@ -6814,7 +6814,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mn>2</mn>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
     </math>,
     
@@ -6828,15 +6828,15 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         </mrow>
       </msub>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>2</mn>
     </math>,
     
@@ -6850,17 +6850,17 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mn>1</mn>
         </mrow>
       </msub>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>d</mi>
       <mi>t</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
     </math>,
     
@@ -6874,15 +6874,15 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         </mrow>
       </msub>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>1</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>2</mn>
     </math>,
     
@@ -6896,51 +6896,51 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
           <mn>2</mn>
         </mrow>
       </msub>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>d</mi>
       <mi>t</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>0</mn>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
-      <mo class="MathClass-punc">.</mo>
+      <mo>.</mo>
       <mn>3</mn>
     </math>, with 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>n</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mi>l</mi>
       <mi>n</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>N</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     (See appendix <a href="#x1-57r6">5.6
 </a>).
   </figcaption>
 </figure>
-<hr class="endfigure" />
+<hr />
 <p class="indent">
   If
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>, we have a
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>Z</mi>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math> and the system is thus unstable.
 </p>
@@ -6949,14 +6949,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">&lt;</mo>
+    <mo>&lt;</mo>
     <mn>0</mn>
   </math>, the system is stable. There are several possible regimes: if
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>X</mi>
-    <mo class="MathClass-rel">&lt;</mo>
-    <mo class="MathClass-bin">−</mo>
+    <mo>&lt;</mo>
+    <mo>−</mo>
     <msup>
       <mrow>
         <mi>f</mi>
@@ -6965,7 +6965,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mn>4</mn>
   </math>, the associated component to
   
@@ -6975,8 +6975,8 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>X</mi>
-    <mo class="MathClass-rel">=</mo>
-    <mo class="MathClass-bin">−</mo>
+    <mo>=</mo>
+    <mo>−</mo>
     <msup>
       <mrow>
         <mi>f</mi>
@@ -6985,14 +6985,14 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mn>4</mn>
   </math>, then this component will be critical. If
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>X</mi>
-    <mo class="MathClass-rel">&gt;</mo>
-    <mo class="MathClass-bin">−</mo>
+    <mo>&gt;</mo>
+    <mo>−</mo>
     <msup>
       <mrow>
         <mi>f</mi>
@@ -7001,7 +7001,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mn>4</mn>
   </math>, the the component will be aperiodical. The behavior of
   
@@ -7036,7 +7036,7 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>ν</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>, the system is unstable and diverges linearly, with in addition an oscillatory component (
   <a href="#x1-57r6">5.6</a>).
@@ -7044,16 +7044,16 @@ In the joint paper, we apply these ideas to a situation of gene therapy.</p>
 <aside class="footnotes">
   <hr />
   <p class="indent"><span class="footnote-mark" id="fn0x0">
-</span>A. Pocheville<br class="newline" />Department of Philosophy, University of Sydney, NSW 2006, Australia; E-mail: arnaud.pocheville@pocket-mail.net<br class="newline" />
+</span>A. Pocheville<br />Department of Philosophy, University of Sydney, NSW 2006, Australia; E-mail: arnaud.pocheville@pocket-mail.net<br />
   </p>
   <p class="indent">
-M. Montévil<br class="newline" />Postdoctoral Fellow, Institut d’Histoire et de Philosophie des Sciences, Université Paris 1,
-    CNRS, Paris, France; E-mail: mael.montevil@gmail.com<br class="newline" />
+M. Montévil<br />Postdoctoral Fellow, Institut d’Histoire et de Philosophie des Sciences, Université Paris 1,
+    CNRS, Paris, France; E-mail: mael.montevil@gmail.com<br />
       </p>
   <p class="indent">
-    R. Ferrière<br class="newline" />Eco-Evolution Mathématique, CNRS UMR 7625, Ecole Normale Supérieure, Paris, France; E-mail: ferriere@biologie.ens.fr
+    R. Ferrière<br />Eco-Evolution Mathématique, CNRS UMR 7625, Ecole Normale Supérieure, Paris, France; E-mail: ferriere@biologie.ens.fr
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn1x0-bk" id="fn1x0"><sup class="textsuperscript">1</sup></a></span>
+  <p class="indent"><span class="footnote-mark"><a href="#fn1x0-bk" id="fn1x0"><sup>1</sup></a></span>
 See e.g. <a href="#Xweismann1904evolution">Weismann et al</a> (
     <a href="#Xweismann1904evolution">1904</a>), quoted by Gould <a href="#Xgould2002structure">Gould</a> (
     <a href="#Xgould2002structure">2002</a>) p223: “I have called these
@@ -7066,7 +7066,7 @@ See e.g. <a href="#Xweismann1904evolution">Weismann et al</a> (
     organ, among the organs themselves, as well as among the individuals of a species and between species which compete with one another” (
     <a href="#Xweismann1904evolution">Weismann et al</a> (<a href="#Xweismann1904evolution">1904</a>), vol. 2, p. 119).
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn2x0-bk" id="fn2x0"><sup class="textsuperscript">2</sup></a></span>
+  <p class="indent"><span class="footnote-mark"><a href="#fn2x0-bk" id="fn2x0"><sup>2</sup></a></span>
 Among this corpus, let’s mention the following works to give a sketch of the intra-organismal ecological perspective. <a href="#Xphillips1996reduction">Phillips</a> (<a href="#Xphillips1996reduction">1996</a>) is a textbook example in this regard. Philips used a population dynamics model of virions and lymphocytes to explain that the
     diminution in the viral load of a patient infected by the HIV did not necessarily come from an
     immune response of the organism, contrarily to what had been supposed until then. <a href="#Xalizon2008multiple">Alizon and van Baalen</a>
@@ -7079,7 +7079,7 @@ Among this corpus, let’s mention the following works to give a sketch of the i
      (<a href="#Xcairns2009quantitative">2009</a>) applied the
     concept of predator-prey relationships to bacteriophage-bacteria dynamics in the field of phage-therapies.
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn3x0-bk" id="fn3x0"><sup class="textsuperscript">3</sup></a></span>
+  <p class="indent"><span class="footnote-mark"><a href="#fn3x0-bk" id="fn3x0"><sup>3</sup></a></span>
 Modeling works on gene therapy do exist in the literature, but they rather adopt a
     molecular perspective such as, for instance, works on the optimization of transgenesis vectors (e.g.
     <a href="#Xtayi2010mathematical">Tayi et al</a> (<a href="#Xtayi2010mathematical">2010</a>)), the multi-scale treatment of angiogenesis <a href="#Xbilly2009pharmacologically">Billy et al</a>
@@ -7092,25 +7092,25 @@ Modeling works on gene therapy do exist in the literature, but they rather adopt
     <a href="#Xdingli2009dynamics">Dingli et al</a> (
     <a href="#Xdingli2009dynamics">2009</a>), among others, are other examples of eco-evolutionary approaches to cancer therapies.
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn4x0-bk" id="fn4x0"><sup class="textsuperscript">4</sup></a></span>
+  <p class="indent"><span class="footnote-mark"><a href="#fn4x0-bk" id="fn4x0"><sup>4</sup></a></span>
 Forcing here means that a variable imposes a certain dynamics to another variable without being itself affected by the interaction.</p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn5x0-bk" id="fn5x0"><sup class="textsuperscript">5</sup></a></span>
+  <p class="indent"><span class="footnote-mark"><a href="#fn5x0-bk" id="fn5x0"><sup>5</sup></a></span>
 The 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>N</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <msup>
         <mrow>
           <mi>N</mi>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∗</mo>
+          <mo>∗</mo>
         </mrow>
       </msup>
     </math>
     density dependence function can make sense for instance when the limiting factor is space.
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn6x0-bk" id="fn6x0"><sup class="textsuperscript">6</sup></a></span>
+  <p class="indent"><span class="footnote-mark"><a href="#fn6x0-bk" id="fn6x0"><sup>6</sup></a></span>
 We mean by 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>r</mi>
@@ -7118,7 +7118,7 @@ We mean by
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>d</mi>
       <mi>N</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>N</mi>
       <mi>d</mi>
       <mi>t</mi>
@@ -7144,16 +7144,16 @@ We mean by
       <msub>
         <mrow>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>d</mi>
               <mi>N</mi>
-              <mo class="MathClass-bin">∕</mo>
+              <mo>∕</mo>
               <mi>N</mi>
               <mi>d</mi>
               <mi>t</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </mrow>
         <mrow>
@@ -7164,7 +7164,7 @@ We mean by
       </msub>
     </math>.
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn7x0-bk" id="fn7x0"><sup class="textsuperscript">7</sup></a></span>
+  <p class="indent"><span class="footnote-mark"><a href="#fn7x0-bk" id="fn7x0"><sup>7</sup></a></span>
 Such an independence between 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <msup>
@@ -7172,7 +7172,7 @@ Such an independence between
           <mi>N</mi>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∗</mo>
+          <mo>∗</mo>
         </mrow>
       </msup>
     </math>
@@ -7194,15 +7194,15 @@ Such an independence between
      (<a href="#Xgetz1996hypothesis">1996</a>), see also appendix <a href="#x1-50r1">5.1
 </a>).
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn8x0-bk" id="fn8x0"><sup class="textsuperscript">8</sup></a></span>
+  <p class="indent"><span class="footnote-mark"><a href="#fn8x0-bk" id="fn8x0"><sup>8</sup></a></span>
 On this question see in particular <a href="#Xingber1985cells">Ingber and Jamieson</a> (
     <a href="#Xingber1985cells">1985</a>).
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn9x0-bk" id="fn9x0"><sup class="textsuperscript">9</sup></a></span>
+  <p class="indent"><span class="footnote-mark"><a href="#fn9x0-bk" id="fn9x0"><sup>9</sup></a></span>
 It is interesting to note an homology between the dedifferentiation of stem cells <a href="#Xniwa2000quantitative">Niwa et al</a> (
     <a href="#Xniwa2000quantitative">2000</a>); 
     <a href="#Xfu2001dedifferentiation">Fu et al</a> (<a href="#Xfu2001dedifferentiation">2001</a>); <a href="#Xbrawley2004regeneration">Brawley and Matunis</a> (
-    <a href="#Xbrawley2004regeneration">2004</a>) and the transdifferentiation of differentiated cells <a href="#Xshen2000molecular">Shen et al</a> (<a href="#Xshen2000molecular">2000</a>) at the intra-organismal level, and the transdifferentiation leading to the reversion from a reproductive to a juvenile stade in the Cnidaria <span class="cmti-10">Turritopsis nutricula </span><a href="#Xpiraino1996reversing">Piraino et al</span></a>
+    <a href="#Xbrawley2004regeneration">2004</a>) and the transdifferentiation of differentiated cells <a href="#Xshen2000molecular">Shen et al</a> (<a href="#Xshen2000molecular">2000</a>) at the intra-organismal level, and the transdifferentiation leading to the reversion from a reproductive to a juvenile stade in the Cnidaria <em>Turritopsis nutricula </em><a href="#Xpiraino1996reversing">Piraino et al</span></a>
      (<a href="#Xpiraino1996reversing">1996</a>).
   </p>
 </aside>

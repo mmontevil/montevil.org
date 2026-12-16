@@ -15,8 +15,8 @@ seeAlso:
 
 <p class="titleHead"  id="big-data-et-connaissance-biologique">Big Data et connaissance biologique</p>
 <div class="authors" >
-  <span class="cmti-10">Giuseppe Longo</span><sup><span class="Footnote_20_Characters"><span class="cmti-10"><span class="Footnote_20_anchor" title="Footnote:  Centre Cavaillès, République des Savoirs, CNRS USR3608, Collège de France et École Normale Supérieure, Paris, France et Department of Integrative Physiology and Pathobiology, Tufts University School of Medicine, Boston, MA USA.">
-</span></span></span></sup><span class="cmti-10">, Maël Montévil</span><sup><span class="Footnote_20_Characters"><span class="cmti-10"><span class="Footnote_20_anchor" title="Footnote:  Laboratoire &quot;Matière et Systèmes Complexes&quot; (MSC), UMR 7057 CNRS, Université Paris 7 Diderot, 75205 Paris Cedex 13, France et Institut d'Histoire et de Philosophie des Sciences et des Techniques (IHPST) - UMR 8590."></span></span></span></sup>
+  <em>Giuseppe Longo</em><sup><span><span><span class="Footnote_20_anchor" title="Footnote:  Centre Cavaillès, République des Savoirs, CNRS USR3608, Collège de France et École Normale Supérieure, Paris, France et Department of Integrative Physiology and Pathobiology, Tufts University School of Medicine, Boston, MA USA.">
+</span></span></span></sup><em>, Maël Montévil</em><sup><span><span><span class="Footnote_20_anchor" title="Footnote:  Laboratoire &quot;Matière et Systèmes Complexes&quot; (MSC), UMR 7057 CNRS, Université Paris 7 Diderot, 75205 Paris Cedex 13, France et Institut d'Histoire et de Philosophie des Sciences et des Techniques (IHPST) - UMR 8590."></span></span></span></sup>
 </div>
 
 <h2 class="abstract">Résumé</h2>
@@ -25,7 +25,7 @@ seeAlso:
   Certains auteurs affirment que l'analyse des grandes bases de données pourrait remplacer la méthode scientifique. A contrario, nous argumentons que la bonne manière de faire fructifier ces nouveautés techniques est de les encadrer
   théoriquement. En biologie, en particulier, il nous semble urgent de développer une théorie des organismes.
 </p>
-<h2 class="sectionHead" id="1-introduction">1. Introduction</h2>
+<h2 id="1-introduction">1. Introduction</h2>
 <p class="indent">
   La biologie est un domaine où la variation a un rôle théorique fondamental. La variation biologique est profonde, qualitative, et nous avons défendu ailleurs l’idée qu’elle nécessite une épistémologie propre, notamment car la variation
   biologique fonde l’historicité et la contextualité du vivant [<a href="#LON14">LON 14</a>, <a href="#MON16">MON16a</a>].
@@ -62,25 +62,25 @@ seeAlso:
   théoriques. Il ne s’agit alors plus d’enrichir la méthode scientifique, « obsolète », mais bien de la remplacer et en particulier de se passer de théorie. Ce point de vue est associé au slogan suivant lequel plus la base de
   donnée est grande, plus il est aisé de trouver des relations sur la base desquels agir.
 </p>
-<h2 class="sectionHead" id="2-grandes-bases-de-donnees-prediction-et-hasard">2. Grandes bases de données, prédiction et hasard</h2>
+<h2 id="2-grandes-bases-de-donnees-prediction-et-hasard">2. Grandes bases de données, prédiction et hasard</h2>
 <p class="indent">
   Les mathématiques permettent de démontrer les limites de ces méthodes purement algorithmiques, en montrant l'impossibilité de remplacer la quête scientifique du sens par du pur « data mining ». Des théorèmes à la croisée de la
   théorie ergodique et de la théorie de Ramsey, une théorie combinatoire des nombres née dans les années 20 et bien développée depuis, permettent de contredire cet usage des Big Data <a href="#CAL16">[CAL 16]</a>. Les théorèmes ''à la Ramsey'', utilisés dans
-  <a href="#CAL16">[CAL 16]</a>, montrent que pour toute corrélation entre nombres, il existe un nombre, <span class="cmti-10">m</span> disons, tel que toute base de données ayant au moins <span class="cmti-10">m</span> éléments contienne la corrélation demandée. Ce
-  n’est donc qu’une question de taille, et il est possible de calculer un seuil au delà duquel on tombe <span class="cmti-10">toujours</span> sur une ''base de données'' (un ensemble de nombres) qui contiendra une régularité avec les
+  <a href="#CAL16">[CAL 16]</a>, montrent que pour toute corrélation entre nombres, il existe un nombre, <em>m</em> disons, tel que toute base de données ayant au moins <em>m</em> éléments contienne la corrélation demandée. Ce
+  n’est donc qu’une question de taille, et il est possible de calculer un seuil au delà duquel on tombe <em>toujours</em> sur une ''base de données'' (un ensemble de nombres) qui contiendra une régularité avec les
   caractéristiques demandées. Autrement dit, précisez le critère de corrélation que vous souhaitez pour des paires, des triplets, etc., ainsi que le nombre minimal de fois que vous voulez l’observer, dans quel espace ou sur quelle durée,
   et que la manière dont vous départagez votre base de donnée (par exemple, en corrélant des valeurs proches, voire itérées … selon le critère préféré). Alors, les théorèmes mentionnés vous diront combien de
   données réunir pour y arriver. Plus précisément, une régularité dans un ensemble de nombres peut être définie en fixant trois paramètres, voire plus (''arité'' de la relation, cardinalité du seuil d'intérêt – combien vous en souhaitez,
-  et la partition de la base de données...) : à partir de ces paramètres, on peut alors calculer un nombre, <span class="cmti-10">m</span>, tel que tout ensemble de nombres <span class="cmti-10">A</span>, qui contienne au moins
-  <span class="cmti-10">m</span> éléments, satisfait la régularité demandée.
+  et la partition de la base de données...) : à partir de ces paramètres, on peut alors calculer un nombre, <em>m</em>, tel que tout ensemble de nombres <em>A</em>, qui contienne au moins
+  <em>m</em> éléments, satisfait la régularité demandée.
 </p>
 <p class="indent">
-  Il faut bien observer que <span class="cmti-10">A</span> est un ensemble quelconque, il doit seulement être ''assez grand'', en fait énorme, car <span class="cmti-10">m</span> est très fortement croissant en fonction des paramètres donnés. Mais,
-  étant arbitraire, <span class="cmti-10">A</span> peut être engendré par des … lancements de dés, des mesures du spin-up/spin-down d'un électron, un phénomène quantique aléatoire ou d'une quelconque nature, physique, biologique … Plus c’est
-  grand, mieux c’est, nous disent les propagandistes a-critiques des Big Data ? Ce nombre <span class="cmti-10">m</span>
-  est trop grand pour être rencontré dans notre Univers pour une corrélation entre un nombre suffisant d’éléments ? Il faudrait alors donner des seuils <span class="cmti-10">en dessous</span>
-  desquels on puisse appliquer la technique brute du « data mining », sans tomber dans les limites posées par ces théorèmes. En tout cas, ces résultats nous disent que <span class="cmti-10">tout A</span> suffisamment grand contient la corrélation arbitraire pré-donnée : si l’on se contente qu'elle apparaisse dans un pourcentage plus bas que 100% des ensembles,  par exemple de sorte à avoir
-  ''seulement'' un pourcentage raisonnablement haut d'ensembles ''aléatoires'', donc de corrélations certainement « spurious », on obtiendra des <span class="cmti-10">m</span>
+  Il faut bien observer que <em>A</em> est un ensemble quelconque, il doit seulement être ''assez grand'', en fait énorme, car <em>m</em> est très fortement croissant en fonction des paramètres donnés. Mais,
+  étant arbitraire, <em>A</em> peut être engendré par des … lancements de dés, des mesures du spin-up/spin-down d'un électron, un phénomène quantique aléatoire ou d'une quelconque nature, physique, biologique … Plus c’est
+  grand, mieux c’est, nous disent les propagandistes a-critiques des Big Data ? Ce nombre <em>m</em>
+  est trop grand pour être rencontré dans notre Univers pour une corrélation entre un nombre suffisant d’éléments ? Il faudrait alors donner des seuils <em>en dessous</em>
+  desquels on puisse appliquer la technique brute du « data mining », sans tomber dans les limites posées par ces théorèmes. En tout cas, ces résultats nous disent que <em>tout A</em> suffisamment grand contient la corrélation arbitraire pré-donnée : si l’on se contente qu'elle apparaisse dans un pourcentage plus bas que 100% des ensembles,  par exemple de sorte à avoir
+  ''seulement'' un pourcentage raisonnablement haut d'ensembles ''aléatoires'', donc de corrélations certainement « spurious », on obtiendra des <em>m</em>
   atteignables par nos bases de données. Bref, cet hasard dans les grandes quantités de nombres n'est point rare. Expliquons-nous.
 </p>
 <p class="indent">
@@ -93,7 +93,7 @@ seeAlso:
 <a href="http://www.tylervigen.com/spurious-correlations">http://www.tylervigen.com/spurious-correlations</a>, Nov., 2015'') :
 </p>
 <figure class="figure">
-  <img alt="Corrélation trompeuse" src="kentucky.png" class="zoom darkFilter darkFilterT" />
+  <img alt="Corrélation trompeuse" src="kentucky.png" class="darkFilter darkFilterT" />
 </figure>
 <p class="indent">Dans un objectif d'action, nous avons immédiatement écrit au gouverneur du Kentucky, pour qu'il interdise les mariages….</p>
 <p class="indent">
@@ -107,10 +107,10 @@ seeAlso:
   effort collaboratif et interdisciplinaire dont les derniers résultats forment un numéro spécial de Progress in Biophysics and Molecular Biology : From the century of the genome to the century of the organism: New theoretical
   approaches,  <a href="#SOT16">[SOT 16]</a>.
 </p>
-<h2 class="sectionHead" id="bibliographie">Bibliographie</h2>
+<h2 id="bibliographie">Bibliographie</h2>
 <ol class="thebibliography">
 <li class="indent">La plupart des articles des auteurs de ce chapitre peuvent être téléchargés depuis leurs pages web.</li>
-<li class="bibitem" id="AND08"> <a href="#AND08">[AND 08]</a> Anderson, C. « The end of theory: The data deluge makes the scientific method obsolete. » <span class="cmti-10">WIRED</span>. 2008.
+<li class="bibitem" id="AND08"> <a href="#AND08">[AND 08]</a> Anderson, C. « The end of theory: The data deluge makes the scientific method obsolete. » <em>WIRED</em>. 2008.
 </li>
 <li class="bibitem" id="BAK11"> [BAK 11] Baker, S. G.
   2011, TOFT better explains experimental results in cancer research than SMT. Bioessays, 33: 919–921. doi: <a href="https://doi.org/10.1002/bies.201100124">10.1002/bies.201100124</a>
@@ -119,30 +119,30 @@ seeAlso:
   « Mathématiques et sciences de la nature. La singularité physique du vivant.  » Hermann, Paris, 2006.
 </li>
 <li class="bibitem" id="CAL16"> <a href="#CAL16">[CAL 16]</a> Calude, C, Longo, G.
-  « The Deluge of Spurious Correlations in Big Data  », to appear in <span class="cmti-10">Foundations of Science</span>, 2016.
+  « The Deluge of Spurious Correlations in Big Data  », to appear in <em>Foundations of Science</em>, 2016.
 </li>
-<li class="bibitem" id="LON11"> <a href="#LON11">[LON 11]</a> Longo, G. « Reflections on Concrete Incompleteness », in <span class="cmti-10">Philosophia Mathematica</span>, 19(3): 255-280, 2011.</li>
-<li class="bibitem" id="LON14"> <a href="#LON14">[LON 14]</a> Longo, G., Montévil, M. <span class="cmti-10">Perspectives on Organisms: Biological Time, Symmetries and Singularities.</span> Springer, Berlin. 2014 doi: <a href="https://doi.org/10.1007/978-3-642-35938-5">10.1007/978-3-642-35938-5</a>.</li>
-<li class="bibitem" id="MON16"> <a href="#MON16">[MON 16]</a> Montévil, M., Mossio, M., Pocheville, A., Longo, G.. « Theoretical principles for biology: Variation », <span class="cmti-10">Progress in Biophysics and Molecular Biology,</span> Available online 13 August 2016 doi: <a href="https://doi.org/10.1016/j.pbiomolbio.2016.08.005">10.1016/j.pbiomolbio.2016.08.005</a>.</li>
-<li class="bibitem" id="NOB06"> <a href="#NOB06">[NOB 06]</a> Noble, D. <span class="_2a_ISTE_2a__20_-_20_Blue_20_text"><span class="cmti-10">The Music of Life: Biology beyond the Genome.</span></span>
+<li class="bibitem" id="LON11"> <a href="#LON11">[LON 11]</a> Longo, G. « Reflections on Concrete Incompleteness », in <em>Philosophia Mathematica</em>, 19(3): 255-280, 2011.</li>
+<li class="bibitem" id="LON14"> <a href="#LON14">[LON 14]</a> Longo, G., Montévil, M. <em>Perspectives on Organisms: Biological Time, Symmetries and Singularities.</em> Springer, Berlin. 2014 doi: <a href="https://doi.org/10.1007/978-3-642-35938-5">10.1007/978-3-642-35938-5</a>.</li>
+<li class="bibitem" id="MON16"> <a href="#MON16">[MON 16]</a> Montévil, M., Mossio, M., Pocheville, A., Longo, G.. « Theoretical principles for biology: Variation », <em>Progress in Biophysics and Molecular Biology,</em> Available online 13 August 2016 doi: <a href="https://doi.org/10.1016/j.pbiomolbio.2016.08.005">10.1016/j.pbiomolbio.2016.08.005</a>.</li>
+<li class="bibitem" id="NOB06"> <a href="#NOB06">[NOB 06]</a> Noble, D. <em>The Music of Life: Biology beyond the Genome.</em>
   Oxford University Press, Oxford. 2006 doi: <a href="https://doi.org/10.1007/s11229-017-1668-5">10.1007/s11229-017-1668-5</a>.</li>
 <li class="bibitem" id="SHA14"> <a href="#SHA14">[SHA 14]</a> Shaikh AR, Butte AJ, Schully SD, Dalton WS, Khoury MJ, Hesse BW
-  « Collaborative Biomedicine in the Age of Big Data: The Case of Cancer » <span class="cmti-10">J Med Internet Res</span> ; 16(4):e101 2014.
+  « Collaborative Biomedicine in the Age of Big Data: The Case of Cancer » <em>J Med Internet Res</em> ; 16(4):e101 2014.
 </li>
-<li class="bibitem" id="SON99"> <a href="#SON99">[SON 99]</a> Sonnenschein, C., Soto, A.M. <span class="cmti-10">The Society of Cells: Cancer and Control of Cell Proliferation.</span> Springer Verlag, New York. 1999.</li>
+<li class="bibitem" id="SON99"> <a href="#SON99">[SON 99]</a> Sonnenschein, C., Soto, A.M. <em>The Society of Cells: Cancer and Control of Cell Proliferation.</em> Springer Verlag, New York. 1999.</li>
 <li class="bibitem" id="SON16"> <a href="#SON16">[SON 16]</a> Sonnenschein, C., Soto, A.M.,
-  « Carcinogenesis explained within the context of a theory of organisms ». <span class="cmti-10">Progress in Biophysics and Molecular Biology</span>2016.
+  « Carcinogenesis explained within the context of a theory of organisms ». <em>Progress in Biophysics and Molecular Biology</em>2016.
 </li>
 <li class="bibitem" id="SOT16"> <a href="#SOT16">[SOT 16]</a> Soto, A.M., Longo, G. « Why do we need theories?
-   ». <span class="_2a_ISTE_2a__20_-_20_Blue_20_text"><span class="cmti-10">Progress in Biophysics and Molecular Biology</span></span>. 2016.
+   ». <em>Progress in Biophysics and Molecular Biology</em>. 2016.
 </li>
-<li class="bibitem" id="WEI14"> <a href="#WEI14">[WEI 14]</a> Weinberg, RA, « Coming Full Circle—From Endless Complexity to Simplicity and Back Again », <span class="cmti-10">Cell</span>, Volume 157, Issue 1, 27, Pages 267-271, ISSN 0092-8674. 2014.</li>
+<li class="bibitem" id="WEI14"> <a href="#WEI14">[WEI 14]</a> Weinberg, RA, « Coming Full Circle—From Endless Complexity to Simplicity and Back Again », <em>Cell</em>, Volume 157, Issue 1, 27, Pages 267-271, ISSN 0092-8674. 2014.</li>
 </ol>
 <aside class="footnotes">
   <hr />
-  <p class="indent"> G. Longo &amp; M. Montévil. « Big Data et connaissance biologique ». In : <span class="cmti-10">Sciences de la vie, sciences de l’information.</span> Sous la dir. de T. Gaudin, D. Lacroix, M.-C. Maurel et al. Paris :
+  <p class="indent"> G. Longo &amp; M. Montévil. « Big Data et connaissance biologique ». In : <em>Sciences de la vie, sciences de l’information.</em> Sous la dir. de T. Gaudin, D. Lacroix, M.-C. Maurel et al. Paris :
 ISTE-Editions., 2017.</p>
-  <p class="indent"><span>  Centre Cavaillès, République des Savoirs, CNRS USR3608, Collège de France et École Normale Supérieure, Paris, France et Department of Integrative Physiology and Pathobiology, Tufts University School of Medicine, Boston, MA
-USA.</span></p>
+  <p class="indent">  Centre Cavaillès, République des Savoirs, CNRS USR3608, Collège de France et École Normale Supérieure, Paris, France et Department of Integrative Physiology and Pathobiology, Tufts University School of Medicine, Boston, MA
+USA.</p>
   <p class="indent">  Laboratoire "Matière et Systèmes Complexes" (MSC), UMR 7057 CNRS, Université Paris 7 Diderot, 75205 Paris Cedex 13, France et Institut d'Histoire et de Philosophie des Sciences et des Techniques (IHPST) - UMR 8590.</p>
 </aside>

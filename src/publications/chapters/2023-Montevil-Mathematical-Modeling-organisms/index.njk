@@ -4,18 +4,18 @@ illust: cover.jpg
 illustClass: darkFilter
 date: 2024-01-26
 ---
-<p class="Standard" dir="ltr" style="text-align:center"><span style="font-weight:bold;font-size:20.0pt">Mathematical modeling in the study of organisms and their parts</span></p>
-<p class="Standard" dir="ltr" style="text-align:center"><span style="font-style:normal;font-size:13.0pt">Maël Montévil</span><span class="FootnoteSymbol"><span style="font-style:normal;font-size:13.0pt"><span class="Footnoteanchor"><a href="#ftn1" id="bodyftn1">1</a></span></span></span></p>
+<p dir="ltr" style="text-align:center"><span style="font-weight:bold;font-size:20.0pt">Mathematical modeling in the study of organisms and their parts</span></p>
+<p dir="ltr" style="text-align:center"><span style="font-style:normal;font-size:13.0pt">Maël Montévil</span><span class="FootnoteSymbol"><span style="font-style:normal;font-size:13.0pt"><a href="#ftn1" id="bodyftn1">1</a></span></span></p>
 <h3 class="abstract" id="----abstract">Abstract:</h3>
 <p class="indent">Mathematical modeling is a very powerful tool to understand natural phenomena. Such a tool carries its own assumptions and should always be used critically. In this chapter we highlight the key ingredients and steps of modeling and focus on their biological interpretation. In particular, we discuss the role of theoretical principles in writing models. We also highlight the meaning and interpretation of equations. The main aim of this chapter is to facilitate the interaction between biologists and mathematical modelers. We focus on the case of cell proliferation and motility in the context of multicellular organisms.</p>
 <p class="indent"><span class="paragraphHead">Keywords : </span>mathematical modeling, proliferation, theory, equations, parameters</p>
-<h2 class="sectionHead" id="introduction">Introduction</h2>
+<h2 id="introduction">Introduction</h2>
 <p>Mathematical modeling may serve many purposes such as performing quantitative predictions or making sense of a situation where reciprocal interactions are beyond informal analyses. For example, describing the properties of the different ionic channels of a neuron individually is not sufficient to understand how their combination entails the formation of action potentials. We need a mathematical analysis such as the one performed by the Hodgkin-Huxley model to gain such an understanding [<a href="#bkmRefNumPara18011924949141">1</a>]. In this sense, mathematical modeling is required at some point in order to understand many biological phenomena. Let us emphasize that the perspective of modelers is usually different than the one of many experimentalists, especially in molecular biology. The latter field tends to emphasize the contribution of individual parts, but traditional reductionism [<a href="#bkmRefNumPara18031924949141">2</a>] involves both the analysis of parts and the theoretical composition of parts to understand the whole, usually by means of mathematical analysis. Without the latter move, it is never clear whether the parts analyzed individually are sufficient to explain how the phenomenon under study comes to be or whether key processes are missing.</p>
 <p>We want to emphasize the difference between mathematical models on the one side and theories on the other side. Of course modelization belongs to the broad category of theoretical work by contrast with empirical work. However, in this text, we will refer to theory in the precise sense of a broad conceptual framework such as classical mechanics or the theory of evolution. Evolution theory has been initially formulated without explicit mathematics. Evolutionary theory has actually led to different categories of mathematical analyses such as population genetics or phyllogenetic analysis which are very different mathematically. Theoretical frameworks typically guide modelization and contributes to justify mathematical models.</p>
 <p>Mathematical modeling raises several difficulties in the study of organisms.</p>
 <p>The first one is that most biologists do not have a background in mathematics or physics to assess the meaning and the validity of models with acurracy. The division of labor in interdisciplinary projects is an efficient way to work but it should at least be completed by an understanding of the principles at play in every part of the work by all participants. Otherwise, the coherence of the knowledge that result from this work is not ensured.</p>
 <p>The second difficulty is intrinsic. Living objects have theoretical specificities that make mathematical modeling difficult or at least limit its meaning. These specificities are at least of two kinds.</p>
-<ul class="listlevel1WW8Num6">
+<ul>
   <li>
     <p>Current organisms are the result of an evolutionary and developmental history which means that many contingent events are deeply inscribed in the organization of living being. By contrast the aim of mathematical modeling is usually to make explicit the necessity of an outcome. For more on this issue, see [<a href="#bkmRefNumPara18051924949141">3</a>].</p>
   </li>
@@ -26,12 +26,12 @@ date: 2024-01-26
 <p>The third difficulty is that there are no well established theoretical principles to frame model writing in physiology or developmental biology [<a href="#bkmRefNumPara30321924949141">5</a>]. In particular, cells are elementary objects since the cell theory states that there is no living things without cells. However, cells have complex organizations themselves. Modeling their behavior (note <a href="#bkmRefNumPara17981924949141">1</a>) is therefore challenging and requires appropriate theoretical assumptions to ensure that this modeling has a robust biological meaning.</p>
 <p>A theoretical way to organize the mathematical modeling of cell behaviors is to propose a default state, that is to say to make explicit a state of reference that takes place without the need of particular constraints, input or signal. We assume that proliferation with variation and motility should be used as a default state [<a href="#bkmRefNumPara18091924949141">6</a>,<a href="#bkmRefNumPara18111924949141">7</a>]. Under this assumption, cells spontaneously proliferate and quiescence has to be explained by constraints explicitly limiting or even preventing cell proliferation. The same reasoning applies <span style="font-style:italic">mutadis mutandis</span> to motility. This assumption has been used to model mammary gland morphogenesis and helps to systematize the mathematical analysis of cellular populations [<a href="#bkmRefNumPara18131924949141">8</a>].</p>
 <p>In this chapter we will focus on model writing. Our aim is not to emphasize the technical aspects of mathematical analysis. Instead, this text aims to help biologists to understand modelization in order to better interact with modelers, or in other words to raise questions to better modelization. Reciprocally, we also highlight theoretical specificities of biology which may be of help to modelers. Of course, the usual way to divide chapters in this book series, with materials and methods, is not entirely appropriate for the topic of our chapter. We still kept this structure and follow it in a metaphorical sense. In materials, we are describing key conceptual and mathematical ingredients of models. In methods, we will focus on the writing and analysis of models <span style="font-style:italic">per se</span>.</p>
-<h2 class="sectionHead" id="--materials">Materials</h2>
-<h3 class="sectionHead" id="--parameters-and-states">Parameters and states</h3>
-<h4 class="sectionHead" id="-parameters">Parameters</h4>
+<h2 id="--materials">Materials</h2>
+<h3 id="--parameters-and-states">Parameters and states</h3>
+<h4 id="-parameters">Parameters</h4>
 <p>Parameters are quantities that play a role in the system but which are not significantly impacted by the system’s behavior at the time scale of the phenomenon under study. From an experimentalist’s point of view, there are two kinds of parameters. Some parameters correspond to a quantity that is explicitly set by the experimenter such as the temperature, the size of a plate or the concentration of a relevant compound in the media. Other parameters, constraints, correspond to properties of parts under study, such as the speed of a chemical reaction, the elasticity of collagen or the division rate <span style="font-family:'Times New Roman',serif;font-style:italic">τ </span>of a cell without constraints. Changing the value of these parameters require to change the part in question, see also note <a href="#bkmRefNumPara18611924949141">2</a>.</p>
 <p>Identifying relevant parameters has actually two different meaning:</p>
-<ul class="listlevel1WW8Num7">
+<ul>
   <li>
     <p>Parameters that will be used explicitly in the model are parameters whose value is required to deduce the behavior of the system. The dynamics of the system depends explicitly on the value of these parameters. <span style="font-style:italic">A fortiori</span>, parameters that correspond to different treatments leading to a response will fall under this category. Note that the significance of some parameters usually appear in other steps of modeling. For example, we may think that gravitation is not relevant to a morphogenetic process, and find it is not the case, or the other way around.</p>
   </li>
@@ -39,12 +39,12 @@ date: 2024-01-26
     <p>Theoretical parameters correspond to parameters that we know are relevant and even mandatory for the process to take place but that we can keep implicit in our model. For example, the concentration of oxygen in the media is usually not made explicit in a model of an <span style="font-style:italic">in vitro </span>experiment even though it is relevant for the very survival of the cells studied. Of course, there is usually a cornucopia of this sort of parameters, for example the many components of the serum many of them being unknown.</p>
   </li>
 </ul>
-<h4 class="sectionHead" id="state-space">State space</h4>
+<h4 id="state-space">State space</h4>
 <p>The state of an object describes its situation at a given time. The state is composed of one or several quantities, see note <a href="#bkmRefNumPara28701924949141">3</a>. By contrast with parameters, the notion of state is restricted to those aspects of the system which will change as a result of explicit causes or randomness intrinsic to the system described. The usual approach, inherited from physics, is to propose a set of possible states that does not change during the dynamics. Then the changes of the system will be changes of states while staying among these possible states. For example, we can describe a cell population in a very simple manner by the number of cells as a function of time <span style="font-style:italic">n(t)</span>. Then, the state space is all the possible values for <span style="font-style:italic">n</span>, that is to say the positive integers.</p>
 <p>Usually, the changes of state depend on the state of the system which means that the state has a causal role, which can be either direct or indirect. A direct causal power is illustrated by <span style="font-style:italic">n</span> which is the number of cells that are actively proliferating in the example above and thus trigger the changes in <span style="font-style:italic">n</span>, that is to say <span style="font-style:italic">n</span> represent cells and cells are that which proliferates. An indirect causal power corresponds, for example, to the position of a cell provided that some positions are too crowded for cells to proliferate. It is not the position of cells <span style="font-style:italic">per se</span> that limits proliferation, it is the constraints on cells.</p>
-<h4 class="sectionHead" id="-parameter-versus-state----">Parameter versus state</h4>
+<h4 id="-parameter-versus-state----">Parameter versus state</h4>
 <p>Deciding whether a given quantity should be described as a parameter or as an element of the state space is a theoretical decision that is sometimes difficult, see also note <a href="#bkmRefNumPara27161924949141">4</a>. The heart of the matter is to analyze the role of this quantity but it also depends on the modeling aims. Let us provide some criteria which pertain to two distinct concept: significant changes and causality.</p>
-<ul class="listlevel1WW8Num8">
+<ul>
   <li>
     <p>Does this quantity change, or could change, in a quantitatively significant way at the time scale of the phenomenon of interest? If no it should be a parameter. If yes:</p>
   </li>
@@ -56,10 +56,10 @@ date: 2024-01-26
   </li>
 </ul>
 <p>In the following, we will call “description space” the combination of the state space and parameters.</p>
-<h3 class="sectionHead" id="equations">Equations</h3>
+<h3 id="equations">Equations</h3>
 <p>Equations are often seen as intimidating by experimental biologists. Our aim here and in the following subsection is to help demystify them. In the modeling process, equations are the final explicitation of how changes occur and causes act in a model. As a result understanding them is of paramount importance to understand the assumptions of a model.</p>
 <p>The basic rule of modeling is extremely simple. Parameters do not require equations since they are set externally. However, the value of states are unspecified. As a result, equations are required to describe how states change. More precisely, modelers require an equation for each quantity describing the state. Quantities of the state space are degrees of freedom, and these degrees of freedom have to be “removed” by equations for the model to perform predictions. These equations need to be independent in the sense that they need to capture different aspects of the system: copying twice the same equation obviously does not constrain the states. Equations typically come in two kinds:</p>
-<ul class="listlevel1WW8Num9">
+<ul>
   <li>
     <p>Equations that relate different quantities of the state space. For example, if we have <span style="font-style:italic">n</span> the total number of cells and two possible cell types with cell counts <span style="font-style:italic">n</span><span style="font-style:italic;font-size:58%;vertical-align:sub">1</span> and <span style="font-style:italic">n</span><span style="font-style:italic;font-size:58%;vertical-align:sub">2</span>, then we will always have<span style="font-style:italic;font-size:58%;vertical-align:sub"> </span>
       <math xmlns="http://www.w3.org/1998/Math/MathML">
@@ -90,7 +90,7 @@ date: 2024-01-26
     </p>
   </li>
   <li>
-    <p><span>Equations that describe a change of state as a function of the state. These equations typically take two different forms, depending on the representation of time which may be either continuous or discrete, see note <a href="#bkmRefNumPara18651924949141">5</a>. In continuous time, modelers use differential equations, for example </span>
+    <p>Equations that describe a change of state as a function of the state. These equations typically take two different forms, depending on the representation of time which may be either continuous or discrete, see note <a href="#bkmRefNumPara18651924949141">5</a>. In continuous time, modelers use differential equations, for example 
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mstyle mathsize="12pt">
@@ -242,7 +242,7 @@ date: 2024-01-26
     </p>
   </li>
 </ul>
-<h3 class="sectionHead" id="---invariants-and-symmetries----">Invariants and symmetries</h3>
+<h3 id="---invariants-and-symmetries----">Invariants and symmetries</h3>
 <p>We have discussed the role of equations, now let us expand on their structure. Let us start with the equation mentioned above, now in continuous time: 
   <math xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
@@ -350,13 +350,13 @@ date: 2024-01-26
       </mstyle>
       <mrow></mrow>
     </mrow>
-  </math> is a symmetry, that is to say a transformation that leaves invariant a key aspect of the system<span style="font-style:italic">. </span>This transformation leads from one time point to another.<span style="font-style:italic"> </span><span>Discussing symmetries of equations is a method to show their meaning. Here, in a sense, the size of the population does not matter. Symmetries can also be multi-scale, for example fractal analysis is based on a symmetry between the different scales that is very fruitful in biology [<a href="#bkmRefNumPara36521924949141">9</a>,<a href="#bkmRefNumPara36541924949141">10</a>].</span>
+  </math> is a symmetry, that is to say a transformation that leaves invariant a key aspect of the system<span style="font-style:italic">. </span>This transformation leads from one time point to another.<span style="font-style:italic"> </span>Discussing symmetries of equations is a method to show their meaning. Here, in a sense, the size of the population does not matter. Symmetries can also be multi-scale, for example fractal analysis is based on a symmetry between the different scales that is very fruitful in biology [<a href="#bkmRefNumPara36521924949141">9</a>,<a href="#bkmRefNumPara36541924949141">10</a>].
 </p>
-<p><span>Probabilities may also be analyzed on the basis of symmetries. To define probabilities, two steps have to be performed. The modeler needs to define a space of possibilities and then to define the probabilities of these possibilities. The most meaningful way to do the latter is to figure out possibilities that are equivalent, that is to say symmetric. For example, in a homogeneous environment, all directions are equivalent and thus would be assigned the same probabilities. A cell, in this situation, would have the same chance to choose any of these directions assuming that the cell’s organization is not already oriented in space, see also note <a href="#bkmRefNumPara22321924949141">6</a>. In physics, a common assumption is to consider that states which have the same energy have the same probabilities.</span></p>
-<p class="Textbody" dir="ltr" style="text-align:justify;font-style:normal">Now there are several ways to write equations, independently of their deterministic or stochastic nature:</p>
-<ul class="listlevel1WW8Num10">
+<p>Probabilities may also be analyzed on the basis of symmetries. To define probabilities, two steps have to be performed. The modeler needs to define a space of possibilities and then to define the probabilities of these possibilities. The most meaningful way to do the latter is to figure out possibilities that are equivalent, that is to say symmetric. For example, in a homogeneous environment, all directions are equivalent and thus would be assigned the same probabilities. A cell, in this situation, would have the same chance to choose any of these directions assuming that the cell’s organization is not already oriented in space, see also note <a href="#bkmRefNumPara22321924949141">6</a>. In physics, a common assumption is to consider that states which have the same energy have the same probabilities.</p>
+<p dir="ltr" style="text-align:justify;font-style:normal">Now there are several ways to write equations, independently of their deterministic or stochastic nature:</p>
+<ul>
   <li>
-    <p class="Textbody" dir="ltr" style="text-align:justify;font-style:normal">Symmetry based writing is exemplified by the model of exponential growth above. In this case, the equation has a genuine meaning. Of course the model conveys approximations which are not always valid, but the terms of the equation are biologically meaningful and explicit. This also ensure that all mathematical outputs of the model may be interpreted biologically.</p>
+    <p dir="ltr" style="text-align:justify;font-style:normal">Symmetry based writing is exemplified by the model of exponential growth above. In this case, the equation has a genuine meaning. Of course the model conveys approximations which are not always valid, but the terms of the equation are biologically meaningful and explicit. This also ensure that all mathematical outputs of the model may be interpreted biologically.</p>
   </li>
   <li>
     <p>Equations may also be based on a mathematical reasoning which provides a legitimacy to their form but restricts their biological interpretations. For example, many mathematical functions may be approximated around 0 by the sum 
@@ -386,7 +386,7 @@ date: 2024-01-26
     </p>
   </li>
 </ul>
-<p class="Textbody" dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:center">
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:center">
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mstyle mathsize="12pt">
@@ -421,7 +421,7 @@ date: 2024-01-26
     </mrow>
   </math>
 </p>
-<p class="Textbody" dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:center">
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:center">
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mstyle mathsize="12pt">
@@ -458,22 +458,22 @@ date: 2024-01-26
     </mrow>
   </math>
 </p>
-<p class="Textbody" dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:justify">where <span style="font-style:italic">k</span><span> is the maximum of the population. Le us remark that we have written the equation in two different forms, we come back on this in note <a href="#bkmRefNumPara1233547012894">7</a>. The solution of this equation is the classical logistic function.</span></p>
-<p class="Textbody" dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:justify">Note however that this equation has symmetries which are dubious from a biological viewpoint: the way the population takes off is identical to the way it saturates because the logistic equation has a center of symmetry, <span style="font-style:italic">A</span><span> in figure, see also [<a href="#bkmRefNumPara18291924949141">11</a>].</span></p>
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:justify">where <span style="font-style:italic">k</span> is the maximum of the population. Le us remark that we have written the equation in two different forms, we come back on this in note <a href="#bkmRefNumPara1233547012894">7</a>. The solution of this equation is the classical logistic function.</p>
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:justify">Note however that this equation has symmetries which are dubious from a biological viewpoint: the way the population takes off is identical to the way it saturates because the logistic equation has a center of symmetry, <span style="font-style:italic">A</span> in figure, see also [<a href="#bkmRefNumPara18291924949141">11</a>].</p>
  <figure class="figure">
-    <img alt="The logistic function." src="montevil_method_2023-img001.png" width="500" class="zoom darkFilter darkFilterT" />
-    <figcaption class="caption">
-      <strong>Figure 1 : </strong><span class="cmti-10">The logistic function. </span>This function is often used to model a growth with constraints leading to a saturation. However, this function possess a center of symmetry, A, which
+    <img alt="The logistic function." src="montevil_method_2023-img001.png" width="500" class="darkFilter darkFilterT" />
+    <figcaption>
+      <strong>Figure 1 : </strong><em>The logistic function. </em>This function is often used to model a growth with constraints leading to a saturation. However, this function possess a center of symmetry, A, which
       implies that the initial exponential growth is exactly equivalent to the way the growth saturates. This is biologically problematic : there is an initial lag phase and the saturation trigger causes that are not significant in the
       initial growth leading for example to cell death  [<a href="#bkmRefNumPara32861924949141">12</a>].</figcaption></figure>
-<ul class="listlevel1WW8Num14">
+<ul>
   <li>
-    <p class="Textbody" dir="ltr" style="text-align:justify;font-style:normal">The last way to write equations is called heuristic. The idea is to use functions that mimic quantitatively and to some extent qualitatively the phenomenon under study. Of course this method is less meaningful that the others but it is often required when the knowledge of the underlying phenomenon is not sufficient. Heuristic equations means that the modeler make no claim on its meaning and interpretation, it is just aimed at mimicking the phenomenon.</p>
+    <p dir="ltr" style="text-align:justify;font-style:normal">The last way to write equations is called heuristic. The idea is to use functions that mimic quantitatively and to some extent qualitatively the phenomenon under study. Of course this method is less meaningful that the others but it is often required when the knowledge of the underlying phenomenon is not sufficient. Heuristic equations means that the modeler make no claim on its meaning and interpretation, it is just aimed at mimicking the phenomenon.</p>
   </li>
 </ul>
-<h3 class="sectionHead" id="----theoretical-principles----">Theoretical principles</h3>
+<h3 id="----theoretical-principles----">Theoretical principles</h3>
 <p>Theoretical principles are powerful tools to write equations that convey biological meaning. Let us provide a few examples.</p>
-<ul class="listlevel1WW8Num11">
+<ul>
   <li>
     <p>Cell theory implies that cells come from the proliferation of other cells and excludes spontaneous generation. It was used above to state that the change in cell number is caused by cells.</p>
   </li>
@@ -487,11 +487,11 @@ date: 2024-01-26
     <p>In physics, invariants are such by principle; they are laws of nature. In biology, invariants are only constraints in our view. The way they play a role is set by principles. For example, they can be constraints on the default state of proliferation, they also can change over time due to their historical nature, last they can also be part of an organization that sustain them and that they contribute to sustain.</p>
   </li>
 </ul>
-<h2 class="sectionHead" id="------methods">Methods</h2>
-<h3 class="sectionHead" id="------model-writing">Model writing</h3>
+<h2 id="------methods">Methods</h2>
+<h3 id="------model-writing">Model writing</h3>
 <p>Model writing may have different levels of precision and ambition. Models can be a proof of concept, that is to say the genuine proof that some hypotheses explain a given behavior or even proofs of the theoretical possibility of a behavior. Proof of concept do not include a complete proof that the natural phenomenon genuinely behave like the model. On the opposite end of the spectrum, models may aim at quantitative predictions. Let us note that quantitative precision is not the same notion than theoretical accuracy. Precision can be achieved, to an extent, by statistical machines while theoretical accuracy is about the cause structure that is spelled out. Usually, it is good practice to start from a crude model and after that to go for more detailed and quantitative analyses depending on the experimental possibilities.</p>
 <p>We will now provide a short walkthrough for writing an initial model:</p>
-<ol class="listlevel1WW8Num15">
+<ol>
   <li>
     <p>Specify the aims of the model. Models cannot answer all questions at once, and it is crucial to be clear on the aim of a model before attempting to write it. Of course, these aims may be adjusted afterwards. The scope of the model should also depend on the experimental methods that link it to reality.</p>
   </li>
@@ -552,11 +552,11 @@ date: 2024-01-26
   </li>
 </ol>
 <p>Writing a model is similar to the chess game in that the anticipation of all these steps from the beginning helps. The steps that we have described are all required but a central aspect of modeling is to gain a precise intuition of what determines the system’s behavior. Once this intuition is gained, it guides the specification of the model at all step. Reciprocally, these steps help to gain such an intuition.</p>
-<h3 class="sectionHead" id="model-analysis">Model analysis</h3>
+<h3 id="model-analysis">Model analysis</h3>
 <p>In this section, we will not cover all the main ways to analyze model since this subject is far too vast and depends on the mathematical structures used in the models. Instead, we will focus on the outcome of model analyses.</p>
-<h4 class="sectionHead" id="analytic-methods">Analytic methods</h4>
+<h4 id="analytic-methods">Analytic methods</h4>
 <p>Analytic methods consist in the mathematical analysis of a model. They should always be preferred to simulations when the model is tractable, even at the cost of using simplifying hypotheses.</p>
-<ol class="listlevel1WW8Num16">
+<ol>
   <li>
     <p>Asymptotic reasoning. To simplify models, we can look at the dynamics after enough time which simplifies the outcome. For example, the outcome of the logistic function discussed above will always be an equilibrium point, where the population is at a maximum. Mathematically, “enough” time means infinite time, hence the term asymptotic. In practice “infinite” means “large in comparison with the characteristic times of the dynamics”, which may not be long from a human point of view. For example, a typical culture of bacteria reaches a maximum after less than day. Asymptotic behaviors may be more complicated such as oscillations or strange attractors. Asymptotic reasoning is also relevant for other quantities than time.</p>
   </li>
@@ -674,7 +674,7 @@ date: 2024-01-26
           </mstyle>
           <mrow></mrow>
         </mrow>
-      </math> <span>, see also note <a href="#bkmRefNumPara18631924949141">9</a>. The reason for that is simple: if</span>
+      </math> , see also note <a href="#bkmRefNumPara18631924949141">9</a>. The reason for that is simple: if
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mstyle mathsize="12pt">
@@ -716,7 +716,7 @@ date: 2024-01-26
     </p>
   </li>
 </ol>
-<p class="Textbody" dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">Near 0, 
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">Near 0, 
   <math xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mstyle mathsize="12pt">
@@ -778,7 +778,7 @@ date: 2024-01-26
     </mrow>
   </math> therefore this variation is amplified and this equilibrium is not stable. We should not forget the biology here. For a population of cells or animals of a given large size, a small variation is possible. However, a small variation from a population of size 0 is only possible through migration because spontaneous generation does not happen. Nevertheless this analysis shows that a small population, close to <span style="font-style:italic">n=0</span>, should not collapse but instead will expand.
 </p>
-<p class="Textbody" dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">Near <span style="font-style:italic">k</span>, let us write 
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">Near <span style="font-style:italic">k</span>, let us write 
   <math xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mstyle mathsize="12pt">
@@ -790,7 +790,7 @@ date: 2024-01-26
     </mrow>
   </math>
 </p>
-<p class="Textbody" dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mstyle mathsize="12pt">
@@ -881,7 +881,7 @@ date: 2024-01-26
     </mrow>
   </math>
 </p>
-<p class="Textbody" dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mstyle mathsize="12pt">
@@ -924,7 +924,7 @@ date: 2024-01-26
     </mrow>
   </math>
 </p>
-<p class="Textbody" dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">In this case, the small variation 
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">In this case, the small variation 
   <math xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mstyle mathsize="12pt">
@@ -936,12 +936,12 @@ date: 2024-01-26
     </mrow>
   </math> leads to a negative feedback, therefore the equilibrium is stable.
 </p>
-<ol class="listlevel1WW8Num16">
+<ol>
   <li>
-    <p>Special cases. In some situations, qualitatively remarkable behaviors appear for specific values of the parameters. Studying these cases is interesting <span style="font-style:italic">per se, e</span><span>ven though the odds for parameters to have specific value are slim without an explicit reason for this parameter to be set at this value. However, in biology the value of some parameters are the result of biological evolution and specific value can become relevant when the associated qualitative behavior is biologically meaningful [<a href="#bkmRefNumPara18331924949141">13</a>,<a href="#bkmRefNumPara18351924949141">14</a>].</span></p>
+    <p>Special cases. In some situations, qualitatively remarkable behaviors appear for specific values of the parameters. Studying these cases is interesting <span style="font-style:italic">per se, e</span>ven though the odds for parameters to have specific value are slim without an explicit reason for this parameter to be set at this value. However, in biology the value of some parameters are the result of biological evolution and specific value can become relevant when the associated qualitative behavior is biologically meaningful [<a href="#bkmRefNumPara18331924949141">13</a>,<a href="#bkmRefNumPara18351924949141">14</a>].</p>
   </li>
   <li>
-    <p><span>Parameter rewriting. One of the major practical advantages of analytical methods is to prove the relevance of parameters that are key to understand the behavior of a system. These “new” parameters are usually combinations of the initial parameters. We have implicitly done this operation in section 2.3. Instead of writing </span>
+    <p>Parameter rewriting. One of the major practical advantages of analytical methods is to prove the relevance of parameters that are key to understand the behavior of a system. These “new” parameters are usually combinations of the initial parameters. We have implicitly done this operation in section 2.3. Instead of writing 
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mstyle mathsize="12pt">
@@ -987,16 +987,16 @@ date: 2024-01-26
     </p>
   </li>
 </ol>
-<h4 class="sectionHead" id="numerical-methods--simulations----">Numerical methods – simulations</h4>
+<h4 id="numerical-methods--simulations----">Numerical methods – simulations</h4>
 <p>Simulations have a major strength and a major weakness. Their strength lies in their ability to handle complicated situations that are not tractable analytically. Their weakness is that each simulation run provides a particular trajectory which cannot <span style="font-style:italic">a priori</span> be assumed to be representative of the dynamical possibilities of the model.</p>
 <p>In this sense, the outcome of simulations may be compared to empirical results, except that simulation are transparent: it is possible to track all variables of interest over time. Of course, the outcome of simulations is artificial and only as good as the initial model.</p>
 <p>Last, there is almost always a loss when going from a mathematical model to a computer simulation. Computer simulation are always about discrete objects and deterministic functions. Randomness and continua are always approximated in simulations and mathematical care is required to ensure that the qualitative features of simulations are feature of the mathematical model and not artifacts of the transposition of the model into a computer program. A subfield of mathematics, numerical analysis, is devoted to this issue. Even in mathematical models designed for simulations, such as agent based models, this issue remains relevant.</p>
-<h4 class="sectionHead" id="results">Results</h4>
+<h4 id="results">Results</h4>
 <p>We want to emphasize two points to conclude this section.</p>
 <p>First, it is not sufficient for a model to provide the qualitative or even quantitative behavior expected for this model to be correct. The validation of a model is based on the validation of a process and of the way this process takes place. As a result, it is necessary to explore the predictions of the model to verify them experimentally. All outcomes that we have described in 3.2.1 may be used to do so on top of a direct verification of the assumptions of the model themselves. Of course, it is never possible to verify everything experimentally, therefore the focus should be on aspects that are unlikely except in the light of the model.</p>
 <p>Second, modeling focuses on a specific part and a specific process. However, this part and this process take place in an organism. Their physiological meaning, or possible lack thereof, should be analyzed. We are developing a framework to perform this kind of analysis [<a href="#bkmRefNumPara40491924949141">15</a>,<a href="#bkmRefNumPara18071924949141">4</a>] but it can also be performed informally by looking at the consequences of the part considered for the rest of the organism.</p>
-<h2 class="sectionHead" id="----notes">Notes</h2>
-<ol class="listlevel1WW8Num12">
+<h2 id="----notes">Notes</h2>
+<ol>
   <li>
     <p><a id="RefNumPara17981924949141"></a><a id="bkmRefNumPara17981924949141"></a>In biology, behavior usually has an ethological meaning and evolution refers to the theory evolution. In the mathematical context, these words have a broader meaning. They both typically refer to the properties of dynamics. For example, the behavior of a population without constrain is exponential growth.</p>
   </li>
@@ -1007,7 +1007,7 @@ date: 2024-01-26
     <p><a id="RefNumPara28701924949141"></a><a id="bkmRefNumPara28701924949141"></a>A state may be composed of several quantities, let’s say <span style="font-style:italic">k, n, m</span>. It is possible to write the state by the three quantities independently or to join them in one vector <span style="font-style:italic">X=(k,n,m)</span>. The two viewpoints are of course equivalent but they lead to different mathematical methods and ways to see the problem. The second viewpoint shows that it is always valid to consider that the state is a single mathematical object and not just a plurality of quantities.</p>
   </li>
   <li>
-    <p><a id="RefNumPara27161924949141"></a><a id="bkmRefNumPara27161924949141"></a><span>The notion of organization in the sense of a specific interdependence between parts [<a href="#bkmRefNumPara18071924949141">4</a>] implies that most parameters are a consequence of others parts, at other time scales. As a result, modeling a given quantity as a parameter is only valid for some time scales, and is acceptable when these time scales are the ones at which the process modeled takes place.</span></p>
+    <p><a id="RefNumPara27161924949141"></a><a id="bkmRefNumPara27161924949141"></a>The notion of organization in the sense of a specific interdependence between parts [<a href="#bkmRefNumPara18071924949141">4</a>] implies that most parameters are a consequence of others parts, at other time scales. As a result, modeling a given quantity as a parameter is only valid for some time scales, and is acceptable when these time scales are the ones at which the process modeled takes place.</p>
   </li>
   <li>
     <p><a id="RefNumPara18651924949141"></a><a id="bkmRefNumPara18651924949141"></a>The choice between a model based on discrete or on continuous time is base on several criteria. For example, if the proliferation of cells is synchronized, there is a discrete nature of the phenomenon that strongly suggests to represent the dynamics in discrete time. In this case the discrete time corresponds to an objective aspect of the phenomenon. On the opposite, when cells divide at all times in the population, a representation in continuous time is more adequate. In order to perform simulations, time may still be discretized but the status of the discrete structure is then different than in the first case: discretization is then arbitrary and serves the purpose of approximating the continuum. To distinguish the two situations, a simple question should be asked. What is the meaning of the time difference between two time points. In the first case, this time difference has a biological meaning, in the second it is arbitrary and just small enough for the approximation to be acceptable.</p>
@@ -1132,7 +1132,7 @@ date: 2024-01-26
     </p>
   </li>
   <li>
-    <p class="Textbody" dir="ltr" style="text-align:justify;font-style:normal"><a id="RefNumPara23301924949141"></a><a id="bkmRefNumPara23301924949141"></a>The number of quantities that form the state space is called its dimension. The dimension of the phase space is a crucial matter for its mathematical analysis. Basically, low dimensions such as 3 or below are more tractable and easier to represent. High dimensions may also be tractable if many dimensions play equivalent roles (even in infinite dimension). A large number of heterogeneous quantities (10 or 20) is complicated to analyze even with computer simulations because this situation is associated with many possibilities for the initial conditions and for the parameters making it difficult to “probe” the different qualitative possibilities of the model.</p>
+    <p dir="ltr" style="text-align:justify;font-style:normal"><a id="RefNumPara23301924949141"></a><a id="bkmRefNumPara23301924949141"></a>The number of quantities that form the state space is called its dimension. The dimension of the phase space is a crucial matter for its mathematical analysis. Basically, low dimensions such as 3 or below are more tractable and easier to represent. High dimensions may also be tractable if many dimensions play equivalent roles (even in infinite dimension). A large number of heterogeneous quantities (10 or 20) is complicated to analyze even with computer simulations because this situation is associated with many possibilities for the initial conditions and for the parameters making it difficult to “probe” the different qualitative possibilities of the model.</p>
   </li>
   <li>
     <p><a id="RefNumPara18631924949141"></a><a id="bkmRefNumPara18631924949141"></a>It is very common in modeling to use the words “small” and “large”. A small (resp. large) quantity is a quantity that is assumed to be small (resp. large) enough so that a given approximation can be performed. For example, a large time in the context of the logistic equation means that the population is approximately at the maximum <span style="font-style:italic">k</span>. Similarly, infinite and large are very close notions in most practical cases. For example, a very large capacity <span style="font-style:italic">k</span> leads to 
@@ -1181,43 +1181,43 @@ date: 2024-01-26
     </p>
   </li>
 </ol>
-<h2 class="sectionHead" id="references----">References</h2>
+<h2 id="references----">References</h2>
 <ol class="thebibliography">
-  <li class="bibitem" id="bkmRefNumPara18011924949141"><span>Beeman, D. (2013). Hodgkin-Huxley Model, pages 1–13. <span class="cmti-10">Encyclopedia of Computational Neuroscience.</span> Springer New York, New York, NY. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1007/978-1-4614-7320-6_127-3">10.1007/978-1-4614-7320-6_127-3</a>
+  <li class="bibitem" id="bkmRefNumPara18011924949141">Beeman, D. (2013). Hodgkin-Huxley Model, pages 1–13. <em>Encyclopedia of Computational Neuroscience.</em> Springer New York, New York, NY. Doi: <a href="http://dx.doi.org/10.1007/978-1-4614-7320-6_127-3">10.1007/978-1-4614-7320-6_127-3</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara18031924949141">Descartes, R. (2016). <span class="cmti-10">Discours de la méthode.</span> Flammarion.
+  <li class="bibitem" id="bkmRefNumPara18031924949141">Descartes, R. (2016). <em>Discours de la méthode.</em> Flammarion.
   </li>
-  <li class="bibitem" id="bkmRefNumPara18051924949141"><span>Montévil, M., Mossio, M., Pocheville, A., and Longo, G. (2016a). Theoretical principles for biology: Variation. <span class="cmti-10">Progress in Biophysics and Molecular Biology</span>, 122(1): 36 – 50. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1016/j.pbiomolbio.2016.08.005">10.1016/j.pbiomolbio.2016.08.005</a>
+  <li class="bibitem" id="bkmRefNumPara18051924949141">Montévil, M., Mossio, M., Pocheville, A., and Longo, G. (2016a). Theoretical principles for biology: Variation. <em>Progress in Biophysics and Molecular Biology</em>, 122(1): 36 – 50. Doi: <a href="http://dx.doi.org/10.1016/j.pbiomolbio.2016.08.005">10.1016/j.pbiomolbio.2016.08.005</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara18071924949141"><span>Mossio, M., Montévil, M., and Longo, G. (2016). Theoretical principles for biology: Organization. <span class="cmti-10">Progress in Biophysics and Molecular Biology</span>, 122(1): 24 – 35. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1016/j.pbiomolbio.2016.07.005">10.1016/j.pbiomolbio.2016.07.005</a>
+  <li class="bibitem" id="bkmRefNumPara18071924949141">Mossio, M., Montévil, M., and Longo, G. (2016). Theoretical principles for biology: Organization. <em>Progress in Biophysics and Molecular Biology</em>, 122(1): 24 – 35. Doi: <a href="http://dx.doi.org/10.1016/j.pbiomolbio.2016.07.005">10.1016/j.pbiomolbio.2016.07.005</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara30321924949141"><span>Noble, D. (2010). Biophysics and systems biology. <span class="cmti-10">Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences</span>, 368(1914): 1125. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1098/rsta.2009.0245">10.1098/rsta.2009.0245</a>
+  <li class="bibitem" id="bkmRefNumPara30321924949141">Noble, D. (2010). Biophysics and systems biology. <em>Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences</em>, 368(1914): 1125. Doi: <a href="http://dx.doi.org/10.1098/rsta.2009.0245">10.1098/rsta.2009.0245</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara18091924949141">Sonnenschein, C. and Soto, A. (1999). <span class="cmti-10">The society of cells: cancer and control of cell proliferation.</span> Springer Verlag, New York.</p>
+  <li class="bibitem" id="bkmRefNumPara18091924949141">Sonnenschein, C. and Soto, A. (1999). <em>The society of cells: cancer and control of cell proliferation.</em> Springer Verlag, New York.</p>
   </li>
-  <li class="bibitem" id="bkmRefNumPara18111924949141"><span>Soto, A. M., Longo, G., Montévil, M., and Sonnenschein, C. (2016). The biological default state of cell proliferation with variation and motility, a fundamental principle for a theory of organisms. <span class="cmti-10">Progress in Biophysics and Molecular Biology,</span> 122(1): 16 – 23. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1016/j.pbiomolbio.2016.06.006">10.1016/j.pbiomolbio.2016.06.006</a>
+  <li class="bibitem" id="bkmRefNumPara18111924949141">Soto, A. M., Longo, G., Montévil, M., and Sonnenschein, C. (2016). The biological default state of cell proliferation with variation and motility, a fundamental principle for a theory of organisms. <em>Progress in Biophysics and Molecular Biology,</em> 122(1): 16 – 23. Doi: <a href="http://dx.doi.org/10.1016/j.pbiomolbio.2016.06.006">10.1016/j.pbiomolbio.2016.06.006</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara18131924949141"><span>Montévil, M., Speroni, L., Sonnenschein, C., and Soto, A. M. (2016b). Modeling mammary organogenesis from biological first principles: Cells and their physical constraints. <span class="cmti-10">Progress in Biophysics and Molecular Biology,</span> 122(1): 58 – 69. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1016/j.pbiomolbio.2016.08.004">10.1016/j.pbiomolbio.2016.08.004</a>
+  <li class="bibitem" id="bkmRefNumPara18131924949141">Montévil, M., Speroni, L., Sonnenschein, C., and Soto, A. M. (2016b). Modeling mammary organogenesis from biological first principles: Cells and their physical constraints. <em>Progress in Biophysics and Molecular Biology,</em> 122(1): 58 – 69. Doi: <a href="http://dx.doi.org/10.1016/j.pbiomolbio.2016.08.004">10.1016/j.pbiomolbio.2016.08.004</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara36521924949141"><span>D’Anselmi, F., Valerio, M., Cucina, A., Galli, L., Proietti, S., Dinicola, S., Pasqualato, A., Manetti, C., Ricci, G., Giuliani, A., and Bizzarri, M. (2011). Metabolism and cell shape in cancer: A fractal analysis. <span class="cmti-10">The International Journal of Biochemistry &amp; Cell Biology,</span> 43(7): 1052 – 1058. Metabolic Pathways in Cancer. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1016/j.biocel.2010.05.002">10.1016/j.biocel.2010.05.002</a>
+  <li class="bibitem" id="bkmRefNumPara36521924949141">D’Anselmi, F., Valerio, M., Cucina, A., Galli, L., Proietti, S., Dinicola, S., Pasqualato, A., Manetti, C., Ricci, G., Giuliani, A., and Bizzarri, M. (2011). Metabolism and cell shape in cancer: A fractal analysis. <em>The International Journal of Biochemistry &amp; Cell Biology,</em> 43(7): 1052 – 1058. Metabolic Pathways in Cancer. Doi: <a href="http://dx.doi.org/10.1016/j.biocel.2010.05.002">10.1016/j.biocel.2010.05.002</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara36541924949141"><span>Longo, G. and Montévil, M. (2014). <span class="cmti-10">Perspectives on Organisms: Biological time, symmetries and singularities. Lecture Notes in Morphogenesis.</span> Springer, Dordrecht. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1007/978-3-642-35938-5">10.1007/978-3-642-35938-5</a>
+  <li class="bibitem" id="bkmRefNumPara36541924949141">Longo, G. and Montévil, M. (2014). <em>Perspectives on Organisms: Biological time, symmetries and singularities. Lecture Notes in Morphogenesis.</em> Springer, Dordrecht. Doi: <a href="http://dx.doi.org/10.1007/978-3-642-35938-5">10.1007/978-3-642-35938-5</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara18291924949141"><span>Tjørve, E. (2003). Shapes and functions of species–area curves: a review of possible models. <span class="cmti-10">Journal of Biogeography,</span> 30(6): 827 – 835. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1046/j.1365-2699.2003.00877.x">10.1046/j.1365-2699.2003.00877.x</a>
+  <li class="bibitem" id="bkmRefNumPara18291924949141">Tjørve, E. (2003). Shapes and functions of species–area curves: a review of possible models. <em>Journal of Biogeography,</em> 30(6): 827 – 835. Doi: <a href="http://dx.doi.org/10.1046/j.1365-2699.2003.00877.x">10.1046/j.1365-2699.2003.00877.x</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara32861924949141"><span>Hoehler, T. M. and Jorgensen, B. B. (2013). Microbial life under extreme energy limitation. <span class="cmti-10">Nat Rev Micro,</span> 11(2): 83 – 94. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1038/nrmicro2939">10.1038/nrmicro2939</a>
+  <li class="bibitem" id="bkmRefNumPara32861924949141">Hoehler, T. M. and Jorgensen, B. B. (2013). Microbial life under extreme energy limitation. <em>Nat Rev Micro,</em> 11(2): 83 – 94. Doi: <a href="http://dx.doi.org/10.1038/nrmicro2939">10.1038/nrmicro2939</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara18331924949141"><span>Camalet, S., Duke, T., Julicher, F., and Prost, J. (2000). Auditory sensitivity provided by self-tuned critical oscillations of hair cells. <span class="cmti-10">Proceedings of the National Academy of Sciences,</span> pages 3183 – 3188. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1073/pnas.97.7.3183">10.1073/pnas.97.7.3183</a>
+  <li class="bibitem" id="bkmRefNumPara18331924949141">Camalet, S., Duke, T., Julicher, F., and Prost, J. (2000). Auditory sensitivity provided by self-tuned critical oscillations of hair cells. <em>Proceedings of the National Academy of Sciences,</em> pages 3183 – 3188. Doi: <a href="http://dx.doi.org/10.1073/pnas.97.7.3183">10.1073/pnas.97.7.3183</a>
   </li>
-  <li class="bibitem" id="bkmRefNumPara18351924949141"><span>Lesne, A. and Victor, J.-M. (2006). Chromatin fiber functional organization: Some plausible models. <span class="cmti-10">Eur Phys J E Soft Matter,</span> 19(3): 279 – 290. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1140/epje/i2005-10050-6">10.1140/epje/i2005-10050-6</a>
+  <li class="bibitem" id="bkmRefNumPara18351924949141">Lesne, A. and Victor, J.-M. (2006). Chromatin fiber functional organization: Some plausible models. <em>Eur Phys J E Soft Matter,</em> 19(3): 279 – 290. Doi: <a href="http://dx.doi.org/10.1140/epje/i2005-10050-6">10.1140/epje/i2005-10050-6</a>
   </li>
-  <li class="bibitem"  id="bkmRefNumPara40491924949141"></a><span>Montévil, M. and Mossio, M. (2015). Biological organisation as closure of constraints. <span class="cmti-10">Journal of Theoretical Biology,</span> 372(0): 179 – 191. Doi: </span><a class="Internet20link" href="http://dx.doi.org/10.1016/j.jtbi.2015.02.029">10.1016/j.jtbi.2015.02.029</a>
+  <li class="bibitem"  id="bkmRefNumPara40491924949141"></a>Montévil, M. and Mossio, M. (2015). Biological organisation as closure of constraints. <em>Journal of Theoretical Biology,</em> 372(0): 179 – 191. Doi: <a href="http://dx.doi.org/10.1016/j.jtbi.2015.02.029">10.1016/j.jtbi.2015.02.029</a>
   </li>
 </ol>
 <div>
-  <hr class="footnoterule" />
+  <hr />
   <div id="ftn1">
-    <p class="Footnote" dir="ltr"><a class="FootnoteSymbol" href="#bodyftn1">1</a> E-mail: <a class="Internet20link" href="mailto:mael.montevil@gmail.com">mael.montevil@gmail.com</a> Url: <a class="Internet20link" href="http://montevil.theobio.org/">http://montevil.org</a></p>
-    <p class="Footnote" dir="ltr" style="margin-left:0.0in;margin-right:0.0in;text-indent:0.0in;text-align:justify;font-size:11.0pt">Centre Cavaillès, République des savoirs UAR 3608, ÉNS-PSL and CNRS</p>
+    <p dir="ltr"><a class="FootnoteSymbol" href="#bodyftn1">1</a> E-mail: <a href="mailto:mael.montevil@gmail.com">mael.montevil@gmail.com</a> Url: <a href="http://montevil.theobio.org/">http://montevil.org</a></p>
+    <p dir="ltr" style="margin-left:0.0in;margin-right:0.0in;text-indent:0.0in;text-align:justify;font-size:11.0pt">Centre Cavaillès, République des savoirs UAR 3608, ÉNS-PSL and CNRS</p>
   </div>
 </div>

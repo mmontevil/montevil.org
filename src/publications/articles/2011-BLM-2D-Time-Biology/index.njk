@@ -8,57 +8,57 @@ illustClass: darkFilter
 
 
     <p class="titleHead" id="a-2-dimensional-geometry-for-biological-time">A 2-dimensional Geometry for Biological Time</p>
-    <p class="noindent authors">Francis Bailly, Giuseppe Longo and Maël Montévil</p>
+    <p class="authors">Francis Bailly, Giuseppe Longo and Maël Montévil</p>
 
     <h3 class="abstract">Abstract</h3>
   <p class="indent">
     This paper proposes an abstract mathematical frame for describing some features of biological time. The key point is that usual physical (linear) representation of time is insufficient, in our view, for understanding key phenomena of life, such as rhythms, both physical (circadian, seasonal   …) and properly biological (heart beating, respiration, metabolic   …). In particular, the role of biological rhythms do not seem to have any counterpart in mathematical formalization of physical clocks, which are based on frequencies along the usual (possibly thermodynamical, thus oriented) time. We then suggest a functional representation of biological time by a 2-dimensional manifold as a mathematical frame for accommodating autonomous biological rhythms. The “visual” representation of rhythms so obtained, in particular heart beatings, will provide, by a few examples, hints towards possible applications of our approach to the understanding of interspecific differences or intraspecific pathologies. The 3-dimensional embedding space, needed for purely mathematical reasons, allows to introduce a suitable extra-dimension for “representation time”, with a cognitive significance.
   </p>
 
-  <p class="noindent" id="x1-1000"><span class="paragraphHead">Keywords: </span>biological rhythms, allometry, circadian rhythms, heartbeats, rate variability.</p>
+  <p id="x1-1000"><span class="paragraphHead">Keywords: </span>biological rhythms, allometry, circadian rhythms, heartbeats, rate variability.</p>
 
 {#
-<h2 class="likesectionHead" id="contents">Contents</h2>
-<div class="tableofcontents"><span class="sectionToc">1 <a href="#x1-30001" id="QQ2-1-3">Introduction</a></span><br /><span class="subsectionToc">1.1 <a href="#x1-40001e1" id="QQ2-1-4">Methodological remarks</a></span><br /><span class="sectionToc">2 <a href="#x1-50002" id="QQ2-1-5">An abstract schema for biological temporality.</a></span><br /><span class="subsectionToc">2.1 <a href="#x1-60002e1" id="QQ2-1-6">Premise: Rhythms</a></span><br /><span class="subsectionToc">2.2 <a href="#x1-70002e2" id="QQ2-1-7">External and internal rhythms</a></span><br /><span class="sectionToc">3 <a href="#x1-80003" id="QQ2-1-8">Mathematical description</a></span><br /><span class="subsectionToc">3.1 <a href="#x1-90003e1" id="QQ2-1-9">Qualitative drawings of our schemata</a></span><br /><span class="subsectionToc">3.2 <a href="#x1-100003e2" id="QQ2-1-12">Quantitative scheme of biological time</a></span><br /><span class="sectionToc">4 <a href="#x1-110004" id="QQ2-1-13">Analysis of the model</a></span><br /><span class="subsectionToc">4.1 <a href="#x1-120004e1" id="QQ2-1-14">Physical periodicity of compacified time</a></span><br /><span class="subsectionToc">4.2 <a href="#x1-130004e2" id="QQ2-1-15">Biological irreversibility</a></span><br /><span class="subsectionToc">4.3 <a href="#x1-140004e3" id="QQ2-1-17">Allometry and physical rhythms</a></span><br /><span class="subsectionToc">4.4 <a href="#x1-150004e4" id="QQ2-1-18">Rate Variability</a></span><br /><span class="subsubsectionToc">4.4.1 <a href="#x1-160004e4e1" id="QQ2-1-19">Renormalization</a></span><br /><span class="subsubsectionToc">4.4.2 <a href="#x1-170004e4e2" id="QQ2-1-21">Rate Variability</a></span><br /><span class="sectionToc">5 <a href="#x1-180005" id="QQ2-1-24">More discussion on the general schema 1.</a></span><br /><span class="subsectionToc">5.1
+<h2 id="contents">Contents</h2>
+<div>1 <a href="#x1-30001" id="QQ2-1-3">Introduction</a><br />1.1 <a href="#x1-40001e1" id="QQ2-1-4">Methodological remarks</a><br />2 <a href="#x1-50002" id="QQ2-1-5">An abstract schema for biological temporality.</a><br />2.1 <a href="#x1-60002e1" id="QQ2-1-6">Premise: Rhythms</a><br />2.2 <a href="#x1-70002e2" id="QQ2-1-7">External and internal rhythms</a><br />3 <a href="#x1-80003" id="QQ2-1-8">Mathematical description</a><br />3.1 <a href="#x1-90003e1" id="QQ2-1-9">Qualitative drawings of our schemata</a><br />3.2 <a href="#x1-100003e2" id="QQ2-1-12">Quantitative scheme of biological time</a><br />4 <a href="#x1-110004" id="QQ2-1-13">Analysis of the model</a><br />4.1 <a href="#x1-120004e1" id="QQ2-1-14">Physical periodicity of compacified time</a><br />4.2 <a href="#x1-130004e2" id="QQ2-1-15">Biological irreversibility</a><br />4.3 <a href="#x1-140004e3" id="QQ2-1-17">Allometry and physical rhythms</a><br />4.4 <a href="#x1-150004e4" id="QQ2-1-18">Rate Variability</a><br />4.4.1 <a href="#x1-160004e4e1" id="QQ2-1-19">Renormalization</a><br />4.4.2 <a href="#x1-170004e4e2" id="QQ2-1-21">Rate Variability</a><br />5 <a href="#x1-180005" id="QQ2-1-24">More discussion on the general schema 1.</a><br />5.1
 <a href="#x1-190005e1" id="QQ2-1-25">The evolutionary axis
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>τ</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </math>, its angles with the horizontal
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>φ</mi>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>t</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </math>
 and its gradients
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-        <mo class="qopname">tan</mo>
+        <mo>tan</mo>
         
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>φ</mi>
             <mrow>
-              <mo class="MathClass-open">(</mo>
+              <mo>(</mo>
               <mrow>
                 <mi>t</mi>
               </mrow>
-              <mo class="MathClass-close">)</mo>
+              <mo>)</mo>
             </mrow>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
-      </math></a></span><br /><span class="subsectionToc">5.2
+      </math></a><br />5.2
 <a href="#x1-200005e2" id="QQ2-1-26">The “helicoidal” cylinder of revolution
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <msub>
@@ -90,7 +90,7 @@ and its gradients
             <mi>i</mi>
           </mrow>
         </msub>
-      </math></a></span><br /><span class="subsectionToc">5.3
+      </math></a><br />5.3
 <a href="#x1-210005e3" id="QQ2-1-27">The circular helix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <msub>
@@ -112,7 +112,7 @@ on the cylinder and its thread
             <mi>i</mi>
           </mrow>
         </msub>
-      </math></a></span><br /><span class="subsectionToc">5.4
+      </math></a><br />5.4
 <a href="#x1-220005e4" id="QQ2-1-28">On the interpretation of the ordinate
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <msup>
@@ -123,11 +123,11 @@ on the cylinder and its thread
             <mi>′</mi>
           </mrow>
         </msup>
-      </math></a></span><br /><span class="sectionToc"><a href="#x1-230005e4" id="QQ2-1-29">References</a></span></div>
+      </math></a><br /><a href="#x1-230005e4" id="QQ2-1-29">References</a></div>
       
       #}
-<h2 class="sectionHead" id="1-introduction"><span class="titlemark">1 </span>Introduction</h2>
-<p class="noindent" id="x1-30001">
+<h2 id="1-introduction">1 Introduction</h2>
+<p id="x1-30001">
   Living phenomena displays rather characteristic and specific traits; among these, manifestations of temporality and of its role are particularly remarkable: development, variegated biological rhythms, metabolic evolution, aging, …. This
   is why we believe that any attempt at conceptualizing life phenomena — be it only partially — cannot avoid addressing such temporal aspects that are specific to it. In that which follows, we will examine this question from different
   angles in view of providing a first attempt at synthesis.
@@ -156,23 +156,23 @@ on the cylinder and its thread
 <p class="indent">
   Physics however will remain but a methodological reference for our work, because the analysis of the physical singularity of living phenomena Bailly &amp; Longo <a href="#X0-bailly2006" id="pagee3">2006</a>, <a href="#X0-bailly2011">2011</a> requires a significant enrichment of the conceptual and mathematical spaces by which we make
   inert matter intelligible. One of the new features which we introduce consists in the usage that we will make of the “compactification” of a temporal straight line: in short, we will try to
-  <span class="cmti-10">mathematically understand rhythms and biological cycles by</span> <span class="cmti-10">means of the addition of “fibers” (a precise mathematical notion, introduced summarily below)</span>
-  <span class="cmti-10">which are orthogonal to a physical time that remains a one-dimensional straight line</span>. From our standpoint, a living being is a true “organizer” of time; by its autonomy and action, it confers it a more
+  <em>mathematically understand rhythms and biological cycles by</em> <em>means of the addition of “fibers” (a precise mathematical notion, introduced summarily below)</em>
+  <em>which are orthogonal to a physical time that remains a one-dimensional straight line</em>. From our standpoint, a living being is a true “organizer” of time; by its autonomy and action, it confers it a more
   complex structure than the algebraic order of real numbers, but also more than any organization one could propose for the time of inert matter. In short, the time of a living organism, by its specific rhythms, intimately articulates
-  itself with that of physics all the while preserving its autonomy. We would therefore like to contribute to making the <span class="cmti-10">morphological complexity </span>of biological time intelligible, by presenting a possible
+  itself with that of physics all the while preserving its autonomy. We would therefore like to contribute to making the <em>morphological complexity </em>of biological time intelligible, by presenting a possible
   geometry of its structure, as a two dimensional manifold.
 </p>
 <p class="indent">
   The first paragraph will introduce the theme of biological rhythms. One consequence of our approach is the possibility of mathematically giving what we hope to be more precise and relevant meaning to notions that are usually treated in
   a rather informal fashion and unrelated between one another, such as those of representation time, physical time vs. biological rhythms, … and this within a rigorous mathematical frame.
 </p>
-<h3 class="subsectionHead" id="11-methodological-remarks"><span class="titlemark">1.1 </span>Methodological remarks</h3>
-<p class="noindent" id="x1-40001e1">
+<h3 id="11-methodological-remarks">1.1 Methodological remarks</h3>
+<p id="x1-40001e1">
   Let’s recall that physics, in its history, was constituted according to major dimensional constants (gravitation, the speed of light, Plank’s constant — with dimensions, respectively: acceleration, speed, action). What is striking, in
-  biology, is the presence of a few major invariants <span class="cmti-10">with no dimension</span>, those that are specified in the rhythms of which we will speak below. The mathematization of physics concentrated on invariants, among
+  biology, is the presence of a few major invariants <em>with no dimension</em>, those that are specified in the rhythms of which we will speak below. The mathematization of physics concentrated on invariants, among
   which the above constants, but also those of “objective determinations”, which we address in length in Bailly &amp; Longo <a href="#X0-bailly2006">2006</a>,
   <a href="#X0-bailly2011">2011</a>. We suggest here to start with these rare invariants, these constants and rhythms which are to be found in biology, because, beyond the physico-chemical, the
-  <span class="cmti-10">structural</span> <span class="cmti-10">stability </span>of living phenomena is not “invariant”, physically speaking: it is profoundly imbued with <span class="cmti-10">variability</span>.
+  <em>structural</em> <em>stability </em>of living phenomena is not “invariant”, physically speaking: it is profoundly imbued with <em>variability</em>.
 </p>
 <p class="indent">
   Observe also that in physics, time is mostly described as a parameter of the state functions describing a system. The phenomena encountered in biology, however, seem to trigger the need of other theoretical strategies and this at many
@@ -193,9 +193,9 @@ on the cylinder and its thread
   Methodologically, by a duality with physics, in Bailly &amp; Longo <a href="#X0-bailly2009" id="pagee4">2009</a> time is understood as an operator (like energy in Quantum Physics), not as a
   parameter. This makes time a fundamental observable of biology (like energy in physics) and it gives meaning to its key role in “biological organization”, since rhythms organize life.
 </p>
-<h2 class="sectionHead" id="2-an-abstract-schema-for-biological-temporality"><span class="titlemark" id="x1-50002">2 </span>An abstract schema for biological temporality.</h2>
-<h3 class="subsectionHead" id="21-premise-rhythms"><span class="titlemark" id="x1-60002e1">2.1 </span>Premise: Rhythms</h3>
-<p class="noindent">
+<h2 id="2-an-abstract-schema-for-biological-temporality"><span id="x1-50002">2 </span>An abstract schema for biological temporality.</h2>
+<h3 id="21-premise-rhythms"><span id="x1-60002e1">2.1 </span>Premise: Rhythms</h3>
+<p>
   We will introduce a second dimension of time, associated to the endogenous internal rhythms of organisms, a dimension of time which we will represent as compacified (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
@@ -207,7 +207,7 @@ on the cylinder and its thread
       </mrow>
     </msub>
   </math>
-  topology<span class="footnote-mark"><a href="#fn1x0" id="fn1x0-bk"><sup class="textsuperscript" id="x1-6001f1">[1]</sup></a></span>).
+  topology<span class="footnote-mark"><a href="#fn1x0" id="fn1x0-bk"><sup id="x1-6001f1">[1]</sup></a></span>).
 </p>
 <p class="indent">
   We denote this compacified time as
@@ -240,8 +240,8 @@ on the cylinder and its thread
   </math>
   is the proper biological time): this circle expresses the temporal circularity, the iterative component, that is specific to internal rhythms.
 </p>
-<h3 class="subsectionHead" id="22-external-and-internal-rhythms"><span class="titlemark" id="x1-70002e2">2.2 </span>External and internal rhythms</h3>
-<p class="noindent">
+<h3 id="22-external-and-internal-rhythms"><span id="x1-70002e2">2.2 </span>External and internal rhythms</h3>
+<p>
   We will distinguish two types of rhythms associated with biological organization, each referring to a distinct temporal dimension (below, we will note them as
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -253,34 +253,34 @@ on the cylinder and its thread
   </math>, respectively):
 </p>
 <dl class="description">
-  <dt class="description"><span class="ecbx-1095">(Ext)</span></dt>
+  <dt class="description">(Ext)</dt>
   <dd class="description">
-    “external” rhythms, <span class="cmti-10">directed by </span>phenomena that are exterior to the organism, with a physical or physico-chemical origin and which physically impose themselves upon the organism. So these rhythms are
+    “external” rhythms, <em>directed by </em>phenomena that are exterior to the organism, with a physical or physico-chemical origin and which physically impose themselves upon the organism. So these rhythms are
     the same for many species, independently of their size. They express themselves in terms of physical, hence dimensional, periods or frequencies (s, Hz) and the invariants are dimensional; they are described with regard to the
     dimension of physical time (in
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-      <mo class="qopname">exp</mo>
+      <mo>exp</mo>
       
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>i</mi>
           <mi>ω</mi>
           <mi>t</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>). Examples: seasonal rhythms, the 24 hours-cycle and all their harmonics and sub-harmonics, the rhythms of chemical reactions which oscillate at a given temperature, etc.
   </dd>
-  <dt class="description"><span class="ecbx-1095">(Int)</span></dt>
+  <dt class="description">(Int)</dt>
   <dd class="description">
-    “internal” rhythms, of an endogenous origin, <span class="cmti-10">specific to physiological functions </span>of the organism, depend on purely biological functional specifications. These rhythms are characterized by periods which
+    “internal” rhythms, of an endogenous origin, <em>specific to physiological functions </em>of the organism, depend on purely biological functional specifications. These rhythms are characterized by periods which
     scale as the power
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mn>1</mn>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mn>4</mn>
     </math> of the organism’s mass and, when related to the life span of the organism which scales in the same way,
     they are expressed as pure numbers (they have no physical dimensionality). Invariants are therefore numeric. We propose to describe them with regard to a new compacified “temporal” dimension
@@ -292,18 +292,18 @@ on the cylinder and its thread
   </dd>
 </dl>
 <p class="indent">We will now, even if we must be somewhat repetitive, describe further how these rhythms take place in biological organization, which is precisely what we would like to provide account for:</p>
-<ul class="itemize1">
+<ul>
   <li class="itemize">
     The external rhythms (Ext) are to be identified with physical time (typically measured by a clock) determined universally — their temporal features does not depend of the biological system we consider. Key examples include
     circadian, circannual or tidal cycles. The effects or the relevancy of these cycles depend of course on the organism that we consider (with possible sexual dimorphism). For example, diurnal and nocturnal animals are in phase
     opposition, whereas tides are mainly relevant for marine organisms, and especially in the foreshore. Whatever organism we consider, the period and the phase of these rhythms are the same as they are dependent on external physical
     events. In order to be a little more precise, this rhythms are generally associated with a double process: the physical process, outside the living system (and which can be very precisely predicted) and its “shadow” inside the
     system which is kept synchronized by so-called “Zeitgeber” (light for circadian cycle for example). This distinction leads in particular to a specific inertia, encountered for example in the “jet lags” phenomenon.
-    <p class="noindent">
+    <p>
       Simple chemical oscillations inside an organism will fall in this category too, since their period is determined by physical principles, however their phase depends on a specific organism (a specific trajectory) since it is the
       organism which constructs this chemical system.
     </p>
-    <p class="noindent">
+    <p>
       As a result, this kind of rhythms, and their subharmonics, can be considered in the usual physical way and represented by terms like
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -325,28 +325,28 @@ on the cylinder and its thread
     brought to a power
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-      <mo class="MathClass-bin">-</mo>
+      <mo>-</mo>
       <mn>1</mn>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mn>4</mn>
     </math> of the mass, periods brought to a power
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mn>1</mn>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mn>4</mn>
     </math>), which is not the case with constraining external rhythms which impose themselves upon all (circadian
     rhythms, for example). Such rhythms are encountered when we consider the heart rate, the respiratory rate, the mean life span, …, see Savage et al. <a href="#X0-savage2004" id="pagee5">2004</a> or Lindstedt &amp; Calder III <a href="#X0-lindstedt">1981</a> for example. This rhythms are naturally associated with the
     number of their iterations (they can be seen as dual variables), and these numbers provide a natural way of speaking of the age of a biological system, yet different of the time measured by a clock. The distinction between
     replicative and chronological aging for yeasts, is a clear example of this situation, see Fabrizio et al. <a href="#X0-Fabrizio04">2004</a>.
-    <p class="noindent">
+    <p>
       It is worth noting that this kind of rhythms leads to the use and the study of pure numbers instead of quantities with a physical dimensionality (such as intervals of physical time). Moreover these numbers seem, at least in
-      certain cases, to have invariant<span class="footnote-mark"><a href="#fn2x0" id="fn2x0-bk"><sup class="textsuperscript" id="x1-7001f2">[2]</sup></a></span> properties, a clear and impressive example of this is the mean number of heartbeat (or respiration) during life which is almost invariant among mammals.
+      certain cases, to have invariant<span class="footnote-mark"><a href="#fn2x0" id="fn2x0-bk"><sup id="x1-7001f2">[2]</sup></a></span> properties, a clear and impressive example of this is the mean number of heartbeat (or respiration) during life which is almost invariant among mammals.
     </p>
   </li>
 </ul>
 <p class="indent">In summary, endogenous biological rhythms:</p>
-<ul class="itemize1">
+<ul>
   <li class="itemize">are determined by pure numbers (number of breathings or heart beats over a lifetime, for example) and not, in general, by dimensional magnitudes as is the case in physics (seconds, Hertz, …);</li>
   <li class="itemize">
     depend on the adult mass of the organism that we consider, by following the allometric law
@@ -360,7 +360,7 @@ on the cylinder and its thread
           <mi>i</mi>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">∝</mo>
+      <mo>∝</mo>
       <msubsup>
         <mrow>
           <mi>W</mi>
@@ -370,7 +370,7 @@ on the cylinder and its thread
         </mrow>
         <mrow>
           <mn>1</mn>
-          <mo class="MathClass-bin">∕</mo>
+          <mo>∕</mo>
           <mn>4</mn>
         </mrow>
       </msubsup>
@@ -387,7 +387,7 @@ on the cylinder and its thread
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mn>2</mn>
-  </math> formed by the <span class="cmti-10">direct product </span>of the non-compacified part, the real straight line of the variable
+  </math> formed by the <em>direct product </em>of the non-compacified part, the real straight line of the variable
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>t</mi>
@@ -412,25 +412,25 @@ on the cylinder and its thread
 <p class="indent">
   The idea of using supplementary compacified dimensions in theoretical physics has been introduced by Kaluza and Klein Overduin &amp; Wesson <a href="#X0-97">1997</a>, and is still widely used in
   unification theories (string, superstring, M-theory, …). There are of course major differences between these uses of compacified dimensions and ours. First they concern mostly the addition of
-  <span class="cmti-10">space-</span>dimensions; second these dimensions are not observable in physics, whereas they are clearly observable in biology. In our approach, the projection of this second dimension on physical time leads to
+  <em>space-</em>dimensions; second these dimensions are not observable in physics, whereas they are clearly observable in biology. In our approach, the projection of this second dimension on physical time leads to
   quantities that have the dimension of a time; their mean follows the allometric law, as such they are parametrized by a mass (or, equivalently, by an energy; here one may see again the dual role of energy vs. time as parameter vs.
   operator, the duality w. r. to Quantum Physics we mentioned and extensively used in Bailly &amp; Longo <a href="#X0-bailly2009">2009</a>).
 </p>
 <p class="indent">
-  We insist that the endogenous rhythmicities and cyclicities are not physical temporal rhythms or cycles as such, as they are <span class="cmti-10">iterations </span>of which the total number is set independently from the empirical
+  We insist that the endogenous rhythmicities and cyclicities are not physical temporal rhythms or cycles as such, as they are <em>iterations </em>of which the total number is set independently from the empirical
   (temporally physical) life span. As we said, they are pure numbers, a few rare constants (invariants) in biology. Our aim is that of a geometric organization of biological time which, by the generativity specific to mathematical
-  structures, would also enable us to <span class="cmti-10">derive </span>meaning and to <span class="cmti-10">mathematically correlate </span>diverse notions. The text itself constitutes the commentary and the specification of the
+  structures, would also enable us to <em>derive </em>meaning and to <em>mathematically correlate </em>diverse notions. The text itself constitutes the commentary and the specification of the
   following schemata, which are meant to “visualize” the two-dimensionality which we propose for the time specific to living phenomena.
 </p>
-<h2 class="sectionHead" id="3-mathematical-description"><span id="x1-80003" class="titlemark">3 </span>Mathematical description</h2>
-<p class="noindent">
+<h2 id="3-mathematical-description"><span id="x1-80003">3 </span>Mathematical description</h2>
+<p>
   We first consider both external and internal rhythms; later, we will mainly focus on internal rhythms of organisms (we can take as a paradigmatic example the heart rate of mammals). We begin by providing a qualitative draft of our
   scheme to show its geometrical structure in figure <a href="#x1-90011">1</a>, then we will quantify its parameters and explain more precisely their meaning.
 </p>
-<h3 class="subsectionHead" id="31-qualitative-drawings-of-our-schemata"><span class="titlemark" id="x1-90003e1">3.1 </span> Qualitative drawings of our schemata</h3>
-<p class="noindent">
+<h3 id="31-qualitative-drawings-of-our-schemata"><span id="x1-90003e1">3.1 </span> Qualitative drawings of our schemata</h3>
+<p>
   Following the aforementioned ideas, biological time is a (curved) surface: thus, it will be described in 3-dimensions (the embedding space). Note that, if we were considering only biological rhythms, our 2-dimensional manifold would be
-  a cylinder: the (oriented) line of physical time <span class="cmti-10">times </span>the extra compacified dimension. The situation is more complicated, in view of the further, physical rhythms we want to take into account. They do not
+  a cylinder: the (oriented) line of physical time <em>times </em>the extra compacified dimension. The situation is more complicated, in view of the further, physical rhythms we want to take into account. They do not
   require an extra dimension, but they “bend” the cylinder, by imposing global (external) rhythms. Thus, a proper biological rhythm is represented by what we may call a “second order helix”, that is, a helix that is obtained (is winding)
   over a cylinder,
   
@@ -458,28 +458,28 @@ on the cylinder and its thread
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>τ</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>. As basic reference, we choose orthogonal Cartesian coordinates. Physical time, which is oriented by thermodynamic principles of irreversibility and is measured by a clock as in classical or relativistic physic, will be the first axis
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   of our reference system and will enable the characterization of instants and the measurement of durations. The second axis,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <msup>
           <mrow>
@@ -490,25 +490,25 @@ on the cylinder and its thread
           </mrow>
         </msup>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, will be associated with the proper irreversibility of biological time (for example the irreversibility of embryogenesis or, just, of “living”, see <a href="#x1-180005">5</a>). As such, it will represent the
-  <span class="cmti-10">biological age</span>, or the internal irreversible clock of the organism we consider. The
+  <em>biological age</em>, or the internal irreversible clock of the organism we consider. The
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   and
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <msup>
           <mrow>
@@ -519,24 +519,24 @@ on the cylinder and its thread
           </mrow>
         </msup>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   axis are oriented in the usual way (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   towards the right and
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <msup>
           <mrow>
@@ -547,27 +547,27 @@ on the cylinder and its thread
           </mrow>
         </msup>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   pointing upwards). The third axis,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>z</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, (see <a href="#x1-90011">1</a>) is generated by the mathematical need of a 3-dimensional embedding space; yet, we claim that it has a biological meaning that will become clear later, in section
   <a href="#x1-100003e2">3.2</a>.
 </p>
 <figure class="figure" id="x1-90011">
-  <img alt="Qualitative illustration of our geometric scheme, as a 2-dimensional manifold." src="exp-1+0_0-.png" width="500" class="zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
+  <img alt="Qualitative illustration of our geometric scheme, as a 2-dimensional manifold." src="exp-1+0_0-.png" width="500" class="darkFilter darkFilterT" />
+  <figcaption>
     <span class="id">Figure 1:</span>
-    <span class="content"><span class="cmti-10">Qualitative illustration of our geometric scheme, as a 2-dimensional</span> <span class="cmti-10">manifold. </span>In red, the global age of the organism, in blue its modulation by the physical rhythm.
+    <span class="content"><em>Qualitative illustration of our geometric scheme, as a 2-dimensional</em> <em>manifold. </em>In red, the global age of the organism, in blue its modulation by the physical rhythm.
 Here the surface is suggested by varying values of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>θ</mi>
@@ -595,28 +595,28 @@ Here the surface is suggested by varying values of
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>θ</mi>
-    <mo class="MathClass-rel">∈</mo>
+    <mo>∈</mo>
     <mrow>
-      <mo class="MathClass-open">[</mo>
+      <mo>[</mo>
       <mrow>
         <mn>0</mn>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mn>2</mn>
         <mi>π</mi>
       </mrow>
-      <mo class="MathClass-close">]</mo>
+      <mo>]</mo>
     </mrow>
   </math>
   (the compacified time).
 </p>
 <p class="indent">Let’s then take a further step by gradually making explicit the functional dependencies.</p>
-<ul class="itemize1">
+<ul>
   <li class="itemize">
     The average progression with respect to
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <msup>
             <mrow>
@@ -627,7 +627,7 @@ Here the surface is suggested by varying values of
             </mrow>
           </msup>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     will be represented by a function
@@ -639,7 +639,7 @@ Here the surface is suggested by varying values of
           <mfrac>
             <mrow>
               <mi>t</mi>
-              <mo class="MathClass-bin">-</mo>
+              <mo>-</mo>
               <msub>
                 <mrow>
                   <mi>t</mi>
@@ -701,10 +701,10 @@ Here the surface is suggested by varying values of
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>t</mi>
-          <mo class="MathClass-bin">×</mo>
+          <mo>×</mo>
           <msup>
             <mrow>
               <mi>t</mi>
@@ -714,7 +714,7 @@ Here the surface is suggested by varying values of
             </mrow>
           </msup>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     plane). Set then:
@@ -725,11 +725,11 @@ Here the surface is suggested by varying values of
             <math  id="x1-9002r1" class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
               <msub>
                 <mrow>
-                  <mover class="overrightarrow">
+                  <mover>
                     <mrow>
                       <mi>F</mi>
                     </mrow>
-                    <mo class="MathClass-op">⃗</mo>
+                    <mo>⃗</mo>
                   </mover>
                 </mrow>
                 <mrow>
@@ -744,32 +744,32 @@ Here the surface is suggested by varying values of
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
-                  <mo class="MathClass-punc">,</mo>
+                  <mo>,</mo>
                   <mi>θ</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-rel">=</mo>
+              <mo>=</mo>
               <mfenced close=")" open="(" separators>
                 <mrow>
-                  <mtable align="axis" class="array" equalcolumns="false" equalrows="false">
+                  <mtable align="axis" equalcolumns="false" equalrows="false">
                     <mtr>
-                      <mtd class="array" columnalign="center">
+                      <mtd columnalign="center">
                         <mi>t</mi>
                       </mtd>
                     </mtr>
                     <mtr>
-                      <mtd class="array" columnalign="center">
+                      <mtd columnalign="center">
                         <mi>τ</mi>
                         <mfenced close=")" open="(" separators>
                           <mrow>
                             <mfrac>
                               <mrow>
                                 <mi>t</mi>
-                                <mo class="MathClass-bin">-</mo>
+                                <mo>-</mo>
                                 <msub>
                                   <mrow>
                                     <mi>t</mi>
@@ -795,7 +795,7 @@ Here the surface is suggested by varying values of
                       </mtd>
                     </mtr>
                     <mtr>
-                      <mtd class="array" columnalign="center">
+                      <mtd columnalign="center">
                         <mn>0</mn>
                       </mtd>
                     </mtr>
@@ -804,7 +804,7 @@ Here the surface is suggested by varying values of
               </mfenced>
             </math>
           </td>
-          <td class="eq-no">(1)</td>
+          <td>(1)</td>
         </tr>
       </tbody>
     </table>
@@ -833,7 +833,7 @@ Here the surface is suggested by varying values of
           <mi>e</mi>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mfrac>
         <mrow>
           <mn>2</mn>
@@ -861,7 +861,7 @@ Here the surface is suggested by varying values of
           <mi>e</mi>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>2</mn>
       <mn>4</mn>
     </math>
@@ -881,11 +881,11 @@ Here the surface is suggested by varying values of
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>z</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     for the embedding space of our manifold). In the definition of
@@ -893,11 +893,11 @@ Here the surface is suggested by varying values of
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <msub>
         <mrow>
-          <mover class="overrightarrow">
+          <mover>
             <mrow>
               <mi>G</mi>
             </mrow>
-            <mo class="MathClass-op">⃗</mo>
+            <mo>⃗</mo>
           </mover>
         </mrow>
         <mrow>
@@ -912,13 +912,13 @@ Here the surface is suggested by varying values of
         </mrow>
       </msub>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>t</mi>
-          <mo class="MathClass-punc">,</mo>
+          <mo>,</mo>
           <mi>θ</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>,
     
@@ -940,11 +940,11 @@ Here the surface is suggested by varying values of
             <math  id="x1-9003r2" class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
               <msub>
                 <mrow>
-                  <mover class="overrightarrow">
+                  <mover>
                     <mrow>
                       <mi>G</mi>
                     </mrow>
-                    <mo class="MathClass-op">⃗</mo>
+                    <mo>⃗</mo>
                   </mover>
                 </mrow>
                 <mrow>
@@ -959,22 +959,22 @@ Here the surface is suggested by varying values of
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
-                  <mo class="MathClass-punc">,</mo>
+                  <mo>,</mo>
                   <mi>θ</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-rel">=</mo>
+              <mo>=</mo>
               <msub>
                 <mrow>
-                  <mover class="overrightarrow">
+                  <mover>
                     <mrow>
                       <mi>F</mi>
                     </mrow>
-                    <mo class="MathClass-op">⃗</mo>
+                    <mo>⃗</mo>
                   </mover>
                 </mrow>
                 <mrow>
@@ -989,25 +989,25 @@ Here the surface is suggested by varying values of
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
-                  <mo class="MathClass-punc">,</mo>
+                  <mo>,</mo>
                   <mi>θ</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mfenced close=")" open="(" separators>
                 <mrow>
-                  <mtable align="axis" class="array" equalcolumns="false" equalrows="false">
+                  <mtable align="axis" equalcolumns="false" equalrows="false">
                     <mtr>
-                      <mtd class="array" columnalign="center">
+                      <mtd columnalign="center">
                         <mn>0</mn>
                       </mtd>
                     </mtr>
                     <mtr>
-                      <mtd class="array" columnalign="center">
+                      <mtd columnalign="center">
                         <mfrac>
                           <mrow>
                             <msub>
@@ -1038,7 +1038,7 @@ Here the surface is suggested by varying values of
                             </msub>
                           </mrow>
                         </mfrac>
-                        <mo class="qopname">cos</mo>
+                        <mo>cos</mo>
                         
                         <mfenced close=")" open="(" separators>
                           <mrow>
@@ -1056,7 +1056,7 @@ Here the surface is suggested by varying values of
                       </mtd>
                     </mtr>
                     <mtr>
-                      <mtd class="array" columnalign="center">
+                      <mtd columnalign="center">
                         <mfrac>
                           <mrow>
                             <msub>
@@ -1087,7 +1087,7 @@ Here the surface is suggested by varying values of
                             </msub>
                           </mrow>
                         </mfrac>
-                        <mo class="qopname">sin</mo>
+                        <mo>sin</mo>
                         
                         <mfenced close=")" open="(" separators>
                           <mrow>
@@ -1109,11 +1109,11 @@ Here the surface is suggested by varying values of
               </mfenced>
             </math>
           </td>
-          <td class="eq-no">(2)</td>
+          <td>(2)</td>
         </tr>
       </tbody>
     </table>
-    <p class="noindent">
+    <p>
       The term
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -1170,12 +1170,12 @@ Here the surface is suggested by varying values of
     </p>
     <figure>
     <div  class="picgrid">
-      <img alt="Qualitative Illustration of the first components of our model. The function that represents the global age of an organism" src="exp-2+0_0-.png" width="300" class="img1 zoom darkFilter darkFilterT" />
-      <img alt="Qualitative Illustration of the first components of our model. a physical rhythm has been added (this rhythm is very slow for illustrative purposes)" src="exp-3+0_0-.png" width="300" class="img2 zoom darkFilter darkFilterT" />
+      <img alt="Qualitative Illustration of the first components of our model. The function that represents the global age of an organism" src="exp-2+0_0-.png" width="300" class="img1 darkFilter darkFilterT" />
+      <img alt="Qualitative Illustration of the first components of our model. a physical rhythm has been added (this rhythm is very slow for illustrative purposes)" src="exp-3+0_0-.png" width="300" class="img2 darkFilter darkFilterT" />
     </div>
-    <figcaption class="caption">
+    <figcaption>
       <span class="id" >Figure 2:</span>
-      <span class="content"><span class="cmti-10">Qualitative Illustration of the first components of our model. </span><span class="small-caps" id="x1-9004r1">left</span>, the function
+      <span class="content"><em>Qualitative Illustration of the first components of our model. </em><span class="small-caps" id="x1-9004r1">left</span>, the function
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
           <mi>τ</mi>
           <mfenced close=")" open="(" separators>
@@ -1183,7 +1183,7 @@ Here the surface is suggested by varying values of
               <mfrac>
                 <mrow>
                   <mi>t</mi>
-                  <mo class="MathClass-bin">-</mo>
+                  <mo>-</mo>
                   <msub>
                     <mrow>
                       <mi>t</mi>
@@ -1233,11 +1233,11 @@ animal.</span>
         </mrow>
       </msub>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>t</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     (see figure <a href="#x1-130073">3</a>).
@@ -1259,11 +1259,11 @@ animal.</span>
         </mrow>
       </msub>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>t</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     has a proper biological meaning: for example, if we impose
@@ -1285,7 +1285,7 @@ animal.</span>
         </mrow>
       </msub>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <msub>
             <mrow>
@@ -1296,15 +1296,15 @@ animal.</span>
             </mrow>
           </msub>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
     </math>, with
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>t</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <msub>
         <mrow>
           <mi>t</mi>
@@ -1314,7 +1314,7 @@ animal.</span>
         </mrow>
       </msub>
     </math>
-    when the heart begins to beat<span class="footnote-mark"><a href="#fn3x0" id="fn3x0-bk"><sup class="textsuperscript">[3]</sup></a></span>,
+    when the heart begins to beat<span class="footnote-mark"><a href="#fn3x0" id="fn3x0-bk"><sup>[3]</sup></a></span>,
     
     <math  id="x1-9007f3" display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <msub>
@@ -1333,11 +1333,11 @@ animal.</span>
         </mrow>
       </msub>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>t</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     is the number of heartbeats of the organism at time
@@ -1353,11 +1353,11 @@ animal.</span>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <msub>
         <mrow>
-          <mover class="overrightarrow">
+          <mover>
             <mrow>
               <mi>G</mi>
             </mrow>
-            <mo class="MathClass-op">⃗</mo>
+            <mo>⃗</mo>
           </mover>
         </mrow>
         <mrow>
@@ -1372,13 +1372,13 @@ animal.</span>
         </mrow>
       </msub>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>t</mi>
-          <mo class="MathClass-punc">,</mo>
+          <mo>,</mo>
           <mi>θ</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     as in equation <a href="#x1-9003r2">2</a>:
@@ -1389,11 +1389,11 @@ animal.</span>
             <math  id="x1-9008r3"class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
               <msub>
                 <mrow>
-                  <mover class="overrightarrow">
+                  <mover>
                     <mrow>
                       <mi>T</mi>
                     </mrow>
-                    <mo class="MathClass-op">⃗</mo>
+                    <mo>⃗</mo>
                   </mover>
                 </mrow>
                 <mrow>
@@ -1408,22 +1408,22 @@ animal.</span>
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
-                  <mo class="MathClass-punc">,</mo>
+                  <mo>,</mo>
                   <mi>θ</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-rel">=</mo>
+              <mo>=</mo>
               <msub>
                 <mrow>
-                  <mover class="overrightarrow">
+                  <mover>
                     <mrow>
                       <mi>G</mi>
                     </mrow>
-                    <mo class="MathClass-op">⃗</mo>
+                    <mo>⃗</mo>
                   </mover>
                 </mrow>
                 <mrow>
@@ -1438,25 +1438,25 @@ animal.</span>
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
-                  <mo class="MathClass-punc">,</mo>
+                  <mo>,</mo>
                   <mi>θ</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mfenced close=")" open="(" separators>
                 <mrow>
-                  <mtable align="axis" class="array" equalcolumns="false" equalrows="false">
+                  <mtable align="axis" equalcolumns="false" equalrows="false">
                     <mtr>
-                      <mtd class="array" columnalign="center">
+                      <mtd columnalign="center">
                         <mn>0</mn>
                       </mtd>
                     </mtr>
                     <mtr>
-                      <mtd class="array" columnalign="center">
+                      <mtd columnalign="center">
                         <msub>
                           <mrow>
                             <mi>R</mi>
@@ -1465,7 +1465,7 @@ animal.</span>
                             <mi>i</mi>
                           </mrow>
                         </msub>
-                        <mo class="qopname">cos</mo>
+                        <mo>cos</mo>
                         
                         <mfenced close=")" open="(" separators>
                           <mrow>
@@ -1487,20 +1487,20 @@ animal.</span>
                               </mrow>
                             </msub>
                             <mrow>
-                              <mo class="MathClass-open">(</mo>
+                              <mo>(</mo>
                               <mrow>
                                 <mi>t</mi>
                               </mrow>
-                              <mo class="MathClass-close">)</mo>
+                              <mo>)</mo>
                             </mrow>
-                            <mo class="MathClass-bin">+</mo>
+                            <mo>+</mo>
                             <mi>θ</mi>
                           </mrow>
                         </mfenced>
                       </mtd>
                     </mtr>
                     <mtr>
-                      <mtd class="array" columnalign="center">
+                      <mtd columnalign="center">
                         <msub>
                           <mrow>
                             <mi>R</mi>
@@ -1509,7 +1509,7 @@ animal.</span>
                             <mi>i</mi>
                           </mrow>
                         </msub>
-                        <mo class="qopname">sin</mo>
+                        <mo>sin</mo>
                         
                         <mfenced close=")" open="(" separators>
                           <mrow>
@@ -1531,13 +1531,13 @@ animal.</span>
                               </mrow>
                             </msub>
                             <mrow>
-                              <mo class="MathClass-open">(</mo>
+                              <mo>(</mo>
                               <mrow>
                                 <mi>t</mi>
                               </mrow>
-                              <mo class="MathClass-close">)</mo>
+                              <mo>)</mo>
                             </mrow>
-                            <mo class="MathClass-bin">+</mo>
+                            <mo>+</mo>
                             <mi>θ</mi>
                           </mrow>
                         </mfenced>
@@ -1548,14 +1548,14 @@ animal.</span>
               </mfenced>
             </math>
           </td>
-          <td class="eq-no">(3)</td>
+          <td>(3)</td>
         </tr>
       </tbody>
     </table>
   </li>
 </ul>
-<h3 class="subsectionHead" id="32-quantitative-scheme-of-biological-time"><span class="titlemark" id="x1-100003e2">3.2 </span>Quantitative scheme of biological time</h3>
-<p class="noindent">
+<h3 id="32-quantitative-scheme-of-biological-time"><span id="x1-100003e2">3.2 </span>Quantitative scheme of biological time</h3>
+<p>
   Now, one of the simplest way to define more precisely
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -1565,11 +1565,11 @@ animal.</span>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
       <mrow>
-        <mover class="overrightarrow">
+        <mover>
           <mrow>
             <mi>G</mi>
           </mrow>
-          <mo class="MathClass-op">⃗</mo>
+          <mo>⃗</mo>
         </mover>
       </mrow>
       <mrow>
@@ -1589,11 +1589,11 @@ animal.</span>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
       <mrow>
-        <mover class="overrightarrow">
+        <mover>
           <mrow>
             <mi>G</mi>
           </mrow>
-          <mo class="MathClass-op">⃗</mo>
+          <mo>⃗</mo>
         </mover>
       </mrow>
       <mrow>
@@ -1641,7 +1641,7 @@ animal.</span>
         <mfrac>
           <mrow>
             <mi>t</mi>
-            <mo class="MathClass-bin">-</mo>
+            <mo>-</mo>
             <msub>
               <mrow>
                 <mi>t</mi>
@@ -1664,7 +1664,7 @@ animal.</span>
         </mfrac>
       </mrow>
     </mfenced>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mfrac>
       <mrow>
         <mn>1</mn>
@@ -1693,7 +1693,7 @@ animal.</span>
         <mfrac>
           <mrow>
             <mi>t</mi>
-            <mo class="MathClass-bin">-</mo>
+            <mo>-</mo>
             <msub>
               <mrow>
                 <mi>t</mi>
@@ -1742,11 +1742,11 @@ animal.</span>
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
             <mrow>
@@ -1754,7 +1754,7 @@ animal.</span>
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msqrt>
             <mrow>
               <msup>
@@ -1765,7 +1765,7 @@ animal.</span>
                   <mn>2</mn>
                 </mrow>
               </msup>
-              <mo class="MathClass-bin">×</mo>
+              <mo>×</mo>
               <msup>
                 <mrow>
                   <mn>1</mn>
@@ -1774,7 +1774,7 @@ animal.</span>
                   <mn>2</mn>
                 </mrow>
               </msup>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msup>
                 <mrow>
                   <mfenced close=")" open="(" separators>
@@ -1794,7 +1794,7 @@ animal.</span>
                               <mfrac>
                                 <mrow>
                                   <mi>t</mi>
-                                  <mo class="MathClass-bin">-</mo>
+                                  <mo>-</mo>
                                   <msub>
                                     <mrow>
                                       <mi>t</mi>
@@ -1829,7 +1829,7 @@ animal.</span>
                           </msub>
                         </mrow>
                       </mfrac>
-                      <mo class="MathClass-bin">-</mo>
+                      <mo>-</mo>
                       <mfrac>
                         <mrow>
                           <msub>
@@ -1852,7 +1852,7 @@ animal.</span>
                           </msub>
                         </mrow>
                       </mfrac>
-                      <mo class="qopname">sin</mo>
+                      <mo>sin</mo>
                       
                       <mfenced close=")" open="(" separators>
                         <mrow>
@@ -1874,7 +1874,7 @@ animal.</span>
                   <mn>2</mn>
                 </mrow>
               </msup>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msup>
                 <mrow>
                   <mfenced close=")" open="(" separators>
@@ -1908,7 +1908,7 @@ animal.</span>
                   <mn>2</mn>
                 </mrow>
               </msup>
-              <mo class="qopname">cos</mo>
+              <mo>cos</mo>
               
               <msup>
                 <mrow>
@@ -1934,7 +1934,7 @@ animal.</span>
           </msqrt>
         </math>
       </td>
-      <td class="eq-no">(4)</td>
+      <td>(4)</td>
     </tr>
   </tbody>
 </table>
@@ -1956,16 +1956,16 @@ animal.</span>
         <mi>t</mi>
       </mrow>
     </mfrac>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>1</mn>
-  </math>, the derivative of the first component of the vector in equation <a href="#x1-9003r2">2</a>, has no dimension, then we need to introduce this coefficient whose dimension is a frequency<span class="footnote-mark"><a href="#fn4x0" id="fn4x0-bk"><sup class="textsuperscript" id="x1-10002f4">[4]</sup></a></span>.
+  </math>, the derivative of the first component of the vector in equation <a href="#x1-9003r2">2</a>, has no dimension, then we need to introduce this coefficient whose dimension is a frequency<span class="footnote-mark"><a href="#fn4x0" id="fn4x0-bk"><sup id="x1-10002f4">[4]</sup></a></span>.
 </p>
 <p class="indent">
   When
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>α</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math> we can simplify <a href="#x1-10001r4">4</a> to:
 </p>
@@ -1993,11 +1993,11 @@ animal.</span>
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
             <mrow>
@@ -2005,7 +2005,7 @@ animal.</span>
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msqrt>
             <mrow>
               <msup>
@@ -2027,7 +2027,7 @@ animal.</span>
                               <mfrac>
                                 <mrow>
                                   <mi>t</mi>
-                                  <mo class="MathClass-bin">-</mo>
+                                  <mo>-</mo>
                                   <msub>
                                     <mrow>
                                       <mi>t</mi>
@@ -2069,7 +2069,7 @@ animal.</span>
                   <mn>2</mn>
                 </mrow>
               </msup>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <msup>
                 <mrow>
                   <mfenced close=")" open="(" separators>
@@ -2103,7 +2103,7 @@ animal.</span>
                   <mn>2</mn>
                 </mrow>
               </msup>
-              <mo class="MathClass-bin">-</mo>
+              <mo>-</mo>
               <mn>2</mn>
               <mfrac>
                 <mrow>
@@ -2128,7 +2128,7 @@ animal.</span>
                       <mfrac>
                         <mrow>
                           <mi>t</mi>
-                          <mo class="MathClass-bin">-</mo>
+                          <mo>-</mo>
                           <msub>
                             <mrow>
                               <mi>t</mi>
@@ -2166,7 +2166,7 @@ animal.</span>
                   </msubsup>
                 </mrow>
               </mfrac>
-              <mo class="qopname">sin</mo>
+              <mo>sin</mo>
               
               <mfenced close=")" open="(" separators>
                 <mrow>
@@ -2185,7 +2185,7 @@ animal.</span>
           </msqrt>
         </math>
       </td>
-      <td class="eq-no">(5)</td>
+      <td>(5)</td>
     </tr>
   </tbody>
 </table>
@@ -2194,7 +2194,7 @@ animal.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>α</mi>
-    <mo class="MathClass-rel">≠</mo>
+    <mo>≠</mo>
     <mn>0</mn>
   </math>, even in the frozen case, biological time would flow with
   
@@ -2224,25 +2224,25 @@ animal.</span>
       </mrow>
     </msub>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
-    <mo class="MathClass-rel">≥</mo>
+    <mo>≥</mo>
     <mi>α</mi>
   </math>. It seems then natural to suggest that
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>α</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>. Moreover, for
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>α</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>, we go back to allometric relations, since, in this case,
   
@@ -2272,11 +2272,11 @@ animal.</span>
       </mrow>
     </msub>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   is proportional to
@@ -2321,7 +2321,7 @@ animal.</span>
       </mrow>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mn>4</mn>
       </mrow>
     </msubsup>
@@ -2353,11 +2353,11 @@ animal.</span>
       </mrow>
     </msub>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, which is a frequency, to
   
@@ -2370,16 +2370,16 @@ animal.</span>
         <mi>f</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
         <mn>1</mn>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mn>4</mn>
       </mrow>
     </msubsup>
   </math>, as it should be.
 </p>
 <p class="indent">
-  Another way to express this is to say that physical time <span class="cmti-10">per se </span>does not make biological organization get older: it is only when there is a biological activity (which in return is of course always
+  Another way to express this is to say that physical time <em>per se </em>does not make biological organization get older: it is only when there is a biological activity (which in return is of course always
   associated with physical time) that aging appears.
 </p>
 <p class="indent">
@@ -2387,11 +2387,11 @@ animal.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>z</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, axis: since
   
@@ -2402,7 +2402,7 @@ animal.</span>
         <mfrac>
           <mrow>
             <mi>t</mi>
-            <mo class="MathClass-bin">-</mo>
+            <mo>-</mo>
             <msub>
               <mrow>
                 <mi>t</mi>
@@ -2430,10 +2430,10 @@ animal.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
-        <mo class="MathClass-bin">×</mo>
+        <mo>×</mo>
         <msup>
           <mrow>
             <mi>t</mi>
@@ -2443,24 +2443,24 @@ animal.</span>
           </mrow>
         </msup>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   plane, a positive
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>z</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   corresponds to a positive
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="qopname">sin</mo>
+    <mo>sin</mo>
     
     <mfenced close=")" open="(" separators>
       <mrow>
@@ -2489,8 +2489,8 @@ animal.</span>
         <mi>i</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
-    <mstyle class="text">
+    <mo>=</mo>
+    <mstyle>
       <mtext>Cst</mtext>
     </mstyle>
   </math>.
@@ -2507,11 +2507,11 @@ animal.</span>
                   <mi>∂</mi>
                   <msub>
                     <mrow>
-                      <mover class="overrightarrow">
+                      <mover>
                         <mrow>
                           <mi>T</mi>
                         </mrow>
-                        <mo class="MathClass-op">⃗</mo>
+                        <mo>⃗</mo>
                       </mover>
                     </mrow>
                     <mrow>
@@ -2526,13 +2526,13 @@ animal.</span>
                     </mrow>
                   </msub>
                   <mrow>
-                    <mo class="MathClass-open">(</mo>
+                    <mo>(</mo>
                     <mrow>
                       <mi>t</mi>
-                      <mo class="MathClass-punc">,</mo>
+                      <mo>,</mo>
                       <mi>θ</mi>
                     </mrow>
-                    <mo class="MathClass-close">)</mo>
+                    <mo>)</mo>
                   </mrow>
                 </mrow>
                 <mrow>
@@ -2542,7 +2542,7 @@ animal.</span>
               </mfrac>
             </mrow>
           </mfenced>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msub>
             <mrow>
               <mi>R</mi>
@@ -2552,26 +2552,26 @@ animal.</span>
             </mrow>
           </msub>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>t</mi>
-              <mo class="MathClass-punc">,</mo>
+              <mo>,</mo>
               <mi>θ</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
-          <mo class="MathClass-rel">=</mo>
-          <mstyle class="text">
+          <mo>=</mo>
+          <mstyle>
             <mtext>Cst</mtext>
           </mstyle>
         </math>
       </td>
-      <td class="eq-no">(6)</td>
+      <td>(6)</td>
     </tr>
   </tbody>
 </table>
 <p class="indent">
-  This assumption “geometrizes” time even further: acceleration and slow-down will be <span class="cmti-10">seen </span>as contraction and enlargement of a cylinder in §<a href="#x1-170004e4e2">4.4.2</a>. In
+  This assumption “geometrizes” time even further: acceleration and slow-down will be <em>seen </em>as contraction and enlargement of a cylinder in §<a href="#x1-170004e4e2">4.4.2</a>. In
   that section, as an application, we will develop a geometrical analysis of biological rate variability, and, as an example, we will consider heart rate. Note that this radius
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -2586,10 +2586,10 @@ animal.</span>
   </math>
   is the dimension accommodating the biological rhythms, thus it is not a physical dimension (it is a pure number). Our assumption is consistent with the idea that each iteration along the compacified time contributes equally to aging.
 </p>
-<h2 class="sectionHead" id="4-analysis-of-the-model"><span class="titlemark" id="x1-110004">4 </span>Analysis of the model</h2>
-<p class="noindent">In this section we will explore the various biological aspects our approach allows to put together, mainly on the questions of interspecific and intraspecific allometry and on (heart) rate variability.</p>
-<h3 class="subsectionHead" id="41-physical-periodicity-of-compacified-time"><span class="titlemark" id="x1-120004e1">4.1 </span>Physical periodicity of compacified time</h3>
-<p class="noindent">
+<h2 id="4-analysis-of-the-model"><span id="x1-110004">4 </span>Analysis of the model</h2>
+<p>In this section we will explore the various biological aspects our approach allows to put together, mainly on the questions of interspecific and intraspecific allometry and on (heart) rate variability.</p>
+<h3 id="41-physical-periodicity-of-compacified-time"><span id="x1-120004e1">4.1 </span>Physical periodicity of compacified time</h3>
+<p>
   Since
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -2618,11 +2618,11 @@ animal.</span>
       </mrow>
     </msub>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   provides the frequency of the biological rhythm, it is interesting to look for a simple analytical expression of the period associated. To do so, we perform a Taylor development (under the hypothesis
@@ -2641,7 +2641,7 @@ animal.</span>
         <mfrac>
           <mrow>
             <mi>t</mi>
-            <mo class="MathClass-bin">-</mo>
+            <mo>-</mo>
             <msub>
               <mrow>
                 <mi>t</mi>
@@ -2664,7 +2664,7 @@ animal.</span>
         </mfrac>
       </mrow>
     </mfenced>
-    <mo class="MathClass-rel">≫</mo>
+    <mo>≫</mo>
     <msub>
       <mrow>
         <mi>R</mi>
@@ -2705,11 +2705,11 @@ animal.</span>
                     </mrow>
                   </msub>
                   <mrow>
-                    <mo class="MathClass-open">(</mo>
+                    <mo>(</mo>
                     <mrow>
                       <mi>t</mi>
                     </mrow>
-                    <mo class="MathClass-close">)</mo>
+                    <mo>)</mo>
                   </mrow>
                 </mrow>
                 <mrow>
@@ -2719,7 +2719,7 @@ animal.</span>
               </mfrac>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">≃</mo>
+          <mo>≃</mo>
           <msub>
             <mrow>
               <mi>τ</mi>
@@ -2748,7 +2748,7 @@ animal.</span>
                       <mfrac>
                         <mrow>
                           <mi>t</mi>
-                          <mo class="MathClass-bin">-</mo>
+                          <mo>-</mo>
                           <msub>
                             <mrow>
                               <mi>t</mi>
@@ -2773,7 +2773,7 @@ animal.</span>
                   </mfenced>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mfrac>
                 <mrow>
                   <msub>
@@ -2801,7 +2801,7 @@ animal.</span>
                           <mfrac>
                             <mrow>
                               <mi>t</mi>
-                              <mo class="MathClass-bin">-</mo>
+                              <mo>-</mo>
                               <msub>
                                 <mrow>
                                   <mi>t</mi>
@@ -2831,7 +2831,7 @@ animal.</span>
                   </msup>
                 </mrow>
               </mfrac>
-              <mo class="qopname">sin</mo>
+              <mo>sin</mo>
               
               <mfenced close=")" open="(" separators>
                 <mrow>
@@ -2850,7 +2850,7 @@ animal.</span>
           </mfenced>
         </math>
       </td>
-      <td class="eq-no">(7)</td>
+      <td>(7)</td>
     </tr>
   </tbody>
 </table>
@@ -2871,7 +2871,7 @@ animal.</span>
         <mfrac>
           <mrow>
             <mi>t</mi>
-            <mo class="MathClass-bin">-</mo>
+            <mo>-</mo>
             <msub>
               <mrow>
                 <mi>t</mi>
@@ -2894,7 +2894,7 @@ animal.</span>
         </mfrac>
       </mrow>
     </mfenced>
-    <mo class="MathClass-rel">≃</mo>
+    <mo>≃</mo>
     <mi>C</mi>
     <mi>s</mi>
     <mi>t</mi>
@@ -2913,9 +2913,9 @@ animal.</span>
     <mfenced close=")" open="(" separators>
       <mrow>
         <mi>a</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mi>b</mi>
-        <mo class="qopname">sin</mo>
+        <mo>sin</mo>
         
         <mfenced close=")" open="(" separators>
           <mrow>
@@ -3001,7 +3001,7 @@ animal.</span>
             <mfrac>
               <mrow>
                 <mi>t</mi>
-                <mo class="MathClass-bin">-</mo>
+                <mo>-</mo>
                 <msub>
                   <mrow>
                     <mi>t</mi>
@@ -3026,7 +3026,7 @@ animal.</span>
         </mfenced>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
         <mn>2</mn>
       </mrow>
     </msup>
@@ -3049,7 +3049,7 @@ animal.</span>
             <mfrac>
               <mrow>
                 <mi>t</mi>
-                <mo class="MathClass-bin">-</mo>
+                <mo>-</mo>
                 <msub>
                   <mrow>
                     <mi>t</mi>
@@ -3074,7 +3074,7 @@ animal.</span>
         </mfenced>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
         <mn>1</mn>
       </mrow>
     </msup>
@@ -3087,7 +3087,7 @@ animal.</span>
       </mrow>
       <mrow>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>1</mn>
         <mn>6</mn>
       </mrow>
@@ -3102,7 +3102,7 @@ animal.</span>
       </mrow>
       <mrow>
         <mn>0</mn>
-        <mo class="MathClass-punc">.</mo>
+        <mo>.</mo>
         <mn>7</mn>
         <mn>5</mn>
       </mrow>
@@ -3110,33 +3110,33 @@ animal.</span>
   </math>
   for humans (between 2 months and 15 years).
 </p>
-<h3 class="subsectionHead" id="42-biological-irreversibility"><span class="titlemark" id="x1-130004e2">4.2 </span>Biological irreversibility</h3>
+<h3 id="42-biological-irreversibility"><span id="x1-130004e2">4.2 </span>Biological irreversibility</h3>
 <figure class="figure" id="x1-130073">
-  <div class="noindent picgrid3">
-    <img alt="Cofluent case" src="mouetsca.png" width="270" class="img1 zoom darkFilter darkFilterT" />
-    <img alt="Minimaly cofluent case " src="mouetca.png" width="270" class="img2 zoom darkFilter darkFilterT" />
-    <img alt="Non-cofluent case" src="mouetnca.png" width="270" class="img3 zoom darkFilter darkFilterT" />
+  <div class="picgrid3">
+    <img alt="Cofluent case" src="mouetsca.png" width="270" class="img1 darkFilter darkFilterT" />
+    <img alt="Minimaly cofluent case " src="mouetca.png" width="270" class="img2 darkFilter darkFilterT" />
+    <img alt="Non-cofluent case" src="mouetnca.png" width="270" class="img3 darkFilter darkFilterT" />
     <figcaption class="sub1" id="x1-13001r1">(a) Cofluent case </figcaption><figcaption class="sub2" id="x1-13002r2"> (b) Minimaly cofluent case </figcaption><figcaption class="sub3" id="x1-13003r3"> (c) Non-cofluent case</figcaption>
   </div>
-  <div  class="minipage picgrid3">
-    <img alt="Cofluent case" src="mouetscad.png" class="img1 zoom darkFilter darkFilterT" width="270" />
+  <div  class="picgrid3">
+    <img alt="Cofluent case" src="mouetscad.png" class="img1 darkFilter darkFilterT" width="270" />
     <figcaption class="sub1" id="x1-13004r4">(d) Cofluent case  </figcaption>
-    <img alt="Minimally cofluent case" src="mouetcad.png" class="img2 zoom darkFilter darkFilterT" width="270" />
+    <img alt="Minimally cofluent case" src="mouetcad.png" class="img2 darkFilter darkFilterT" width="270" />
     <figcaption class="sub2" id="x1-13005r5">(e) Minimally cofluent case </figcaption>
-    <img alt="Non-cofluent case" src="mouetncad.png" class="img3 zoom darkFilter darkFilterT" width="270" />
+    <img alt="Non-cofluent case" src="mouetncad.png" class="img3 darkFilter darkFilterT" width="270" />
     <figcaption class="sub3" id="x1-13006r6">(f) Non-cofluent case </figcaption>
   </div>
-  <figcaption class="caption">
+  <figcaption>
     <span class="id">Figure 3:</span>
-    <span class="content"><span class="cmti-10">Illustration of the three scenari. </span><span class="small-caps">top</span>: the scheme
+    <span class="content"><em>Illustration of the three scenari. </em><span class="small-caps">top</span>: the scheme
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <msub>
           <mrow>
-            <mover class="overrightarrow">
+            <mover>
               <mrow>
                 <mi>T</mi>
               </mrow>
-              <mo class="MathClass-op">⃗</mo>
+              <mo>⃗</mo>
             </mover>
           </mrow>
           <mrow>
@@ -3151,17 +3151,17 @@ animal.</span>
           </mrow>
         </msub>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>t</mi>
-            <mo class="MathClass-punc">,</mo>
+            <mo>,</mo>
             <mi>θ</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </math>
 and
-<span class="eccc1095-"><span class="small-caps">bottom</span>
+<span><span class="small-caps">bottom</span>
 </span>its time derivative
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mfrac>
@@ -3169,11 +3169,11 @@ and
             <mi>∂</mi>
             <msub>
               <mrow>
-                <mover class="overrightarrow">
+                <mover>
                   <mrow>
                     <mi>T</mi>
                   </mrow>
-                  <mo class="MathClass-op">⃗</mo>
+                  <mo>⃗</mo>
                 </mover>
               </mrow>
               <mrow>
@@ -3188,13 +3188,13 @@ and
               </mrow>
             </msub>
             <mrow>
-              <mo class="MathClass-open">(</mo>
+              <mo>(</mo>
               <mrow>
                 <mi>t</mi>
-                <mo class="MathClass-punc">,</mo>
+                <mo>,</mo>
                 <mi>θ</mi>
               </mrow>
-              <mo class="MathClass-close">)</mo>
+              <mo>)</mo>
             </mrow>
           </mrow>
           <mrow>
@@ -3203,7 +3203,7 @@ and
           </mrow>
         </mfrac>
       </math>.
-<span class="eccc1095-"><span class="small-caps">from left to right</span>
+<span><span class="small-caps">from left to right</span>
 </span>: Cofluent case, minimally cofluent case and non-cofluent case. Since the radius of the compacified time is proportional to its physical rate when looking at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mfrac>
@@ -3211,11 +3211,11 @@ and
             <mi>∂</mi>
             <msub>
               <mrow>
-                <mover class="overrightarrow">
+                <mover>
                   <mrow>
                     <mi>T</mi>
                   </mrow>
-                  <mo class="MathClass-op">⃗</mo>
+                  <mo>⃗</mo>
                 </mover>
               </mrow>
               <mrow>
@@ -3230,13 +3230,13 @@ and
               </mrow>
             </msub>
             <mrow>
-              <mo class="MathClass-open">(</mo>
+              <mo>(</mo>
               <mrow>
                 <mi>t</mi>
-                <mo class="MathClass-punc">,</mo>
+                <mo>,</mo>
                 <mi>θ</mi>
               </mrow>
-              <mo class="MathClass-close">)</mo>
+              <mo>)</mo>
             </mrow>
           </mrow>
           <mrow>
@@ -3254,7 +3254,7 @@ and
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <msup>
           <mrow>
@@ -3265,17 +3265,17 @@ and
           </mrow>
         </msup>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, of our reference system. Since this aspect of biological time is irreversible and flows in the same direction than physical time (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>τ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   is an increasing function of
@@ -3287,11 +3287,11 @@ and
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
       <mrow>
-        <mover class="overrightarrow">
+        <mover>
           <mrow>
             <mi>G</mi>
           </mrow>
-          <mo class="MathClass-op">⃗</mo>
+          <mo>⃗</mo>
         </mover>
       </mrow>
       <mrow>
@@ -3306,12 +3306,12 @@ and
       </mrow>
     </msub>
   </math>
-  in equation <a href="#x1-9003r2">2</a> should increase with respect to this direction. When this condition is met, we will say that these times are “<span class="cmti-10">cofluent</span>”. This can be easily
+  in equation <a href="#x1-9003r2">2</a> should increase with respect to this direction. When this condition is met, we will say that these times are “<em>cofluent</em>”. This can be easily
   mathematized by looking at the partial derivative of the
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <msup>
           <mrow>
@@ -3322,7 +3322,7 @@ and
           </mrow>
         </msup>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   component of
@@ -3330,11 +3330,11 @@ and
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
       <mrow>
-        <mover class="overrightarrow">
+        <mover>
           <mrow>
             <mi>G</mi>
           </mrow>
-          <mo class="MathClass-op">⃗</mo>
+          <mo>⃗</mo>
         </mover>
       </mrow>
       <mrow>
@@ -3354,11 +3354,11 @@ and
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
       <mrow>
-        <mover class="overrightarrow">
+        <mover>
           <mrow>
             <mi>e</mi>
           </mrow>
-          <mo class="MathClass-op">⃗</mo>
+          <mo>⃗</mo>
         </mover>
       </mrow>
       <mrow>
@@ -3388,11 +3388,11 @@ and
               <mi>∂</mi>
               <msub>
                 <mrow>
-                  <mover class="overrightarrow">
+                  <mover>
                     <mrow>
                       <mi>G</mi>
                     </mrow>
-                    <mo class="MathClass-op">⃗</mo>
+                    <mo>⃗</mo>
                   </mover>
                 </mrow>
                 <mrow>
@@ -3407,13 +3407,13 @@ and
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
-                  <mo class="MathClass-punc">,</mo>
+                  <mo>,</mo>
                   <mi>θ</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
             <mrow>
@@ -3421,14 +3421,14 @@ and
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-punc">.</mo>
+          <mo>.</mo>
           <msub>
             <mrow>
-              <mover class="overrightarrow">
+              <mover>
                 <mrow>
                   <mi>e</mi>
                 </mrow>
-                <mo class="MathClass-op">⃗</mo>
+                <mo>⃗</mo>
               </mover>
             </mrow>
             <mrow>
@@ -3442,7 +3442,7 @@ and
               </msup>
             </mrow>
           </msub>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mn>1</mn>
@@ -3471,7 +3471,7 @@ and
               <mfrac>
                 <mrow>
                   <mi>t</mi>
-                  <mo class="MathClass-bin">-</mo>
+                  <mo>-</mo>
                   <msub>
                     <mrow>
                       <mi>t</mi>
@@ -3494,7 +3494,7 @@ and
               </mfrac>
             </mrow>
           </mfenced>
-          <mo class="MathClass-bin">-</mo>
+          <mo>-</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -3517,7 +3517,7 @@ and
               </msub>
             </mrow>
           </mfrac>
-          <mo class="qopname">sin</mo>
+          <mo>sin</mo>
           
           <mfenced close=")" open="(" separators>
             <mrow>
@@ -3534,7 +3534,7 @@ and
           </mfenced>
         </math>
       </td>
-      <td class="eq-no">(8)</td>
+      <td>(8)</td>
     </tr>
   </tbody>
 </table>
@@ -3555,7 +3555,7 @@ and
         <mfrac>
           <mrow>
             <mi>t</mi>
-            <mo class="MathClass-bin">-</mo>
+            <mo>-</mo>
             <msub>
               <mrow>
                 <mi>t</mi>
@@ -3616,7 +3616,7 @@ and
         </mfrac>
       </mrow>
     </mfenced>
-  </math>. We then use equation <a href="#x1-10003r5">5</a> to derive their <span class="cmti-10">observable </span>consequences:
+  </math>. We then use equation <a href="#x1-10003r5">5</a> to derive their <em>observable </em>consequences:
 </p>
 <dl class="description">
   <dt class="description">
@@ -3656,7 +3656,7 @@ and
           </mfrac>
         </mrow>
       </mfenced>
-      <mo class="MathClass-rel">&amp;gt;</mo>
+      <mo>&amp;gt;</mo>
       <msub>
         <mrow>
           <mi>R</mi>
@@ -3666,7 +3666,7 @@ and
         </mrow>
       </msub>
     </math>
-    <span class="ecbx-1095">.</span>
+    .
   </dt>
   <dd class="description">
     In this case, biological age and the physical clock are cofluent, and the minimum rate is achieved during adult sleep (figure <a href="#x1-13001r1">3a</a> and
@@ -3709,7 +3709,7 @@ and
           </mfrac>
         </mrow>
       </mfenced>
-      <mo class="MathClass-rel">≃</mo>
+      <mo>≃</mo>
       <msub>
         <mrow>
           <mi>R</mi>
@@ -3719,7 +3719,7 @@ and
         </mrow>
       </msub>
     </math>
-    <span class="ecbx-1095">.</span>
+    .
   </dt>
   <dd class="description">
     In this case, they are minimally cofluent, the derivative tends to zero (during night or winter) when the organism grows older, that is the rate of the biological rhythm tends to
@@ -3766,7 +3766,7 @@ and
           </mfrac>
         </mrow>
       </mfenced>
-      <mo class="MathClass-rel">&amp;lt;</mo>
+      <mo>&amp;lt;</mo>
       <msub>
         <mrow>
           <mi>R</mi>
@@ -3776,7 +3776,7 @@ and
         </mrow>
       </msub>
     </math>
-    <span class="ecbx-1095">.</span>
+    .
   </dt>
   <dd class="description">
     in this case they are no longer cofluent, the nullification of the biological rate would appear during development, and, as a result, the slowest biological rhythm would appear during sleep of young individuals (figure
@@ -3796,8 +3796,8 @@ and
   It would be nice that our theoretical deduction, excluding, like in physical reasoning, the third mathematical possibility as meaningless, were empirically confirmed in large phyla. Conversely it would be also interesting if this
   theoretical derivation leads to the discovery of species where also the third case is realized.
 </p>
-<h3 class="subsectionHead" id="43-allometry-and-physical-rhythms"><span id="x1-140004e3" class="titlemark">4.3 </span>Allometry and physical rhythms</h3>
-<p class="noindent">
+<h3 id="43-allometry-and-physical-rhythms"><span id="x1-140004e3">4.3 </span>Allometry and physical rhythms</h3>
+<p>
   When we consider organisms with different adult masses (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
@@ -3830,7 +3830,7 @@ and
         <mi>i</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">∝</mo>
+    <mo>∝</mo>
     <msubsup>
       <mrow>
         <mi>W</mi>
@@ -3840,7 +3840,7 @@ and
       </mrow>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mn>4</mn>
       </mrow>
     </msubsup>
@@ -3860,11 +3860,11 @@ and
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   axis (as far as
@@ -3893,22 +3893,22 @@ and
   An other way to illustrate these aspects is to count the lifelong number of iterations of cycles: for biological cycles, this number does not vary much when considering different species, whereas it is strictly proportional to life span
   for physical ones.
 </p>
-<h3 class="subsectionHead" id="44-rate-variability"><span id="x1-150004e4" class="titlemark">4.4 </span> Rate Variability</h3>
-<p class="noindent">
+<h3 id="44-rate-variability"><span id="x1-150004e4">4.4 </span> Rate Variability</h3>
+<p>
   Let us first introduce informally the applications we will hint to in this section, where the data are obtained from the medical references in place. Our approach to biological time leads naturally, as we will further specify, to a
-  representation by a cylinder whose radius is proportional to the cardiac <span class="cmti-10">rate</span>. If we assume that n heartbeats yield a complete rotation around the cylinder, then a faster heart rate would appear as a
+  representation by a cylinder whose radius is proportional to the cardiac <em>rate</em>. If we assume that n heartbeats yield a complete rotation around the cylinder, then a faster heart rate would appear as a
   circular outgrowth (a sudden increase in the radius). In this representation, a healthy individual has a complex cardiac dynamics during the day, with frequent rhythms’ accelerations of varying length (from seconds to many hours). This
   shows up in the figures by the many circular outgrowths of different radii. On the contrary, an individual with an artificially regulated pace (with a pacemaker, say) gives a relatively smooth cylinder. The last figure below corresponds
   to a sudden cardiac death, without particular symptoms.
 </p>
 <p class="indent">
-  Of course we do not provide a <span class="cmti-10">theoretical determination </span>of spontaneous biological rates variability, but just a <span class="cmti-10">geometrical representation</span>. As a matter of fact in our
-  framework, it is quite straightforward to explore the <span class="cmti-10">structure </span>of biological rhythms and of their variations. More precisely, we can easily and effectively represent raw datas (for example the series of
+  Of course we do not provide a <em>theoretical determination </em>of spontaneous biological rates variability, but just a <em>geometrical representation</em>. As a matter of fact in our
+  framework, it is quite straightforward to explore the <em>structure </em>of biological rhythms and of their variations. More precisely, we can easily and effectively represent raw datas (for example the series of
   “beat to beat” interval over time). As a result, we obtain more than a qualitative schema: it is a theoretical grounded representation of the “anatomy” (and pathological anatomy) of biological time. First we need to see how we can use
   scales in our framework.
 </p>
-<h4 class="subsubsectionHead" id="441-renormalization"><span class="titlemark" id="x1-160004e4e1">4.4.1 </span>Renormalization</h4>
-<p class="noindent">
+<h4 id="441-renormalization"><span id="x1-160004e4e1">4.4.1 </span>Renormalization</h4>
+<p>
   If we want to consider
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -3924,7 +3924,7 @@ and
       <mrow>
         <mi>θ</mi>
       </mrow>
-      <mo class="MathClass-op">̃</mo>
+      <mo>̃</mo>
     </mover>
   </math>
   we obtain
@@ -3934,9 +3934,9 @@ and
       <mrow>
         <mi>θ</mi>
       </mrow>
-      <mo class="MathClass-op">̃</mo>
+      <mo>̃</mo>
     </mover>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mfrac>
       <mrow>
         <mi>θ</mi>
@@ -3955,7 +3955,7 @@ and
           <mrow>
             <mi>s</mi>
           </mrow>
-          <mo class="MathClass-op">̃</mo>
+          <mo>̃</mo>
         </mover>
       </mrow>
       <mrow>
@@ -3969,7 +3969,7 @@ and
         </msub>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mfrac>
       <mrow>
         <msub>
@@ -4006,11 +4006,11 @@ and
                   <mi>∂</mi>
                   <msub>
                     <mrow>
-                      <mover class="overrightarrow">
+                      <mover>
                         <mrow>
                           <mi>T</mi>
                         </mrow>
-                        <mo class="MathClass-op">⃗</mo>
+                        <mo>⃗</mo>
                       </mover>
                     </mrow>
                     <mrow>
@@ -4025,13 +4025,13 @@ and
                     </mrow>
                   </msub>
                   <mrow>
-                    <mo class="MathClass-open">(</mo>
+                    <mo>(</mo>
                     <mrow>
                       <mi>t</mi>
-                      <mo class="MathClass-punc">,</mo>
+                      <mo>,</mo>
                       <mi>θ</mi>
                     </mrow>
-                    <mo class="MathClass-close">)</mo>
+                    <mo>)</mo>
                   </mrow>
                 </mrow>
                 <mrow>
@@ -4041,7 +4041,7 @@ and
               </mfrac>
             </mrow>
           </mfenced>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <msub>
@@ -4050,7 +4050,7 @@ and
                     <mrow>
                       <mi>R</mi>
                     </mrow>
-                    <mo class="MathClass-op">̃</mo>
+                    <mo>̃</mo>
                   </mover>
                 </mrow>
                 <mrow>
@@ -4062,13 +4062,13 @@ and
               <mi>n</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
-          <mstyle class="text">
+          <mo>=</mo>
+          <mstyle>
             <mtext>Cst</mtext>
           </mstyle>
         </math>
       </td>
-      <td class="eq-no">(9)</td>
+      <td>(9)</td>
     </tr>
   </tbody>
 </table>
@@ -4082,14 +4082,14 @@ and
           <mrow>
             <mi>R</mi>
           </mrow>
-          <mo class="MathClass-op">̃</mo>
+          <mo>̃</mo>
         </mover>
       </mrow>
       <mrow>
         <mi>i</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <msub>
       <mrow>
         <mi>R</mi>
@@ -4103,7 +4103,7 @@ and
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <msup>
           <mrow>
@@ -4114,18 +4114,18 @@ and
           </mrow>
         </msup>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   and
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>z</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   axis by a factor
@@ -4146,19 +4146,19 @@ and
   </math> iterations.
 </p>
 <figure class="figure" id="x1-160024">
-  <img alt="Renormalization and principles of variability representation." src="exp-4+0-.png" width="700" class=" zoom darkFilter darkFilterT" />
-  <figcaption class="caption"><span class="id">Figure 4: </span><span class="content"><span class="cmti-10">Renormalization and principles of variability representation. </span>Here, we consider
+  <img alt="Renormalization and principles of variability representation." src="exp-4+0-.png" width="700" class="darkFilter darkFilterT" />
+  <figcaption><span class="id">Figure 4: </span><span class="content"><em>Renormalization and principles of variability representation. </em>Here, we consider
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mfrac>
           <mrow>
             <mi>∂</mi>
             <msub>
               <mrow>
-                <mover class="overrightarrow">
+                <mover>
                   <mrow>
                     <mi>T</mi>
                   </mrow>
-                  <mo class="MathClass-op">⃗</mo>
+                  <mo>⃗</mo>
                 </mover>
               </mrow>
               <mrow>
@@ -4173,13 +4173,13 @@ and
               </mrow>
             </msub>
             <mrow>
-              <mo class="MathClass-open">(</mo>
+              <mo>(</mo>
               <mrow>
                 <mi>t</mi>
-                <mo class="MathClass-punc">,</mo>
+                <mo>,</mo>
                 <mi>θ</mi>
               </mrow>
-              <mo class="MathClass-close">)</mo>
+              <mo>)</mo>
             </mrow>
           </mrow>
           <mrow>
@@ -4191,7 +4191,7 @@ and
 and we renormalize the compacified time by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>n</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mn>1</mn>
         <mn>0</mn>
       </math>. A change of speed for the iteration
@@ -4200,61 +4200,61 @@ and we renormalize the compacified time by
       </math> of the original compacified time appears as a sharp contrast between this iteration and its neighbors: iteration
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>m</mi>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
         <mn>1</mn>
       </math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>m</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mn>1</mn>
       </math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>m</mi>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
         <mn>1</mn>
         <mn>0</mn>
       </math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>m</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mn>1</mn>
         <mn>0</mn>
       </math>. As a result, if there is a coherence for 10 successive iterations, we obtain a fully
 circular outgrowth or contraction (for an acceleration or a slowdown respectively).</span></figcaption>
 </figure>
-<h4 class="subsubsectionHead" id="442-rate-variability"><span class="titlemark" id="x1-170004e4e2">4.4.2 </span>Rate Variability</h4>
+<h4 id="442-rate-variability"><span id="x1-170004e4e2">4.4.2 </span>Rate Variability</h4>
 <figure class="figure" id="x1-170065">
   <div class="center"  id="x1-17001r1">
     
-    <img alt="Comparison of the situations during sleep and wake. A global view (2 days)." src="dscheme8.png" class=" zoom darkFilter darkFilterT" />
-    <figcaption class="noindent" >
+    <img alt="Comparison of the situations during sleep and wake. A global view (2 days)." src="dscheme8.png" class="darkFilter darkFilterT" />
+    <figcaption >
       (a) A global view (2
       days).</figcaption>
-      <img  id="x1-17002r2" alt="Comparison of the situations during sleep and wake. Night, groups of 200 beats" src="dscheme3.png" class=" zoom darkFilter darkFilterT" />
-    <figcaption class="noindent" >
+      <img  id="x1-17002r2" alt="Comparison of the situations during sleep and wake. Night, groups of 200 beats" src="dscheme3.png" class="darkFilter darkFilterT" />
+    <figcaption >
       (b) Night, groups of 200
       beats
     </figcaption>
     
-      <img alt="Comparison of the situations during sleep and wake. Day, groups of 200 beats" src="dscheme4.png" class=" zoom darkFilter darkFilterT"  id="x1-17003r3"/>
-    <figcaption class="noindent" >
+      <img alt="Comparison of the situations during sleep and wake. Day, groups of 200 beats" src="dscheme4.png" class="darkFilter darkFilterT"  id="x1-17003r3"/>
+    <figcaption >
       (c) Day, groups of 200
       beats</figcaption>
-      <img  id="x1-17004r4" alt="Comparison of the situations during sleep and wake. Night, groups of 600 beats" src="dscheme6.png" class=" zoom darkFilter darkFilterT" />
-    <figcaption class="noindent" >
+      <img  id="x1-17004r4" alt="Comparison of the situations during sleep and wake. Night, groups of 600 beats" src="dscheme6.png" class="darkFilter darkFilterT" />
+    <figcaption >
        (d) Night, groups of 600
       beats
     </figcaption>
     
-      <img alt="Comparison of the situations during sleep and wake. Day, groups of 600 beats" src="dscheme5.png" class=" zoom darkFilter darkFilterT"  id="x1-17005r5"/>
-    <figcaption class="noindent" >
+      <img alt="Comparison of the situations during sleep and wake. Day, groups of 600 beats" src="dscheme5.png" class="darkFilter darkFilterT"  id="x1-17005r5"/>
+    <figcaption >
        (e) Day, groups of 600
       beats
     </figcaption>
   </div>
-  <figcaption class="caption">
+  <figcaption>
     <span class="id">Figure 5:</span>
-    <span class="content"><span class="cmti-10">Comparison of the situations during sleep and wake. </span>The point to notice here, is that the structure tends to become a regular cylinder during night at high scales, whereas the wake is always
+    <span class="content"><em>Comparison of the situations during sleep and wake. </em>The point to notice here, is that the structure tends to become a regular cylinder during night at high scales, whereas the wake is always
 complex. (Sample s20011 from The Long-Term ST Database, Goldberger et al. <a id="pagee25" href="#X0-PhysioNet">2000</a>). The series of beat to beat intervals provided by this database
 is used directly, in our framework, to estimate the few parameters we need and more importantly to provide the radii involved (each heartbeat is represented).</span>
   </figcaption>
@@ -4265,11 +4265,11 @@ is used directly, in our framework, to estimate the few parameters we need and m
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
       <mrow>
-        <mover class="overrightarrow">
+        <mover>
           <mrow>
             <mi>T</mi>
           </mrow>
-          <mo class="MathClass-op">⃗</mo>
+          <mo>⃗</mo>
         </mover>
       </mrow>
       <mrow>
@@ -4284,13 +4284,13 @@ is used directly, in our framework, to estimate the few parameters we need and m
       </mrow>
     </msub>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>θ</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   with respect to
@@ -4309,11 +4309,11 @@ is used directly, in our framework, to estimate the few parameters we need and m
               <mi>∂</mi>
               <msub>
                 <mrow>
-                  <mover class="overrightarrow">
+                  <mover>
                     <mrow>
                       <mi>T</mi>
                     </mrow>
-                    <mo class="MathClass-op">⃗</mo>
+                    <mo>⃗</mo>
                   </mover>
                 </mrow>
                 <mrow>
@@ -4328,13 +4328,13 @@ is used directly, in our framework, to estimate the few parameters we need and m
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>t</mi>
-                  <mo class="MathClass-punc">,</mo>
+                  <mo>,</mo>
                   <mi>θ</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
             <mrow>
@@ -4342,17 +4342,17 @@ is used directly, in our framework, to estimate the few parameters we need and m
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfenced close=")" open="(" separators>
             <mrow>
-              <mtable align="axis" class="array" equalcolumns="false" equalrows="false">
+              <mtable align="axis" equalcolumns="false" equalrows="false">
                 <mtr>
-                  <mtd class="array" columnalign="center">
+                  <mtd columnalign="center">
                     <mi>t</mi>
                   </mtd>
                 </mtr>
                 <mtr>
-                  <mtd class="array" columnalign="center">
+                  <mtd columnalign="center">
                     <mfrac>
                       <mrow>
                         <mn>1</mn>
@@ -4381,7 +4381,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
                         <mfrac>
                           <mrow>
                             <mi>t</mi>
-                            <mo class="MathClass-bin">-</mo>
+                            <mo>-</mo>
                             <msub>
                               <mrow>
                                 <mi>t</mi>
@@ -4404,7 +4404,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
                         </mfrac>
                       </mrow>
                     </mfenced>
-                    <mo class="MathClass-bin">-</mo>
+                    <mo>-</mo>
                     <mfrac>
                       <mrow>
                         <msub>
@@ -4427,7 +4427,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
                         </msub>
                       </mrow>
                     </mfrac>
-                    <mo class="qopname">sin</mo>
+                    <mo>sin</mo>
                     
                     <mfenced close=")" open="(" separators>
                       <mrow>
@@ -4442,7 +4442,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
                         <mi>t</mi>
                       </mrow>
                     </mfenced>
-                    <mo class="MathClass-bin">-</mo>
+                    <mo>-</mo>
                     <mn>2</mn>
                     <mi>π</mi>
                     <msub>
@@ -4472,13 +4472,13 @@ is used directly, in our framework, to estimate the few parameters we need and m
                       </mrow>
                     </msubsup>
                     <mrow>
-                      <mo class="MathClass-open">(</mo>
+                      <mo>(</mo>
                       <mrow>
                         <mi>t</mi>
                       </mrow>
-                      <mo class="MathClass-close">)</mo>
+                      <mo>)</mo>
                     </mrow>
-                    <mo class="qopname">sin</mo>
+                    <mo>sin</mo>
                     
                     <mfenced close=")" open="(" separators>
                       <mrow>
@@ -4500,20 +4500,20 @@ is used directly, in our framework, to estimate the few parameters we need and m
                           </mrow>
                         </msub>
                         <mrow>
-                          <mo class="MathClass-open">(</mo>
+                          <mo>(</mo>
                           <mrow>
                             <mi>t</mi>
                           </mrow>
-                          <mo class="MathClass-close">)</mo>
+                          <mo>)</mo>
                         </mrow>
-                        <mo class="MathClass-bin">+</mo>
+                        <mo>+</mo>
                         <mi>θ</mi>
                       </mrow>
                     </mfenced>
                   </mtd>
                 </mtr>
                 <mtr>
-                  <mtd class="array" columnalign="center">
+                  <mtd columnalign="center">
                     <mfrac>
                       <mrow>
                         <msub>
@@ -4536,7 +4536,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
                         </msub>
                       </mrow>
                     </mfrac>
-                    <mo class="qopname">cos</mo>
+                    <mo>cos</mo>
                     
                     <mfenced close=")" open="(" separators>
                       <mrow>
@@ -4551,7 +4551,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
                         <mi>t</mi>
                       </mrow>
                     </mfenced>
-                    <mo class="MathClass-bin">+</mo>
+                    <mo>+</mo>
                     <mn>2</mn>
                     <mi>π</mi>
                     <msub>
@@ -4581,13 +4581,13 @@ is used directly, in our framework, to estimate the few parameters we need and m
                       </mrow>
                     </msubsup>
                     <mrow>
-                      <mo class="MathClass-open">(</mo>
+                      <mo>(</mo>
                       <mrow>
                         <mi>t</mi>
                       </mrow>
-                      <mo class="MathClass-close">)</mo>
+                      <mo>)</mo>
                     </mrow>
-                    <mo class="qopname">cos</mo>
+                    <mo>cos</mo>
                     
                     <mfenced close=")" open="(" separators>
                       <mrow>
@@ -4609,13 +4609,13 @@ is used directly, in our framework, to estimate the few parameters we need and m
                           </mrow>
                         </msub>
                         <mrow>
-                          <mo class="MathClass-open">(</mo>
+                          <mo>(</mo>
                           <mrow>
                             <mi>t</mi>
                           </mrow>
-                          <mo class="MathClass-close">)</mo>
+                          <mo>)</mo>
                         </mrow>
-                        <mo class="MathClass-bin">+</mo>
+                        <mo>+</mo>
                         <mi>θ</mi>
                       </mrow>
                     </mfenced>
@@ -4626,7 +4626,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
           </mfenced>
         </math>
       </td>
-      <td class="eq-no">(10)</td>
+      <td>(10)</td>
     </tr>
   </tbody>
 </table>
@@ -4655,11 +4655,11 @@ is used directly, in our framework, to estimate the few parameters we need and m
       </mrow>
     </msubsup>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, appears directly as the radius of compacified time, (which has the physical dimension of a frequency now).
 </p>
@@ -4670,25 +4670,25 @@ is used directly, in our framework, to estimate the few parameters we need and m
     <msub>
       <mrow>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>t</mi>
             <mrow>
-              <mo class="MathClass-open">(</mo>
+              <mo>(</mo>
               <mrow>
                 <mi>m</mi>
               </mrow>
-              <mo class="MathClass-close">)</mo>
+              <mo>)</mo>
             </mrow>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </mrow>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-rel">≤</mo>
+        <mo>≤</mo>
         <mi>m</mi>
-        <mo class="MathClass-rel">≤</mo>
+        <mo>≤</mo>
         <mi>M</mi>
       </mrow>
     </msub>
@@ -4700,11 +4700,11 @@ is used directly, in our framework, to estimate the few parameters we need and m
         <mi>∂</mi>
         <msub>
           <mrow>
-            <mover class="overrightarrow">
+            <mover>
               <mrow>
                 <mi>T</mi>
               </mrow>
-              <mo class="MathClass-op">⃗</mo>
+              <mo>⃗</mo>
             </mover>
           </mrow>
           <mrow>
@@ -4719,13 +4719,13 @@ is used directly, in our framework, to estimate the few parameters we need and m
           </mrow>
         </msub>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>t</mi>
-            <mo class="MathClass-punc">,</mo>
+            <mo>,</mo>
             <mi>θ</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </mrow>
       <mrow>
@@ -4749,16 +4749,16 @@ is used directly, in our framework, to estimate the few parameters we need and m
               <mi>∂</mi>
               <msub>
                 <mrow>
-                  <mover class="overrightarrow">
+                  <mover>
                     <mrow>
                       <mover accent="true">
                         <mrow>
                           <mi>T</mi>
                         </mrow>
-                        <mo class="MathClass-op">^</mo>
+                        <mo>^</mo>
                       </mover>
                     </mrow>
-                    <mo class="MathClass-op">⃗</mo>
+                    <mo>⃗</mo>
                   </mover>
                 </mrow>
                 <mrow>
@@ -4773,11 +4773,11 @@ is used directly, in our framework, to estimate the few parameters we need and m
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>m</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
             <mrow>
@@ -4785,33 +4785,33 @@ is used directly, in our framework, to estimate the few parameters we need and m
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfenced close=")" open="(" separators>
             <mrow>
-              <mtable align="axis" class="array" equalcolumns="false" equalrows="false">
+              <mtable align="axis" equalcolumns="false" equalrows="false">
                 <mtr>
-                  <mtd class="array" columnalign="center">
+                  <mtd columnalign="center">
                     <mi>t</mi>
                     <mrow>
-                      <mo class="MathClass-open">(</mo>
+                      <mo>(</mo>
                       <mrow>
                         <mi>m</mi>
                       </mrow>
-                      <mo class="MathClass-close">)</mo>
+                      <mo>)</mo>
                     </mrow>
                   </mtd>
                 </mtr>
                 <mtr>
-                  <mtd class="array" columnalign="center">
+                  <mtd columnalign="center">
                     <mi>Â</mi>
-                    <mo class="MathClass-bin">-</mo>
+                    <mo>-</mo>
                     <mover accent="true">
                       <mrow>
                         <mi>R</mi>
                       </mrow>
-                      <mo class="MathClass-op">^</mo>
+                      <mo>^</mo>
                     </mover>
-                    <mo class="qopname">sin</mo>
+                    <mo>sin</mo>
                     
                     <mfenced close=")" open="(" separators>
                       <mrow>
@@ -4825,15 +4825,15 @@ is used directly, in our framework, to estimate the few parameters we need and m
                         </msub>
                         <mi>t</mi>
                         <mrow>
-                          <mo class="MathClass-open">(</mo>
+                          <mo>(</mo>
                           <mrow>
                             <mi>m</mi>
                           </mrow>
-                          <mo class="MathClass-close">)</mo>
+                          <mo>)</mo>
                         </mrow>
                       </mrow>
                     </mfenced>
-                    <mo class="MathClass-bin">-</mo>
+                    <mo>-</mo>
                     <mn>2</mn>
                     <mi>π</mi>
                     <mfrac>
@@ -4843,26 +4843,26 @@ is used directly, in our framework, to estimate the few parameters we need and m
                       <mrow>
                         <mi>t</mi>
                         <mrow>
-                          <mo class="MathClass-open">(</mo>
+                          <mo>(</mo>
                           <mrow>
                             <mi>m</mi>
-                            <mo class="MathClass-bin">+</mo>
+                            <mo>+</mo>
                             <mn>1</mn>
                           </mrow>
-                          <mo class="MathClass-close">)</mo>
+                          <mo>)</mo>
                         </mrow>
-                        <mo class="MathClass-bin">-</mo>
+                        <mo>-</mo>
                         <mi>t</mi>
                         <mrow>
-                          <mo class="MathClass-open">(</mo>
+                          <mo>(</mo>
                           <mrow>
                             <mi>m</mi>
                           </mrow>
-                          <mo class="MathClass-close">)</mo>
+                          <mo>)</mo>
                         </mrow>
                       </mrow>
                     </mfrac>
-                    <mo class="qopname">sin</mo>
+                    <mo>sin</mo>
                     
                     <mfenced close=")" open="(" separators>
                       <mrow>
@@ -4881,14 +4881,14 @@ is used directly, in our framework, to estimate the few parameters we need and m
                   </mtd>
                 </mtr>
                 <mtr>
-                  <mtd class="array" columnalign="center">
+                  <mtd columnalign="center">
                     <mover accent="true">
                       <mrow>
                         <mi>R</mi>
                       </mrow>
-                      <mo class="MathClass-op">^</mo>
+                      <mo>^</mo>
                     </mover>
-                    <mo class="qopname">cos</mo>
+                    <mo>cos</mo>
                     
                     <mfenced close=")" open="(" separators>
                       <mrow>
@@ -4902,15 +4902,15 @@ is used directly, in our framework, to estimate the few parameters we need and m
                         </msub>
                         <mi>t</mi>
                         <mrow>
-                          <mo class="MathClass-open">(</mo>
+                          <mo>(</mo>
                           <mrow>
                             <mi>m</mi>
                           </mrow>
-                          <mo class="MathClass-close">)</mo>
+                          <mo>)</mo>
                         </mrow>
                       </mrow>
                     </mfenced>
-                    <mo class="MathClass-bin">+</mo>
+                    <mo>+</mo>
                     <mn>2</mn>
                     <mi>π</mi>
                     <mfrac>
@@ -4920,26 +4920,26 @@ is used directly, in our framework, to estimate the few parameters we need and m
                       <mrow>
                         <mi>t</mi>
                         <mrow>
-                          <mo class="MathClass-open">(</mo>
+                          <mo>(</mo>
                           <mrow>
                             <mi>m</mi>
-                            <mo class="MathClass-bin">+</mo>
+                            <mo>+</mo>
                             <mn>1</mn>
                           </mrow>
-                          <mo class="MathClass-close">)</mo>
+                          <mo>)</mo>
                         </mrow>
-                        <mo class="MathClass-bin">-</mo>
+                        <mo>-</mo>
                         <mi>t</mi>
                         <mrow>
-                          <mo class="MathClass-open">(</mo>
+                          <mo>(</mo>
                           <mrow>
                             <mi>m</mi>
                           </mrow>
-                          <mo class="MathClass-close">)</mo>
+                          <mo>)</mo>
                         </mrow>
                       </mrow>
                     </mfrac>
-                    <mo class="qopname">cos</mo>
+                    <mo>cos</mo>
                     
                     <mfenced close=")" open="(" separators>
                       <mrow>
@@ -4962,7 +4962,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
           </mfenced>
         </math>
       </td>
-      <td class="eq-no">(11)</td>
+      <td>(11)</td>
     </tr>
   </tbody>
 </table>
@@ -5002,7 +5002,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
         <mfrac>
           <mrow>
             <mi>t</mi>
-            <mo class="MathClass-bin">-</mo>
+            <mo>-</mo>
             <msub>
               <mrow>
                 <mi>t</mi>
@@ -5033,7 +5033,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
       <mrow>
         <mi>R</mi>
       </mrow>
-      <mo class="MathClass-op">^</mo>
+      <mo>^</mo>
     </mover>
   </math>
   is an estimation of
@@ -5068,25 +5068,25 @@ is used directly, in our framework, to estimate the few parameters we need and m
     <msub>
       <mrow>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>t</mi>
             <mrow>
-              <mo class="MathClass-open">(</mo>
+              <mo>(</mo>
               <mrow>
                 <mi>m</mi>
               </mrow>
-              <mo class="MathClass-close">)</mo>
+              <mo>)</mo>
             </mrow>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </mrow>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-rel">≤</mo>
+        <mo>≤</mo>
         <mi>m</mi>
-        <mo class="MathClass-rel">≤</mo>
+        <mo>≤</mo>
         <mi>M</mi>
       </mrow>
     </msub>
@@ -5094,61 +5094,61 @@ is used directly, in our framework, to estimate the few parameters we need and m
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>m</mi>
-    <mo class="MathClass-rel">≤</mo>
+    <mo>≤</mo>
     <mi>M</mi>
-    <mo class="MathClass-bin">-</mo>
+    <mo>-</mo>
     <mi>n</mi>
-    <mo class="MathClass-bin">-</mo>
+    <mo>-</mo>
     <mn>1</mn>
   </math>, the triangles
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>m</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>m</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mn>1</mn>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>m</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mi>n</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   and
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>m</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>m</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mi>n</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>m</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mi>n</mi>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mn>1</mn>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>. It is worth mentioning that this approach allows to obtain an empirical version of
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
       <mrow>
-        <mover class="overrightarrow">
+        <mover>
           <mrow>
             <mi>T</mi>
           </mrow>
-          <mo class="MathClass-op">⃗</mo>
+          <mo>⃗</mo>
         </mover>
       </mrow>
       <mrow>
@@ -5163,13 +5163,13 @@ is used directly, in our framework, to estimate the few parameters we need and m
       </mrow>
     </msub>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>θ</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   too.
@@ -5187,7 +5187,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
   <a href="#x1-160024">4</a>), thus discriminating easily between the sleep situation (no correlations wider than
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="MathClass-rel">≃</mo>
+    <mo>≃</mo>
     <mn>1</mn>
     <mn>0</mn>
     <mn>0</mn>
@@ -5199,7 +5199,7 @@ is used directly, in our framework, to estimate the few parameters we need and m
   death in figure <a href="#x1-170096">6</a> computed with datas from the The Sudden Cardiac Death Holter Database, see Goldberger et al. <a id="pagee27" href="#X0-PhysioNet">2000</a>. This figure evidentiate the anatomy and the pathological anatomy of heart rhythms and suggests the extension of this approach to other biological rhythms which are
   less explored.
 </p>
-<ul class="itemize1">
+<ul>
   <li class="itemize">Figure <a href="#x1-170096">6</a>a is an example of a healthy case, which is characterized by a complex temporality during wake.</li>
   <li class="itemize">In figure <a href="#x1-170096">6</a>b, (intermittent) pacing leads to an excessively regular cylinder, with few heart rate variability.</li>
   <li class="itemize">
@@ -5222,69 +5222,69 @@ is used directly, in our framework, to estimate the few parameters we need and m
   decomposition in various components, whereas we only perform a geometrical and synthetic composition of them.
 </p>
 <figure class="figure" id="x1-170096">
-  <img alt="Comparison between a healthy situation and cases of sudden cardiac arrest. " src="path.png" class=" zoom darkFilter darkFilterT" />
-  <figcaption class="caption">
+  <img alt="Comparison between a healthy situation and cases of sudden cardiac arrest. " src="path.png" class="darkFilter darkFilterT" />
+  <figcaption>
     <span class="id">Figure 6:</span>
-    <span class="content"><span class="cmti-10">Comparison between a healthy situation and cases of sudden cardiac arrest. </span>(a) Healthy case, cf figure <a href="#x1-170065">5</a>. (b) Female aged 67 with sinus rhythm
+    <span class="content"><em>Comparison between a healthy situation and cases of sudden cardiac arrest. </em>(a) Healthy case, cf figure <a href="#x1-170065">5</a>. (b) Female aged 67 with sinus rhythm
 and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43, with sinus rhythm. (The data are from samples 51, 35 and 30 from The Sudden Cardiac Death Holter Database, see Goldberger et al.
 <a id="pagee29" href="#X0-PhysioNet">2000</a>).</span>
   </figcaption>
 </figure>
-<h2 class="sectionHead" id="5-more-discussion-on-the-general-schema-1"><span class="titlemark" id="x1-180005">5 </span>More discussion on the general schema 1.</h2>
-<h3 class="subsectionHead" id="51-the-evolutionary-axis">
-  <span class="titlemark" id="x1-190005e1">5.1 </span>The evolutionary axis
+<h2 id="5-more-discussion-on-the-general-schema-1"><span id="x1-180005">5 </span>More discussion on the general schema 1.</h2>
+<h3 id="51-the-evolutionary-axis">
+  <span id="x1-190005e1">5.1 </span>The evolutionary axis
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>τ</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, its angles with the horizontal
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>φ</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   and its gradients
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="qopname">tan</mo>
+    <mo>tan</mo>
     
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>φ</mi>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>t</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
 </h3>
-<p class="noindent">
+<p>
   The central line
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>τ</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, see figure <a href="#x1-90011">1</a>, is the “result” of the various components (physical time, external and internal rhythms) and it is supposed to refer to a “physiological” time associated to the
   evolution of the organism over the course of its life. In order to better understand the different chronological parts of life, this “axis” may be decomposed in distinct segments, each being characterized by their angle,
@@ -5299,7 +5299,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <msub>
           <mrow>
@@ -5309,7 +5309,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
             <mn>0</mn>
           </mrow>
         </msub>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <msub>
           <mrow>
             <mi>t</mi>
@@ -5318,7 +5318,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
             <mn>1</mn>
           </mrow>
         </msub>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <msub>
           <mrow>
             <mi>t</mi>
@@ -5327,16 +5327,16 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
             <mn>2</mn>
           </mrow>
         </msub>
-        <mo class="MathClass-punc">,</mo>
-        <mo class="MathClass-op">…</mo>
-        <mspace class="thinspace" width="0.3em"></mspace>
+        <mo>,</mo>
+        <mo>…</mo>
+        <mspace width="0.3em"></mspace>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>. We will in particular distinguish five parts (with unequal lengths).
 </p>
-<ol class="enumerate1">
-  <li class="enumerate" id="x1-19002x1">
+<ol>
+  <li id="x1-19002x1">
     Around
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -5356,16 +5356,16 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
       <mn>0</mn>
       <msup>
         <mrow>
-          <mspace class="thinspace" width="0.3em"></mspace>
+          <mspace width="0.3em"></mspace>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∘</mo>
+          <mo>∘</mo>
         </mrow>
       </msup>
     </math>
-    for example) and consequently with a very high gradient. This segment will correspond to <span class="cmti-10">embryogenesis</span>.
+    for example) and consequently with a very high gradient. This segment will correspond to <em>embryogenesis</em>.
   </li>
-  <li class="enumerate" id="x1-19004x2">
+  <li id="x1-19004x2">
     Around
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -5384,10 +5384,10 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
       <mn>0</mn>
       <msup>
         <mrow>
-          <mspace class="thinspace" width="0.3em"></mspace>
+          <mspace width="0.3em"></mspace>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∘</mo>
+          <mo>∘</mo>
         </mrow>
       </msup>
     </math>, for example). Time
@@ -5402,9 +5402,9 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         </mrow>
       </msub>
     </math>
-    would correspond to birth<span class="footnote-mark"><a href="#fn5x0" id="fn5x0-bk"><sup class="textsuperscript" id="x1-19005f5">[5]</sup></a></span> and the following segment to <span class="cmti-10">growth </span>(development).
+    would correspond to birth<span class="footnote-mark"><a href="#fn5x0" id="fn5x0-bk"><sup id="x1-19005f5">[5]</sup></a></span> and the following segment to <em>growth </em>(development).
   </li>
-  <li class="enumerate" id="x1-19007x3">
+  <li id="x1-19007x3">
     Around
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -5422,10 +5422,10 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
       <mn>5</mn>
       <msup>
         <mrow>
-          <mspace class="thinspace" width="0.3em"></mspace>
+          <mspace width="0.3em"></mspace>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∘</mo>
+          <mo>∘</mo>
         </mrow>
       </msup>
     </math>
@@ -5445,9 +5445,9 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         </mrow>
       </msub>
     </math>
-    would correspond to the apparition of the reproductive faculty (age of puberty<span class="footnote-mark"><a href="#fn6x0" id="fn6x0-bk"><sup class="textsuperscript" id="x1-19008f6">[6]</sup></a></span>) and to the entering into the phase of <span class="cmti-10">adult maturity</span>.
+    would correspond to the apparition of the reproductive faculty (age of puberty<span class="footnote-mark"><a href="#fn6x0" id="fn6x0-bk"><sup id="x1-19008f6">[6]</sup></a></span>) and to the entering into the phase of <em>adult maturity</em>.
   </li>
-  <li class="enumerate" id="x1-19010x4">
+  <li id="x1-19010x4">
     Around
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -5465,10 +5465,10 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
       <mn>0</mn>
       <msup>
         <mrow>
-          <mspace class="thinspace" width="0.3em"></mspace>
+          <mspace width="0.3em"></mspace>
         </mrow>
         <mrow>
-          <mo class="MathClass-bin">∘</mo>
+          <mo>∘</mo>
         </mrow>
       </msup>
     </math>
@@ -5484,9 +5484,9 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         </mrow>
       </msub>
     </math>
-    would correspond to the period of loss of fecundity (menopause, eventual andropause)<span class="footnote-mark"><a href="#fn7x0" id="fn7x0-bk"><sup class="textsuperscript" id="x1-19011f7">[7]</sup></a></span> and to the beginning of <span class="cmti-10">aging </span>as such.
+    would correspond to the period of loss of fecundity (menopause, eventual andropause)<span class="footnote-mark"><a href="#fn7x0" id="fn7x0-bk"><sup id="x1-19011f7">[7]</sup></a></span> and to the beginning of <em>aging </em>as such.
   </li>
-  <li class="enumerate" id="x1-19013x5">
+  <li id="x1-19013x5">
     Around
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -5502,21 +5502,21 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
     the axis becomes horizontal (
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>φ</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
     </math>,
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-      <mo class="qopname">tan</mo>
+      <mo>tan</mo>
       
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>φ</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mn>0</mn>
     </math>) and is definitely broken;
     
@@ -5530,7 +5530,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         </mrow>
       </msub>
     </math>
-    represents the moment of <span class="cmti-10">death</span>.
+    represents the moment of <em>death</em>.
   </li>
 </ol>
 <p class="indent">
@@ -5569,7 +5569,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
       </mrow>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mn>4</mn>
       </mrow>
     </msubsup>
@@ -5599,33 +5599,33 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         <mi>t</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
-    <mo class="qopname">tan</mo>
+    <mo>=</mo>
+    <mo>tan</mo>
     
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>φ</mi>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>t</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   as being the “speed” of evolution of the physiological time
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>τ</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   with regard to the physical time
@@ -5636,16 +5636,16 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>τ</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   :
 </p>
-<ul class="itemize1">
+<ul>
   <li class="itemize">
     between
     
@@ -5769,8 +5769,8 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
     the speed is null: it is the death of the organism.
   </li>
 </ul>
-<h3 class="subsectionHead" id="52-the-helicoidal-cylinder-of-revolution-ce-its-thread-pe-its-radius-ri">
-  <span class="titlemark" id="x1-200005e2">5.2 </span>The “helicoidal” cylinder of revolution
+<h3 id="52-the-helicoidal-cylinder-of-revolution-ce-its-thread-pe-its-radius-ri">
+  <span id="x1-200005e2">5.2 </span>The “helicoidal” cylinder of revolution
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
@@ -5806,7 +5806,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
     </msub>
   </math>
 </h3>
-<p class="noindent">
+<p>
   In our qualitative analysis (see <a href="#x1-90011">1</a>) we have a cylinder of revolution
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -5845,11 +5845,11 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>τ</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   axis, without touching this axis but faithfully following its changes of direction.
@@ -5867,7 +5867,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
       </mrow>
     </msub>
   </math>
-  of this helicoidal cylinder can be assimilated to a period; it corresponds to the <span class="cmti-10">external </span>cyclical rhythms imposed upon the organism by its environment (annual, lunar, circadian cycles, for instance, see
+  of this helicoidal cylinder can be assimilated to a period; it corresponds to the <em>external </em>cyclical rhythms imposed upon the organism by its environment (annual, lunar, circadian cycles, for instance, see
   §.<a href="#x1-70002e2">2.2</a>(EXT)), which are independent physico-chemical rhythms that we have taken into account in the first paragraph; they are essentially of a physical origin and are imposed upon all
   organisms exposed to them. The
   
@@ -5880,13 +5880,13 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         <mi>i</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>
   case will be evoked below.
 </p>
-<h3 class="subsectionHead" id="53-the-circular-helix-ci-on-the-cylinder-and-its-thread-pi">
-  <span class="titlemark" id="x1-210005e3">5.3 </span>The circular helix
+<h3 id="53-the-circular-helix-ci-on-the-cylinder-and-its-thread-pi">
+  <span id="x1-210005e3">5.3 </span>The circular helix
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
@@ -5911,7 +5911,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
     </msub>
   </math>
 </h3>
-<p class="noindent">
+<p>
   This circular helix
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -5950,7 +5950,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>θ</mi>
-  </math> (the circle which generates this cylinder) introduced here and associated to the <span class="cmti-10">internal </span>biological cycles of the
+  </math> (the circle which generates this cylinder) introduced here and associated to the <em>internal </em>biological cycles of the
   organism which are also independent (or almost) from the environment; this is the case, let’s recall, for example, of cardiac and respiratory rhythms, of the rhythms of biochemical cascades, etc. (see §.
   <a href="#x1-70002e2">2.2</a>(Int)). Let’s also recall that the period associated to these cycles also scale by
   
@@ -5964,7 +5964,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
       </mrow>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mn>4</mn>
       </mrow>
     </msubsup>
@@ -6000,17 +6000,17 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
     <mi>t</mi>
   </math> (evidently still present and relevant):
 </p>
-<ul class="itemize1">
+<ul>
   <li class="itemize">
     a general temporality of biological evolution
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>τ</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     (the axis);
@@ -6063,11 +6063,11 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>τ</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   and the internal cyclicity will tend to disappear as such (there remains only the external rhythms that are physical). If we may consider the general schema we have presented to concern mainly the properties of the animal world, this
@@ -6082,7 +6082,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         <mi>i</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>0</mn>
   </math>, mainly concerns plant. In this sense, the non nullity of
   
@@ -6105,8 +6105,8 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   three-dimensional embedding space can be collapsed onto the two dimensions: the rhythm becomes the oscillation of one measurement (of chlorophyllian activity, for example) with regard to the axis of oriented physical time (the spiral is
   flattened into a sine, for example) as is the case in many periodic physical processes.
 </p>
-<h3 class="subsectionHead" id="54-on-the-interpretation-of-the-ordinate-t">
-  <span class="titlemark" id="x1-220005e4">5.4 </span>On the interpretation of the ordinate
+<h3 id="54-on-the-interpretation-of-the-ordinate-t">
+  <span id="x1-220005e4">5.4 </span>On the interpretation of the ordinate
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msup>
@@ -6119,7 +6119,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
     </msup>
   </math>
 </h3>
-<p class="noindent">
+<p>
   Let’s return now to our questioning regarding the interpretation we can give to the ordinate
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -6131,7 +6131,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         <mi>′</mi>
       </mrow>
     </msup>
-  </math>. In a certain sense, it is <span class="cmti-10">generated </span>by the compacified fiber of the temporal rhythms specific to living phenomena. More specifically, it is mathematically necessary as a component of the
+  </math>. In a certain sense, it is <em>generated </em>by the compacified fiber of the temporal rhythms specific to living phenomena. More specifically, it is mathematically necessary as a component of the
   three-dimensional embedding space of helixes produced by the direct production of the physical time t and of the compacified time
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -6140,11 +6140,11 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>z</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   coordinate. Then, what could the ordinate
@@ -6189,22 +6189,22 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         <mi>t</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
-    <mo class="qopname">tan</mo>
+    <mo>=</mo>
+    <mo>tan</mo>
     
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>φ</mi>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>t</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, we will have
   
@@ -6224,22 +6224,22 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         </msup>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">=</mo>
-    <mo class="qopname">cotan</mo>
+    <mo>=</mo>
+    <mo>cotan</mo>
     
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>φ</mi>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>t</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   ; at the inverse of
@@ -6276,7 +6276,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         <mi>′</mi>
       </mrow>
     </msubsup>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mn>1</mn>
   </math>), this velocity is small at first but continues to grow when
   
@@ -6301,7 +6301,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
       </mrow>
     </msub>
   </math>
-  ’ would correspond to the <span class="cmti-10">subjective perception </span>of the speed of the passing of the “specific” or physiological time
+  ’ would correspond to the <em>subjective perception </em>of the speed of the passing of the “specific” or physiological time
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>τ</mi>
@@ -6317,7 +6317,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
       </mrow>
     </msup>
   </math>
-  would be the equivalent of a <span class="cmti-10">subjective time</span>. One will notice that, from the quantitative standpoint, if between
+  would be the equivalent of a <em>subjective time</em>. One will notice that, from the quantitative standpoint, if between
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
@@ -6352,10 +6352,10 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
     <mn>5</mn>
     <msup>
       <mrow>
-        <mspace class="thinspace" width="0.3em"></mspace>
+        <mspace width="0.3em"></mspace>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">∘</mo>
+        <mo>∘</mo>
       </mrow>
     </msup>
   </math>
@@ -6393,20 +6393,20 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   </math>) (in fact,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="qopname">tan</mo>
+    <mo>tan</mo>
     
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>φ</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
-    <mo class="MathClass-rel">≃</mo>
-    <mo class="qopname">tan</mo>
+    <mo>≃</mo>
+    <mo>tan</mo>
     
     <mi>φ</mi>
-    <mo class="MathClass-rel">≃</mo>
+    <mo>≃</mo>
     <mn>1</mn>
   </math>).
 </p>
@@ -6451,7 +6451,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   : we could consider that it is a question of a “temporality” that is associated to the “representational” dimension. Let’s explain.
 </p>
 <p class="indent">
-  Since living organisms are endowed with more or less capacity for retention and <span class="cmti-10">protention</span> (possibly pre-conscious “expectation”), we propose (temporarily, this is ongoing work) to base ourselves on the
+  Since living organisms are endowed with more or less capacity for retention and <em>protention</em> (possibly pre-conscious “expectation”), we propose (temporarily, this is ongoing work) to base ourselves on the
   following qualitative argument: the element of physiological time
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -6487,7 +6487,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>d</mi>
     <msup>
       <mrow>
@@ -6497,7 +6497,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>d</mi>
     <msup>
       <mrow>
@@ -6551,7 +6551,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>d</mi>
     <msup>
       <mrow>
@@ -6561,7 +6561,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
         <mn>2</mn>
       </mrow>
     </msup>
-    <mo class="MathClass-bin">-</mo>
+    <mo>-</mo>
     <mi>d</mi>
     <msup>
       <mrow>
@@ -6574,7 +6574,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   </math>
   or as
 </p>
-<div class="math-display">
+<div>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mi>d</mi>
@@ -6592,28 +6592,28 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
           <mn>2</mn>
         </mrow>
       </msup>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>d</mi>
           <mi>τ</mi>
-          <mo class="MathClass-bin">-</mo>
+          <mo>-</mo>
           <mi>d</mi>
           <mi>t</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>d</mi>
           <mi>τ</mi>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>d</mi>
           <mi>t</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </mrow>
   </math>
@@ -6661,7 +6661,7 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>t</mi>
-    <mo class="MathClass-bin">×</mo>
+    <mo>×</mo>
     <msup>
       <mrow>
         <mi>t</mi>
@@ -6674,163 +6674,163 @@ and intermittent pacing. (c) Female, 72, with atrial fibrillation. (d) Male, 43,
   — (physical time)
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="MathClass-bin">×</mo>
-  </math> (representation time) — which would enable to <span class="cmti-10">mark out </span>the temporality of living phenomena, which
+    <mo>×</mo>
+  </math> (representation time) — which would enable to <em>mark out </em>the temporality of living phenomena, which
   may be represented in the geometrical way as we have described in this paper.
 </p>
-<h2 class="sectionHead" id="references"><span id="x1-230005e4"></span>References</h2>
+<h2 id="references"><span id="x1-230005e4"></span>References</h2>
 <ol class="thebibliography">
   <li class="bibitem" id="X0-bailly1993">
-      Bailly, F., F. Gaill &amp; R. Mosseri. 1993. “Orgons and biolons in theoretical biology: Phenomenological analysis and quantum analogies.” <span class="cmti-10">Acta Biotheoretica </span>41 (1–2): 3–11. doi:
+      Bailly, F., F. Gaill &amp; R. Mosseri. 1993. “Orgons and biolons in theoretical biology: Phenomenological analysis and quantum analogies.” <em>Acta Biotheoretica </em>41 (1–2): 3–11. doi:
       <a href="https://doi.org/10.1007/BF00712769">10.1007/BF00712769</a>.
     </li>
   <li class="bibitem" id="X0-bailly2006">
-      Bailly, F., &amp; G. Longo. 2006. <span class="cmti-10">Math</span><span class="cmti-10">é</span><span class="cmti-10">matiques &amp; sciences de la nature: la singularit</span><span class="cmti-10">é</span>
-      <span class="cmti-10">physique du</span> <span class="cmti-10">vivant. </span>Hermann. (Cited on page <a href="#pagee3">3</a>).
+      Bailly, F., &amp; G. Longo. 2006. <em>Math</em><em>é</em><em>matiques &amp; sciences de la nature: la singularit</em><em>é</em>
+      <em>physique du</em> <em>vivant. </em>Hermann. (Cited on page <a href="#pagee3">3</a>).
     </li>
   <li class="bibitem" id="X0-bailly2009">
-      _________. 2009. “Biological organization and anti-entropy.” <span class="cmti-10">Journal of Biological Systems </span>17 (1): 63–96. doi:<a href="https://doi.org/10.1142/S0218339009002715">10.1142/S0218339009002715</a>.
+      _________. 2009. “Biological organization and anti-entropy.” <em>Journal of Biological Systems </em>17 (1): 63–96. doi:<a href="https://doi.org/10.1142/S0218339009002715">10.1142/S0218339009002715</a>.
       (Cited on pages <a href="#pagee3">3</a> <a href="#pagee4">sq.</a>, <a href="#pagee6">6</a>).
     </li>
-  <li class="bibitem" id="X0-bailly2011">_________. 2011. <span class="cmti-10">Mathematics and the natural sciences; The Physical Singularity of Life. </span>London: Imperial College Press. (Cited on page <a href="#pagee3">3</a>).</li>
+  <li class="bibitem" id="X0-bailly2011">_________. 2011. <em>Mathematics and the natural sciences; The Physical Singularity of Life. </em>London: Imperial College Press. (Cited on page <a href="#pagee3">3</a>).</li>
   <li class="bibitem" id="X0-bailly2011b">
-      Bailly, F., G. Longo &amp; M. Montévil. 2011. “A 2-dimensional geometry for biological time.” <span class="cmti-10">Progress in Biophysics and Molecular Biology </span>106 (3): 474–484.
+      Bailly, F., G. Longo &amp; M. Montévil. 2011. “A 2-dimensional geometry for biological time.” <em>Progress in Biophysics and Molecular Biology </em>106 (3): 474–484.
       <span class="small-caps">issn</span>: 0079-6107. doi:
       <a href="https://doi.org/10.1016/j.pbiomolbio.2011.02.001">10.1016/j.pbiomolbio.2011.02.001</a>.
     </li>
-  <li class="bibitem" id="bib-6">Bak, P., C. Tang &amp; K. Wiesenfeld. 1988. “Self-organized criticality.” <span class="cmti-10">Physical review A </span>38 (1): 364–374. doi:<a href="https://doi.org/10.1103/PhysRevA.38.364">10.1103/PhysRevA.38.364</a>.</li>
+  <li class="bibitem" id="bib-6">Bak, P., C. Tang &amp; K. Wiesenfeld. 1988. “Self-organized criticality.” <em>Physical review A </em>38 (1): 364–374. doi:<a href="https://doi.org/10.1103/PhysRevA.38.364">10.1103/PhysRevA.38.364</a>.</li>
   <li class="bibitem" id="X0-botzung2008">
       Botzung, A., E. Denkova &amp; L. Manning. 2008. “Experiencing past and future personal events: Functional neuroimaging evidence on the neural bases of mental time travel.”
-      <span class="cmti-10">Brain and Cognition</span> 66 (2): 202–212. doi:<a href="https://doi.org/10.1016/j.bandc.2007.07.011">10.1016/j.bandc.2007.07.011</a>.
+      <em>Brain and Cognition</em> 66 (2): 202–212. doi:<a href="https://doi.org/10.1016/j.bandc.2007.07.011">10.1016/j.bandc.2007.07.011</a>.
     </li>
-  <li class="bibitem" id="bib-8">Bourgine, P., &amp; J. Stewart. 2004. “Autopoiesis and cognition.” <span class="cmti-10">Artificial Life </span>10:327. doi:<a href="https://doi.org/10.1162/1064546041255557">10.1162/1064546041255557</a>.</li>
+  <li class="bibitem" id="bib-8">Bourgine, P., &amp; J. Stewart. 2004. “Autopoiesis and cognition.” <em>Artificial Life </em>10:327. doi:<a href="https://doi.org/10.1162/1064546041255557">10.1162/1064546041255557</a>.</li>
   <li class="bibitem" id="bib-9">
-      Chaline, J. 1999. <span class="cmti-10">Les horloges du vivant: un nouveau stade de la th</span><span class="cmti-10">é</span><span class="cmti-10">orie de l’</span><span class="cmti-10">é</span>
-      <span class="cmti-10">volution? </span>Hachette Littératures<span class="cmti-10">.</span>
+      Chaline, J. 1999. <em>Les horloges du vivant: un nouveau stade de la th</em><em>é</em><em>orie de l’</em><em>é</em>
+      <em>volution? </em>Hachette Littératures<em>.</em>
     </li>
   <li class="bibitem" id="X0-cranford1983body">
-      Cranford, J.A. 1983. “Body temperature, heart rate and oxygen consumption of normothermic and heterothermic western jumping mice (Zapus princeps).” <span class="cmti-10">Comparative Biochemistry and Physiology</span>
-      <span class="cmti-10">- A </span>74 (3): 595. doi:<a href="https://doi.org/10.1016/0300-9629(83)90553-4">10.1016/0300-9629(83)90553-4</a>. (Cited on page <a href="#pagee19">19</a>).
+      Cranford, J.A. 1983. “Body temperature, heart rate and oxygen consumption of normothermic and heterothermic western jumping mice (Zapus princeps).” <em>Comparative Biochemistry and Physiology</em>
+      <em>- A </em>74 (3): 595. doi:<a href="https://doi.org/10.1016/0300-9629(83)90553-4">10.1016/0300-9629(83)90553-4</a>. (Cited on page <a href="#pagee19">19</a>).
     </li>
   <li class="bibitem" id="X0-edelman2000">
       Edelman, G.M., &amp; G. Tononi. 2000. “Reentry and the dynamic core: neural correlates of conscious experience.” In
-      <span class="cmti-10">Neural Correlates of Consciousness: Empirical and Conceptual Questions, </span>edited by T. Metzinger, 139–151. MIT Press.
+      <em>Neural Correlates of Consciousness: Empirical and Conceptual Questions, </em>edited by T. Metzinger, 139–151. MIT Press.
     </li>
-  <li class="bibitem" id="X0-edelman2001">_________. 2001. <span class="cmti-10">A universe of consciousness: How matter becomes imagination. </span>Basic Books.</li>
+  <li class="bibitem" id="X0-edelman2001">_________. 2001. <em>A universe of consciousness: How matter becomes imagination. </em>Basic Books.</li>
   <li class="bibitem" id="X0-Fabrizio04">
       Fabrizio, P., S. D. Pletcher, N. Minois, J.W. Vaupel &amp; V.D. Longo. 2004. “Chronological aging-independent replicative life span regulation by Msn2/Msn4 and Sod2 in Saccharomyces cerevisiae.”
-      <span class="cmti-10">FEBS Letters </span>557 (1–3): 136–142. doi:<a href="https://doi.org/10.1016/S0014-5793(03)01462-5">10.1016/S0014-5793(03)01462-5</a>. (Cited on page <a href="#pagee5">5</a>).
+      <em>FEBS Letters </em>557 (1–3): 136–142. doi:<a href="https://doi.org/10.1016/S0014-5793(03)01462-5">10.1016/S0014-5793(03)01462-5</a>. (Cited on page <a href="#pagee5">5</a>).
     </li>
-  <li class="bibitem" id="X0-feynman1967">Feynman, R.P., &amp; J. Gleick. 1967. <span class="cmti-10">The character of physical law. </span>MIT press. (Cited on page <a href="#pagee2">2</a>).</li>
+  <li class="bibitem" id="X0-feynman1967">Feynman, R.P., &amp; J. Gleick. 1967. <em>The character of physical law. </em>MIT press. (Cited on page <a href="#pagee2">2</a>).</li>
   <li class="bibitem" id="X0-PhysioNet">
       Goldberger, A.L., L.A.N. Amaral, L. Glass, J.M. Hausdorff, P.C. Ivanov, R.G. Mark, J.E. Mietus, G.B. Moody, C.-K. Peng &amp; H.E. Stanley. 2000. “PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research
-      Resource for Complex Physiologic Signals.” <span class="cmti-10">Circulation </span>101, no. 23 (June): e215–e220. doi:<a href="https://doi.org/10.1161/01.CIR.101.23.e215">10.1161/01.CIR.101.23.e215</a>. (Cited on pages
+      Resource for Complex Physiologic Signals.” <em>Circulation </em>101, no. 23 (June): e215–e220. doi:<a href="https://doi.org/10.1161/01.CIR.101.23.e215">10.1161/01.CIR.101.23.e215</a>. (Cited on pages
       <a href="#pagee25">25</a>, <a href="#pagee27">27</a>, <a href="#pagee29">29</a>).
     </li>
   <li class="bibitem" id="X0-hellbrugge1964circadian">
       Hellbrugge, T., J.E. Lange, J. Rutenfranz &amp; K. Stehr. 1964. “Circadian periodicity of physiological functions in different stages of infancy and childhood.”
-      <span class="cmti-10">Annals of the New York Academy of</span> <span class="cmti-10">Sciences </span>117 (1 Photo-Neuro-Endocrine Effects in Ciradian Systems, with Particular Reference to the Eye): 361–373. doi:
+      <em>Annals of the New York Academy of</em> <em>Sciences </em>117 (1 Photo-Neuro-Endocrine Effects in Ciradian Systems, with Particular Reference to the Eye): 361–373. doi:
       <a href="https://doi.org/10.1111/j.1749-6632.1964.tb48193.x">10.1111/j.1749-6632.1964.tb48193.x</a>. (Cited on page <a href="#pagee19">19</a>).
     </li>
   <li class="bibitem" id="bib-17">
-      Horsfield, K. 1977. “Morphology of branching trees related to entropy.” <span class="cmti-10">Respiration Physiology </span>29 (2): 179. doi:
+      Horsfield, K. 1977. “Morphology of branching trees related to entropy.” <em>Respiration Physiology </em>29 (2): 179. doi:
       <a href="https://doi.org/10.1016/0034-5687(77)90090-1">10.1016/0034-5687(77)90090-1</a>.
     </li>
   <li class="bibitem" id="X0-leme98">
-      Le Méhauté, A., R. Nigmatullin &amp; L. Nivanen. 1998. <span class="cmti-10">Fl</span><span class="cmti-10">è</span><span class="cmti-10">ches du temps et g</span><span class="cmti-10">é</span>
-      <span class="cmti-10">om</span><span class="cmti-10">é</span><span class="cmti-10">trie fractales.</span> Hermès. (Cited on page <a href="#pagee3">3</a>).
+      Le Méhauté, A., R. Nigmatullin &amp; L. Nivanen. 1998. <em>Fl</em><em>è</em><em>ches du temps et g</em><em>é</em>
+      <em>om</em><em>é</em><em>trie fractales.</em> Hermès. (Cited on page <a href="#pagee3">3</a>).
     </li>
   <li class="bibitem" id="X0-levanquyen2003">
-      Le Van Quyen, M. 2003. “Disentangling the dynamic core: a research program for a neurodynamics at the large-scale.” <span class="cmti-10">Biological Research </span>36:67–88. doi:
+      Le Van Quyen, M. 2003. “Disentangling the dynamic core: a research program for a neurodynamics at the large-scale.” <em>Biological Research </em>36:67–88. doi:
       <a href="https://doi.org/10.4067/S0716-97602003000100006">10.4067/S0716-97602003000100006</a>.
     </li>
   <li class="bibitem" id="bib-20">
-      Lecointre, G., H. Le Guyader &amp; D. Visset. 2001. <span class="cmti-10">Classification phylog</span><span class="cmti-10">é</span><span class="cmti-10">n</span><span class="cmti-10">é</span>
-      <span class="cmti-10">tique du vivant. </span>Belin.
+      Lecointre, G., H. Le Guyader &amp; D. Visset. 2001. <em>Classification phylog</em><em>é</em><em>n</em><em>é</em>
+      <em>tique du vivant. </em>Belin.
     </li>
   <li class="bibitem" id="X0-lindstedt">
-      Lindstedt, S.L., &amp; W.A. Calder III. 1981. “Body size, physiological time, and longevity of homeothermic animals.” <span class="cmti-10">Quarterly Review of Biology: </span>1–16. doi:
+      Lindstedt, S.L., &amp; W.A. Calder III. 1981. “Body size, physiological time, and longevity of homeothermic animals.” <em>Quarterly Review of Biology: </em>1–16. doi:
       <a href="https://doi.org/10.1086/412080">10.1086/412080</a>. (Cited on page <a href="#pagee5">5</a>).
     </li>
   <li class="bibitem" id="X0-longo2011">
-      Longo, G., &amp; M. Montévil. 2011. “Protention and retention in biological systems.” <span class="cmti-10">Theory in</span> <span class="cmti-10">Biosciences </span>130 (2): 107–117.
+      Longo, G., &amp; M. Montévil. 2011. “Protention and retention in biological systems.” <em>Theory in</em> <em>Biosciences </em>130 (2): 107–117.
       <span class="small-caps">issn</span>: 1431-7613. doi:
       <a href="https://doi.org/10.1007/s12064-010-0116-6">10.1007/s12064-010-0116-6</a>. (Cited on page <a href="#pagee35">35</a>).
     </li>
   <li class="bibitem" id="X0-massin2000">
-      Massin, M.M., K. Maeyns, N. Withofs, F. Ravet &amp; P. Gerard. 2000. “Circadian rhythm of heart rate and heart rate variability.” <span class="cmti-10">Archives of Disease in Childhood </span>83 (2): 179–182. doi:
+      Massin, M.M., K. Maeyns, N. Withofs, F. Ravet &amp; P. Gerard. 2000. “Circadian rhythm of heart rate and heart rate variability.” <em>Archives of Disease in Childhood </em>83 (2): 179–182. doi:
       <a href="https://doi.org/10.1136/adc.83.2.179">10.1136/adc.83.2.179</a>. (Cited on page <a href="#pagee15">15</a>).
     </li>
   <li class="bibitem" id="X0-mortola2004">
-      Mortola, J.P., &amp; C. Lanthier. 2004. “Scaling the amplitudes of the circadian pattern of resting oxygen consumption, body temperature and heart rate in mammals.” <span class="cmti-10">Comparative Biochemistry</span>
-      <span class="cmti-10">and Physiology - A </span>139 (1): 83–95. doi:<a href="https://doi.org/10.1016/j.cbpb.2004.07.007">10.1016/j.cbpb.2004.07.007</a>. (Cited on page <a href="#pagee14">14</a>).
+      Mortola, J.P., &amp; C. Lanthier. 2004. “Scaling the amplitudes of the circadian pattern of resting oxygen consumption, body temperature and heart rate in mammals.” <em>Comparative Biochemistry</em>
+      <em>and Physiology - A </em>139 (1): 83–95. doi:<a href="https://doi.org/10.1016/j.cbpb.2004.07.007">10.1016/j.cbpb.2004.07.007</a>. (Cited on page <a href="#pagee14">14</a>).
     </li>
-  <li class="bibitem" id="X0-nottale1993">Nottale, L. 1993. <span class="cmti-10">Fractal space-time and microphysics: towards a theory of scale relativity. </span>World Scientific. (Cited on page <a href="#pagee2">2</a>).</li>
+  <li class="bibitem" id="X0-nottale1993">Nottale, L. 1993. <em>Fractal space-time and microphysics: towards a theory of scale relativity. </em>World Scientific. (Cited on page <a href="#pagee2">2</a>).</li>
   
   <li class="bibitem" id="X0-97">
-      Overduin, J.M., &amp; P.S. Wesson. 1997. “Kaluza-Klein Gravity.” <span class="cmti-10">Physics Reports </span>283:303–380. doi:<a href="https://doi.org/10.1016/S0370-1573(96)00046-4">10.1016/S0370-1573(96)00046-4</a>.
+      Overduin, J.M., &amp; P.S. Wesson. 1997. “Kaluza-Klein Gravity.” <em>Physics Reports </em>283:303–380. doi:<a href="https://doi.org/10.1016/S0370-1573(96)00046-4">10.1016/S0370-1573(96)00046-4</a>.
       (Cited on page <a href="#pagee6">6</a>).
     </li>
-  <li class="bibitem" id="bib-27">Peters, R.H. 1986. <span class="cmti-10">The ecological implications of body size. </span>Cambridge U. P.</li>
+  <li class="bibitem" id="bib-27">Peters, R.H. 1986. <em>The ecological implications of body size. </em>Cambridge U. P.</li>
   <li class="bibitem" id="bib-28">
-      Petitot, J. 2003. “The neurogeometry of pinwheels as a sub-Riemannian contact structure.” <span class="cmti-10">Journal</span> <span class="cmti-10">of Physiology, Paris </span>97 (2-3): 265–309. doi:
+      Petitot, J. 2003. “The neurogeometry of pinwheels as a sub-Riemannian contact structure.” <em>Journal</em> <em>of Physiology, Paris </em>97 (2-3): 265–309. doi:
       <a href="https://doi.org/10.1016/j.jphysparis.2003.10.010">10.1016/j.jphysparis.2003.10.010</a>.
     </li>
-  <li class="bibitem" id="bib-29">Rosen, R. 1991. <span class="cmti-10">Life itself: a comprehensive inquiry into the nature, origin, and fabrication of life.</span> Columbia U. P.</li>
+  <li class="bibitem" id="bib-29">Rosen, R. 1991. <em>Life itself: a comprehensive inquiry into the nature, origin, and fabrication of life.</em> Columbia U. P.</li>
   <li class="bibitem" id="X0-savage2004">
-      Savage, V.M., J.F. Gilloly, W.H. Woodruff, G.B. West, A.P. Allen, B.J. Enquist &amp; J.H. Brown. 2004. “The predominance of quarter-power scaling in biology.” <span class="cmti-10">Ecology </span>18:257–282. doi:
+      Savage, V.M., J.F. Gilloly, W.H. Woodruff, G.B. West, A.P. Allen, B.J. Enquist &amp; J.H. Brown. 2004. “The predominance of quarter-power scaling in biology.” <em>Ecology </em>18:257–282. doi:
       <a href="https://doi.org/10.1111/j.0269-8463.2004.00856.x">10.1111/j.0269-8463.2004.00856.x</a>. (Cited on pages <a href="#pagee5">5</a>, <a href="#pagee14">14</a>).
     </li>
-  <li class="bibitem" id="X0-schmidtnielsen1984">Schmidt-Nielsen, K. 1984. <span class="cmti-10">Scaling. </span>Cambridge U. P.</li>
+  <li class="bibitem" id="X0-schmidtnielsen1984">Schmidt-Nielsen, K. 1984. <em>Scaling. </em>Cambridge U. P.</li>
   <li class="bibitem" id="X0-szpunar2007">
-      Szpunar, K.K., J.M. Watson &amp; K.B. McDermott. 2007. “Neural substrates of envisioning the future.” <span class="cmti-10">Proceedings of the National</span> <span class="cmti-10">Academy of Sciences </span>104 (2):
+      Szpunar, K.K., J.M. Watson &amp; K.B. McDermott. 2007. “Neural substrates of envisioning the future.” <em>Proceedings of the National</em> <em>Academy of Sciences </em>104 (2):
       642. doi:<a href="https://doi.org/10.1073/pnas.0610082104">10.1073/pnas.0610082104</a>.
     </li>
   <li class="bibitem" id="X0-vangelder1999">
-      Van Gelder, T. 1999. “Wooden iron? Husserlian phenomenology meets cognitive science.” In <span class="cmti-10">Naturalizing Phenomenology: Issues in Contemporary Phenomenology and Cognitive Science,</span> edited by J.
+      Van Gelder, T. 1999. “Wooden iron? Husserlian phenomenology meets cognitive science.” In <em>Naturalizing Phenomenology: Issues in Contemporary Phenomenology and Cognitive Science,</em> edited by J.
       Petitot, F.J. Varela, B. Pachoud &amp; J.M. Roy, 245–265. Stanford U. P.
     </li>
   <li class="bibitem" id="X0-varela1999">
-      Varela, F.J. 1999. “The specious present: A neurophenomenology of time consciousness.” In <span class="cmti-10">Naturalizing phenomenology: Issues in contemporary phenomenology and cognitive science, </span>edited by J.
+      Varela, F.J. 1999. “The specious present: A neurophenomenology of time consciousness.” In <em>Naturalizing phenomenology: Issues in contemporary phenomenology and cognitive science, </em>edited by J.
       Petitot, F.J. Varela, B. Pachoud &amp; J.M. Roy, 266–314. Stanford U. P. (Cited on page <a href="#pagee35">35</a>).
     </li>
   <li class="bibitem" id="X0-vaz1978">
-      Vaz, N.M., &amp; F.J. Varela. 1978. “Self and non-sense: an organism-centered approach to immunology.” <span class="cmti-10">Medical Hypotheses </span>4 (3): 231–267. doi:
+      Vaz, N.M., &amp; F.J. Varela. 1978. “Self and non-sense: an organism-centered approach to immunology.” <em>Medical Hypotheses </em>4 (3): 231–267. doi:
       <a href="https://doi.org/10.1016/0306-9877(78)90005-1">10.1016/0306-9877(78)90005-1</a>.
     </li>
   <li class="bibitem" id="bib-36">
-      Waddington, G.H. 1977. “Stabilisation In Systems: Chreods and epigenetic landscapes.” <span class="cmti-10">Futures</span> 9 (2): 139–146.
+      Waddington, G.H. 1977. “Stabilisation In Systems: Chreods and epigenetic landscapes.” <em>Futures</em> 9 (2): 139–146.
       <span class="small-caps">issn</span>: 0016-3287. doi:
       <a href="https://doi.org/10.1016/0016-3287(77)90006-4">10.1016/0016-3287(77)90006-4</a>.
     </li>
   <li class="bibitem" id="X0-West2005">
       West, G.B., &amp; J.H. Brown. 2005. “The origin of allometric scaling laws in biology from genomes to ecosystems: Towards a quantitative unifying theory of biological structure and organization.”
-      <span class="cmti-10">Journal of Experimental Biology </span>208 (9): 1575–1592. doi:<a href="https://doi.org/10.1242/jeb.01589">10.1242/jeb.01589</a>. (Cited on page <a href="#pagee19">19</a>).
+      <em>Journal of Experimental Biology </em>208 (9): 1575–1592. doi:<a href="https://doi.org/10.1242/jeb.01589">10.1242/jeb.01589</a>. (Cited on page <a href="#pagee19">19</a>).
     </li>
   <li class="bibitem" id="bib-37">
-      West, G.B., J.H. Brown &amp; B.J. Enquist. 1997. “A General Model for the Origin of Allometric Scaling Laws in Biology.” <span class="cmti-10">Science </span>276 (5309): 122–126. doi:
+      West, G.B., J.H. Brown &amp; B.J. Enquist. 1997. “A General Model for the Origin of Allometric Scaling Laws in Biology.” <em>Science </em>276 (5309): 122–126. doi:
       <a href="https://doi.org/10.1126/science.276.5309.122">10.1126/science.276.5309.122</a>.
     </li>
   <li class="bibitem" id="bib-39">
-      _________. 1999. “The Fourth Dimension of Life: Fractal Geometry and Allometric Scaling of Organisms.” <span class="cmti-10">Science </span>284 (5420): 1677–1679. doi:
+      _________. 1999. “The Fourth Dimension of Life: Fractal Geometry and Allometric Scaling of Organisms.” <em>Science </em>284 (5420): 1677–1679. doi:
       <a href="https://doi.org/10.1126/science.284.5420.1677">10.1126/science.284.5420.1677</a>.
     </li>
-  <li class="bibitem" id="X0-winfree">Winfree, A.T. 2001. <span class="cmti-10">The geometry of biological time. </span>Second. Springer Verlag. (Cited on page <a href="#pagee6">6</a>).
+  <li class="bibitem" id="X0-winfree">Winfree, A.T. 2001. <em>The geometry of biological time. </em>Second. Springer Verlag. (Cited on page <a href="#pagee6">6</a>).
   </li>
 </ol>
 <aside class="footnotes">
-  <p class="indent"><span class="footnote-mark"><a href="#fn1x0-bk" id="fn1x0"><sup class="textsuperscript">1</sup></a></span> The circle is the <span class="cmti-10">compactification </span>of the real number straight line, by the addition of a point and its
+  <p class="indent"><span class="footnote-mark"><a href="#fn1x0-bk" id="fn1x0"><sup>1</sup></a></span> The circle is the <em>compactification </em>of the real number straight line, by the addition of a point and its
     folding.
   </p>
-  <p class="noindent"><span class="footnote-mark"><a href="#fn2x0-bk" id="fn2x0"><sup class="textsuperscript">2</sup></a></span> There is still some variability, but this variability appears “naked” when considering this numbers, whereas the mass
+  <p><span class="footnote-mark"><a href="#fn2x0-bk" id="fn2x0"><sup>2</sup></a></span> There is still some variability, but this variability appears “naked” when considering this numbers, whereas the mass
     and temperature effects come first when considering dimensional quantities.
   </p>
-  <p class="noindent"><span class="footnote-mark"><a href="#fn3x0-bk" id="fn3x0"><sup class="textsuperscript">3</sup></a></span> Let’s remark that, unlike in physics — classical, relativistic or quantum— biological time has an origin, whatever level of
+  <p><span class="footnote-mark"><a href="#fn3x0-bk" id="fn3x0"><sup>3</sup></a></span> Let’s remark that, unlike in physics — classical, relativistic or quantum— biological time has an origin, whatever level of
     organization we consider. As a result there is no time-symmetry for translations, a fundamental property, in (relativistic) physics
     for the constitution of invariants, e.g. energy conservation.
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn4x0-bk" id="fn4x0"><sup class="textsuperscript">4</sup></a></span> This kind of reasoning is commonplace in physics.</p>
-  <p class="noindent"><span class="footnote-mark"><a href="#fn5x0-bk" id="fn5x0"><sup class="textsuperscript">5</sup></a></span> At germination, for plants.</p>
-  <p class="noindent"><span class="footnote-mark"><a href="#fn6x0-bk" id="fn6x0"><sup class="textsuperscript">6</sup></a></span> At the moment of flowering or of fruit-bearing, for plants.</p>
-  <p class="noindent"><span class="footnote-mark"><a href="#fn7x0-bk" id="fn7x0"><sup class="textsuperscript">7</sup></a></span> At the end of production, for plants.</p>
+  <p class="indent"><span class="footnote-mark"><a href="#fn4x0-bk" id="fn4x0"><sup>4</sup></a></span> This kind of reasoning is commonplace in physics.</p>
+  <p><span class="footnote-mark"><a href="#fn5x0-bk" id="fn5x0"><sup>5</sup></a></span> At germination, for plants.</p>
+  <p><span class="footnote-mark"><a href="#fn6x0-bk" id="fn6x0"><sup>6</sup></a></span> At the moment of flowering or of fruit-bearing, for plants.</p>
+  <p><span class="footnote-mark"><a href="#fn7x0-bk" id="fn7x0"><sup>7</sup></a></span> At the end of production, for plants.</p>
 </aside>

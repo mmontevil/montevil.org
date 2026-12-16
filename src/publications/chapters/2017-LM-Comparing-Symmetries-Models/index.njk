@@ -9,7 +9,7 @@ tags:
     <p class="titleHead" >Comparing Symmetries in Models and Simulations</p>
  
     <p class="authors" >
-        Giuseppe Longo<a class="footnote-ref" href="#fn2" id="fnref2"><sup>[2]</sup></a> and Maël Montévil<a class="footnote-ref" href="#fn3" id="fnref3"><sup>[3]</sup></a>
+        Giuseppe Longo<a href="#fn2" id="fnref2"><sup>[2]</sup></a> and Maël Montévil<a href="#fn3" id="fnref3"><sup>[3]</sup></a>
     </p>
 
 <h3 class="abstract">Abstract</h3>
@@ -21,10 +21,10 @@ tags:
     correlated in the various contexts where they may be observed.
 </p>
 
-<p class="indent"><span class="paragraphHead"  class="unnumbered" id="keywords">Keywords:</span> computer simulation, symmetries, randomness, theoretical framework, biology, equational modeling</p>
+<p class="indent"><span class="paragraphHead"  id="keywords">Keywords:</span> computer simulation, symmetries, randomness, theoretical framework, biology, equational modeling</p>
 
 
-<h2 class="sectionHead"  id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<h2  id="introduction">1 Introduction</h2>
 <p class="indent">Mathematical and computational modeling have become crucial in Natural Sciences, as well as in architecture, economics, humanities, ….</p>
 <p class="indent">
     Sometimes the two modeling techniques, typically over continuous or discrete structures, are conflated into or, even, identified to natural processes, by considering nature either intrinsically continuous or discrete, according to the
@@ -52,11 +52,11 @@ tags:
 <p class="indent">
     Well beyond mathematics and modern physics, the choice of symmetries as organizing principle is rooted in our search for invariants of action, in space and time, as moving and adaptive animals. We adjust to changing environment by
     trying to detect stabilities or by forcing them into the environment. Our bilateral symmetry is an example of this evolutionary adjustment between our biological structure and movement: its symmetry plane is given by the vertical axis
-    of gravitation and the horizontal one of movement<a class="footnote-ref" href="#fn5" id="fnref5"><sup>[5]</sup></a>. In this perspective, the role we give to symmetries in mathematics and physics is grounded on pre-human relations to the
+    of gravitation and the horizontal one of movement<a href="#fn5" id="fnref5"><sup>[5]</sup></a>. In this perspective, the role we give to symmetries in mathematics and physics is grounded on pre-human relations to the
     physical world, well before becoming a fundamental component of our scientific knowledge construction.
 </p>
 <p class="indent">By this, we claim that an analysis of the intended symmetries and their breaking, in theorizing and modeling, is an essential part of an investigation of their reasonable effectiveness and at the core of any comparative analysis.</p>
-<h2 class="sectionHead"  id="approximation"><span class="header-section-number">2</span> Approximation?</h2>
+<h2  id="approximation">2 Approximation?</h2>
 <p class="indent">
     Before getting into our main theme, let’s first clarify an “obvious” issue that is not so obvious to many: the discrete is not an approximation of the continuum. They simply, or more deeply, provide different insights. Thus, in no way
     we will stress the superiority of one technique over the other. We will just try to understand continuous vs.&nbsp;discrete frames in terms of different symmetries.
@@ -95,8 +95,8 @@ tags:
     symmetry, by asking a friend to change the 16th decimal in the initial conditions. Then, the chaotic dynamics will follow a very different trajectory on the screen, an interesting information, <em>per se</em>. However, our analysis here
     is centered on symmetry breaking intrinsic to a theory, that is on changes which have a physical meaning. This control, available in computer simulations, is thus an artifact from a physical perspective.
 </p>
-<h2 class="sectionHead"  id="what-do-equations-and-computations-do"><span class="header-section-number">3</span> What do equations and computations do?</h2>
-<h3 class="subsectionHead"  id="equations"><span class="header-section-number">3.1</span> Equations</h3>
+<h2  id="what-do-equations-and-computations-do">3 What do equations and computations do?</h2>
+<h3  id="equations">3.1 Equations</h3>
 <p class="indent">
     In physics, equations follow symmetries, either in equilibrium systems, where equations are mostly derived from conservation properties (thus from symmetries, see below), or in far from equilibrium systems, where they describe flows, at
     least in the stationary cases — very little is known in non stationary cases. This is the physical meaning of most equational descriptions.
@@ -122,11 +122,11 @@ tags:
     In particular, physico-mathematical deductions, used to discuss and solve equations, are <em>not</em> just formal computations, i.e. meaningless manipulations of signs. They transfer symmetries in equations to further symmetries, or
     prove symmetry changes or breaking (non-analyticity, typically). In Category Theory, equations are analyzed by drawing diagrams and inspecting their symmetries.
 </p>
-<h3 class="subsectionHead"  id="from-equations-to-computations"><span class="header-section-number">3.2</span> From Equations to Computations</h3>
+<h3  id="from-equations-to-computations">3.2 From Equations to Computations</h3>
 <p class="indent">
     The mathematical frame of modern computers was proposed within an analysis of formal deductions. Actually, Gödel, Kleene, Church, Turing …invented computable functions, in the 1930’s, in order to disprove the largely believed
-    completeness hypothesis of formal/axiomatic systems and their formally provable consistency<a class="footnote-ref" href="#fn6" id="fnref6"><sup>[6]</sup></a>. Turing, in particular, imagined the logical Computing Machine, imitating a man
-    in the least action of sign manipulation according to formal instructions (write or erase <span class="math inline">0</span> and <span class="math inline">1</span>, move left or right of one square in a “child’s notebook”), and invented
+    completeness hypothesis of formal/axiomatic systems and their formally provable consistency<a href="#fn6" id="fnref6"><sup>[6]</sup></a>. Turing, in particular, imagined the logical Computing Machine, imitating a man
+    in the least action of sign manipulation according to formal instructions (write or erase 0 and 1, move left or right of one square in a “child’s notebook”), and invented
     by this the modern split between software and hardware. He then wrote an equation that easily defines an incomputable arithmetic function. Turing’s remarkable work for this negative result produced the modern notion of program and
     digital computer, a discrete state machine working on discrete data types. As we said, computing machinery, invented as an implementation of formal proofs, are provably incomplete even in arithmetic, let alone in proper extension of it,
     based on principles richer that arithmetic induction (well-ordering, symmetries, infinite ordinals …).
@@ -167,7 +167,7 @@ tags:
     limited to specific cases, so that entire research communities develop around the topic of the simulation of a specific family of equations (Navier-Stokes or alike for turbulence, Schrödinger in Quantum Physics, …). As a result, the
     methods to approach different (non-linear) equations by computing rely on specific discretizations and their close, often <em>ad hoc</em>, analysis.
 </p>
-<h3 class="subsectionHead"  id="computations"><span class="header-section-number">3.3</span> Computations</h3>
+<h3  id="computations">3.3 Computations</h3>
 <p class="indent">
     As we said, we are just singling-out some methodological differences or gaps between different modeling techniques. On the “side of algorithms”, the main issue we want to stress here is that equational approaches force uniform phase
     spaces. That is, the list of pertinent observables and parameters, including space and/or time, of course, must be given <em>a priori</em>. Since the work by Boltzmann and Poincaré, physicists usually consider the phase spaces made out
@@ -182,8 +182,8 @@ tags:
     but other “agent oriented systems” exist.
 </p>
 <p class="indent">
-    As a matter of fact, procedural languages require all values to share the same representation — this is how computer scientists call names for observables and parameters<a class="footnote-ref" href="#fn7" id="fnref7"><sup>[7]</sup></a>.
-    “Objects" instead may interact even with completely different representations as long as their interfaces are compatible<a class="footnote-ref" href="#fn8" id="fnref8"><sup>[8]</sup></a>. Thus, objects behave autonomously and do not
+    As a matter of fact, procedural languages require all values to share the same representation — this is how computer scientists call names for observables and parameters<a href="#fn7" id="fnref7"><sup>[7]</sup></a>.
+    “Objects" instead may interact even with completely different representations as long as their interfaces are compatible<a href="#fn8" id="fnref8"><sup>[8]</sup></a>. Thus, objects behave autonomously and do not
     require knowledge of the private (encapsulated) details of those they are interacting with. As a consequence, only the interface is important for external reactions (
     (<a href="#ref-cook">Cook 1991</a>; <a href="#ref-Bruce">Bruce, Cardelli, and Pierce 1997</a>)).
 </p>
@@ -216,7 +216,7 @@ tags:
     Note finally, that stochastic equations, probability values and their formal or algorithmic descriptions, are <em>expressions</em> and <em>measurement</em> of randomness, they <em>do not</em> implement randomness. And this is a key
     issue.
 </p>
-<h2 class="sectionHead"  id="randomness-in-biology"><span class="header-section-number">4</span> Randomness in Biology</h2>
+<h2  id="randomness-in-biology">4 Randomness in Biology</h2>
 <p class="indent">
     Theoretical Physics proposes at least two forms of randomness: classical and quantum. They are separated by different probability theories and underying logic: entanglement modifies the probability correlations between quantum events
     (<a href="#ref-belavkin2000quantum">Belavkin 2000</a>). Even the outcome of the mesurement of generic states is contextual which means that this outcome depends on the other measurements performed and cannot be
@@ -239,7 +239,7 @@ tags:
     decrease”. Yet, at the level of <em>measured</em> observables one witness a symmetry breaking, as the causing dissymmetry cannot be observed.
 </p>
 <p class="indent">
-    Quantum randomness is grounded on non-commutativity of the measurement of conjugated variables (position and momentum or energy and time), given by a lower bound — Planck’s <span class="math inline"><em>h</em></span>. It is represented
+    Quantum randomness is grounded on non-commutativity of the measurement of conjugated variables (position and momentum or energy and time), given by a lower bound — Planck’s <em>h</em>. It is represented
     by Schroedinger’s equation that defines the trajectory of a probability amplitude (or law), in a very abstract mathematical space (a Hilbert space). As hinted above, measurement of entangled particles gives probabilities that are
     different from the classical contexts (Bell inequalities are not respected, see (<a href="#ref-aspect2">Aspect 1999</a>)).
 </p>
@@ -277,8 +277,8 @@ tags:
     in view of the organizing role of randomness, including for small numbers (a population of a few thousands individuals is biologically more stable when diverse). Further on, we will propose a ‘general ‘thesis’’ relating randomness and
     symmetry breaking.
 </p>
-<h2 class="sectionHead"  id="symmetries-and-information-in-physics-in-biologye"><span class="header-section-number">5</span> Symmetries and information, in physics, in biology.</h2>
-<h3 class="subsectionHead"  id="turing-discrete-state-machines-and-continuous-dynamics"><span class="header-section-number">5.1</span> Turing, Discrete State Machines and Continuous Dynamics</h3>
+<h2  id="symmetries-and-information-in-physics-in-biologye">5 Symmetries and information, in physics, in biology.</h2>
+<h3  id="turing-discrete-state-machines-and-continuous-dynamics">5.1 Turing, Discrete State Machines and Continuous Dynamics</h3>
 <p class="indent">
     We already stressed the key role of invariants and invariant preserving transformations in the construction of mathematical and physical knowledge. The sharing of construction principles in these two disciplines, first of all, symmetry
     principles and order principles, are the reason of the reasonable, though limited, effectiveness of mathematics for physics: these disciplines have been actually co-constituted on the grounds of these common construction principles, see
@@ -300,7 +300,7 @@ tags:
     The prediction which we are considering is, however, rather nearer to practicability than that considered by Laplace. The system of the ’universe as a whole’ is such that quite small errors in the initial conditions can have an
     overwhelming effect at a later time. The displacement of a single electron by a billionth of a centimeter at one moment might make the difference between a man being killed by an avalanche a year later, or escaping. It is an essential
     property of the mechanical systems which we have called ’discrete state machines’ that this phenomenon does not occur. Even when we consider the actual physical machines instead of the idealized machines, reasonably accurate knowledge
-    of the state at one moment yields reasonably accurate knowledge any number of steps later“ ((<a href="#ref-turing1950">Turing 1950</a>), p. 440)<a class="footnote-ref" href="#fn9" id="fnref9"><sup>[9]</sup></a>.
+    of the state at one moment yields reasonably accurate knowledge any number of steps later“ ((<a href="#ref-turing1950">Turing 1950</a>), p. 440)<a href="#fn9" id="fnref9"><sup>[9]</sup></a>.
 </p>
 <p class="indent">
     As for the brain, Turing continues: “The nervous system is certainly not a discrete-state machine. A small error in the information about the size of a nervous impulse impinging on a neuron, may make a large difference to the size of
@@ -329,9 +329,9 @@ tags:
     Note finally that, when comparing his DSM to a woman’s brain in (<a href="#ref-turing1950">Turing 1950</a>), Turing describes an “imitation game”, while he talks of a “model” as for morphogenesis. This beautiful
     distinction, computational imitation vs.&nbsp;continuous model, is closely analyzed in (<a href="#ref-longocri">Longo 2009</a>).
 </p>
-<h3 class="subsectionHead"  id="classifying-information"><span class="header-section-number">5.2</span> Classifying information</h3>
+<h3  id="classifying-information">5.2 Classifying information</h3>
 <p class="indent">Let’s further analyze the extensive use of “information” in biology, molecular biology in particular. Information branches in at least two theories:</p>
-<ul class="enumerate1">
+<ul>
     <li>
         <p class="indent">
             elaboration of information (Turing, Church, Kleene and many others, later consistently extended to algorithmic information theory: Martin-Loef, Chaitin, Calude, see
@@ -344,7 +344,7 @@ tags:
 </ul>
 <p class="indent">
     In (<a href="#ref-longo2012">Longo et al. 2012</a>), we stressed the key differences between these two theories that are confusedly identified in molecular biology, with unintelligible consequences in the
-    description of the relationship of information to entropy and complexity …two relevant notions in biology<a class="footnote-ref" href="#fn10" id="fnref10"><sup>[10]</sup></a>.
+    description of the relationship of information to entropy and complexity …two relevant notions in biology<a href="#fn10" id="fnref10"><sup>[10]</sup></a>.
 </p>
 <p class="indent">
     As scientific constructions, both information theories are grounded on fundamental invariants. And this is so since at least Morse practical invention, with no theory, of information transmission. Information is independent of the
@@ -409,7 +409,7 @@ tags:
     reproduced with variation and diversified, up to today’s evolutionary diversity. One contingent material origin, then diversification of that matter, of that specific hardware and no other. Invariance, symmetries and their breaking are
     different from those proper to “information”, in this strictly material, evolutionary perspective.
 </p>
-<h2 class="sectionHead"  id="theoretical-symmetries-and-randomness"><span class="header-section-number">6</span> Theoretical symmetries and randomness</h2>
+<h2  id="theoretical-symmetries-and-randomness">6 Theoretical symmetries and randomness</h2>
 <p class="indent">
     In this section, we would like to elaborate on a “thesis”, already hinted in (<a href="#ref-longomont">Longo and Montévil 2014</a>). In physical theories, where the specific trajectory of an object is determined
     by its theoretical symmetries, we propose that randomness appears when there is a change in some of these symmetries along a trajectory and reciprocally that changes of symmetries are associated to randomness.
@@ -441,7 +441,7 @@ tags:
     in the sense that it becomes the actual state. We recognize in this statement the description of a symmetry that is broken during the random event.
 </p>
 <p class="indent">Let us now review the main physical cases of randomness.</p>
-<ul class="enumerate1">
+<ul>
     <li>
         <p class="indent">
             Spontaneous symmetry breaking in quantum field theories and theories of phase transitions (from a macroscopic viewpoint) are the most straightforward examples of the conjecture we describe. In these cases, the theoretical
@@ -490,12 +490,12 @@ tags:
     get integrated to the determination of the object as the latter is associated to the intended quantities and symmetries. This dynamics of the very phase space may be analyzed <em>a posteriori</em> as a symmetry breaking. Thus,
     randomness moves from within a phase space to the very construction of a phase space, a major mathematical challenge.
 </p>
-<h2 class="sectionHead"  class="unnumbered" id="acknowledgments">Acknowledgments</h2>
+<h2  id="acknowledgments">Acknowledgments</h2>
 <p class="indent">
     We would like to thank Kim Bruce for reminding and updating us on the Foundations of Object Oriented Languages, an area which he contributed to trigger, in part by joint work with GL, and by starting the FOOL series conferences, twenty
     years ago.
 </p>
-<h2 class="sectionHead"  class="unnumbered" id="bibliography">References</h2>
+<h2  id="bibliography">References</h2>
 
 <ol class="references thebibliography" id="refs">
     <li  class="bibitem" id="ref-PhysRevAe89e032109">
@@ -548,7 +548,7 @@ tags:
 <li class="bibitem" id="ref-Schwarzbach">Kosmann-Schwarzbach, Y. 2004. <em>Les Théorèmes de Noether: Invariance et Lois de Conservation Au Xxe Siècle</em>. Editions Ecole Polytechnique.</li>
 <li class="bibitem" id="ref-kuiper1997comparison">
             Kuiper, G., BO Carlsson, KAJ Grandien, E. Enmark, J. Häggblad, S. Nilsson, and J. Gustafsson. 1997. “Comparison of the Ligand Binding Specificity and Transcript Tissue Distribution of Estrogen Receptors
-            <span class="math inline"><em>α</em></span> and <span class="math inline"><em>β</em></span>.” <em>Endocrinology</em> 138 (3): 863–70.
+            <em>α</em> and <em>β</em>.” <em>Endocrinology</em> 138 (3): 863–70.
         </li>
 <li class="bibitem" id="ref-kupiec83">Kupiec, J.J. 1983. “A Probabilistic Theory of Cell Differentiation, Embryonic Mortality and Dna c-Value Paradox.” <em>Specul. Sci. Techno.</em> 6: 471–78.</li>
 <li class="bibitem" id="ref-kupiec2003ni">Kupiec, J.J., and P. Sonigo. 2003. <em>Ni Dieu Ni Gène: Pour Une Autre Théorie de L’hérédité</em>. Editions du Seuil.</li>

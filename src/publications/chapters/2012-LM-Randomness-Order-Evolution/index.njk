@@ -14,17 +14,17 @@ tags:
 </div>
 <h3 class="abstract">Abstract</h3>
 <p class="indent">
-  In this text<span class="footnote-mark"><a href="#fn3x0" id="fn3x0-bk"><sup class="textsuperscript" id="x1-3f3">[3]</sup></a></span>, we revisit part of the analysis of anti-entropy in Bailly and Longo (<a id="pagee4" href="#X0-bailly2009">2009</a>) and develop further theoretical reflections. In particular, we analyze how randomness, an essential component of biological variability, is associated to the growth of biological organization, both in ontogenesis and in evolution. This approach, in particular, focuses on the role of global entropy production and provides a tool for a mathematical understanding of some fundamental observations by Gould on the increasing phenotypic complexity along evolution. Lastly, we analyze the situation in terms of theoretical symmetries, in order to further specify the biological meaning of anti-entropy as well as its strong link with randomness.
+  In this text<span class="footnote-mark"><a href="#fn3x0" id="fn3x0-bk"><sup id="x1-3f3">[3]</sup></a></span>, we revisit part of the analysis of anti-entropy in Bailly and Longo (<a id="pagee4" href="#X0-bailly2009">2009</a>) and develop further theoretical reflections. In particular, we analyze how randomness, an essential component of biological variability, is associated to the growth of biological organization, both in ontogenesis and in evolution. This approach, in particular, focuses on the role of global entropy production and provides a tool for a mathematical understanding of some fundamental observations by Gould on the increasing phenotypic complexity along evolution. Lastly, we analyze the situation in terms of theoretical symmetries, in order to further specify the biological meaning of anti-entropy as well as its strong link with randomness.
 </p>
-<h2 class="likesectionHead" id="introduction">Introduction</h2>
-<p class="noindent">
+<h2 id="introduction">Introduction</h2>
+<p>
   Notions of entropy are present in different branches of physics, but also in information theory, biology … even economics. Sometimes, they are equivalent under suitable transformations from one (more or less mathematized) domain to
   another. Sometimes, the relation is very mild, or may be at most due to a similar formal expressions. For example, one often finds formulas describing a linear dependence of entropy from a quantity formalized as
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
       <mrow>
-        <mo class="MathClass-op">∑</mo>
+        <mo>∑</mo>
         
       </mrow>
       <mrow>
@@ -39,10 +39,10 @@ tags:
         <mi>i</mi>
       </mrow>
     </msub>
-    <mo class="qopname">log</mo>
+    <mo>log</mo>
     
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <msub>
           <mrow>
@@ -53,7 +53,7 @@ tags:
           </mrow>
         </msub>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, where
   
@@ -73,28 +73,28 @@ tags:
     <mi>i</mi>
   </math>-th (micro-)state. Yet, different theoretical frames may give very different meanings to these formulas: somehow like a wave equation describing water
   movement has a similar mathematical formulation as Schrödinger’s wave equation (besides some crucial coefficients), yet water waves and quantum state functions have nothing to do with each other. Another element seems though to be
-  shared by the different meanings given to entropy. The production of entropy is strictly linked to <span class="cmti-10">irreversible</span> processes.
+  shared by the different meanings given to entropy. The production of entropy is strictly linked to <em>irreversible</em> processes.
 </p>
 <p class="indent">
   But … what is entropy? The notion originated in thermodynamics. The first law of thermodynamics is a conservation principle for energy. The second law states that the total entropy of a system will not decrease other than by
   increasing the entropy of some other system. Hence, in a system isolated from its environment, the entropy of that system will tend not to decrease.
 </p>
 <p class="indent">
-  More generally, increasing entropy corresponds to <span class="cmti-10">energy dispersion</span>. And here we have the other element shared by the different views on entropy: in all of its instances, it is linked to randomness, since
-  diffusions, in physics, are based on <span class="cmti-10">random walks</span>. Thus, energy, while being globally preserved, diffuses, randomly. In particular, heat flows from a hotter body to a colder body, never the inverse. Only the
+  More generally, increasing entropy corresponds to <em>energy dispersion</em>. And here we have the other element shared by the different views on entropy: in all of its instances, it is linked to randomness, since
+  diffusions, in physics, are based on <em>random walks</em>. Thus, energy, while being globally preserved, diffuses, randomly. In particular, heat flows from a hotter body to a colder body, never the inverse. Only the
   application of work (the imposition of order) may reverse this flow. As a matter of fact, entropy may be locally reversed, by pumping energy. For example, a centrifuge may separate two gazes, which mixed up by diffusion. This separation
   reduces the ergodicity (the amount of randomness, so to say) of the system, as well as its entropy.
 </p>
 <p class="indent">
-  Living beings construct order by absorbing energy. In Schrödinger’s audacious little book, <span class="cmti-10">What is life? </span>(Schrödinger <a id="pagee5"  href="#X0-schrodinger">1944</a>), it is suggested that organisms <span class="cmti-10">also </span>use order to produce order, which he calls <span class="cmti-10">negentropy</span>, that is
-  entropy with a negative sign. And this order is produced by using the order of the chromosomes’ a-periodic structure (his audacious conjecture) <span class="cmti-10">and </span>by absorbing organized nutrients (don’t we, the animal, eat
+  Living beings construct order by absorbing energy. In Schrödinger’s audacious little book, <em>What is life? </em>(Schrödinger <a id="pagee5"  href="#X0-schrodinger">1944</a>), it is suggested that organisms <em>also </em>use order to produce order, which he calls <em>negentropy</em>, that is
+  entropy with a negative sign. And this order is produced by using the order of the chromosomes’ a-periodic structure (his audacious conjecture) <em>and </em>by absorbing organized nutrients (don’t we, the animal, eat
   mostly organized fibers?). Of course, a lot can be said, now, against these tentative theorizations by the great physicist.
 </p>
 <p class="indent">
   But is really entropy the same as disorder? There is a long lasting and sound critique, in physics, of the “myth” of entropy as disorder. F. L. Lambert (see Lambert (<a href="#X0-Lambert">2007</a>))
-  is a firm advocate of this critical attitude. This is perfectly fair since entropy is “just” energy dispersal in physics, regardless of whether the system is open or closed<span class="footnote-mark"><a href="#fn4x0" id="fn4x0-bk"><sup class="textsuperscript" id="x1-1001f4">[4]</sup></a></span>. Yet, as explained in Hayflick (<a href="#X0-hayflick">2007</a>), <span class="cmti-10">“in physics, a lowered energy state is not</span>
-  <span class="cmti-10">necessarily disorder, because it simply results in the identical molecule with a lowered</span> <span class="cmti-10">energy state. The fact that such a molecule might be biologically inactive may not</span>
-  <span class="cmti-10">concern the physicist, but it definitely does concern the biologist </span><span class="cmti-10">….” </span>In this perspective, it is then sound to relate entropy to disorder in biological dynamics: a lesser
+  is a firm advocate of this critical attitude. This is perfectly fair since entropy is “just” energy dispersal in physics, regardless of whether the system is open or closed<span class="footnote-mark"><a href="#fn4x0" id="fn4x0-bk"><sup id="x1-1001f4">[4]</sup></a></span>. Yet, as explained in Hayflick (<a href="#X0-hayflick">2007</a>), <em>“in physics, a lowered energy state is not</em>
+  <em>necessarily disorder, because it simply results in the identical molecule with a lowered</em> <em>energy state. The fact that such a molecule might be biologically inactive may not</em>
+  <em>concern the physicist, but it definitely does concern the biologist </em><em>….” </em>In this perspective, it is then sound to relate entropy to disorder in biological dynamics: a lesser
   activity of a molecule may mean metabolic instability, or, more generally, less coherent chemical activities of all sorts. As a consequence, this may result in less bio-chemical and biological order.
 </p>
 <p class="indent">
@@ -105,25 +105,25 @@ tags:
 </p>
 <p class="indent">
   Let’s now summarize the perspective of this paper in a very synthetic way: Evo/devo processes (Evolution and development or ontogenesis) may be globally understood as the “never identical iteration of a morphogenetic process”.
-  Randomness is at the core of that “ <span class="cmti-10">never identical </span>iteration”. By adding selection and following Gould’s remarkable insight, we will in particular understand below the increasing compexity of organisms
+  Randomness is at the core of that “ <em>never identical </em>iteration”. By adding selection and following Gould’s remarkable insight, we will in particular understand below the increasing compexity of organisms
   along Evolution, as the result of a purely random diffusion in a suitable phase space (and its defintion is the crucial issue).
 </p>
-<h2 class="sectionHead" id="1-entropy-in-ontogenesis"><span class="titlemark" id="x1-20001">1 </span>Entropy in ontogenesis.</h2>
-<p class="noindent">
+<h2 id="1-entropy-in-ontogenesis"><span id="x1-20001">1 </span>Entropy in ontogenesis.</h2>
+<p>
   In an organism, the internal entropy production has “in primis” a physical nature, related to all thermodynamic processes, that is to the transformation and exchange of matter and energy. Yet, we will add to this a properly biological
-  production for entropy, the production due to all <span class="cmti-10">irreversible </span>processes, including biological (re-)construction, that is both embryogenesis and cell replacement and repair (ontogenesis, globally).
+  production for entropy, the production due to all <em>irreversible </em>processes, including biological (re-)construction, that is both embryogenesis and cell replacement and repair (ontogenesis, globally).
 </p>
 <p class="indent">
   Observe first that, in a monocellular organism, entropy is mostly released in the exterior environment and there are less signs of increasing disorder within the cell. Yet, changes in proteome and membranes are recorded and may be
   assimilated to aging, see Lindner et al. (<a id="pagee6"  href="#X0-Lindner_2008">2008</a>) and Nyström (<a href="#X0-Nystrom_2007">2007</a>). In a metazoan,
-  instead, <span class="cmti-10">the</span> <span class="cmti-10">entropy produced, under all of its forms, is also and inevitably transferred to the</span>
-  <span class="cmti-10">environing cells, to the tissue, to the organism, </span>(Bailly and Longo <a href="#X0-bailly2009">2009</a>). Thus, besides the internal forms of entropy (or disorder)
+  instead, <em>the</em> <em>entropy produced, under all of its forms, is also and inevitably transferred to the</em>
+  <em>environing cells, to the tissue, to the organism, </em>(Bailly and Longo <a href="#X0-bailly2009">2009</a>). Thus, besides the internal forms of entropy (or disorder)
   production, a cell in a tissue, the structure of the tissue itself … the organism, is affected by this dispersal of energy, as increasing disorder, received from the (other) cells composing the tissue (or the organism). Aging,
   thus, is also or mostly a tissular and organismic process: in an organism, it is the network of interactions that is affected and that may have a fall-out also in the cellular activities (metabolism, oxidative stress … , see
   below).
 </p>
 <p class="indent">
-  Moreover, the effect of the accumulation of entropy during life contributes, mathematically, to its <span class="cmti-10">exponential increase </span>in time. Thus, with aging, this increase exceeds the reconstructive activities, which
+  Moreover, the effect of the accumulation of entropy during life contributes, mathematically, to its <em>exponential increase </em>in time. Thus, with aging, this increase exceeds the reconstructive activities, which
   oppose global entropy growth in earlier stages of life (this theory, articulated in four major life periods, is proposed in Bailly and Longo (<a href="#X0-bailly2009">2009</a>)). Now, we insist,
   entropy production, in all its forms, implies increasing disorganization of cells, tissues, and the organism. This, in turn, may be physically and biologically implemented by increasing metabolic instability, oxidative effects,
   weakening of the structure and coherence of tissues (matrix, collagene’s links, tensegrity) … and many more forms of progressive disorganization (Demetrius
@@ -132,15 +132,15 @@ tags:
   component should not be disregarded and may also help in proposing a unified understanding of different phenomena.
 </p>
 <p class="indent">
-  Our second observation is that entropy production is due to <span class="cmti-10">all irreversible</span> <span class="cmti-10">processes</span>, both the thermodynamic ones and the permanent, irreversible, (re-)construction of the
-  organism itself. This generating and re-generating activity, from embryogenesis to repair and turnover, is typically biological and it has been mathematically defined as “anti-entropy” (see Bailly and Longo (<a id="pagee7" href="#X0-bailly2009">2009</a>) and below<span class="footnote-mark"><a href="#fn5x0" id="fn5x0-bk"><sup class="textsuperscript" id="x1-2001f5">[5]</sup></a></span>). In other words, irreversibility in biology is not only due to thermodynamic effects, related to the production of energy, typically, but also to all processes that establish and maintain biological organization
+  Our second observation is that entropy production is due to <em>all irreversible</em> <em>processes</em>, both the thermodynamic ones and the permanent, irreversible, (re-)construction of the
+  organism itself. This generating and re-generating activity, from embryogenesis to repair and turnover, is typically biological and it has been mathematically defined as “anti-entropy” (see Bailly and Longo (<a id="pagee7" href="#X0-bailly2009">2009</a>) and below<span class="footnote-mark"><a href="#fn5x0" id="fn5x0-bk"><sup id="x1-2001f5">[5]</sup></a></span>). In other words, irreversibility in biology is not only due to thermodynamic effects, related to the production of energy, typically, but also to all processes that establish and maintain biological organization
   — that is, it is concomitantly due to entropy production and its biological opposite, anti-entropy production: embryogenesis, for example, is an organizing and highly irreversible process “per se”. And it produces entropy not only by
   the thermodynamic effects due to energy dispersion, but also, in our view, by the very biological constitutive activities.
 </p>
 <p class="indent">
-  Cell mitosis is <span class="cmti-10">never an identical “reproduction”</span>, including the non-identity of proteomes and membranes. Thus, it induces an <span class="cmti-10">unequal diffusion of energy </span>by largely random
-  effects (typically, the never identical bipartition of the proteome). That is, biological reproduction, as morphogenesis, is <span class="cmti-10">intrinsically joint to variability </span>and,
-  <span class="cmti-10">thus, it produces entropy also by lack of (perfect) symmetries</span>. By this, it induces <span class="cmti-10">its</span> <span class="cmti-10">proper irreversibility</span>, beyond thermodynamics.
+  Cell mitosis is <em>never an identical “reproduction”</em>, including the non-identity of proteomes and membranes. Thus, it induces an <em>unequal diffusion of energy </em>by largely random
+  effects (typically, the never identical bipartition of the proteome). That is, biological reproduction, as morphogenesis, is <em>intrinsically joint to variability </em>and,
+  <em>thus, it produces entropy also by lack of (perfect) symmetries</em>. By this, it induces <em>its</em> <em>proper irreversibility</em>, beyond thermodynamics.
 </p>
 <p class="indent">
   As a comparison, consider an industrial construction of computers. The aim is to produce, in the same production chain, identical computers. Any time a computer is doubled, an identical one (up to observability) is produced and
@@ -155,23 +155,23 @@ tags:
   </math> of the machine) below observability and functionality: they are errors and “noise”.
 </p>
 <p class="indent">
-  As we said, it is instead a fundamental feature of life that a cell is <span class="cmti-10">never </span>identical to the “mother” cell. This is at the core of biological variability, thus of diversity, along Evolution as well as in
+  As we said, it is instead a fundamental feature of life that a cell is <em>never </em>identical to the “mother” cell. This is at the core of biological variability, thus of diversity, along Evolution as well as in
   embryogenesis (and ontogenesis, as permanent renewal of the organism, never identically). In no epistemic nor objective way this may be considered a result of errors nor noise: variability and diversity are the main “invariants” in
   biology, jointly to structural stability, which is never identity, and, jointly, they all make life possible.
 </p>
 <p class="indent">
-  Thus, while producing new order (anti-entropy), life, as iteration of a never identical and an always <span class="cmti-10">slightly disordered </span>morphogenetic process, generates also entropy (disorder), by the reproductive process
+  Thus, while producing new order (anti-entropy), life, as iteration of a never identical and an always <em>slightly disordered </em>morphogenetic process, generates also entropy (disorder), by the reproductive process
   itself. In a metazoan, each mitosis produces two slightly different cells, both different also from the “mother” cell: the asymmetry is a form of disorder and, thus, of entropy growth, within the locally increasing order. And this, of
   course, in addition to the entropy due to free energy consumption. It is this variability that gives this further, and even more radical, form of irreversibility to all biological dynamics (in Evolution and ontogenesis). There is no way
   to neither revert nor iterate an evolutionary or embryognetic process: if you kill a cell after mitosis, you are not back to the same original cell and this cell will not iterate its reproduction,
-  <span class="cmti-10">identically</span><span class="footnote-mark"><a href="#fn6x0" id="fn6x0-bk"><sup class="textsuperscript" id="x1-2002f6">[6]</sup></a></span>.
+  <em>identically</em><span class="footnote-mark"><a href="#fn6x0" id="fn6x0-bk"><sup id="x1-2002f6">[6]</sup></a></span>.
 </p>
 <p class="indent">
   It should be clear that this theoretical frame concerning the overall increase of entropy in biology says nothing about how this disorganization takes place in the various processes, nor anything about its “timetable”. The analyses of
   the detailed phenomena that implement it in ontogenesis are ongoing research projects. So far, we could apply these principles to an analysis of growing complexity in Evolution, as summarized next.
 </p>
-<h2 class="sectionHead" id="2-randomness-and-complexification-in-evolution"><span class="titlemark" id="x1-30002">2 </span>Randomness and Complexification in Evolution.</h2>
-<p class="noindent">
+<h2 id="2-randomness-and-complexification-in-evolution"><span id="x1-30002">2 </span>Randomness and Complexification in Evolution.</h2>
+<p>
   Available energy production and consumption are the unavoidable physical processes underlying reproduction and variability. At the origin of life, bacterial reproduction was (relatively) free, as other forms of life did not contrast it.
   Diversity, even in bacteria, by random differentiation, produced competition and a slow down of the exponential growth (see diagram <a href="#x1-40113">3</a>). Simultaneously, though, this started the
   early variety of live, a process never to stop.
@@ -179,53 +179,53 @@ tags:
 <p class="indent">
   Gould, in several papers and in two books (Gould <a href="#X0-gould1989wonderful">1989</a>, <a href="#X0-gould1997full">1997</a>), uses this idea of random
   diversification in order to understand a blatant but too often denied fact: the increasing “complexification” of life. The increasing complexity of biological structures has been often denied in order to oppose finalistic and
-  anthropocentric perspectives, which viewed life as <span class="cmti-10">aiming </span>at <span class="cmti-10">Homo sapiens </span>as the “highest” result of the (possibly intelligent) evolutionary path.
+  anthropocentric perspectives, which viewed life as <em>aiming </em>at <em>Homo sapiens </em>as the “highest” result of the (possibly intelligent) evolutionary path.
 </p>
 <p class="indent">
   Yet, it is a fact that, under many reasonable measures, an eukaryotic cell is more “complex” than a bacterium; a metazoan, with its differentiated tissues and its organs, is more “complex” than a cell … and that, by counting also
   neurons and connections, cell networks in mammals are more complex that in early triploblast (which have three tissues layers) and these have more complex networks of all sorts than diplobasts (like jellyfish, a very ancient animal).
   This non-linear increase can be quantified by counting tissue differentiations, networks and more, as hinted by Gould and more precisely proposed in Bailly and Longo (
   <a href="#X0-bailly2009">2009</a>), that we will extensively summarize and comment, next. The point is: how to understand this change towards complexity without invoking global aims? Gould provides a
-  remarkable answer based on the analysis of the <span class="cmti-10">asymmetric </span>random diffusion of life. Asymmetric because, by principle, life cannot be less complex than bacterial life<span class="footnote-mark"><a href="#fn7x0" id="fn7x0-bk"><sup class="textsuperscript" id="x1-3001f7">[7]</sup></a></span>. So, reproduction by variability, along evolutionary time and space, randomly produces, just as <span class="cmti-10">possible paths</span>, also more complex individuals. Some happen to be compatible with the
-  environment, resist and proliferate (a few even very successfully) and keep going, further and randomly producing <span class="cmti-10">also </span>more complex forms of life. <span class="cmti-10">Also</span>, since the random
-  exploration of possibilities may, of course, decrease the complexity, no matter how this is measured. Yet, by principle: <span class="cmti-10">any asymmetric</span>
-  <span class="cmti-10">random diffusion propagates, by local interactions, the original symmetry</span> <span class="cmti-10">breaking along the diffusion. </span>Thus there is no need for a global design or aim: the random paths that
-  compose <span class="cmti-10">any </span>diffusion, also in this case help to understand a random growth of complexity, <span class="cmti-10">on average</span>. On average, as, of course, there may be local inversion in complexity; yet,
+  remarkable answer based on the analysis of the <em>asymmetric </em>random diffusion of life. Asymmetric because, by principle, life cannot be less complex than bacterial life<span class="footnote-mark"><a href="#fn7x0" id="fn7x0-bk"><sup id="x1-3001f7">[7]</sup></a></span>. So, reproduction by variability, along evolutionary time and space, randomly produces, just as <em>possible paths</em>, also more complex individuals. Some happen to be compatible with the
+  environment, resist and proliferate (a few even very successfully) and keep going, further and randomly producing <em>also </em>more complex forms of life. <em>Also</em>, since the random
+  exploration of possibilities may, of course, decrease the complexity, no matter how this is measured. Yet, by principle: <em>any asymmetric</em>
+  <em>random diffusion propagates, by local interactions, the original symmetry</em> <em>breaking along the diffusion. </em>Thus there is no need for a global design or aim: the random paths that
+  compose <em>any </em>diffusion, also in this case help to understand a random growth of complexity, <em>on average</em>. On average, as, of course, there may be local inversion in complexity; yet,
   the asymmetry randomly forces to the “right”. This is beautifully made visible by figure <a href="#x1-30041">1</a>, after Gould (
   <a href="#X0-gould1989wonderful" id="pagee9">1989</a>), page 205. The image explains the difference between a random, but oriented development (on the right,
   <a href="#x1-3003r2">1b</a>), and the non-biased, purely random diffusive bouncing of life expansion on the left wall, on the left <a href="#x1-3002r1">1a</a>.
 </p>
 <figure class="figure" id="x1-30041">
   <div  class="picgrid">
-    <img alt=" Passive trend, there are more trajectories near 0." src="Ae-calude-GiusMael1-figure0-.png" width="400" class="img1 zoom darkFilter darkFilterT" />
-    <img alt="Driven trend, the trajectories have a drift towards an increased mean." src="Ae-calude-GiusMael1-figure1-.png" width="400" class="img2 zoom darkFilter darkFilterT " />
+    <img alt=" Passive trend, there are more trajectories near 0." src="Ae-calude-GiusMael1-figure0-.png" width="400" class="img1 darkFilter darkFilterT" />
+    <img alt="Driven trend, the trajectories have a drift towards an increased mean." src="Ae-calude-GiusMael1-figure1-.png" width="400" class="img2 darkFilter darkFilterT" />
     <p class="sub1" id="x1-3002r1">(a) Passive trend, there are more trajectories near 0.</p>
     <p class="sub2" id="x1-3003r2">
       (b) Driven trend, the trajectories have
       a drift towards an increased mean.
     </p>
   </div>
-  <figcaption class="caption">
+  <figcaption>
     <span class="id">Figure 1:</span>
-    <span class="content"><span class="cmti-10">Passive and driven trends</span>. In one case, the <span class="cmti-10">boundary condition</span>, materialized by a left wall, is the only reason why the mean increases over time, and this increase is
-therefore slow. In the case of a driven trend, or biased evolution, however, it is the <span class="cmti-10">rule </span>of the random walk that leads to an increase of the mean over time (there is an intrinsic trend in
+    <span class="content"><em>Passive and driven trends</em>. In one case, the <em>boundary condition</em>, materialized by a left wall, is the only reason why the mean increases over time, and this increase is
+therefore slow. In the case of a driven trend, or biased evolution, however, it is the <em>rule </em>of the random walk that leads to an increase of the mean over time (there is an intrinsic trend in
 evolution). Gould’s and our approach are based on passive trends, which means that we do ume that there is an intrinsic bias for increasing complexity in the process of evolution.</span>
   </figcaption>
 </figure>
 <p class="indent">
   Of course, time runs on the vertical axis, but … what is in the horizontal one? Anything or, more precisely, anywhere the random diffusion takes place or the intended phenomenon “diffuses in”. In particular, the horizontal axis may
-  quantify “biological complexity” whatever this may mean. The point Gould wants to clarify is in the difference between a fully random vs. a random <span class="cmti-10">and </span>biased evolution. The biased right image does not
+  quantify “biological complexity” whatever this may mean. The point Gould wants to clarify is in the difference between a fully random vs. a random <em>and </em>biased evolution. The biased right image does not
   apply to evolution: bacteria are still on Earth and very successfully. Any finalistic bias would instead separate the average random complexification from the left wall.
 </p>
 <p class="indent">
-  Note that, in both cases, complexity may <span class="cmti-10">locally </span>decrease: tetrapodes may go back to the sea and lose their podia (the number of folding decreases, the overall body structure simplifies). Some cavern fishes
+  Note that, in both cases, complexity may <em>locally </em>decrease: tetrapodes may go back to the sea and lose their podia (the number of folding decreases, the overall body structure simplifies). Some cavern fishes
   may loose their eyes, in their new dark habitat; others, may lose their red blood cells (Ruud <a id="pagee12"  href="#X0-ruud1954vertebrates">1954</a>). Thus, the local propagation of the
-  original asymmetry may be biologically understood as follows: on average, variation by simplification leads towards a biological niches that has <span class="cmti-10">more</span> <span class="cmti-10">chances </span>to be already
-  occupied. Thus, <span class="cmti-10">global </span>complexity increases <span class="cmti-10">as a purely</span> <span class="cmti-10">random effect of variability </span>and on the grounds of
-  <span class="cmti-10">local effects</span>: the greater chances, for a “simpler” organism, to bump against an already occupied niche. Thus, more complex variants have just slightly more probabilities to survive and reproduce — but this
+  original asymmetry may be biologically understood as follows: on average, variation by simplification leads towards a biological niches that has <em>more</em> <em>chances </em>to be already
+  occupied. Thus, <em>global </em>complexity increases <em>as a purely</em> <em>random effect of variability </em>and on the grounds of
+  <em>local effects</em>: the greater chances, for a “simpler” organism, to bump against an already occupied niche. Thus, more complex variants have just slightly more probabilities to survive and reproduce — but this
   slight difference is enough to produce, in the long run, very complex biological organisms. And, of course, variability and, thus, diversity are grounded on randomness, in biology. No need for finalism nor a priori “global aim” nor
   “design” at all, just a consequence of an original symmetry breaking in a random diffusion on a very peculiar phase space: biomass times complexity times time (see figure <a href="#x1-40113">3</a> for a
-  complete diagram)<span class="footnote-mark"><a href="#fn8x0" id="fn8x0-bk"><sup class="textsuperscript" id="x1-3005f8">[8]</sup></a></span>.
+  complete diagram)<span class="footnote-mark"><a href="#fn8x0" id="fn8x0-bk"><sup id="x1-3005f8">[8]</sup></a></span>.
 </p>
 <p class="indent">
   Similarly to embryogenesis, the complexification is a form of local reversal of entropy. The global entropy of the Universe increases (or does not decrease), but locally, by using energy of course, life inverses the entropic trend and
@@ -237,12 +237,12 @@ evolution). Gould’s and our approach are based on passive trends, which means 
     <mn>0</mn>
     <mi>%</mi>
   </math> or more: the constraints imposed, at least, by the inherited
-  <span class="cmcsc-10"><span class="small-caps">dna</span> </span>and zygote, limit the random exploration due to cell mitosis. Yet, their variability, joint to the many
-  constraints added to development (first, a major one: <span class="cmcsc-10"><span class="small-caps">dna</span></span>), is an essential component of cell differentiation.
+  <span><span class="small-caps">dna</span> </span>and zygote, limit the random exploration due to cell mitosis. Yet, their variability, joint to the many
+  constraints added to development (first, a major one: <span><span class="small-caps">dna</span></span>), is an essential component of cell differentiation.
   Tissue differentiation is, for our point of view, a form of (strongly) regulated/canalized variability along cell reproduction.
 </p>
 <p class="indent">
-  Thus, by different but correlated effects, complexity as organization increases, on average, and reverts, locally, entropy. We called <span class="cmti-10">anti-entropy</span>, Bailly and Longo (
+  Thus, by different but correlated effects, complexity as organization increases, on average, and reverts, locally, entropy. We called <em>anti-entropy</em>, Bailly and Longo (
   <a href="#X0-bailly2009">2009</a>), this observable opposing entropy, both in evolution and embryogenesis; its peculiar nature is based on reproduction with random variation, submitted to constraints.
   As observed in the footnote above, anti-entropy differs from negentropy, which is just entropy with a negative sign, also because, when added to entropy, it never gives
   
@@ -255,17 +255,17 @@ evolution). Gould’s and our approach are based on passive trends, which means 
   </math>): extended criticality (Bailly and Longo <a href="#X0-bailly2011" id="pagee13">2011</a>; Longo and Montévil
   <a href="#X0-longo2011c">2011</a>). In the next section, we will use this notion to provide a mathematical frame for a further insight by Gould.
 </p>
-<h2 class="sectionHead" id="3-anti-entropy-in-evolution"><span class="titlemark" id="x1-40003">3 </span>(Anti-)Entropy in Evolution.</h2>
-<p class="noindent">
+<h2 id="3-anti-entropy-in-evolution"><span id="x1-40003">3 </span>(Anti-)Entropy in Evolution.</h2>
+<p>
   In yet another apparently naïve drawing, Gould proposes a further visualization of the increasing complexity of organisms along Evolution. It is just a qualitative image that the paleontologist draws on the grounds of his experience. It
-  contains though a further remarkable idea: it suggests the “phase space” (the space of description) where one can analyze complexification. It is <span class="cmti-10">bio-mass density</span> that diffuses over
-  <span class="cmti-10">complexity</span>, that is, figure <a href="#x1-40012">2</a> qualitatively describes the diffusion of the frequency of occurrences of individual organisms per unity of complexity.
+  contains though a further remarkable idea: it suggests the “phase space” (the space of description) where one can analyze complexification. It is <em>bio-mass density</em> that diffuses over
+  <em>complexity</em>, that is, figure <a href="#x1-40012">2</a> qualitatively describes the diffusion of the frequency of occurrences of individual organisms per unity of complexity.
 </p>
 <figure class="figure">
-  <img alt="Evolution of complexity as understood by Gould." src="BiophysicsGiusMael1-img002.jpg" width="650" class="zoom darkFilter" id="x1-40012" />
-  <figcaption class="caption">
+  <img alt="Evolution of complexity as understood by Gould." src="BiophysicsGiusMael1-img002.jpg" width="650" class="darkFilter" id="x1-40012" />
+  <figcaption>
     <span class="id">Figure 2:</span>
-    <span class="content"><span class="cmti-10">Evolution of complexity as understood by Gould. </span>This illustration is borrowed from (Gould <a id="pagee15"  href="#X0-gould1997full">1997</a>), page 171.
+    <span class="content"><em>Evolution of complexity as understood by Gould. </em>This illustration is borrowed from (Gould <a id="pagee15"  href="#X0-gould1997full">1997</a>), page 171.
 This account is provided on the basis of paleontological observations.</span>
   </figcaption>
 </figure>
@@ -293,9 +293,9 @@ This account is provided on the basis of paleontological observations.</span>
   </math> is:
 </p>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-  <mtable class="align" columnalign="left">
+  <mtable columnalign="left">
     <mtr>
-      <mtd class="align-odd" columnalign="right">
+      <mtd columnalign="right">
         <mfrac>
           <mrow>
             <mi>∂</mi>
@@ -306,7 +306,7 @@ This account is provided on the basis of paleontological observations.</span>
             <mi>t</mi>
           </mrow>
         </mfrac>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <mi>D</mi>
         <mfrac>
           <mrow>
@@ -332,55 +332,55 @@ This account is provided on the basis of paleontological observations.</span>
             </msup>
           </mrow>
         </mfrac>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
         <mi>Q</mi>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>t</mi>
-            <mo class="MathClass-punc">,</mo>
+            <mo>,</mo>
             <mi>x</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </mtd>
-      <mtd class="align-even">
+      <mtd>
         <mspace width="2em"></mspace>
       </mtd>
-      <mtd class="align-label" columnalign="right">
-        <mstyle class="label" id="x1-4002r1"></mstyle>
-        <mstyle class="maketag">
+      <mtd columnalign="right">
+        <mstyle id="x1-4002r1"></mstyle>
+        <mstyle>
           <mtext>(1)</mtext>
         </mstyle>
       </mtd>
     </mtr>
   </mtable>
 </math>
-<p class="noindent">
+<p>
   where
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>Q</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>x</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   is a source term describing the situation at the origin of the process. Yet, in our case, the diffusion of this strange quantity,
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>m</mi>
-  </math>, a <span class="cmti-10">bio-mass density</span>, takes place over an even more unusual “space”, biological complexity, whatever the latter may mean. In
+  </math>, a <em>bio-mass density</em>, takes place over an even more unusual “space”, biological complexity, whatever the latter may mean. In
   Bailly and Longo (<a href="#X0-bailly2009">2009</a>), we dared to further specify Gould’s hints for biological complexity, as a quantity
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>K</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>α</mi>
     <msub>
       <mrow>
@@ -390,7 +390,7 @@ This account is provided on the basis of paleontological observations.</span>
         <mi>c</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>β</mi>
     <msub>
       <mrow>
@@ -400,7 +400,7 @@ This account is provided on the basis of paleontological observations.</span>
         <mi>m</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>γ</mi>
     <msub>
       <mrow>
@@ -466,10 +466,10 @@ This account is provided on the basis of paleontological observations.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>K</mi>
-  </math> is a tentative quantification of complexity as <span class="cmti-10">anti-entropy</span>, in particular in biological evolution: the increase of each of
+  </math> is a tentative quantification of complexity as <em>anti-entropy</em>, in particular in biological evolution: the increase of each of
   its components (more cellular differentiation, more or higher dimensional fractal structures, richer networks … yield a more “complex” individual). Of course, many more observables and parameters may be taken into account in order
   to evaluate the complexity of an organism: Bailly and Longo (<a id="pagee17"  href="#X0-bailly2009">2009</a>) provides just a mathematical basis and a biological core for a preliminary analysis
-  (an application to ontogenesis as an analysis of <span class="cmti-10">C.</span> <span class="cmti-10">Elegans </span>development is also presented). They suffice though for a qualitative (geometric) reconstruction of Gould’s curve,
+  (an application to ontogenesis as an analysis of <em>C.</em> <em>Elegans </em>development is also presented). They suffice though for a qualitative (geometric) reconstruction of Gould’s curve,
   with a sound extension to the time dimension.
 </p>
 <p class="indent">
@@ -478,8 +478,8 @@ This account is provided on the basis of paleontological observations.</span>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mn>0</mn>
   </math>, in presence of an equal quantity of entropy. It differs also from information theoretic frame, where negentropy has been largely used, as negentropy (=
-  information) is <span class="cmti-10">independent from coding and Cartesian dimensions</span>. This is crucial for Shannon as well as for Kolmogorof-Chaitin information theories. Anti-entropy, instead, as defined above, depends on
-  foldings, singularities, fractality … it is a <span class="cmti-10">geometric </span>notion, thus, by definition, it is <span class="cmti-10">sensitive to codings </span>(and to dimension).
+  information) is <em>independent from coding and Cartesian dimensions</em>. This is crucial for Shannon as well as for Kolmogorof-Chaitin information theories. Anti-entropy, instead, as defined above, depends on
+  foldings, singularities, fractality … it is a <em>geometric </em>notion, thus, by definition, it is <em>sensitive to codings </em>(and to dimension).
 </p>
 <p class="indent">
   The next step is to adapt eq. <a href="#x1-4002r1">1</a> to these new dimensions. Just use Gould’s observables and parameters,
@@ -494,9 +494,9 @@ This account is provided on the basis of paleontological observations.</span>
 </p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mfrac>
             <mrow>
               <mi>∂</mi>
@@ -507,7 +507,7 @@ This account is provided on the basis of paleontological observations.</span>
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mi>D</mi>
           <mfrac>
             <mrow>
@@ -533,24 +533,24 @@ This account is provided on the basis of paleontological observations.</span>
               </msup>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>Q</mi>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>t</mi>
-              <mo class="MathClass-punc">,</mo>
+              <mo>,</mo>
               <mi>K</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </mtd>
-        <mtd class="align-even">
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-4003r2"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-4003r2"></mstyle>
+          <mstyle>
             <mtext>(2)</mtext>
           </mstyle>
         </mtd>
@@ -558,19 +558,19 @@ This account is provided on the basis of paleontological observations.</span>
     </mtable>
   </math>
 </p>
-<p class="noindent">
+<p>
   But what is here
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>Q</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>K</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>, the source term? In order to instantiate
   
@@ -586,10 +586,10 @@ This account is provided on the basis of paleontological observations.</span>
     <mi>E</mi>
   </math>, is the “main” observable, since Galileo inertia, a principle of energy conservation, to Noether’s theorems and Schrödinger’s equation. Equilibria,
   geodetic principles etc directly or indirectly refer to energy and are understood in terms of symmetry principles (see Bailly and Longo (<a id="pagee18"  href="#X0-bailly2011">2011</a>)). At
-  least since Schrödinger and his equation, in (quantum) physics, one may view energy as an operator and time as a parameter<span class="footnote-mark"><a href="#fn9x0" id="fn9x0-bk"><sup class="textsuperscript" id="x1-4004f9">[9]</sup></a></span>.
+  least since Schrödinger and his equation, in (quantum) physics, one may view energy as an operator and time as a parameter<span class="footnote-mark"><a href="#fn9x0" id="fn9x0-bk"><sup id="x1-4004f9">[9]</sup></a></span>.
 </p>
 <p class="indent">
-  As hinted above, in biology, also constitutive processes, such as anti-entropy growth (the construction and reconstruction of organization), <span class="cmti-10">produce entropy</span>, since they also produce some (new) disorder
+  As hinted above, in biology, also constitutive processes, such as anti-entropy growth (the construction and reconstruction of organization), <em>produce entropy</em>, since they also produce some (new) disorder
   (recall: at least the proteome, after a mitosis, is non-uniformly and randomly distributed in the new cells). In these far form equilibrium, dissipative (possibly even non-stationary) processes, such as Evolution and ontogenesis, energy
   turns out to be just one (very important) observable, a parameter to be precise. One eats (and this is essential) and gets fatter: production and maintenance of organization requires energy, but it yields a different observable, one
   that has a different dimension, tentatively defined by
@@ -600,7 +600,7 @@ This account is provided on the basis of paleontological observations.</span>
   observable is organization that is formed or renewed (anti-entropy production).
 </p>
 <p class="indent">
-  Moreover, <span class="cmti-10">entropy</span>, as associated to all irreversible processes, from energy flows to anti-entropy production, is the observable which summarizes all ongoing phenomena; by its irreversibility, it is strongly
+  Moreover, <em>entropy</em>, as associated to all irreversible processes, from energy flows to anti-entropy production, is the observable which summarizes all ongoing phenomena; by its irreversibility, it is strongly
   linked (conjugated) to time.
 </p>
 <p class="indent">
@@ -612,7 +612,7 @@ This account is provided on the basis of paleontological observations.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>∂</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>∂</mi>
     <mi>t</mi>
   </math> (Schrödinger does this for energy, which is conjugated to time, in quantum physics). Thus, our
@@ -632,7 +632,7 @@ This account is provided on the basis of paleontological observations.</span>
         <mi>S</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
       </mrow>
     </msup>
   </math>, where
@@ -643,11 +643,11 @@ This account is provided on the basis of paleontological observations.</span>
         <mi>S</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
       </mrow>
     </msup>
-    <mo class="MathClass-rel">=</mo>
-    <mo class="MathClass-bin">-</mo>
+    <mo>=</mo>
+    <mo>-</mo>
     <mi>k</mi>
     <mi>K</mi>
   </math>
@@ -662,9 +662,9 @@ This account is provided on the basis of paleontological observations.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>G</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>H</mi>
-    <mo class="MathClass-bin">-</mo>
+    <mo>-</mo>
     <mi>T</mi>
     <mi>S</mi>
   </math>, where
@@ -679,9 +679,9 @@ This account is provided on the basis of paleontological observations.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>H</mi>
-    <mo class="MathClass-rel">=</mo>
+    <mo>=</mo>
     <mi>U</mi>
-    <mo class="MathClass-bin">+</mo>
+    <mo>+</mo>
     <mi>P</mi>
     <mi>V</mi>
   </math> is the system’s enthalpy (
@@ -695,12 +695,12 @@ This account is provided on the basis of paleontological observations.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>V</mi>
-  </math> are respectively pressure and volume). By definition, the <span class="cmti-10">metabolism</span>
+  </math> are respectively pressure and volume). By definition, the <em>metabolism</em>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>R</mi>
-  </math> has the physical dimension of a power and corresponds to the difference between the fluxes of <span class="cmti-10">generalized free</span>
-  <span class="cmti-10">energy </span>
+  </math> has the physical dimension of a power and corresponds to the difference between the fluxes of <em>generalized free</em>
+  <em>energy </em>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>G</mi>
   </math> through the surface
@@ -711,14 +711,14 @@ This account is provided on the basis of paleontological observations.</span>
 </p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mi>R</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mo mathsize="big"> ∑</mo>
           <mrow>
-            <mo class="MathClass-open">[</mo>
+            <mo>[</mo>
             <mrow>
               <msub>
                 <mrow>
@@ -729,13 +729,13 @@ This account is provided on the basis of paleontological observations.</span>
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>x</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-bin">-</mo>
+              <mo>-</mo>
               <msub>
                 <mrow>
                   <mi>J</mi>
@@ -745,27 +745,27 @@ This account is provided on the basis of paleontological observations.</span>
                 </mrow>
               </msub>
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>x</mi>
-                  <mo class="MathClass-bin">+</mo>
+                  <mo>+</mo>
                   <mi>d</mi>
                   <mi>x</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
-            <mo class="MathClass-close">]</mo>
+            <mo>]</mo>
           </mrow>
-          <mo class="MathClass-rel">=</mo>
-          <mo class="MathClass-bin">-</mo>
+          <mo>=</mo>
+          <mo>-</mo>
           <mo mathsize="big">∑</mo>
           <mi>d</mi>
           <mi>x</mi>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
-              <mo class="qopname">Div</mo>
+              <mo>Div</mo>
               
               <msub>
                 <mrow>
@@ -776,15 +776,15 @@ This account is provided on the basis of paleontological observations.</span>
                 </mrow>
               </msub>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </mtd>
-        <mtd class="align-even">
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-4005r3"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-4005r3"></mstyle>
+          <mstyle>
             <mtext>(3)</mtext>
           </mstyle>
         </mtd>
@@ -792,16 +792,16 @@ This account is provided on the basis of paleontological observations.</span>
     </mtable>
   </math>
 </p>
-<p class="noindent">Locally the conservation (or balance) equation is expressed in the general form:</p>
+<p>Locally the conservation (or balance) equation is expressed in the general form:</p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mi>R</mi>
-          <mo class="MathClass-rel">=</mo>
-          <mo class="MathClass-bin">-</mo>
-          <mo class="qopname">Div</mo>
+          <mo>=</mo>
+          <mo>-</mo>
+          <mo>Div</mo>
           
           <msub>
             <mrow>
@@ -811,7 +811,7 @@ This account is provided on the basis of paleontological observations.</span>
               <mi>G</mi>
             </mrow>
           </msub>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>d</mi>
@@ -822,16 +822,16 @@ This account is provided on the basis of paleontological observations.</span>
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>T</mi>
           <mi>σ</mi>
         </mtd>
-        <mtd class="align-even">
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-4006r4"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-4006r4"></mstyle>
+          <mstyle>
             <mtext>(4)</mtext>
           </mstyle>
         </mtd>
@@ -839,7 +839,7 @@ This account is provided on the basis of paleontological observations.</span>
     </mtable>
   </math>
 </p>
-<p class="noindent">
+<p>
   where
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -848,7 +848,7 @@ This account is provided on the basis of paleontological observations.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>σ</mi>
-  </math> is the entropy produced by <span class="cmti-10">all </span>irreversible processes, including the production of biological organization or anti-entropy.
+  </math> is the entropy produced by <em>all </em>irreversible processes, including the production of biological organization or anti-entropy.
   Thus, the global balance of metabolism for the “system of life” (the biosphere) has the following form, where
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -857,7 +857,7 @@ This account is provided on the basis of paleontological observations.</span>
         <mi>S</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
       </mrow>
     </msup>
   </math>
@@ -869,7 +869,7 @@ This account is provided on the basis of paleontological observations.</span>
         <mi>S</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">+</mo>
+        <mo>+</mo>
       </mrow>
     </msup>
   </math>
@@ -877,11 +877,11 @@ This account is provided on the basis of paleontological observations.</span>
 </p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mi>R</mi>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>d</mi>
@@ -892,7 +892,7 @@ This account is provided on the basis of paleontological observations.</span>
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">-</mo>
+          <mo>-</mo>
           <mi>T</mi>
           <mfenced close=")" open="(" separators>
             <mrow>
@@ -904,7 +904,7 @@ This account is provided on the basis of paleontological observations.</span>
                       <mi>S</mi>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">-</mo>
+                      <mo>-</mo>
                     </mrow>
                   </msup>
                 </mrow>
@@ -913,7 +913,7 @@ This account is provided on the basis of paleontological observations.</span>
                   <mi>t</mi>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mfrac>
                 <mrow>
                   <mi>d</mi>
@@ -922,7 +922,7 @@ This account is provided on the basis of paleontological observations.</span>
                       <mi>S</mi>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">+</mo>
+                      <mo>+</mo>
                     </mrow>
                   </msup>
                 </mrow>
@@ -933,10 +933,10 @@ This account is provided on the basis of paleontological observations.</span>
               </mfrac>
             </mrow>
           </mfenced>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>T</mi>
           <mi>σ</mi>
-          <mo class="MathClass-rel">≃</mo>
+          <mo>≃</mo>
           <mi>a</mi>
           <mfrac>
             <mrow>
@@ -948,7 +948,7 @@ This account is provided on the basis of paleontological observations.</span>
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">-</mo>
+          <mo>-</mo>
           <mi>T</mi>
           <mfenced close=")" open="(" separators>
             <mrow>
@@ -960,7 +960,7 @@ This account is provided on the basis of paleontological observations.</span>
                       <mi>S</mi>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">-</mo>
+                      <mo>-</mo>
                     </mrow>
                   </msup>
                 </mrow>
@@ -969,7 +969,7 @@ This account is provided on the basis of paleontological observations.</span>
                   <mi>t</mi>
                 </mrow>
               </mfrac>
-              <mo class="MathClass-bin">+</mo>
+              <mo>+</mo>
               <mfrac>
                 <mrow>
                   <mi>d</mi>
@@ -978,7 +978,7 @@ This account is provided on the basis of paleontological observations.</span>
                       <mi>S</mi>
                     </mrow>
                     <mrow>
-                      <mo class="MathClass-bin">+</mo>
+                      <mo>+</mo>
                     </mrow>
                   </msup>
                 </mrow>
@@ -989,16 +989,16 @@ This account is provided on the basis of paleontological observations.</span>
               </mfrac>
             </mrow>
           </mfenced>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>T</mi>
           <mi>σ</mi>
         </mtd>
-        <mtd class="align-even">
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-4007r5"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-4007r5"></mstyle>
+          <mstyle>
             <mtext>(5)</mtext>
           </mstyle>
         </mtd>
@@ -1006,12 +1006,12 @@ This account is provided on the basis of paleontological observations.</span>
     </mtable>
   </math>
 </p>
-<p class="noindent">
+<p>
   where
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>H</mi>
-    <mo class="MathClass-rel">≃</mo>
+    <mo>≃</mo>
     <mi>a</mi>
     <mi>M</mi>
   </math>, for a mass
@@ -1081,14 +1081,14 @@ This account is provided on the basis of paleontological observations.</span>
 </p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mi>T</mi>
           <mi>σ</mi>
-          <mspace class="nbsp" width="1em"></mspace>
-          <mo class="MathClass-rel">≈</mo>
-          <mspace class="nbsp" width="1em"></mspace>
+          <mspace width="1em"></mspace>
+          <mo>≈</mo>
+          <mspace width="1em"></mspace>
           <msub>
             <mrow>
               <mi>ζ</mi>
@@ -1105,7 +1105,7 @@ This account is provided on the basis of paleontological observations.</span>
               <mn>2</mn>
             </mrow>
           </msup>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mi>T</mi>
           <msub>
             <mrow>
@@ -1116,12 +1116,12 @@ This account is provided on the basis of paleontological observations.</span>
             </mrow>
           </msub>
         </mtd>
-        <mtd class="align-even">
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-4008r6"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-4008r6"></mstyle>
+          <mstyle>
             <mtext>(6)</mtext>
           </mstyle>
         </mtd>
@@ -1129,7 +1129,7 @@ This account is provided on the basis of paleontological observations.</span>
     </mtable>
   </math>
 </p>
-<p class="noindent">
+<p>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
@@ -1148,7 +1148,7 @@ This account is provided on the basis of paleontological observations.</span>
   </math> in absence of living matter.
 </p>
 <p class="indent">
-  Without entering into further details, by using as “state function” a <span class="cmti-10">bio-mass diffusion function </span>over complexity
+  Without entering into further details, by using as “state function” a <em>bio-mass diffusion function </em>over complexity
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>K</mi>
@@ -1157,13 +1157,13 @@ This account is provided on the basis of paleontological observations.</span>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>m</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>t</mi>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>K</mi>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
   </math>
   in
@@ -1192,9 +1192,9 @@ This account is provided on the basis of paleontological observations.</span>
 </p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mfrac>
             <mrow>
               <mi>∂</mi>
@@ -1205,7 +1205,7 @@ This account is provided on the basis of paleontological observations.</span>
               <mi>t</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <msub>
             <mrow>
               <mi>D</mi>
@@ -1238,7 +1238,7 @@ This account is provided on the basis of paleontological observations.</span>
               </msup>
             </mrow>
           </mfrac>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <msub>
             <mrow>
               <mi>α</mi>
@@ -1249,12 +1249,12 @@ This account is provided on the basis of paleontological observations.</span>
           </msub>
           <mi>m</mi>
         </mtd>
-        <mtd class="align-even">
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-4009r7"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-4009r7"></mstyle>
+          <mstyle>
             <mtext>(7)</mtext>
           </mstyle>
         </mtd>
@@ -1262,23 +1262,23 @@ This account is provided on the basis of paleontological observations.</span>
     </mtable>
   </math>
 </p>
-<p class="noindent">Its solution, bellow, yields the diagram in figure <a href="#x1-40113">3</a>.</p>
+<p>Its solution, bellow, yields the diagram in figure <a href="#x1-40113">3</a>.</p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mi>m</mi>
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>t</mi>
-              <mo class="MathClass-punc">,</mo>
+              <mo>,</mo>
               <mi>K</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
-          <mo class="MathClass-rel">=</mo>
+          <mo>=</mo>
           <mfrac>
             <mrow>
               <mi>A</mi>
@@ -1291,22 +1291,22 @@ This account is provided on the basis of paleontological observations.</span>
               </msqrt>
             </mrow>
           </mfrac>
-          <mo class="qopname">exp</mo>
+          <mo>exp</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>a</mi>
               <mi>t</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
-          <mo class="qopname">exp</mo>
+          <mo>exp</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
-              <mo class="MathClass-bin">-</mo>
+              <mo>-</mo>
               <msup>
                 <mrow>
                   <mi>K</mi>
@@ -1315,20 +1315,20 @@ This account is provided on the basis of paleontological observations.</span>
                   <mn>2</mn>
                 </mrow>
               </msup>
-              <mo class="MathClass-bin">∕</mo>
+              <mo>∕</mo>
               <mn>4</mn>
               <mi>D</mi>
               <mi>t</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
         </mtd>
-        <mtd class="align-even">
+        <mtd>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-4010r8"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-4010r8"></mstyle>
+          <mstyle>
             <mtext>(8)</mtext>
           </mstyle>
         </mtd>
@@ -1337,10 +1337,10 @@ This account is provided on the basis of paleontological observations.</span>
   </math>
 </p>
 <figure class="figure" id="x1-40113">
-  <img alt="Time evolution of mass repartition over anti-entropy. " src="BiophysicsGiusMael1-img003.png" width="800" class="zoom darkFilterT darkFilter" />
-  <figcaption class="caption">
+  <img alt="Time evolution of mass repartition over anti-entropy. " src="BiophysicsGiusMael1-img003.png" width="800" class="darkFilterT darkFilter" />
+  <figcaption>
     <span class="id">Figure 3:</span>
-    <span class="content"><span class="cmti-10">Time evolution of mass</span> <span class="cmti-10">repartition over anti-entropy</span>. The initial condition is a finite mass at almost
+    <span class="content"><em>Time evolution of mass</em> <em>repartition over anti-entropy</em>. The initial condition is a finite mass at almost
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mn>0</mn>
       </math> anti-entropy, thus having the shape of a pulse.</span>
@@ -1358,13 +1358,13 @@ This account is provided on the basis of paleontological observations.</span>
 </p>
 <p class="indent">
   Another (important) analogy can be made with Schrödinger’s approach (his famous equation, not his book on life) and further justifies the reference to it for the analysis of this (rather ordinary) diffusion equation. Schrödinger dared
-  to describe the deterministic evolution of the wave function in Quantum Mechanics as the <span class="cmti-10">dynamics of a law of probability </span>(and this gives the intrinsic indetermination of the quantum system). We
-  synthetically represented Biological Evolution as the <span class="cmti-10">dynamics</span> <span class="cmti-10">of a potential of variability</span>, under the left wall constraint. Again, this idea is essentially Gould’s idea in his
+  to describe the deterministic evolution of the wave function in Quantum Mechanics as the <em>dynamics of a law of probability </em>(and this gives the intrinsic indetermination of the quantum system). We
+  synthetically represented Biological Evolution as the <em>dynamics</em> <em>of a potential of variability</em>, under the left wall constraint. Again, this idea is essentially Gould’s idea in his
   1996 book: he sees Evolution just as an asymmetric diffusion of random variability. We just made this point explicit and developed some computations as a consequences of the analogy with the determination in Quantum Mechanics and the
   operatorial approach of Schrödinger.
 </p>
-<h2 class="sectionHead" id="4-anti-entropy-as-a-measure-of-symmetry-changes"><span class="titlemark" id="x1-50004">4 </span>Anti-entropy as a measure of symmetry changes</h2>
-<p class="noindent">
+<h2 id="4-anti-entropy-as-a-measure-of-symmetry-changes"><span id="x1-50004">4 </span>Anti-entropy as a measure of symmetry changes</h2>
+<p>
   In Longo and Montévil (<a href="#X0-longo2011c">2011</a>), we proposed to understand biological phenomena, in comparison and contrast with physical theories, as a situation where the theoretical
   symmetries are “constantly” broken. We will now show that such considerations allows us to interpret anti-entropy, somewhat in the spirit of Boltzmann’s approach of physical entropy. In Bailly and Longo (
   <a href="#X0-bailly2009">2009</a>), premises of these aspects are considered from a strictly combinatorial point of view, leading to a “constructive” definition of the three components of
@@ -1408,9 +1408,9 @@ This account is provided on the basis of paleontological observations.</span>
     </math>, the combinatorial complexity is defined as:
     
     <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-      <mtable class="align" columnalign="left">
+      <mtable columnalign="left">
         <mtr>
-          <mtd class="align-odd" columnalign="right">
+          <mtd columnalign="right">
             <msub>
               <mrow>
                 <mi>K</mi>
@@ -1419,18 +1419,18 @@ This account is provided on the basis of paleontological observations.</span>
                 <mi>c</mi>
               </mrow>
             </msub>
-            <mo class="MathClass-rel">=</mo>
-            <mo class="qopname"> log</mo>
+            <mo>=</mo>
+            <mo> log</mo>
             
             <mfenced close=")" open="(" separators>
               <mrow>
                 <mfrac>
                   <mrow>
                     <mi>N</mi>
-                    <mo class="MathClass-punc">!</mo>
+                    <mo>!</mo>
                   </mrow>
                   <mrow>
-                    <munder class="msub">
+                    <munder>
                       <mrow>
                         <mo mathsize="big">∏</mo>
                       </mrow>
@@ -1446,18 +1446,18 @@ This account is provided on the basis of paleontological observations.</span>
                         <mi>j</mi>
                       </mrow>
                     </msub>
-                    <mo class="MathClass-punc">!</mo>
+                    <mo>!</mo>
                   </mrow>
                 </mfrac>
               </mrow>
             </mfenced>
           </mtd>
-          <mtd class="align-even">
+          <mtd>
             <mspace width="2em"></mspace>
           </mtd>
-          <mtd class="align-label" columnalign="right">
-            <mstyle class="label" id="x1-5001r9"></mstyle>
-            <mstyle class="maketag">
+          <mtd columnalign="right">
+            <mstyle id="x1-5001r9"></mstyle>
+            <mstyle>
               <mtext>(9)</mtext>
             </mstyle>
           </mtd>
@@ -1488,7 +1488,7 @@ This account is provided on the basis of paleontological observations.</span>
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>N</mi>
-        <mo class="MathClass-punc">!</mo>
+        <mo>!</mo>
       </math>, of the symmetry group
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -1515,7 +1515,7 @@ This account is provided on the basis of paleontological observations.</span>
             <mi>j</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-punc">!</mo>
+        <mo>!</mo>
       </math>
       is the number of permutations among
       
@@ -1529,7 +1529,7 @@ This account is provided on the basis of paleontological observations.</span>
           </mrow>
         </msub>
       </math>
-      units, which has the biological meaning of permutations of cells within a cell type: in other words, permuting cells <span class="cmti-10">within the same cell type</span> is a combinatorial invariant of the complexity of an
+      units, which has the biological meaning of permutations of cells within a cell type: in other words, permuting cells <em>within the same cell type</em> is a combinatorial invariant of the complexity of an
       organism. Thus, the group of permutations leaving the cell types invariants is the group
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -1544,8 +1544,8 @@ This account is provided on the basis of paleontological observations.</span>
             <mi>e</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-rel">=</mo>
-        <mo class="MathClass-op"> ∏</mo>
+        <mo>=</mo>
+        <mo> ∏</mo>
         
         <msub>
           <mrow>
@@ -1568,7 +1568,7 @@ This account is provided on the basis of paleontological observations.</span>
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <msub>
           <mrow>
-            <mo class="MathClass-op">∏</mo>
+            <mo>∏</mo>
             
           </mrow>
           <mrow>
@@ -1583,7 +1583,7 @@ This account is provided on the basis of paleontological observations.</span>
             <mi>j</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-punc">!</mo>
+        <mo>!</mo>
       </math>.
     </p>
     <p >
@@ -1618,7 +1618,7 @@ This account is provided on the basis of paleontological observations.</span>
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>⟦</mi>
         <mn>1</mn>
-        <mo class="MathClass-punc">,</mo>
+        <mo>,</mo>
         <mi>N</mi>
         <mi>⟧</mi>
       </math>, which gives the random determination for
@@ -1645,11 +1645,11 @@ This account is provided on the basis of paleontological observations.</span>
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>N</mi>
-        <mo class="MathClass-punc">!</mo>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>!</mo>
+        <mo>∕</mo>
         <msub>
           <mrow>
-            <mo class="MathClass-op">∏</mo>
+            <mo>∏</mo>
             
           </mrow>
           <mrow>
@@ -1664,7 +1664,7 @@ This account is provided on the basis of paleontological observations.</span>
             <mi>j</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-punc">!</mo>
+        <mo>!</mo>
       </math>, which is the number of possible configurations. Clearly, an organism with just one cell type (typically, a unicellular being) has combinatorial complexity
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -1673,10 +1673,10 @@ This account is provided on the basis of paleontological observations.</span>
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>N</mi>
-      </math> of cells, but is actually <span class="cmti-10">a measure of the symmetry breaking induced by the</span>
-      <span class="cmti-10">differentiation in cell types</span>.
+      </math> of cells, but is actually <em>a measure of the symmetry breaking induced by the</em>
+      <em>differentiation in cell types</em>.
     </p>
-    <p class="noindent">
+    <p>
       Let’s compare the situation with Boltzmann approach of entropy. If one has a number of microscopic phase space states
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -1685,7 +1685,7 @@ This account is provided on the basis of paleontological observations.</span>
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>S</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <msub>
           <mrow>
             <mi>k</mi>
@@ -1694,14 +1694,14 @@ This account is provided on the basis of paleontological observations.</span>
             <mi>b</mi>
           </mrow>
         </msub>
-        <mo class="qopname">log</mo>
+        <mo>log</mo>
         
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>Ω</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </math>. In the case of gases, one considers that the particles are indiscernible. This means that one does not count twice situations which differ only by permuting particles. In other words one formally understands the situation by
       saying that labels attached to particles are arbitrary. Thus, more soundly,
@@ -1712,7 +1712,7 @@ This account is provided on the basis of paleontological observations.</span>
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <mi>S</mi>
-        <mo class="MathClass-rel">=</mo>
+        <mo>=</mo>
         <msub>
           <mrow>
             <mi>k</mi>
@@ -1721,16 +1721,16 @@ This account is provided on the basis of paleontological observations.</span>
             <mi>b</mi>
           </mrow>
         </msub>
-        <mo class="qopname">log</mo>
+        <mo>log</mo>
         
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>Ω</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
         <msub>
           <mrow>
             <mi>k</mi>
@@ -1739,21 +1739,21 @@ This account is provided on the basis of paleontological observations.</span>
             <mi>b</mi>
           </mrow>
         </msub>
-        <mo class="qopname">log</mo>
+        <mo>log</mo>
         
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>N</mi>
-            <mo class="MathClass-punc">!</mo>
+            <mo>!</mo>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
-        <mo class="MathClass-rel">&gt;</mo>
+        <mo>&gt;</mo>
         <mn>0</mn>
       </math>. This symmetry by permutation reduces the size of the microscopic possibility space, and, as a result, entropy.
     </p>
-    <p class="noindent">
+    <p>
       In our approach, we have
       
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -1765,31 +1765,31 @@ This account is provided on the basis of paleontological observations.</span>
             <mi>c</mi>
           </mrow>
         </msub>
-        <mo class="MathClass-rel">=</mo>
-        <mo class="qopname"> log</mo>
+        <mo>=</mo>
+        <mo> log</mo>
         
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>N</mi>
-            <mo class="MathClass-punc">!</mo>
+            <mo>!</mo>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
         <msub>
           <mrow>
-            <mo class="qopname">∑</mo>
+            <mo>∑</mo>
             
           </mrow>
           <mrow>
             <mi>i</mi>
           </mrow>
         </msub>
-        <mo class="qopname">log</mo>
+        <mo>log</mo>
         
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <msub>
               <mrow>
@@ -1799,9 +1799,9 @@ This account is provided on the basis of paleontological observations.</span>
                 <mi>i</mi>
               </mrow>
             </msub>
-            <mo class="MathClass-punc">!</mo>
+            <mo>!</mo>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </math>
       which is greater than
@@ -1814,17 +1814,17 @@ This account is provided on the basis of paleontological observations.</span>
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
         <msub>
           <mrow>
-            <mo class="MathClass-op">∑</mo>
+            <mo>∑</mo>
             
           </mrow>
           <mrow>
             <mi>i</mi>
           </mrow>
         </msub>
-        <mo class="qopname">log</mo>
+        <mo>log</mo>
         
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <msub>
               <mrow>
@@ -1834,9 +1834,9 @@ This account is provided on the basis of paleontological observations.</span>
                 <mi>i</mi>
               </mrow>
             </msub>
-            <mo class="MathClass-punc">!</mo>
+            <mo>!</mo>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </math>. We understand then that anti-entropy can be analyzed, at least in this case, as an account of how much biological symmetries are broken by the cascade of differentiations. Formally, we can sum the situation up by saying that
       the combinatorial complexity and its contribution to anti-entropy are based on a group of transformations,
@@ -1908,7 +1908,7 @@ This account is provided on the basis of paleontological observations.</span>
   </dt>
   <dd class="description">
     This complexity is associated to the geometrical description of biologically relevant shapes. It is computed in particular by counting the number of connex areas. Note that this number corresponds to
-    <span class="cmti-10">space symmetry</span> <span class="cmti-10">breakings </span>for motions covering this space — or ergodic motions. Then, one has to consider the number of shape singularities, in the mathematical sense, where
+    <em>space symmetry</em> <em>breakings </em>for motions covering this space — or ergodic motions. Then, one has to consider the number of shape singularities, in the mathematical sense, where
     singularities are invariants by action of diffeomorphisms. The fractal-like structures are particularly relevant since they correspond to an exponential increase of the number of geometrical singularities with the range of scales
     involved. Thus, fractal-like structures lead to a linear growth of anti-entropy with the order of magnitudes where fractality is observed.
   </dd>
@@ -1933,11 +1933,11 @@ This account is provided on the basis of paleontological observations.</span>
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mrow>
-        <mo class="MathClass-open">⟨</mo>
+        <mo>⟨</mo>
         <mrow>
           <mi>k</mi>
         </mrow>
-        <mo class="MathClass-close">⟩</mo>
+        <mo>⟩</mo>
       </mrow>
       <mi>N</mi>
     </math>
@@ -2006,9 +2006,9 @@ This account is provided on the basis of paleontological observations.</span>
 </p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mfrac>
             <mrow>
               <msub>
@@ -2026,39 +2026,39 @@ This account is provided on the basis of paleontological observations.</span>
             </mrow>
           </mfrac>
         </mtd>
-        <mtd class="align-even">
-          <mo class="MathClass-rel">=</mo>
+        <mtd>
+          <mo>=</mo>
           <mfrac>
             <mrow>
-              <mo class="qopname">log</mo>
+              <mo>log</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mi>N</mi>
-                  <mo class="MathClass-punc">!</mo>
+                  <mo>!</mo>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
             <mrow>
               <mi>N</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">≃</mo>
-          <mo class="qopname"> log</mo>
+          <mo>≃</mo>
+          <mo> log</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>N</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-odd" columnalign="right">
-          <mspace class="quad" width="1em"></mspace>
+        <mtd columnalign="right">
+          <mspace width="1em"></mspace>
           <mfrac>
             <mrow>
               <msub>
@@ -2076,21 +2076,21 @@ This account is provided on the basis of paleontological observations.</span>
             </mrow>
           </mfrac>
         </mtd>
-        <mtd class="align-even">
-          <mo class="MathClass-rel">=</mo>
+        <mtd>
+          <mo>=</mo>
           <mfrac>
             <mrow>
-              <mo class="qopname">log</mo>
+              <mo>log</mo>
               
               <mfenced close=")" open="(" separators>
                 <mrow>
                   <mfrac>
                     <mrow>
                       <mi>N</mi>
-                      <mo class="MathClass-punc">!</mo>
+                      <mo>!</mo>
                     </mrow>
                     <mrow>
-                      <munder class="msub">
+                      <munder>
                         <mrow>
                           <mo mathsize="big">∏</mo>
                         </mrow>
@@ -2099,7 +2099,7 @@ This account is provided on the basis of paleontological observations.</span>
                         </mrow>
                       </munder>
                       <mrow>
-                        <mo class="MathClass-open">(</mo>
+                        <mo>(</mo>
                         <mrow>
                           <msub>
                             <mrow>
@@ -2111,9 +2111,9 @@ This account is provided on the basis of paleontological observations.</span>
                           </msub>
                           <mi>N</mi>
                         </mrow>
-                        <mo class="MathClass-close">)</mo>
+                        <mo>)</mo>
                       </mrow>
-                      <mo class="MathClass-punc">!</mo>
+                      <mo>!</mo>
                     </mrow>
                   </mfrac>
                 </mrow>
@@ -2123,8 +2123,8 @@ This account is provided on the basis of paleontological observations.</span>
               <mi>N</mi>
             </mrow>
           </mfrac>
-          <mo class="MathClass-rel">≃</mo>
-          <munder class="msub">
+          <mo>≃</mo>
+          <munder>
             <mrow>
               <mo mathsize="big">∑</mo>
             </mrow>
@@ -2140,13 +2140,13 @@ This account is provided on the basis of paleontological observations.</span>
               <mi>j</mi>
             </mrow>
           </msub>
-          <mo class="qopname">log</mo>
+          <mo>log</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mn>1</mn>
-              <mo class="MathClass-bin">∕</mo>
+              <mo>∕</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
@@ -2156,13 +2156,13 @@ This account is provided on the basis of paleontological observations.</span>
                 </mrow>
               </msub>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-5002r10"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-5002r10"></mstyle>
+          <mstyle>
             <mtext>(10)</mtext>
           </mstyle>
         </mtd>
@@ -2170,7 +2170,7 @@ This account is provided on the basis of paleontological observations.</span>
     </mtable>
   </math>
 </p>
-<p class="noindent">
+<p>
   We propose to understand the situation as follows. Basically, both levels of cellular individuation are valid; but they have to be arranged in the right order. Cellular differentiation is the first and main aspect of the ability of
   cells to individuate in a metazoan, so we can assume that the main determinant of combinatorial complexity is
   
@@ -2189,7 +2189,7 @@ This account is provided on the basis of paleontological observations.</span>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msub>
       <mrow>
-        <mo class="MathClass-op">∑</mo>
+        <mo>∑</mo>
         
       </mrow>
       <mrow>
@@ -2214,10 +2214,10 @@ This account is provided on the basis of paleontological observations.</span>
             <mi>j</mi>
           </mrow>
         </msub>
-        <mo class="qopname">log</mo>
+        <mo>log</mo>
         
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <msub>
               <mrow>
@@ -2229,9 +2229,9 @@ This account is provided on the basis of paleontological observations.</span>
             </msub>
             <mi>N</mi>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
         <mn>1</mn>
       </mrow>
     </mfenced>
@@ -2272,7 +2272,7 @@ This account is provided on the basis of paleontological observations.</span>
       </mrow>
     </msub>
   </math>
-  should be especially low for red blood cells. The reason for this is not only their lack of <span class="cmcsc-10"><span class="small-caps">dna</span></span>, but also
+  should be especially low for red blood cells. The reason for this is not only their lack of <span><span class="small-caps">dna</span></span>, but also
   their relatively simple and homogeneous cytoplasmic organization. Similarly, liver cells may have statistically irrelevant changes in their individual structure.
 </p>
 <p class="indent">
@@ -2303,7 +2303,7 @@ This account is provided on the basis of paleontological observations.</span>
         <mi>c</mi>
       </mrow>
       <mrow>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
       </mrow>
     </msubsup>
   </math>, where
@@ -2323,9 +2323,9 @@ This account is provided on the basis of paleontological observations.</span>
 </p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mfrac>
             <mrow>
               <msubsup>
@@ -2336,12 +2336,12 @@ This account is provided on the basis of paleontological observations.</span>
                   <mi>c</mi>
                 </mrow>
                 <mrow>
-                  <mo class="MathClass-bin">-</mo>
+                  <mo>-</mo>
                 </mrow>
               </msubsup>
             </mrow>
             <mrow>
-              <mo class="MathClass-bin">-</mo>
+              <mo>-</mo>
               <mi>N</mi>
               <msub>
                 <mrow>
@@ -2354,8 +2354,8 @@ This account is provided on the basis of paleontological observations.</span>
             </mrow>
           </mfrac>
         </mtd>
-        <mtd class="align-even">
-          <mo class="MathClass-rel">=</mo>
+        <mtd>
+          <mo>=</mo>
           <msub>
             <mrow>
               <mi>a</mi>
@@ -2365,7 +2365,7 @@ This account is provided on the basis of paleontological observations.</span>
               <mi>t</mi>
             </mrow>
           </msub>
-          <munder class="msub">
+          <munder>
             <mrow>
               <mo mathsize="big">∑</mo>
             </mrow>
@@ -2381,13 +2381,13 @@ This account is provided on the basis of paleontological observations.</span>
               <mi>j</mi>
             </mrow>
           </msub>
-          <mo class="qopname">log</mo>
+          <mo>log</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mn>1</mn>
-              <mo class="MathClass-bin">∕</mo>
+              <mo>∕</mo>
               <msub>
                 <mrow>
                   <mi>q</mi>
@@ -2397,10 +2397,10 @@ This account is provided on the basis of paleontological observations.</span>
                 </mrow>
               </msub>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
-          <mo class="MathClass-bin">+</mo>
-          <munder class="msub">
+          <mo>+</mo>
+          <munder>
             <mrow>
               <mo mathsize="big">∑</mo>
             </mrow>
@@ -2426,10 +2426,10 @@ This account is provided on the basis of paleontological observations.</span>
                   <mi>j</mi>
                 </mrow>
               </msub>
-              <mo class="qopname">log</mo>
+              <mo>log</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <msub>
                     <mrow>
@@ -2441,25 +2441,25 @@ This account is provided on the basis of paleontological observations.</span>
                   </msub>
                   <mi>N</mi>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
-              <mo class="MathClass-bin">-</mo>
+              <mo>-</mo>
               <mn>1</mn>
             </mrow>
           </mfenced>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-5003r11"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-5003r11"></mstyle>
+          <mstyle>
             <mtext>(11)</mtext>
           </mstyle>
         </mtd>
       </mtr>
       <mtr>
-        <mtd class="align-odd" columnalign="right"></mtd>
-        <mtd class="align-even">
-          <mo class="MathClass-rel">=</mo>
+        <mtd columnalign="right"></mtd>
+        <mtd>
+          <mo>=</mo>
           <mfenced close=")" open="(" separators>
             <mrow>
               <msub>
@@ -2471,9 +2471,9 @@ This account is provided on the basis of paleontological observations.</span>
                   <mi>t</mi>
                 </mrow>
               </msub>
-              <mo class="MathClass-bin">-</mo>
+              <mo>-</mo>
               <mrow>
-                <mo class="MathClass-open">⟨</mo>
+                <mo>⟨</mo>
                 <mrow>
                   <msub>
                     <mrow>
@@ -2484,19 +2484,19 @@ This account is provided on the basis of paleontological observations.</span>
                     </mrow>
                   </msub>
                 </mrow>
-                <mo class="MathClass-close">⟩</mo>
+                <mo>⟩</mo>
               </mrow>
             </mrow>
           </mfenced>
           <mfenced close="⟩" open separators>
             <mrow>
-              <mo class="qopname">log</mo>
+              <mo>log</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mn>1</mn>
-                  <mo class="MathClass-bin">∕</mo>
+                  <mo>∕</mo>
                   <msub>
                     <mrow>
                       <mi>q</mi>
@@ -2506,17 +2506,17 @@ This account is provided on the basis of paleontological observations.</span>
                     </mrow>
                   </msub>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
           </mfenced>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mfenced close="⟩" open separators>
             <mrow>
               <mfenced close=")" open="(" separators>
                 <mrow>
                   <mrow>
-                    <mo class="MathClass-open">⟨</mo>
+                    <mo>⟨</mo>
                     <mrow>
                       <msub>
                         <mrow>
@@ -2527,9 +2527,9 @@ This account is provided on the basis of paleontological observations.</span>
                         </mrow>
                       </msub>
                     </mrow>
-                    <mo class="MathClass-close">⟩</mo>
+                    <mo>⟩</mo>
                   </mrow>
-                  <mo class="MathClass-bin">-</mo>
+                  <mo>-</mo>
                   <msub>
                     <mrow>
                       <mi>a</mi>
@@ -2540,13 +2540,13 @@ This account is provided on the basis of paleontological observations.</span>
                   </msub>
                 </mrow>
               </mfenced>
-              <mo class="qopname">log</mo>
+              <mo>log</mo>
               
               <mrow>
-                <mo class="MathClass-open">(</mo>
+                <mo>(</mo>
                 <mrow>
                   <mn>1</mn>
-                  <mo class="MathClass-bin">∕</mo>
+                  <mo>∕</mo>
                   <msub>
                     <mrow>
                       <mi>q</mi>
@@ -2556,13 +2556,13 @@ This account is provided on the basis of paleontological observations.</span>
                     </mrow>
                   </msub>
                 </mrow>
-                <mo class="MathClass-close">)</mo>
+                <mo>)</mo>
               </mrow>
             </mrow>
           </mfenced>
-          <mo class="MathClass-bin">+</mo>
+          <mo>+</mo>
           <mrow>
-            <mo class="MathClass-open">⟨</mo>
+            <mo>⟨</mo>
             <mrow>
               <msub>
                 <mrow>
@@ -2573,22 +2573,22 @@ This account is provided on the basis of paleontological observations.</span>
                 </mrow>
               </msub>
             </mrow>
-            <mo class="MathClass-close">⟩</mo>
+            <mo>⟩</mo>
           </mrow>
-          <mo class="qopname">log</mo>
+          <mo>log</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>N</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-5004r12"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-5004r12"></mstyle>
+          <mstyle>
             <mtext>(12)</mtext>
           </mstyle>
         </mtd>
@@ -2596,16 +2596,16 @@ This account is provided on the basis of paleontological observations.</span>
     </mtable>
   </math>
 </p>
-<p class="noindent">
+<p>
   where
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">⟨</mo>
+      <mo>⟨</mo>
       <mrow>
         <mi>x</mi>
       </mrow>
-      <mo class="MathClass-close">⟩</mo>
+      <mo>⟩</mo>
     </mrow>
   </math>
   is the mean of
@@ -2653,10 +2653,10 @@ This account is provided on the basis of paleontological observations.</span>
         <mi>t</mi>
       </mrow>
     </msub>
-    <mspace class="thinspace" width="0.3em"></mspace>
-    <mo class="MathClass-bin">-</mo>
+    <mspace width="0.3em"></mspace>
+    <mo>-</mo>
     <mrow>
-      <mo class="MathClass-open">⟨</mo>
+      <mo>⟨</mo>
       <mrow>
         <msub>
           <mrow>
@@ -2667,10 +2667,10 @@ This account is provided on the basis of paleontological observations.</span>
           </mrow>
         </msub>
       </mrow>
-      <mo class="MathClass-close">⟩</mo>
+      <mo>⟩</mo>
     </mrow>
-    <mspace class="thinspace" width="0.3em"></mspace>
-    <mo class="MathClass-rel">&gt;</mo>
+    <mspace width="0.3em"></mspace>
+    <mo>&gt;</mo>
     <mn>0</mn>
   </math>, meaning that the contribution associated to cell types is positive only if it is greater than the mean cellular individuation. This is logical since cell types make a positive contribution to the complexity only if the amount of
   cellular diversity they introduce is greater than the one that cellular individuation alone would introduce.
@@ -2691,13 +2691,13 @@ This account is provided on the basis of paleontological observations.</span>
   and
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mo class="qopname">log</mo>
+    <mo>log</mo>
     
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <msub>
           <mrow>
             <mi>q</mi>
@@ -2707,13 +2707,13 @@ This account is provided on the basis of paleontological observations.</span>
           </mrow>
         </msub>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
-  </math>, meaning that this term is positive when there are many low complexity cell types<span class="footnote-mark"><a href="#fn10x0" id="fn10x0-bk"><sup class="textsuperscript" id="x1-5005f10">[10]</sup></a></span> and few high complexity cell types. More precisely, using the Cauchy-Schwartz equality case, we get that maximizing (and minimizing) this term (everything else being kept constant), leads to
+  </math>, meaning that this term is positive when there are many low complexity cell types<span class="footnote-mark"><a href="#fn10x0" id="fn10x0-bk"><sup id="x1-5005f10">[10]</sup></a></span> and few high complexity cell types. More precisely, using the Cauchy-Schwartz equality case, we get that maximizing (and minimizing) this term (everything else being kept constant), leads to
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">⟨</mo>
+      <mo>⟨</mo>
       <mrow>
         <msub>
           <mrow>
@@ -2724,9 +2724,9 @@ This account is provided on the basis of paleontological observations.</span>
           </mrow>
         </msub>
       </mrow>
-      <mo class="MathClass-close">⟩</mo>
+      <mo>⟩</mo>
     </mrow>
-    <mo class="MathClass-bin">-</mo>
+    <mo>-</mo>
     <msub>
       <mrow>
         <mi>a</mi>
@@ -2735,14 +2735,14 @@ This account is provided on the basis of paleontological observations.</span>
         <mi>j</mi>
       </mrow>
     </msub>
-    <mo class="MathClass-rel">∝</mo>
-    <mo class="qopname"> log</mo>
+    <mo>∝</mo>
+    <mo> log</mo>
     
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mn>1</mn>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <msub>
           <mrow>
             <mi>q</mi>
@@ -2752,19 +2752,19 @@ This account is provided on the basis of paleontological observations.</span>
           </mrow>
         </msub>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
-    <mo class="MathClass-bin">-</mo>
+    <mo>-</mo>
     <mrow>
-      <mo class="MathClass-open">⟨</mo>
+      <mo>⟨</mo>
       <mrow>
-        <mo class="qopname">log</mo>
+        <mo>log</mo>
         
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mn>1</mn>
-            <mo class="MathClass-bin">∕</mo>
+            <mo>∕</mo>
             <msub>
               <mrow>
                 <mi>q</mi>
@@ -2774,12 +2774,12 @@ This account is provided on the basis of paleontological observations.</span>
               </mrow>
             </msub>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
       </mrow>
-      <mo class="MathClass-close">⟩</mo>
+      <mo>⟩</mo>
     </mrow>
-  </math>. Then this optimization <span class="cmti-10">a priori </span>leads to maximizing the <span class="cmti-10">variance </span>of information (in informational terms), at constant entropy (=mean information).
+  </math>. Then this optimization <em>a priori </em>leads to maximizing the <em>variance </em>of information (in informational terms), at constant entropy (=mean information).
 </p>
 <p class="indent">
   Here, the issue derived from looking with an increasing finer resolution at the individuation potential. However, the reciprocal situation can also occur. Let’s consider the functional complexity, understood as the possibility of
@@ -2791,31 +2791,31 @@ This account is provided on the basis of paleontological observations.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">⟨</mo>
+      <mo>⟨</mo>
       <mrow>
         <mi>k</mi>
       </mrow>
-      <mo class="MathClass-close">⟩</mo>
+      <mo>⟩</mo>
     </mrow>
   </math>
   average number of synapses for each neuron (where
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">⟨</mo>
+      <mo>⟨</mo>
       <mrow>
         <mi>k</mi>
       </mrow>
-      <mo class="MathClass-close">⟩</mo>
+      <mo>⟩</mo>
     </mrow>
   </math>
-  is between 10<sup class="textsuperscript">3</sup> and 10<sup class="textsuperscript">4</sup> for humans), as presented in Bailly and Longo (<a id="pagee31" href="#X0-bailly2009">2009</a>), we get:
+  is between 10<sup>3</sup> and 10<sup>4</sup> for humans), as presented in Bailly and Longo (<a id="pagee31" href="#X0-bailly2009">2009</a>), we get:
 </p>
 <p>
   <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-    <mtable class="align" columnalign="left">
+    <mtable columnalign="left">
       <mtr>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <msub>
             <mrow>
               <mi>N</mi>
@@ -2825,8 +2825,8 @@ This account is provided on the basis of paleontological observations.</span>
             </mrow>
           </msub>
         </mtd>
-        <mtd class="align-even">
-          <mo class="MathClass-rel">=</mo>
+        <mtd>
+          <mo>=</mo>
           <mfenced close=")" open="(" separators>
             <mfrac linethickness="0.0pt">
               <mrow>
@@ -2843,11 +2843,11 @@ This account is provided on the basis of paleontological observations.</span>
               </mrow>
               <mrow>
                 <mrow>
-                  <mo class="MathClass-open">⟨</mo>
+                  <mo>⟨</mo>
                   <mrow>
                     <mi>k</mi>
                   </mrow>
-                  <mo class="MathClass-close">⟩</mo>
+                  <mo>⟩</mo>
                 </mrow>
                 <mi>N</mi>
               </mrow>
@@ -2855,7 +2855,7 @@ This account is provided on the basis of paleontological observations.</span>
           </mfenced>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-odd" columnalign="right">
+        <mtd columnalign="right">
           <mfrac>
             <mrow>
               <msub>
@@ -2873,29 +2873,29 @@ This account is provided on the basis of paleontological observations.</span>
             </mrow>
           </mfrac>
         </mtd>
-        <mtd class="align-even">
-          <mo class="MathClass-rel">≃</mo>
+        <mtd>
+          <mo>≃</mo>
           <mrow>
-            <mo class="MathClass-open">⟨</mo>
+            <mo>⟨</mo>
             <mrow>
               <mi>k</mi>
             </mrow>
-            <mo class="MathClass-close">⟩</mo>
+            <mo>⟩</mo>
           </mrow>
-          <mo class="qopname">log</mo>
+          <mo>log</mo>
           
           <mrow>
-            <mo class="MathClass-open">(</mo>
+            <mo>(</mo>
             <mrow>
               <mi>N</mi>
             </mrow>
-            <mo class="MathClass-close">)</mo>
+            <mo>)</mo>
           </mrow>
           <mspace width="2em"></mspace>
         </mtd>
-        <mtd class="align-label" columnalign="right">
-          <mstyle class="label" id="x1-5006r13"></mstyle>
-          <mstyle class="maketag">
+        <mtd columnalign="right">
+          <mstyle id="x1-5006r13"></mstyle>
+          <mstyle>
             <mtext>(13)</mtext>
           </mstyle>
         </mtd>
@@ -2903,8 +2903,8 @@ This account is provided on the basis of paleontological observations.</span>
     </mtable>
   </math>
 </p>
-<p class="noindent">
-  However, if we postulate that <span class="cmti-10">any </span>graph of interaction is possible, then we get a total number of possible interactions which corresponds to a choice between interaction or no interaction for each entry of
+<p>
+  However, if we postulate that <em>any </em>graph of interaction is possible, then we get a total number of possible interactions which corresponds to a choice between interaction or no interaction for each entry of
   the interaction matrix (
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <msup>
@@ -2921,15 +2921,15 @@ This account is provided on the basis of paleontological observations.</span>
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mi>N</mi>
     <mrow>
-      <mo class="MathClass-open">(</mo>
+      <mo>(</mo>
       <mrow>
         <mi>N</mi>
-        <mo class="MathClass-bin">-</mo>
+        <mo>-</mo>
         <mn>1</mn>
       </mrow>
-      <mo class="MathClass-close">)</mo>
+      <mo>)</mo>
     </mrow>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mn>2</mn>
   </math>
   binary choices, so
@@ -2942,15 +2942,15 @@ This account is provided on the basis of paleontological observations.</span>
       <mrow>
         <mi>n</mi>
         <mrow>
-          <mo class="MathClass-open">(</mo>
+          <mo>(</mo>
           <mrow>
             <mi>n</mi>
-            <mo class="MathClass-bin">-</mo>
+            <mo>-</mo>
             <mn>1</mn>
           </mrow>
-          <mo class="MathClass-close">)</mo>
+          <mo>)</mo>
         </mrow>
-        <mo class="MathClass-bin">∕</mo>
+        <mo>∕</mo>
         <mn>2</mn>
       </mrow>
     </msup>
@@ -2967,11 +2967,11 @@ This account is provided on the basis of paleontological observations.</span>
         <mn>2</mn>
       </mrow>
     </msub>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mi>N</mi>
-    <mo class="MathClass-rel">≃</mo>
+    <mo>≃</mo>
     <mi>N</mi>
-    <mo class="MathClass-bin">∕</mo>
+    <mo>∕</mo>
     <mn>2</mn>
   </math>.
 </p>
@@ -2995,33 +2995,33 @@ This account is provided on the basis of paleontological observations.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">⟨</mo>
+      <mo>⟨</mo>
       <mrow>
         <mi>k</mi>
       </mrow>
-      <mo class="MathClass-close">⟩</mo>
+      <mo>⟩</mo>
     </mrow>
   </math>
   mean number of connections; but then this symmetry group is reduced to obtain a smaller symmetry group with
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">⟨</mo>
+      <mo>⟨</mo>
       <mrow>
         <mi>l</mi>
       </mrow>
-      <mo class="MathClass-close">⟩</mo>
+      <mo>⟩</mo>
     </mrow>
   </math>
   mean number of connections. This operation can be seen as a change of symmetry groups, from the transformations preserving the number of connections with
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">⟨</mo>
+      <mo>⟨</mo>
       <mrow>
         <mi>k</mi>
       </mrow>
-      <mo class="MathClass-close">⟩</mo>
+      <mo>⟩</mo>
     </mrow>
     <mi>N</mi>
   </math>
@@ -3029,11 +3029,11 @@ This account is provided on the basis of paleontological observations.</span>
   
   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
-      <mo class="MathClass-open">⟨</mo>
+      <mo>⟨</mo>
       <mrow>
         <mi>l</mi>
       </mrow>
-      <mo class="MathClass-close">⟩</mo>
+      <mo>⟩</mo>
     </mrow>
     <mi>N</mi>
   </math>
@@ -3046,8 +3046,8 @@ This account is provided on the basis of paleontological observations.</span>
   (informally understood as a map from topologically trivial structures to integer numbers) notion of “information”, still dominating in molecular circles, see Longo et al. (
   <a href="#X0-longo2012">2012</a>) for a critique of this latter notion.
 </p>
-<h2 class="sectionHead" id="5-theoretical-consequences-of-this-interpretation"><span class="titlemark" id="x1-60005">5 </span>Theoretical consequences of this interpretation</h2>
-<p class="noindent">
+<h2 id="5-theoretical-consequences-of-this-interpretation"><span id="x1-60005">5 </span>Theoretical consequences of this interpretation</h2>
+<p>
   In the section above, we have been focused on technical aspects of the “microscopic” definition of anti-entropy. Using this method, we have seen that anti-entropy can mainly be understood in terms of symmetry changes. We will now
   consider the theoretical meaning of this situation in a more general way. As we exposed in Longo and Montévil (<a href="#X0-longo2011c">2011</a>), we propose to understand biological systems as
   characterized by a cascade of symmetry changes. Now, our understanding of a “biological trajectory”, a philogenetic and ontogenetic path, as a cascade of symmetry changes yields a proper form of randomness to be associated to the
@@ -3076,7 +3076,7 @@ This account is provided on the basis of paleontological observations.</span>
   co-constituted by the theoretical symmetries of the organism, since the relevant aspects of the environment depend also on the organism.
 </p>
 <p class="indent">
-  In other terms, the conservation, in biology, is not associated to the biological <span class="cmti-10">proper observables</span>, the phenotype, and the same (physical) interface (e.g. energy exchange) with the environment may yield
+  In other terms, the conservation, in biology, is not associated to the biological <em>proper observables</em>, the phenotype, and the same (physical) interface (e.g. energy exchange) with the environment may yield
   very different phenotypes; thus, there is no need to preserve a specific phenotype. In short, the symmetry changes occurring in an organism can only be analyzed in terms of the previous theoretical symmetries (biology is, first, an
   historical science) and the differences of the possible changes can be associated to different forms of randomness.
 </p>
@@ -3100,7 +3100,7 @@ This account is provided on the basis of paleontological observations.</span>
   an unknown way.
 </p>
 <p class="indent">
-  The former case is constituted, in a sense, by a <span class="cmti-10">specific </span>organizational opportunity. We can, however, consider cases where such opportunities are not theoretical predetermined. Now, the constitution of
+  The former case is constituted, in a sense, by a <em>specific </em>organizational opportunity. We can, however, consider cases where such opportunities are not theoretical predetermined. Now, the constitution of
   symmetry changes should be understood as even more random, and the associated predictability is extremely low. Gould’s most quoted example of “exaptation’, the formation of the bones of the internal hear from the double jaw of some
   tetrapods, some two hundred million years ago can fit in this category.
 </p>
@@ -3118,172 +3118,172 @@ This account is provided on the basis of paleontological observations.</span>
   is also consistent with our analysis of anti-entropy as a measure of symmetry changes. Notice that the symmetry changes, considered as relevant with respect to anti-entropy, may be taken into account, for example, in the coefficients
   corresponding to the individuation capacity of different cell types in our discussion above (see section <a href="#x1-50004">4</a>).
 </p>
-<h2 class="sectionHead" id="references">References</h2>
+<h2 id="references">References</h2>
 <ol class="thebibliography">
   <li class="bibitem" id="X0-Aoki1994">
-    Aoki, I. 1994. “Entropy production in human life span: A thermodynamical measure for aging.” <span class="cmti-10">AGE </span>17 (1): 29–31.
-      <span class="cmcsc-10"><span class="small-caps" id="pagee35">i</span><span class="small-caps">ssn</span></span>: 0161-9152. doi:
+    Aoki, I. 1994. “Entropy production in human life span: A thermodynamical measure for aging.” <em>AGE </em>17 (1): 29–31.
+      <span><span class="small-caps" id="pagee35">i</span><span class="small-caps">ssn</span></span>: 0161-9152. doi:
       <a href="https://doi.org/10.1007/BF02435047">10.1007/BF02435047</a>. (Cited on page <a href="#pagee6">6</a>).
     </li>
   <li class="bibitem" id="X0-bailly2007">
-      Bailly, F., and G. Longo. 2007. “Randomness and determinism in the interplay between the continuum and the discrete.” <span class="cmti-10">Mathematical Structures</span> <span class="cmti-10">in Computer Science </span>17 (02):
+      Bailly, F., and G. Longo. 2007. “Randomness and determinism in the interplay between the continuum and the discrete.” <em>Mathematical Structures</em> <em>in Computer Science </em>17 (02):
       289–305. doi:<a href="https://doi.org/10.1017/S0960129507006007">10.1017/S0960129507006007</a>. (Cited on page <a href="#pagee41">41</a>).
     </li>
   <li class="bibitem" id="X0-bailly2008">
-      _________. 2008. “Extended critical situations: the physical singularity of life phenomena.” <span class="cmti-10">Journal of Biological Systems </span>16 (2): 309. doi:
+      _________. 2008. “Extended critical situations: the physical singularity of life phenomena.” <em>Journal of Biological Systems </em>16 (2): 309. doi:
       <a href="https://doi.org/10.1142/S0218339008002514">10.1142/S0218339008002514</a>. (Cited on page <a href="#pagee33">33</a>).
     </li>
   <li class="bibitem" id="X0-bailly2009">
-      _________. 2009. “Biological organization and anti-entropy.” <span class="cmti-10">Journal of</span> <span class="cmti-10">Biological Systems </span>17 (1): 63–96. doi:
+      _________. 2009. “Biological organization and anti-entropy.” <em>Journal of</em> <em>Biological Systems </em>17 (1): 63–96. doi:
       <a href="https://doi.org/10.1142/S0218339009002715">10.1142/S0218339009002715</a>. (Cited on pages <a href="#pagee4">4</a>, <a href="#pagee6">6</a> <a href="#pagee8">sqq.</a>, <a href="#pagee12">12</a>,
       <a href="#pagee16">16</a> <a href="#pagee17">sq.</a>, <a href="#pagee25">25</a>, <a href="#pagee28">28</a>, <a href="#pagee31">31</a> <a href="#pagee32">sq.</a>, <a href="#pagee41">41</a>).
     </li>
   <li class="bibitem" id="X0-bailly2011">
-      _________. 2011. <span class="cmti-10">Mathematics and the natural sciences; The Physical</span> <span class="cmti-10">Singularity of Life. </span>London: Imperial College Press. (Cited on pages <a href="#pagee13">13</a>,
+      _________. 2011. <em>Mathematics and the natural sciences; The Physical</em> <em>Singularity of Life. </em>London: Imperial College Press. (Cited on pages <a href="#pagee13">13</a>,
       <a href="#pagee18">18</a>).
     </li>
   <li class="bibitem" id="X0-dAlessio_2004">
-      d’Alessio, P. 2004. “Aging and the endothelium.” <span class="cmti-10">Experimental Gerontology</span> 39 (2): 165–171.
-      <span class="cmcsc-10"><span class="small-caps">issn</span></span>: 0531-5565. doi:
+      d’Alessio, P. 2004. “Aging and the endothelium.” <em>Experimental Gerontology</em> 39 (2): 165–171.
+      <span><span class="small-caps">issn</span></span>: 0531-5565. doi:
       <a href="https://doi.org/10.1016/j.exger.2003.10.025">10.1016/j.exger.2003.10.025</a>. (Cited on page <a href="#pagee7">7</a>).
     </li>
   <li class="bibitem" id="X0-Demetrius01092004">
-      Demetrius, L. 2004. “Caloric Restriction, Metabolic Rate, and Entropy.” <span class="cmti-10">The Journals of Gerontology Series A: Biological Sciences and Medical</span> <span class="cmti-10">Sciences </span>59 (9): B902–B915.
+      Demetrius, L. 2004. “Caloric Restriction, Metabolic Rate, and Entropy.” <em>The Journals of Gerontology Series A: Biological Sciences and Medical</em> <em>Sciences </em>59 (9): B902–B915.
       doi:<a href="https://doi.org/10.1093/gerona/59.9.B902">10.1093/gerona/59.9.B902</a>. (Cited on page <a href="#pagee7">7</a>).
     </li>
   <li class="bibitem" id="X0-duffin1969geometric">
-      Duffin, R.J., and C. Zener. 1969. “Geometric programming, chemical equilibrium, and the anti-entropy function.” <span class="cmti-10">Proceedings of the National</span> <span class="cmti-10">Academy of Sciences </span>63 (3):
+      Duffin, R.J., and C. Zener. 1969. “Geometric programming, chemical equilibrium, and the anti-entropy function.” <em>Proceedings of the National</em> <em>Academy of Sciences </em>63 (3):
       629. (Cited on page <a href="#pagee41">41</a>).
     </li>
   <li class="bibitem" id="X0-Gheorghiu2005">
-      Gheorghiu, S., S. Kjelstrup, P. Pfeifer3, and M.-O. Coppens. 2005. “Is the Lung an Optimal Gas Exchanger?” In <span class="cmti-10">Fractals in Biology and Medicine,</span> edited by Gabriele A. Losa, Danilo Merlini, Theo F.
+      Gheorghiu, S., S. Kjelstrup, P. Pfeifer3, and M.-O. Coppens. 2005. “Is the Lung an Optimal Gas Exchanger?” In <em>Fractals in Biology and Medicine,</em> edited by Gabriele A. Losa, Danilo Merlini, Theo F.
       Nonnenmacher, and Ewald R. Weibel, 31–42. Mathematics and Biosciences in Interaction. Birkhäuser Basel.
-      <span class="cmcsc-10"><span class="small-caps">isbn</span></span>: 978-3-7643-7412-9. doi:
+      <span><span class="small-caps">isbn</span></span>: 978-3-7643-7412-9. doi:
       <a href="https://doi.org/10.1007/3-7643-7412-8_3">10.1007/3-7643-7412-8˙3</a>. (Cited on page <a href="#pagee33">33</a>).
     </li>
   <li class="bibitem" id="X0-gould1989wonderful">
-      Gould, S. J. 1989. <span class="cmti-10">Wonderful life: The Burgess Shale and the Nature of</span> <span class="cmti-10">History. </span>New York, USA<span class="cmti-10">: </span>Norton. (Cited on pages
+      Gould, S. J. 1989. <em>Wonderful life: The Burgess Shale and the Nature of</em> <em>History. </em>New York, USA<em>: </em>Norton. (Cited on pages
       <a href="#pagee8">8</a> <a href="#pagee9">sq.</a>).
     </li>
-  <li class="bibitem" id="X0-gould1997full">_________. 1997. <span class="cmti-10">Full house: The spread of excellence from Plato to Darwin.</span> Three Rivers Pr. (Cited on pages <a href="#pagee8">8</a>, <a href="#pagee15">15</a> <a href="#pagee16">sq.</a>).</li>
+  <li class="bibitem" id="X0-gould1997full">_________. 1997. <em>Full house: The spread of excellence from Plato to Darwin.</em> Three Rivers Pr. (Cited on pages <a href="#pagee8">8</a>, <a href="#pagee15">15</a> <a href="#pagee16">sq.</a>).</li>
   <li class="bibitem" id="X0-Hardy_1934">
-      Hardy, J. D. 1934. “The radiation of heat from the human body iii.” <span class="cmti-10">Journal</span> <span class="cmti-10">of Clinical Investigation </span>13 (4): 615–620. doi:
+      Hardy, J. D. 1934. “The radiation of heat from the human body iii.” <em>Journal</em> <em>of Clinical Investigation </em>13 (4): 615–620. doi:
       <a href="https://doi.org/10.1172/JCI100609.">10.1172/JCI100609.</a> (Cited on page <a href="#pagee5">5</a>).
     </li>
   <li class="bibitem" id="X0-hayflick">
-      Hayflick, L. 2007. “Entropy Explains Aging, Genetic Determinism Explains Longevity, and Undefined Terminology Explains Misunderstanding Both.” <span class="cmti-10">PLoS Genet </span>3, no. 12 (December): e220. doi:
+      Hayflick, L. 2007. “Entropy Explains Aging, Genetic Determinism Explains Longevity, and Undefined Terminology Explains Misunderstanding Both.” <em>PLoS Genet </em>3, no. 12 (December): e220. doi:
       <a href="https://doi.org/10.1371/journal.pgen.0030220">10.1371/journal.pgen.0030220</a>. (Cited on pages <a href="#pagee5">5</a> <a href="#pagee6">sq.</a>).
     </li>
   <li class="bibitem" id="X0-horsfield1977">
-      Horsfield, K. 1977. “Morphology of branching trees related to entropy.” <span class="cmti-10">Respiration Physiology </span>29 (2): 179. doi:
+      Horsfield, K. 1977. “Morphology of branching trees related to entropy.” <em>Respiration Physiology </em>29 (2): 179. doi:
       <a href="https://doi.org/10.1016/0034-5687(77)90090-1">10.1016/0034-5687(77)90090-1</a>. (Cited on page <a href="#pagee33">33</a>).
     </li>
-  <li class="bibitem" id="X0-kauffman2002investigations">Kauffman, S.A. 2002. <span class="cmti-10">Investigations. </span>Oxford University Press, USA. (Cited on page <a href="#pagee34">34</a>).</li>
-  <li class="bibitem" id="X0-Lambert">Lambert, F.L. 2007. <span class="cmti-10">Entropy and the second law of thermodynamics. </span>(Cited on page <a href="#pagee5">5</a>).</li>
+  <li class="bibitem" id="X0-kauffman2002investigations">Kauffman, S.A. 2002. <em>Investigations. </em>Oxford University Press, USA. (Cited on page <a href="#pagee34">34</a>).</li>
+  <li class="bibitem" id="X0-Lambert">Lambert, F.L. 2007. <em>Entropy and the second law of thermodynamics. </em>(Cited on page <a href="#pagee5">5</a>).</li>
   <li class="bibitem" id="X0-AnnickLesne08">
-      Lesne, A. 2008. “Robustness: Confronting lessons from physics and biology.” <span class="cmti-10">Biol Rev Camb Philos Soc</span> 83 (4): 509–532. doi:
+      Lesne, A. 2008. “Robustness: Confronting lessons from physics and biology.” <em>Biol Rev Camb Philos Soc</em> 83 (4): 509–532. doi:
       <a href="https://doi.org/10.1111/j.1469-185X.2008.00052.x">10.1111/j.1469-185X.2008.00052.x</a>. (Cited on page <a href="#pagee33">33</a>).
     </li>
   <li class="bibitem" id="X0-Lesne06">
-      Lesne, A., and J.-M. Victor. 2006. “Chromatin fiber functional organization: Some plausible models.” <span class="cmti-10">Eur Phys J E Soft Matter </span>19 (3): 279–290. doi:
+      Lesne, A., and J.-M. Victor. 2006. “Chromatin fiber functional organization: Some plausible models.” <em>Eur Phys J E Soft Matter </em>19 (3): 279–290. doi:
       <a href="https://doi.org/10.1140/epje/i2005-10050-6">10.1140/epje/i2005-10050-6</a>. (Cited on page <a href="#pagee34">34</a>).
     </li>
   <li class="bibitem" id="X0-Lindner_2008">
       Lindner, A.B., R. Madden, A. Demarez, E.J. Stewart, and F. Taddei. 2008. “Asymmetric segregation of protein aggregates is associated with cellular aging and rejuvenation.”
-      <span class="cmti-10">Proceedings of the National Academy of Sciences</span> 105 (8): 3076–3081. doi:<a href="https://doi.org/10.1073/pnas.0708931105">10.1073/pnas.0708931105</a>. (Cited on page <a href="#pagee6">6</a>).
+      <em>Proceedings of the National Academy of Sciences</em> 105 (8): 3076–3081. doi:<a href="https://doi.org/10.1073/pnas.0708931105">10.1073/pnas.0708931105</a>. (Cited on page <a href="#pagee6">6</a>).
     </li>
   <li class="bibitem" id="X0-longocri">
-      Longo, G. 2009. “Critique of Computational Reason in the Natural Sciences.” In <span class="cmti-10">Fundamental Concepts in Computer Science, </span>edited by E. Gelenbe and J.-P. Kahane. Imperial College Press/World
+      Longo, G. 2009. “Critique of Computational Reason in the Natural Sciences.” In <em>Fundamental Concepts in Computer Science, </em>edited by E. Gelenbe and J.-P. Kahane. Imperial College Press/World
       Scientific. (Cited on page <a href="#pagee41">41</a>).
     </li>
   <li class="bibitem" id="X0-longo2012">
-      Longo, G., P.-A. Miquel, C. Sonnenschein, and A. M. Soto. 2012. “Is information a proper observable for biological organization?” <span class="cmti-10">Progress</span>
-      <span class="cmti-10">in Biophysics and Molecular biology </span>109 (3): 108–114.
-      <span class="cmcsc-10"><span class="small-caps">issn</span></span>: 0079-6107. doi:
+      Longo, G., P.-A. Miquel, C. Sonnenschein, and A. M. Soto. 2012. “Is information a proper observable for biological organization?” <em>Progress</em>
+      <em>in Biophysics and Molecular biology </em>109 (3): 108–114.
+      <span><span class="small-caps">issn</span></span>: 0079-6107. doi:
       <a href="https://doi.org/10.1016/j.pbiomolbio.2012.06.004">10.1016/j.pbiomolbio.2012.06.004</a>. (Cited on page <a href="#pagee32">32</a>).
     </li>
   <li class="bibitem" id="X0-longo2011c">
-      Longo, G., and M. Montévil. 2011. “From physics to biology by extending criticality and symmetry breakings.” <span class="cmti-10">Progress in Biophysics and Molecular</span> <span class="cmti-10">Biology </span>106 (2):
-      340–347. <span class="cmcsc-10"><span class="small-caps">issn</span></span>: 0079-6107. doi:
+      Longo, G., and M. Montévil. 2011. “From physics to biology by extending criticality and symmetry breakings.” <em>Progress in Biophysics and Molecular</em> <em>Biology </em>106 (2):
+      340–347. <span><span class="small-caps">issn</span></span>: 0079-6107. doi:
       <a href="https://doi.org/10.1016/j.pbiomolbio.2011.03.005">10.1016/j.pbiomolbio.2011.03.005</a>. (Cited on pages <a href="#pagee13">13</a>, <a href="#pagee25">25</a>, <a href="#pagee32">32</a> <a href="#pagee33">sq.</a>).
     </li>
   <li class="bibitem" id="bib-23">
-      _________. 2012. “Randomness Increases Order in Biological Evolution.” In <span class="cmti-10">Computation, Physics and Beyond, </span>edited by M. Dinneen, B. Khoussainov, and A. Nies, 7160:289–308. Lecture Notes in Computer
+      _________. 2012. “Randomness Increases Order in Biological Evolution.” In <em>Computation, Physics and Beyond, </em>edited by M. Dinneen, B. Khoussainov, and A. Nies, 7160:289–308. Lecture Notes in Computer
       Science. Invited paper, Auckland, New Zealand, February 21-24, 2012. Springer Berlin / Heidelberg.
-      <span class="cmcsc-10"><span class="small-caps">isbn</span></span>: 978-3-642-27653-8. doi:
+      <span><span class="small-caps">isbn</span></span>: 978-3-642-27653-8. doi:
       <a href="https://doi.org/10.1007/978-3-642-27654-5_22">10.1007/978-3-642-27654-5˙22</a>. (Cited on page <a href="#pagee41">41</a>).
     </li>
   <li class="bibitem" id="X0-luo2005axon">
-      Luo, L., and D.M. O’Leary. 2005. “Axon retraction and degeneration in development and disease.” <span class="cmti-10">Annual Review of Neuroscience </span>28:127–156. doi:
+      Luo, L., and D.M. O’Leary. 2005. “Axon retraction and degeneration in development and disease.” <em>Annual Review of Neuroscience </em>28:127–156. doi:
       <a href="https://doi.org/10.1146/annurev.neuro.28.061604.135632">10.1146/annurev.neuro.28.061604.135632</a>. (Cited on page <a href="#pagee32">32</a>).
     </li>
   <li class="bibitem" id="X0-Marineo">
-      Marineo, G., and F. Marotta. 2005. “Biophysics of aging and therapeutic interventions by entropy-variation systems.” <span class="cmti-10">Biogerontology </span>6 (1): 77–79.
-      <span class="cmcsc-10"><span class="small-caps">issn</span></span>: 1389-5729. doi:
+      Marineo, G., and F. Marotta. 2005. “Biophysics of aging and therapeutic interventions by entropy-variation systems.” <em>Biogerontology </em>6 (1): 77–79.
+      <span><span class="small-caps">issn</span></span>: 1389-5729. doi:
       <a href="https://doi.org/10.1007/s10522-004-7387-6">10.1007/s10522-004-7387-6</a>. (Cited on page <a href="#pagee6">6</a>).
     </li>
   <li class="bibitem" id="X0-Mauroy2004">
-      Mauroy, B., M. Filoche, E.R. Weibel, and B. Sapoval. 2004. “An optimal bronchial tree may be dangerous.” <span class="cmti-10">Nature </span>427:633–636. doi:
+      Mauroy, B., M. Filoche, E.R. Weibel, and B. Sapoval. 2004. “An optimal bronchial tree may be dangerous.” <em>Nature </em>427:633–636. doi:
       <a href="https://doi.org/10.1038/nature02287">10.1038/nature02287</a>. (Cited on page <a href="#pagee33">33</a>).
     </li>
   <li class="bibitem" id="X0-McShea2010">
-      McShea, D.W., and R.N. Brandon. 2010. <span class="cmti-10">Biology’s first law: the tendency</span> <span class="cmti-10">for diversity and complexity to increase in evolutionary systems. </span>University of Chicago Press.
+      McShea, D.W., and R.N. Brandon. 2010. <em>Biology’s first law: the tendency</em> <em>for diversity and complexity to increase in evolutionary systems. </em>University of Chicago Press.
       (Cited on page <a href="#pagee41">41</a>).
     </li>
   <li class="bibitem" id="X0-Nelson_1990">
-      Nelson, T.R., B.J. West, and A.L. Goldberger. 1990. “The fractal lung: Universal and species-related scaling patterns.” <span class="cmti-10">Cellular and Molecular Life</span> <span class="cmti-10">Sciences </span>46:251–254.
+      Nelson, T.R., B.J. West, and A.L. Goldberger. 1990. “The fractal lung: Universal and species-related scaling patterns.” <em>Cellular and Molecular Life</em> <em>Sciences </em>46:251–254.
       doi:<a href="https://doi.org/10.1007/BF01951755">10.1007/BF01951755</a>. (Cited on page <a href="#pagee33">33</a>).
     </li>
   <li class="bibitem" id="X0-Nystrom_2007">
-      Nyström, T. 2007. “A Bacterial Kind of Aging.” <span class="cmti-10">PLoS Genet </span>3 (12): e224. doi:<a href="https://doi.org/10.1371/journal.pgen.0030224">10.1371/journal.pgen.0030224</a>. (Cited on page
+      Nyström, T. 2007. “A Bacterial Kind of Aging.” <em>PLoS Genet </em>3 (12): e224. doi:<a href="https://doi.org/10.1371/journal.pgen.0030224">10.1371/journal.pgen.0030224</a>. (Cited on page
       <a href="#pagee6">6</a>).
     </li>
   <li class="bibitem" id="X0-Olshansky_2005">
-      Olshansky, S., and S. Rattan. 2005. “At the Heart of Aging: Is it Metabolic Rate or Stability?” <span class="cmti-10">Biogerontology </span>6:291–295.
-      <span class="cmcsc-10"><span class="small-caps">issn</span></span>: 1389-5729. doi:
+      Olshansky, S., and S. Rattan. 2005. “At the Heart of Aging: Is it Metabolic Rate or Stability?” <em>Biogerontology </em>6:291–295.
+      <span><span class="small-caps">issn</span></span>: 1389-5729. doi:
       <a href="https://doi.org/10.1007/s10522-005-2627-y">10.1007/s10522-005-2627-y</a>. (Cited on page <a href="#pagee7">7</a>).
     </li>
   <li class="bibitem" id="X0-Pezard_1998">
       Pezard, J., L.and Martinerie, F.J. Varela, F. Bouchet, D. Guez, C. Derouesné, and B. Renault. 1998. “Entropy maps characterize drug effects on brain dynamics in Alzheimer’s disease.”
-      <span class="cmti-10">Neuroscience Letters </span>253 (1): 5–8. <span class="cmcsc-10"><span class="small-caps">issn</span></span>:
+      <em>Neuroscience Letters </em>253 (1): 5–8. <span><span class="small-caps">issn</span></span>:
       0304-3940. doi:<a href="https://doi.org/10.1016/S0304-3940(98)00603-X">10.1016/S0304-3940(98)00603-X</a>. (Cited on page <a href="#pagee6">6</a>).
     </li>
-  <li class="bibitem" id="X0-ruud1954vertebrates">Ruud, J.T. 1954. “Vertebrates without erythrocytes and blood pigment.” <span class="cmti-10">Nature </span>173 (4410): 848. (Cited on page <a href="#pagee12">12</a>).</li>
-  <li class="bibitem" id="X0-schrodinger">Schrödinger, E. 1944. <span class="cmti-10">What Is Life? </span>Cambridge U.P. (Cited on pages <a href="#pagee5">5</a>, <a href="#pagee19">19</a>).</li>
+  <li class="bibitem" id="X0-ruud1954vertebrates">Ruud, J.T. 1954. “Vertebrates without erythrocytes and blood pigment.” <em>Nature </em>173 (4410): 848. (Cited on page <a href="#pagee12">12</a>).</li>
+  <li class="bibitem" id="X0-schrodinger">Schrödinger, E. 1944. <em>What Is Life? </em>Cambridge U.P. (Cited on pages <a href="#pagee5">5</a>, <a href="#pagee19">19</a>).</li>
   <li class="bibitem" id="X0-Sohal_1996">
-      Sohal, R.S., and R. Weindruch. 1996. “Oxidative stress, caloric restriction, and aging.” <span class="cmti-10">Science </span>273 (5271): 59–63. doi:
+      Sohal, R.S., and R. Weindruch. 1996. “Oxidative stress, caloric restriction, and aging.” <em>Science </em>273 (5271): 59–63. doi:
       <a href="https://doi.org/10.1126/science.273.5271.59">10.1126/science.273.5271.59</a>. (Cited on page <a href="#pagee7">7</a>).
     </li>
   <li class="bibitem" id="X0-west1999">
-      West, G.B., J.H. Brown, and B.J. Enquist. 1999. “The Fourth Dimension of Life: Fractal Geometry and Allometric Scaling of Organisms.” <span class="cmti-10">Science </span>284 (5420): 1677–1679. doi:
+      West, G.B., J.H. Brown, and B.J. Enquist. 1999. “The Fourth Dimension of Life: Fractal Geometry and Allometric Scaling of Organisms.” <em>Science </em>284 (5420): 1677–1679. doi:
       <a href="https://doi.org/10.1126/science.284.5420.1677">10.1126/science.284.5420.1677</a>. (Cited on page <a href="#pagee33">33</a>).
   </li>
 </ol>
 
 <aside class="footnotes">
-  <p class="noindent"><span class="footnote-mark"><a href="#fn3x0-bk" id="fn3x0"><sup class="textsuperscript">3</sup> </a></span> Published as: <span id="citee0:Longo_2012_Randomness" class="cmr-9">G. Longo and M. Mont</span>évil. 2012. “Randomness Increases Order in Biological Evolution.” In <span class="cmti-10">Computation, Physics and Beyond, </span>edited by M. Dinneen, B. Khoussainov, and A. Nies, 7160:289–308. Lecture Notes in Computer Science. Invited paper, Auckland, New Zealand, February 21-24, 2012. Springer Berlin / Heidelberg. <span class="cmcsc-10x-x-90"><span class="small-caps">isbn</span></span>: 978-3-642-27653-8. doi:
+  <p><span class="footnote-mark"><a href="#fn3x0-bk" id="fn3x0"><sup>3</sup> </a></span> Published as: <span id="citee0:Longo_2012_Randomness">G. Longo and M. Mont</span>évil. 2012. “Randomness Increases Order in Biological Evolution.” In <em>Computation, Physics and Beyond, </em>edited by M. Dinneen, B. Khoussainov, and A. Nies, 7160:289–308. Lecture Notes in Computer Science. Invited paper, Auckland, New Zealand, February 21-24, 2012. Springer Berlin / Heidelberg. <span><span class="small-caps">isbn</span></span>: 978-3-642-27653-8. doi:
 <a href="https://doi.org/10.1007/978-3-642-27654-5_22">10.1007/978-3-642-27654-5˙22</a>.</p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn4x0-bk" id="fn4x0"><sup class="textsuperscript">4</sup> </a></span> However, the argument that disorder is an epistemic notion, not suitable to physics, is less convincing, since classical randomness, at the core of entropy, is also epistemic (see above and Bailly and Longo (
+  <p class="indent"><span class="footnote-mark"><a href="#fn4x0-bk" id="fn4x0"><sup>4</sup> </a></span> However, the argument that disorder is an epistemic notion, not suitable to physics, is less convincing, since classical randomness, at the core of entropy, is also epistemic (see above and Bailly and Longo (
     <a href="#X0-bailly2007">2007</a>)).
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn5x0-bk" id="fn5x0"><sup class="textsuperscript">5</sup> </a></span> The word anti-entropy has already been used, apparently only once and in physics, as the mathematical dual of entropy: its minimum coincides with the entropy maximum at the equilibrium, in mixture of gases at constant temperature and volume (Duffin and Zener <a href="#X0-duffin1969geometric" id="pagee41">1969</a>). This is a specific and a very different context from ours. Our anti-entropy is a new concept and observable with respect to both negentropy and the mathematical dual of entropy: typically, it does not add to an equal quantity of entropy to give
+  <p class="indent"><span class="footnote-mark"><a href="#fn5x0-bk" id="fn5x0"><sup>5</sup> </a></span> The word anti-entropy has already been used, apparently only once and in physics, as the mathematical dual of entropy: its minimum coincides with the entropy maximum at the equilibrium, in mixture of gases at constant temperature and volume (Duffin and Zener <a href="#X0-duffin1969geometric" id="pagee41">1969</a>). This is a specific and a very different context from ours. Our anti-entropy is a new concept and observable with respect to both negentropy and the mathematical dual of entropy: typically, it does not add to an equal quantity of entropy to give
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mn>0</mn>
     </math> (as negentropy), nor satisfies minimax equations, but it refers to the quantitative approach to “biological organization”, as opposing entropy by the various forms of biological morphogenesis, replacement and repair.
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn6x0-bk" id="fn6x0"><sup class="textsuperscript">6</sup> </a></span> The incompetent computationalist (incompetent in Theory of Computation), who would say that also computers are not identical and misses the point: the <span class="cmti-10">theory </span>of programming is based on identical iteration of software processes on reliable hardware, i.e. functionally equivalent hardware (and it works, even in computer networks, see the analysis of primitive recursion and portability of software in Longo (<a id="pagee8"  href="#X0-longocri">2009</a>))). Any biological theory, instead, must deal with variability, <span class="cmti-10">by principle</span>. As recalled above, variability as never identical iteration, in biology, is not an error.
+  <p class="indent"><span class="footnote-mark"><a href="#fn6x0-bk" id="fn6x0"><sup>6</sup> </a></span> The incompetent computationalist (incompetent in Theory of Computation), who would say that also computers are not identical and misses the point: the <em>theory </em>of programming is based on identical iteration of software processes on reliable hardware, i.e. functionally equivalent hardware (and it works, even in computer networks, see the analysis of primitive recursion and portability of software in Longo (<a id="pagee8"  href="#X0-longocri">2009</a>))). Any biological theory, instead, must deal with variability, <em>by principle</em>. As recalled above, variability as never identical iteration, in biology, is not an error.
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn7x0-bk" id="fn7x0"><sup class="textsuperscript">7</sup> </a></span> Some may prefer to consider viruses as the least form of life. The issue is controversial, but it would not change at all Gould’s and ours perspective: we only need a minimum which differs from inert matter.
+  <p class="indent"><span class="footnote-mark"><a href="#fn7x0-bk" id="fn7x0"><sup>7</sup> </a></span> Some may prefer to consider viruses as the least form of life. The issue is controversial, but it would not change at all Gould’s and ours perspective: we only need a minimum which differs from inert matter.
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn8x0-bk" ><sup class="textsuperscript" id="fn8x0">8</sup> </a></span> By our approach, proposed in Bailly and Longo (<a href="#X0-bailly2009">2009</a>), we provide a theoretical/mathematical justification of the ZFEL principle in McShea and Brandon (
+  <p class="indent"><span class="footnote-mark"><a href="#fn8x0-bk" ><sup id="fn8x0">8</sup> </a></span> By our approach, proposed in Bailly and Longo (<a href="#X0-bailly2009">2009</a>), we provide a theoretical/mathematical justification of the ZFEL principle in McShea and Brandon (
     <a href="#X0-McShea2010">2010</a>), at the core of their very interesting biological analysis: “ZFEL (Zero Force Evolutionary Law, general formulation): In any evolutionary system in which there is variation and heredity, there is a tendency for diversity and complexity to increase, one that is always present but may be opposed or augmented by natural selection, other forces, or constraints acting on diversity or complexity.”
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn9x0-bk" id="fn9x0"><sup class="textsuperscript">9</sup> </a></span> In short, Schrödinger transforms an equation with the structure
+  <p class="indent"><span class="footnote-mark"><a href="#fn9x0-bk" id="fn9x0"><sup>9</sup> </a></span> In short, Schrödinger transforms an equation with the structure
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>E</mi>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mfrac>
         <mrow>
           <msup>
@@ -3300,25 +3300,25 @@ This account is provided on the basis of paleontological observations.</span>
           <mi>m</mi>
         </mrow>
       </mfrac>
-      <mo class="MathClass-bin">+</mo>
+      <mo>+</mo>
       <mi>V</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>x</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>, where
     
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>V</mi>
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mi>x</mi>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     is a potential, by associating 
@@ -3331,27 +3331,27 @@ This account is provided on the basis of paleontological observations.</span>
     </math> to the differential operators 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>∂</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>∂</mi>
       <mi>t</mi>
     </math> and 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
       <mi>∂</mi>
-      <mo class="MathClass-bin">∕</mo>
+      <mo>∕</mo>
       <mi>∂</mi>
       <mi>x</mi>
     </math>, respectively, seeBailly and Longo (
     <a href="#X0-bailly2009">2009</a>)
   </p>
-  <p class="indent"><span class="footnote-mark"><a href="#fn10x0-bk" id="fn10x0"><sup class="textsuperscript">10</sup> </a></span> In theory of information, 
+  <p class="indent"><span class="footnote-mark"><a href="#fn10x0-bk" id="fn10x0"><sup>10</sup> </a></span> In theory of information, 
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
-      <mo class="qopname">log</mo>
+      <mo>log</mo>
       
       <mrow>
-        <mo class="MathClass-open">(</mo>
+        <mo>(</mo>
         <mrow>
           <mn>1</mn>
-          <mo class="MathClass-bin">∕</mo>
+          <mo>∕</mo>
           <msub>
             <mrow>
               <mi>q</mi>
@@ -3361,7 +3361,7 @@ This account is provided on the basis of paleontological observations.</span>
             </mrow>
           </msub>
         </mrow>
-        <mo class="MathClass-close">)</mo>
+        <mo>)</mo>
       </mrow>
     </math>
     is the information associated to 
@@ -3378,9 +3378,9 @@ This account is provided on the basis of paleontological observations.</span>
           <mi>j</mi>
         </mrow>
       </msub>
-      <mo class="MathClass-rel">=</mo>
+      <mo>=</mo>
       <mrow>
-        <mo class="MathClass-open">⟨</mo>
+        <mo>⟨</mo>
         <mrow>
           <msub>
             <mrow>
@@ -3391,9 +3391,9 @@ This account is provided on the basis of paleontological observations.</span>
             </mrow>
           </msub>
         </mrow>
-        <mo class="MathClass-close">⟩</mo>
+        <mo>⟩</mo>
       </mrow>
-      <mo class="MathClass-bin">±</mo>
+      <mo>±</mo>
       <mi>a</mi>
     </math>
     and that we keep the mean complexity of cells, the anti-correlation is typically obtained when we have more low complexity cell types, with fewer cells, than high complexity cell types (which have therefore more cells). If one consider again the
