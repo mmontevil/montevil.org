@@ -2,7 +2,16 @@
 
 import { DOMParser } from "linkedom";
 import deepmerge from "deepmerge";
-import clonedeep from "lodash.clonedeep";
+// Deep clone of the settings object; functions are copied by reference.
+const cloneSettings = (value) => {
+  if (Array.isArray(value)) return value.map(cloneSettings);
+  if (value && typeof value === "object") {
+    const copy = {};
+    for (const [k, v] of Object.entries(value)) copy[k] = cloneSettings(v);
+    return copy;
+  }
+  return value;
+};
 import debug from "debug";
 import memoize from "memoize";
 import { imageSizeFromFile } from "image-size/fromFile";
@@ -67,7 +76,7 @@ const imagesResponsiver = async (html, options = {}) => {
   // Run all images in parallel for speed
   await Promise.all(
     images.map(async (image) => {
-      let imageSettings = clonedeep(globalSettings);
+      let imageSettings = cloneSettings(globalSettings);
 
       // BEFORE hook
       await imageSettings.runBefore(image, document);

@@ -3,7 +3,11 @@
 //const fetch = require('node-fetch');
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
-const unionBy = require("lodash/unionBy");
+// Union of two arrays, unique by key, first occurrence wins (like lodash unionBy)
+const unionBy = (a, b, key) => {
+  const seen = new Set(a.map((x) => x[key]));
+  return [...a, ...b.filter((x) => !seen.has(x[key]))];
+};
 const sanitizeHTML = require("sanitize-html");
 const domain = new URL(require("../package.json").homepage).hostname;
 const { writeToCache, readFromCache } = require("../src/_utils/cache");
