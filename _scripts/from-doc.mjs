@@ -63,12 +63,61 @@ function cssClasses(dir, set = new Set()) {
 const knownClasses = cssClasses("build-assets/sass");
 
 /* ---------- HTML normalization ---------- */
-function cleanup(body) {
+function cleanup(body, slug) {
   const document = new DOMParser().parseFromString(
     `<div id="__root">${body}</div>`,
     "text/html",
   );
   const root = document.querySelector("#__root");
+
+  // abstract: pandoc <div class="abstract">, tex4ht <h2 class="abstract">;
+  // site convention: <h3 class="abstract">Abstract</h3> + <p class="indent">
+  for (const abs of root.querySelectorAll(".abstract")) {
+    if (abs.tagName === "H3") continue;
+    const h = document.createElement("h3");
+    h.setAttribute("class", "abstract");
+    h.textContent = "Abstract";
+    const paras = [...abs.children].filter((c) => c.tagName === "P");
+    const rest = paras.length ? paras : [abs];
+    abs.before(h);
+    for (const pEl of rest) {
+      const pe = document.createElement("p");
+      pe.setAttribute("class", "indent");
+      pe.innerHTML = pEl.innerHTML;
+      abs.before(pe);
+    }
+    abs.remove();
+  }
+
+  // title/authors: pandoc -s emits <header id="title-block-header">,
+  // make4ht a <div class="maketitle">; the site convention is
+  // <p class="titleHead" id=slug> + one <p class="authors"> per author
+  const header =
+    root.querySelector("header#title-block-header") ||
+    root.querySelector(".maketitle");
+  if (header) {
+    const titleEl = header.querySelector(".title, h1, h2");
+    const front = [];
+    if (titleEl) {
+      const t = document.createElement("p");
+      t.setAttribute("class", "titleHead");
+      t.setAttribute("id", slug);
+      t.innerHTML = titleEl.innerHTML;
+      front.push(t);
+    }
+    const authorEls = [...header.querySelectorAll(".author")];
+    for (const a of authorEls) {
+      const pe = document.createElement("p");
+      pe.setAttribute("class", "authors");
+      pe.innerHTML = a.innerHTML;
+      front.push(pe);
+    }
+    // keep anything else inside the header (e.g. the abstract block)
+    const rest = [...header.childNodes].filter(
+      (c) => c !== titleEl && !authorEls.includes(c),
+    );
+    header.replaceWith(...front, ...rest);
+  }
 
   // unwrap junk spans: only a class attribute, and no known CSS class
   for (const span of root.querySelectorAll("span[class]")) {
@@ -141,10 +190,12 @@ try {
   if (/\.(docx|odt)$/i.test(src)) {
     execFileSync(
       "pandoc",
-      [path.resolve(src), "-f", /\.odt$/i.test(src) ? "odt" : "docx", "-t", "html", "--mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "index.njk"],
+      [path.resolve(src), "-f", /\.odt$/i.test(src) ? "odt" : "docx", "-t", "html", "-s", "--mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "index.njk"],
       { stdio: "inherit", cwd: outdir },
     );
     body = fs.readFileSync(path.join(outdir, "index.njk"), "utf8");
+    const bm = body.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+    if (bm) body = bm[1];
     // flatten media/ and rewrite img srcs
     const mediaDir = path.join(outdir, "media");
     if (fs.existsSync(mediaDir)) {
@@ -191,7 +242,7 @@ try {
         return fs.existsSync(p2) ? p2 : null;
       })
       .filter(Boolean);
-    const pandocArgs = [base + ".tex", "-f", "latex", "-t", "html", "--mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "body.html"];
+    const pandocArgs = [base + ".tex", "-f", "latex", "-t", "html", "-s", "--mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "body.html"];
     if (bibs.length) {
       pandocArgs.push("--citeproc", "--csl", path.resolve("build-assets/chicago-author-date.csl"), "-M", "link-citations=true");
       for (const b of bibs) pandocArgs.push("--bibliography", b);
@@ -218,7 +269,7 @@ try {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 
-body = cleanup(body);
+body = cleanup(body, slug);
 
 const frontMatter = `---
 excerpt: "TODO: one-sentence summary"
