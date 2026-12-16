@@ -111,15 +111,25 @@ function cleanup(body) {
   }
   // make sure existing bibitem li's keep their id (tex4ht already sets it)
 
-  // \cite spans -> links to the bibitem ids
+  // \cite spans -> links to the bibitem ids (citeproc leaves raw spans for
+  // keys it can't resolve; wrap their text in a link to the raw key)
   for (const cite of root.querySelectorAll("span.citation[data-cites], span.cite")) {
     const keys = (cite.getAttribute("data-cites") || "").split(/\s+/).filter(Boolean);
     if (!keys.length) continue;
+    if (cite.querySelector("a")) {
+      // citeproc already linked it: unwrap the span, keep its content
+      cite.replaceWith(...cite.childNodes);
+      continue;
+    }
     const a = document.createElement("a");
-    a.setAttribute("href", "#" + keys[0]);
-    a.textContent = keys.join(", ");
+    a.setAttribute("href", "#" + keys[0].replace(/^ref-/, ""));
+    if (cite.childNodes.length) a.append(...cite.childNodes);
+    else a.textContent = keys.join(", ");
     cite.replaceWith(a);
   }
+  // citeproc prefixes ref ids with ref-; the site uses raw keys everywhere
+  root.querySelectorAll("[id^='ref-']").forEach((el) => el.setAttribute("id", el.id.replace(/^ref-/, "")));
+  root.querySelectorAll('a[href^="#ref-"]').forEach((el) => el.setAttribute("href", el.getAttribute("href").replace("#ref-", "#")));
 
   return root.innerHTML;
 }
@@ -183,7 +193,7 @@ try {
       .filter(Boolean);
     const pandocArgs = [base + ".tex", "-f", "latex", "-t", "html", "--mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "body.html"];
     if (bibs.length) {
-      pandocArgs.push("--citeproc", "--csl", path.resolve("build-assets/chicago-author-date.csl"));
+      pandocArgs.push("--citeproc", "--csl", path.resolve("build-assets/chicago-author-date.csl"), "-M", "link-citations=true");
       for (const b of bibs) pandocArgs.push("--bibliography", b);
     }
     execFileSync("pandoc", pandocArgs, { stdio: "inherit", cwd: tmp });
