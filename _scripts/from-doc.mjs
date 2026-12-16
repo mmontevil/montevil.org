@@ -5,8 +5,8 @@
 //   npm run fromdoc -- [--make4ht] <file.docx|file.odt|file.tex> <articles|books|chapters|varia> [slug]
 //
 // Conversion (pandoc by default, make4ht with --make4ht for .tex):
-//   .docx -> pandoc -f docx -t html --mathml --extract-media
-//   .tex  -> pandoc -f latex -t html --mathml --shift-heading-level-by=1
+//   .docx -> pandoc -f docx -t html --math-method=mathml --extract-media
+//   .tex  -> pandoc -f latex -t html --math-method=mathml --shift-heading-level-by=1
 //            (make4ht "mathml,html" instead, if --make4ht)
 // The HTML is then normalized to the site conventions with linkedom:
 //   - headings shifted so \section lands on <h2> (the page <h1> is the title)
@@ -190,7 +190,7 @@ try {
   if (/\.(docx|odt)$/i.test(src)) {
     execFileSync(
       "pandoc",
-      [path.resolve(src), "-f", /\.odt$/i.test(src) ? "odt" : "docx", "-t", "html", "-s", "--mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "index.njk"],
+      [path.resolve(src), "-f", /\.odt$/i.test(src) ? "odt" : "docx", "-t", "html", "-s", "--math-method=mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "index.njk"],
       { stdio: "inherit", cwd: outdir },
     );
     body = fs.readFileSync(path.join(outdir, "index.njk"), "utf8");
@@ -242,7 +242,7 @@ try {
         return fs.existsSync(p2) ? p2 : null;
       })
       .filter(Boolean);
-    const pandocArgs = [base + ".tex", "-f", "latex", "-t", "html", "-s", "--mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "body.html"];
+    const pandocArgs = [base + ".tex", "-f", "latex", "-t", "html", "-s", "--math-method=mathml", "--shift-heading-level-by=1", "--extract-media=media", "-o", "body.html"];
     if (bibs.length) {
       pandocArgs.push("--citeproc", "--csl", path.resolve("build-assets/chicago-author-date.csl"), "-M", "link-citations=true");
       for (const b of bibs) pandocArgs.push("--bibliography", b);
