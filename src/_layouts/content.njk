@@ -15,37 +15,14 @@ eleventyComputed:
     pageSubtitle   html shown below the <h1>
     headerInclude  template included at the end of <header>
     footerInclude  template included at the start of <footer>
-    pubButtons     true -> build pubItem and show the buttons in the top nav
+    pubButtons     true -> show the pub buttons in the top nav
 #}
 
 {% set sameTypeItems = collections.contentItems | byTypeLang(layout + 's', 'all') %}{% set newerContent = sameTypeItems | getPreviousCollectionItem(page) %}
 {% set olderContent = sameTypeItems | getNextCollectionItem(page) %}
 
-{% from "macros/pubuttons.njk" import pubuttons %}
-{% from "macros/meta.njk" import meta %}
 
-{% if pubButtons %}
-  {# shared by the top nav and components/header-publication.njk #}
-  {% set pubItem = {
-    pdfoutSup: pdfoutSup, hasSup: hasSup, pdfout: pdfout, bibout: bibout,
-    hasPDF: hasPDF, hasFullText: hasFullText, peerReview: peerReview,
-    type: type, typepub: typepub, lang: lang,
-    page: { url: page.url },
-    bibentry: { DOI: bibentry.DOI, URL: bibentry.URL }
-  } %}
-{% endif %}
 
-{% set metaItem = {
-  date: date,
-  url: page.url,
-  data: {
-    gsentry: gsentry, layout: layout, lang: lang, title: title, tags: tags,
-    datepub: datepub, allMentionsSize: allMentionsSize, peerReview: peerReview,
-    video: video, auteurs: auteurs, type: type, typepub: typepub,
-    page: { date: page.date | formatDateUTC, url: page.url },
-    location: { name: location.name, url: location.url or '', event: location.event }
-  }
-} %}
 
 {% include "components/breadcrumb-jsonld.njk" %}
 {% include "components/older-newer-top.njk" %}
@@ -58,7 +35,7 @@ eleventyComputed:
     {% if pageSubtitle %}<p class="page__subtitle">{{ pageSubtitle | safe }}</p>{% endif %}
 
     <aside class="page__meta">
-      {{ meta(metaItem) }}
+      {% include "macros/meta.njk" %}
       <hr>
     </aside>
 

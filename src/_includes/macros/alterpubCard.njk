@@ -1,4 +1,3 @@
-{% from "macros/pubuttons.njk" import pubuttons %}
 {% from "macros/publabel.njk" import publabel %}
 
 {% macro alterpubCard(itemdata) %}
@@ -22,7 +21,7 @@
   </div>
 </details>
   {% endif %}
-<div class="smalltext handle">{{pubuttons(itemdata) |safe}}</div>
+<div class="smalltext handle">{% set item = itemdata %}{% include "macros/pubuttons.njk" %}</div>
 
 
   </section>

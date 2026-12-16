@@ -5,9 +5,6 @@
 
 
 
-{% from "macros/pubuttons.njk" import pubuttons %}
-{# pubItem is built in _layouts/content.njk #}
-
 {% if not  (abstract === undefined) and not  (abstract === "")%}
 <details class=" citation abstract"> 
      <summary> <p class="wrap abstractitle">Abstract</p> </summary>
@@ -25,7 +22,7 @@
   {% icon "reference", "reference" %} {{ bibentry | bibcite2|safe}}</p>
   
 
-  <div class="handle notop"> {{pubuttons(pubItem) |safe}}</div>
+  <div class="handle notop"> {% include "macros/pubuttons.njk" %}</div>
   </aside>
 
 

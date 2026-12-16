@@ -1,4 +1,9 @@
-{% macro meta(item, permalink = false) %}
+{#-
+  Include (not macro: includes see ambient page data). Reads `item` =
+  { data, url, date }; when included from a page layout without `item` set,
+  falls back to the whole page data.
+-#}
+{%- if item is not defined -%}{% set item = { data: (true | allData), url: page.url, date: date } %}{%- endif -%}{%- if showPermalink is not defined -%}{% set showPermalink = false %}{%- endif -%}
   {% if item.data.layout == 'note' %}
     {% set title %}Note from {{ item.date | formattedDate }}{% endset %}
   {% else %}
@@ -81,11 +86,11 @@
         </a>
       </li>
 {% endif %}
-{% if permalink %}
+{% if showPermalink %}
       <li class="permalink meta__item">
   {% icon "link", "Permalink" %}
         <a href="{{ item.url }}" class="u-url metalink">permalink</a>
       </li>
 {% endif %}
   </ul>
-{% endmacro %}
+

@@ -1,4 +1,3 @@
-{% from "macros/pubuttons.njk" import pubuttons %}
 <nav>
   <ul class="older-newer__shortcuts">
     <li class="older-newer__older">
@@ -12,7 +11,7 @@
 {% endif %}
     </li>
     <li class="sidebuttons">
-      {% if pubButtons %}{{ pubuttons(pubItem) | safe }}{% endif %}
+      {% if pubButtons %}{% include "macros/pubuttons.njk" %}{% endif %}
     </li>
   </ul>
 </nav>

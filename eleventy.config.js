@@ -123,6 +123,12 @@ export default async function (eleventyConfig) {
     i18nFilters,
   ].forEach((namespace) => addAll(addFilter, namespace));
 
+  // Whole data cascade as an object, for templates that need to pass "all
+  // data" to an include/macro (nunjucks macros don't see ambient page data):
+  // {% set item = true | allData %}
+  eleventyConfig.addFilter("allData", function () {
+    return this.ctx;
+  });
   eleventyConfig.addFilter("addAnchor", addAnchor);
   eleventyConfig.addFilter("linkCitations", linkCitations);
   eleventyConfig.addFilter("byTypeLang", byTypeLang);

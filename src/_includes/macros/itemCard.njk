@@ -1,4 +1,3 @@
-{% from "macros/meta.njk" import meta %}
 {% from "macros/card.njk" import card %}
 {% from "macros/pubCard.njk" import pubCard %}
 
@@ -21,7 +20,7 @@
       {% endif %}
       </p>
       {% endset %}
-    {% set metadata %}{{ meta(item) }}{% endset %}
+    {% set metadata %}{% include "macros/meta.njk" %}{% endset %}
     {{ card(
       type = 'post',
       lang = item.data.lang,
@@ -57,7 +56,7 @@
           {% endset %}
         {% endif %}
     {% set content %}<p>{{ item.content | excerpt | striptags | safe }}</p>{% endset %}
-    {% set metadata %}{{ meta(item) }}{% endset %}
+    {% set metadata %}{% include "macros/meta.njk" %}{% endset %}
     {{ card(
       type = 'link',
       lang = item.data.lang,
@@ -71,7 +70,7 @@
 
       {% elif type == 'note' %}
     {% set content %}{{ item.content | noteToHtml | absoluteImagePath(item.url) | safe }}{% endset %}
-    {% set metadata %}{{ meta(item, permalink=true) }}{% endset %}
+    {% set showPermalink = true %}{% set metadata %}{% include "macros/meta.njk" %}{% endset %}{% set showPermalink = false %}
     {{ card(
       type = 'note',
       lang = item.data.lang,
@@ -83,7 +82,7 @@
         {% set content %}
       {% if item.data.abstract %}<p class="card__body p-summary">{{ item.data.abstract | safe }}</p>{% endif %}
           {% endset %}
-    {% set metadata %}{{ meta(item) }}{% endset %}
+    {% set metadata %}{% include "macros/meta.njk" %}{% endset %}
     {{ card(
       type = 'talk',
       lang = item.data.lang,
