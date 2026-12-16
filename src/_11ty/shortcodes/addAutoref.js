@@ -48,9 +48,12 @@ const normalize = (text) =>
     .toLowerCase();
 
 function isOwnPublication(bibitem) {
-  // Entries starting with a dash ("———") repeat the previous entry's authors.
+  // Entries starting with a dash ("———.") repeat the previous entry's authors.
+  // Anchor at the start of the text: a bare /[—_]/ would also match URLs
+  // containing "_" and skip past the named entry.
+  const isDashEntry = (el) => /^\s*[—–_]{3,}/.test(stripHTMLTags(el.innerHTML));
   let item = bibitem;
-  while (item?.previousElementSibling && /[—_]/.test(item.innerHTML)) {
+  while (item?.previousElementSibling && isDashEntry(item)) {
     item = item.previousElementSibling;
   }
   const text = normalize(item.innerHTML);
