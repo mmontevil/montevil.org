@@ -1,21 +1,24 @@
  
+{# Publication meta label: language + type (with archive link) + peer-review badge.
+   Rendered as <li> items inside meta lists (e.g. <ul class="inlinemeta">).
+   item: the publication page data (fields used: lang, typepub, peerReview). #}
 {% macro publabel(item) %}
- <span class="  publinkwrap">
- <span class="  publinklang">{{-item.lang-}}</span>
+ <li class=" meta__item publinklang2">{% icon "message", "message" %}
+ <a class="  metalink" href="{{ vprefix }}/archive/{{-item.lang-}}/archives/">{{-item.lang-}}</a></li>
   {%- if item.typepub === "Article"-%}
- <span class="publink ">Article</span>
+ <li class="publink2  meta__item p-category">{% icon "book", "book" %} <a href="/archive/all/articles/">Article</a></li>
   {%- elif item.typepub === "chapter" -%}
- <span class="publink publinkchap ">Chapter</span>
+ <li class="publink2 meta__item publinkchap2 p-category">{% icon "book", "book" %} <a href="/archive/all/chapters/">Chapter</a></li>
   {%- elif item.typepub === "software" -%}
-  <span class="publink publinkSoftware ">Software</span>
+  <li class="publink2 meta__item publinkSoftware2 p-category">{% icon "book", "book" %} <a href="/archive/all/varia/">Software</a></li>
   {%- elif item.typepub === "commentary" -%}
-  <span class="publink publinkCommentary">Commentary</span>
+  <li class="publink2 meta__item publinkCommentary2 p-category">{% icon "book", "book" %} <a href="/archive/all/varia/">Commentary</a></li>
   {%- elif item.typepub === "data" -%}
-  <span class="publink publinkData ">Data</span>
+  <li class="publink2 meta__item publinkData2 p-category">{% icon "book", "book" %} <a href="/archive/all/varia/">Data</a></li>
   {%- elif item.typepub === "book" -%}
- <span class="publink publinkBook ">Book</span>
+ <li class="publink2 meta__item publinkBook2 p-category">{% icon "book", "book" %} <a href="/archive/all/books/">Book</a></li>
   {%- endif-%}
   {%- if item.peerReview-%}
- <span class="publink  pubPeerReview">Peer-reviewed</span> 
-{% endif%} </span> 
-  {% endmacro %}
+ <li class="publink2 meta__item  pubPeerReview2 p-category">{% icon "thumb", "thumb" %} Peer-reviewed</li> 
+  {% endif%}
+{% endmacro %}

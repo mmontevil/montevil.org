@@ -17,7 +17,7 @@ css: ["page-home.css"]
 {% from "macros/alterpubCard.njk" import alterpubCard %}
 
         <ol class="cards-list">
-{% for article in (collections.publicationsall| sortByOrder| reverse)  %}
+{% for article in (collections.publicationsall| sortByOrder("datepub")| reverse)  %}
   
  {{-alterpubCard(article.data)  |safe-}}
 

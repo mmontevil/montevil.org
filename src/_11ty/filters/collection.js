@@ -1,15 +1,11 @@
 // collectionsFilters.mjs
-export function sortByOrder(values) {
+// Sort a collection by a date-like data field, ascending.
+// Default "orderDate" (the archive ordering); publications use "datepub":
+// `{{ x | sortByOrder("datepub") }}`.
+export function sortByOrder(values, field = "orderDate") {
   if (!values || typeof values[Symbol.iterator] !== "function") return [];
   return [...values].sort((a, b) =>
-    (a.data?.datepub ?? "").localeCompare(b.data?.datepub ?? ""),
-  );
-}
-
-export function sortByOrder2(values) {
-  if (!values || typeof values[Symbol.iterator] !== "function") return [];
-  return [...values].sort((a, b) =>
-    (a.data?.orderDate ?? "").localeCompare(b.data?.orderDate ?? ""),
+    (a.data?.[field] ?? "").localeCompare(b.data?.[field] ?? ""),
   );
 }
 

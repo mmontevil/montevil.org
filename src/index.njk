@@ -138,7 +138,7 @@ JSON-LD for:
    
 {% from "macros/itemCard.njk" import itemCard %}
     
-{% for article in collections.futureTalks | sortByOrder2%}
+{% for article in collections.futureTalks | sortByOrder%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="forthcoming-talks">Forthcoming Talks</h2>
          <ol class="cards-list">
@@ -149,7 +149,7 @@ JSON-LD for:
   {% endif %}
 {% endfor %}
 
-{% for article in collections.latestvideoall | sortByOrder2 | reverse%}
+{% for article in collections.latestvideoall | sortByOrder | reverse%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2"  id="latest-videos">Latest videos</h2>
          <ol class="cards-list">

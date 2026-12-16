@@ -6,7 +6,7 @@
 
    
   {% set dateit="temp" %}
-  {% asyncEach article in (collection| sortByOrder| reverse)  %}
+  {% asyncEach article in (collection| sortByOrder("datepub")| reverse)  %}
     {% set datete=article.data.bibentry.issued['date-parts'][0][0] %}
     {% if datete=== undefined %}  {% set datete="Submitted" %} {%endif%}
     {% if datete !== dateit %}

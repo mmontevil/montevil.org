@@ -20,7 +20,7 @@ Il s'agit donc d’inventer collectivement de nouvelles pratiques éducatives po
 ---
 
 {% from "macros/itemCard.njk" import itemCard %}
-{% for article in collections.talksall| sortByOrder2| reverse%}
+{% for article in collections.talksall| sortByOrder| reverse%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Current">Current</h2>
          <ol class="cards-list">
@@ -36,7 +36,7 @@ Il s'agit donc d’inventer collectivement de nouvelles pratiques éducatives po
 {% endfor %}
 
 {% from "macros/itemCard.njk" import itemCard %}
-{% for article in collections.linksall| sortByOrder2| reverse%}
+{% for article in collections.linksall| sortByOrder| reverse%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Composantes">Composantes</h2>
          <ol class="cards-list">
@@ -50,7 +50,7 @@ Il s'agit donc d’inventer collectivement de nouvelles pratiques éducatives po
 {% endfor %}
 
 
-{% for article in collections.talksall| sortByOrder2| reverse%}
+{% for article in collections.talksall| sortByOrder| reverse%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Enregistrements">Enregistrements</h2>
          <ol class="cards-list">

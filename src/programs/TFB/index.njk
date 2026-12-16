@@ -75,7 +75,7 @@ Plus généralement, pour accomplir ce travail, l’approche du programme sera r
 
 
 {% from "macros/itemCard.njk" import itemCard %}
-{% for article in collections.talksall| sortByOrder2| reverse%}
+{% for article in collections.talksall| sortByOrder| reverse%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Current">Current</h2>
          <ol class="cards-list">
@@ -90,7 +90,7 @@ Plus généralement, pour accomplir ce travail, l’approche du programme sera r
   {% endif %}
 {% endfor %}
 
-{% for article in collections.talksall| sortByOrder2| reverse%}
+{% for article in collections.talksall| sortByOrder| reverse%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="events">Events</h2>
          <ol class="cards-list">
@@ -108,7 +108,7 @@ Plus généralement, pour accomplir ce travail, l’approche du programme sera r
 
 
 
-{% for article in collections.talksall| sortByOrder2| reverse%}
+{% for article in collections.talksall| sortByOrder| reverse%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="seminar">Séminaires</h2>
          <ol class="cards-list">
