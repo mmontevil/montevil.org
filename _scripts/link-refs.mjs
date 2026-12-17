@@ -221,20 +221,47 @@ function processFile(file) {
   while ((m = liRe.exec(src))) bibSpans.push([m.index, liRe.lastIndex]);
 
   /* pass 2: link in-text citations to #id */
-  const cite = new Map(); // normFamily|year -> [{id, letter}]
+  // cite: normFamily|year -> [{id, letter, fams}] where fams = all author
+  // family names of the bibitem (for disambiguation by co-author overlap)
+  const famsOf = (text, yearPos) => {
+    const head = yearPos >= 0 ? text.slice(0, yearPos) : text;
+    return head
+      .split(/,|;|\band\b|\bet\b|&/i)
+      .map((s) => norm(s.trim().split(/\s+/).pop() || ""))
+      .filter((f) => f.length >= 3);
+  };
+  const cite = new Map();
   for (const it of items) {
     if (!it.id || !it.family || !it.year) continue;
+    const text = stripTags(it.inner);
+    const yp = text.indexOf(it.year);
     const k = norm(it.family) + "|" + it.year;
     if (!cite.has(k)) cite.set(k, []);
-    cite.get(k).push({ id: it.id, letter: it.letter || "" });
+    cite.get(k).push({ id: it.id, letter: it.letter || "", fams: famsOf(text, yp) });
   }
+  // returns { id, ambiguous } or null. Ambiguous (no letter, several
+  // candidates): pick the candidate with the most co-authors in common with
+  // the citation phrase, first in bibliography order on ties — the caller
+  // marks it <!-- ***tocheck*** --> for review.
   const resolve = (famPhrase, year, letter) => {
     const firstSeg = famPhrase.split(/,|;|\band\b|\bet\b|&/)[0];
     const fam = firstSeg.trim().split(/\s+/).pop();
     const cands = cite.get(norm(fam) + "|" + year);
     if (!cands) return null;
-    if (letter) return cands.find((c) => c.letter === letter)?.id || null;
-    return cands.length === 1 ? cands[0].id : null; // ambiguous without letter
+    if (letter) {
+      const c = cands.find((c) => c.letter === letter);
+      return c ? { id: c.id, ambiguous: false } : null;
+    }
+    if (cands.length === 1) return { id: cands[0].id, ambiguous: false };
+    const phraseFams = new Set(
+      famPhrase.split(/[\s,;&]+/).map(norm).filter((f) => f.length >= 3 && !"etal".includes(f)),
+    );
+    let best = null, bestOverlap = -1;
+    for (const c of cands) {
+      const overlap = c.fams.filter((f) => phraseFams.has(f)).length;
+      if (overlap > bestOverlap) { bestOverlap = overlap; best = c; }
+    }
+    return best ? { id: best.id, ambiguous: true } : null;
   };
 
   let fmEnd = 0;
@@ -297,16 +324,18 @@ function processFile(file) {
       if (overlap(mm.index, mm.index + mm[0].length)) continue;
       const prev = mm.index > 0 ? text[mm.index - 1] : " ";
       if (/[\p{L}\d/=@]/.test(prev)) continue;
-      const id = resolve(mm[1], mm[2], mm[3]);
-      if (id) {
-        edits.push([base + mm.index, base + mm.index + mm[0].length, `<a href="#${id}">${mm[0]}</a>`]);
+      const r = resolve(mm[1], mm[2], mm[3]);
+      if (r) {
+        const mark = r.ambiguous ? '<!-- ***tocheck*** -->' : "";
+        edits.push([base + mm.index, base + mm.index + mm[0].length,
+          `${mark}<a href="#${r.id}">${mm[0]}</a>`]);
         consumed.push([mm.index, mm.index + mm[0].length]);
         stats.links++;
       }
     }
     // short forms, year-anchored
     reYear.lastIndex = 0;
-    let lastAuthorStart = -1, lastFamily = null;
+    let lastAuthorStart = -1, lastFamily = null, lastPhrase = null;
     while ((mm = reYear.exec(text))) {
       const yearStart = mm.index, year = mm[1], letter = mm[2] || "";
       const yearEnd = yearStart + mm[0].length;
@@ -332,14 +361,18 @@ function processFile(file) {
         firstTok = phrase.slice(up).split(/[\s,;&]+/u)[0] || "";
         lastAuthorStart = wrapStart;
         lastFamily = firstTok;
+        lastPhrase = text.slice(wrapStart, scanFrom);
       } else if (lastAuthorStart >= 0 && yearStart - lastAuthorStart < 90) {
         // "(2019a, 2019b)": link just this year, reusing the previous family
         wrapStart = yearStart;
         firstTok = lastFamily;
       } else continue;
-      const id = resolve(firstTok, year, letter);
-      if (id) {
-        edits.push([base + wrapStart, base + wrapEnd, `<a href="#${id}">${text.slice(wrapStart, wrapEnd)}</a>`]);
+      const phraseForResolve = wrapStart === yearStart ? lastPhrase : text.slice(wrapStart, scanFrom);
+      const r = resolve(phraseForResolve || firstTok, year, letter);
+      if (r) {
+        const mark = r.ambiguous ? '<!-- ***tocheck*** -->' : "";
+        edits.push([base + wrapStart, base + wrapEnd,
+          `${mark}<a href="#${r.id}">${text.slice(wrapStart, wrapEnd)}</a>`]);
         consumed.push([wrapStart, wrapEnd]);
         stats.links++;
       }
