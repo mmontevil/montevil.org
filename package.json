@@ -53,7 +53,8 @@
     "doireview": "node _scripts/review-dois.mjs",
     "unlinkdead": "node _scripts/unlink-dead.mjs",
     "checklinks": "node _scripts/check-ext-links.mjs",
-    "wayback": "node _scripts/wayback-check.mjs"
+    "wayback": "node _scripts/wayback-check.mjs",
+    "cleanpeople": "node _scripts/clean-people.mjs --apply"
   },
   "devDependencies": {
     "@11ty/eleventy": "^4.0.0-alpha.10",
