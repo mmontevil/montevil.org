@@ -4,6 +4,7 @@ layout: page
 lang: en
 css: ["page-about.css"]
 upnav: true
+pagination: { data: "localesEn", size: 1, alias: "locale" }
 ---
 <!-- deadlink: https://sites.tufts.edu/sotosonnlab/ (404) -> wayback 20210922203728 -->
 <div class="h-card wrap">

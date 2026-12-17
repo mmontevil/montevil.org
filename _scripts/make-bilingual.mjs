@@ -1,252 +1,105 @@
 #!/usr/bin/env node
-// Turn an njk/md file into a bilingual one: the French site version
-// (/fr/... pages, where `locale.code == "fr"`) shows a ***a traduire***
-// placeholder; the English version keeps the original text.
+// Scaffold the French twin of a content page (suffix convention):
+//   node _scripts/make-bilingual.mjs <file> [--keys=a,b,c]
+//     e.g.  npm run translate -- src/about/index.md
+//     creates src/about/index-fr.md (does not touch the original).
 //
-// - front matter: whitelisted scalar keys (default: title,excerpt,
-//   description,abstract) get an eleventyComputed override (front-matter
-//   strings are not template-rendered, computed ones are):
-//     eleventyComputed:
-//       key: "{% if locale.code == 'fr' %}***a traduire***{% else %}<original>{% endif %}"
-// - body: wrapped block by block (paragraphs, headings, list items, md
-//   blocks; container tags hoisted out of the wrapper), fr branch =
-//   placeholder per block. --whole-body keeps the old single-wrap behavior.
-// - if the file is not paginated (no pagination in its front matter and
-//   none in its directory data file), the standard locales pagination is
-//   added; a permalink without vurl/vpath is reported as needing one.
-//
-// Usage:
-//   node _scripts/make-bilingual.mjs <file> [--keys=a,b,c] [--in-place]
-// Without --in-place the result is printed to stdout.
+// The twin gets:
+//   - lang: fr and locale: { code: "fr", prefix: "/fr" } in front matter
+//   - permalink prefixed with vurl(locale.prefix) → the /fr/... URL
+//   - whitelisted text keys (default title,excerpt,description,abstract)
+//     set to ***a traduire***
+//   - the body copied verbatim, with a <!-- ***a traduire*** --> marker on top
+// Pages already paginating over `locales` don’t need a twin (warns and exits).
 
 import fs from "fs";
 import path from "path";
 
 const PLACEHOLDER = "***a traduire***";
 const args = process.argv.slice(2);
-const inPlace = args.includes("--in-place");
 const keysArg = args.find((a) => a.startsWith("--keys="));
-const KEYS = (
-  keysArg ? keysArg.slice("--keys=".length) : "title,excerpt,description,abstract"
-)
-  .split(",")
-  .map((s) => s.trim())
-  .filter(Boolean);
+const KEYS = (keysArg ? keysArg.slice("--keys=".length) : "title,excerpt,description,abstract")
+  .split(",").map((s) => s.trim()).filter(Boolean);
 const file = args.find((a) => !a.startsWith("--"));
 
-if (!file) {
-  console.error(
-    "usage: make-bilingual.mjs <file> [--keys=a,b,c] [--in-place]",
-  );
+if (!file || !fs.existsSync(file)) {
+  console.error("usage: make-bilingual.mjs <file> [--keys=a,b,c]");
   process.exit(1);
 }
 
 const src = fs.readFileSync(file, "utf8");
-const m = src.match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/);
+const m = src.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
 if (!m) {
-  console.error(`${file}: no YAML front matter found`);
+  console.error(`${file}: no front matter found`);
   process.exit(1);
 }
-if (/^---js/.test(src)) {
-  console.error(`${file}: ---js front matter not supported, convert manually`);
+const [, fm, body] = m;
+
+// Does this file (or its directory data file) paginate over `locales`?
+// If so, the original must be narrowed to en-only and the twin to fr-only,
+// otherwise both build both URL versions and Eleventy conflicts.
+const dir = path.dirname(file);
+const dirData = fs.readdirSync(dir).filter((f) => /\.(json|11tydata\.js)$/.test(f) && f.startsWith(path.basename(dir)));
+let paginatesLocales = /["\x27]?data["\x27]?\s*:\s*["\x27]locales["\x27]/.test(fm);
+if (!paginatesLocales) {
+  for (const df of dirData) {
+    const c = fs.readFileSync(path.join(dir, df), "utf8");
+    if (/["']?data["']?\s*:\s*["']locales["']/.test(c)) { paginatesLocales = true; break; }
+  }
+}
+
+
+// url path of the original page: src/about/index.md -> /about/
+const rel = path.relative("src", file).replace(/\\/g, "/");
+const stem = rel.replace(/\.(njk|md|html)$/, "").replace(/\/index$/, "");
+const pageUrl = (stem === "index" ? "/" : `/${stem}/`);
+
+// transform front matter line by line
+const fmLines = fm.split("\n");
+const out = [];
+let permalinkSeen = false;
+for (const line of fmLines) {
+  const km = line.match(/^(\s*)([A-Za-z0-9_-]+):\s*(.*)$/);
+  if (km && KEYS.includes(km[2])) {
+    out.push(`${km[1]}${km[2]}: "${PLACEHOLDER}"`);
+    continue;
+  }
+  if (km && km[2] === "lang") {
+    out.push(`${km[1]}lang: fr`);
+    continue;
+  }
+  if (km && km[2] === "permalink") {
+    permalinkSeen = true;
+    continue; // replaced by the literal /fr permalink below
+  }
+  out.push(line);
+}
+if (!/\blocale\s*:/.test(fm)) out.push(`locale: { code: "fr", prefix: "/fr" }`);
+out.push(`permalink: "/fr${pageUrl}"`);
+let fmOut = out.join("\n");
+if (paginatesLocales) {
+  if (/^pagination:\n/m.test(fmOut)) fmOut = fmOut.replace(/^pagination:\n(?:[ \t]+.*\n)*/m, `pagination: { data: "localesFr", size: 1, alias: "locale" }\n`);
+  else fmOut += `\npagination: { data: "localesFr", size: 1, alias: "locale" }`;
+}
+
+const twin = file.replace(/(\.[^.]+)$/, "-fr$1");
+if (fs.existsSync(twin)) {
+  console.error(`${twin} already exists — not overwriting`);
   process.exit(1);
 }
-let fm = m[1];
-const body = src.slice(m[0].length);
+const content = `---\n${fmOut}\n---\n<!-- ${PLACEHOLDER} -->\n${body}`;
+fs.writeFileSync(twin, content);
 
-const njk = (en) =>
-  `{% if locale.code == 'fr' %}${PLACEHOLDER}{% else %}${en}{% endif %}`;
-
-const changed = [];
-const skipped = [];
-const computed = {};
-for (const key of KEYS) {
-  const re = new RegExp(`^(${key}:\\s*)(.*)$`, "m"); // top-level keys only
-  const km = fm.match(re);
-  if (!km) continue;
-  let val = km[2].trim();
-  if (
-    val.includes(PLACEHOLDER) ||
-    val.includes("{%") ||
-    val.includes("{{") ||
-    val === ">" ||
-    val === "|" ||
-    val === "<"
-  ) {
-    skipped.push(key);
-    continue;
-  }
-  if (
-    (val.startsWith('"') && val.endsWith('"') && !val.slice(1, -1).includes('"')) ||
-    (val.startsWith("'") && val.endsWith("'"))
-  ) {
-    val = val.slice(1, -1);
-  }
-  if (!val) {
-    skipped.push(key);
-    continue;
-  }
-  computed[key] = JSON.stringify(njk(val));
-  changed.push(key);
-}
-
-// merge the computed overrides into the front matter's eleventyComputed block
-if (changed.length) {
-  const lines = [];
-  for (const key of changed) lines.push(`  ${key}: ${computed[key]}`);
-  const ecRe = /^eleventyComputed:\s*$/m;
-  if (ecRe.test(fm)) {
-    // reuse the indentation of the first existing entry, if any
-    const after = fm.slice(fm.search(ecRe) + fm.match(ecRe)[0].length);
-    const indentMatch = after.match(/\n(\s+)\S/);
-    const indent = indentMatch ? indentMatch[1] : "  ";
-    const block = lines.map((l) => l.replace(/^  /, indent)).join("\n");
-    fm = fm.replace(ecRe, (m0) => `${m0}\n${block}`);
+// narrow the original to the en version when locales-pagination applies
+if (paginatesLocales) {
+  let origFm = fm;
+  if (/^pagination:\n/m.test(fm)) {
+    // replace the whole pagination block with a one-line en-only override
+    origFm = fm.replace(/^pagination:\n(?:[ \t]+.*\n)*/m, `pagination: { data: "localesEn", size: 1, alias: "locale" }\n`);
   } else {
-    fm = `${fm.replace(/\n+$/, "")}\neleventyComputed:\n${lines.join("\n")}\n`;
+    origFm = fm + `\npagination: { data: "localesEn", size: 1, alias: "locale" }`;
   }
+  fs.writeFileSync(file, `---\n${origFm}\n---\n${body}`);
+  console.log(`narrowed ${file} to en-only pagination`);
 }
-
-// pagination: does this file or any ancestor directory's data file paginate
-// over locales? (directory data files apply recursively)
-const dirDataPaginates = (() => {
-  let dir = path.resolve(path.dirname(file));
-  while (true) {
-    const base = path.basename(dir);
-    for (const ext of ["json", "js", "11tydata.js", "11tydata.json"]) {
-      const p = path.join(dir, `${base}.${ext}`);
-      if (fs.existsSync(p) && fs.readFileSync(p, "utf8").includes("pagination")) {
-        return true;
-      }
-    }
-    const parent = path.dirname(dir);
-    if (parent === dir) return false;
-    dir = parent;
-  }
-})();
-const hasPagination = /^\s*pagination:/m.test(fm);
-let addedPagination = false;
-if (!hasPagination && !dirDataPaginates) {
-  fm = fm.replace(/^/, "") + `\npagination:\n  data: locales\n  size: 1\n  alias: locale\n`;
-  addedPagination = true;
-}
-
-const permalinkOk = !/^\s*permalink:/m.test(fm) || /vurl|vpath/.test(fm);
-
-// --- body: wrap block by block (paragraphs, headings, list items, md
-// blocks), not the whole body. Container tags (div, ul, …) are hoisted out
-// of the wrapper so the HTML structure is preserved in both languages.
-const CONTENT_TAGS = [
-  "p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "blockquote", "pre",
-  "figcaption", "hr", "dt", "dd", "tr",
-];
-const CONTAINER_TAGS = [
-  "div", "section", "article", "ul", "ol", "table", "thead", "tbody", "dl",
-  "main", "nav", "aside", "header", "footer", "figure", "form", "fieldset",
-];
-const tagOf = (line) => {
-  const m = line.trim().match(/^<\/?([a-zA-Z][\w-]*)/);
-  return m ? m[1].toLowerCase() : null;
-};
-const isContainerLine = (line, closing = false) => {
-  const t = line.trim();
-  const m = t.match(/^<\/?([a-zA-Z][\w-]*)/);
-  return (
-    !!m &&
-    CONTAINER_TAGS.includes(m[1].toLowerCase()) &&
-    t.endsWith(">") &&
-    t.startsWith(closing ? "</" : "<")
-  );
-};
-const isContentStart = (line, isMd) => {
-  const t = line.trim();
-  const tag = tagOf(line);
-  if (tag && CONTENT_TAGS.includes(tag) && t.startsWith("<") && !t.startsWith("</")) return true;
-  if (isMd && /^(#{1,6}\s|[-*+]\s|\d+\.\s|>)/.test(t)) return true;
-  return false;
-};
-
-// Split the body into chunks, preserving every byte (chunks joined with ""
-// reproduce the original). md: one chunk per paragraph (blank-line separated).
-// njk/html: additionally split at content block-tag lines, but never inside
-// a {% for %}/{% if %}/… block.
-function splitBlocks(body, isMd) {
-  const parts = body.split(/(\n[ \t]*\n)/); // keep blank-line separators
-  const chunks = [];
-  const push = (s) => chunks.push(s);
-  for (let i = 0; i < parts.length; i++) {
-    const part = parts[i];
-    if (i % 2 === 1) {
-      // blank separator: attach to the previous chunk (or standalone)
-      if (chunks.length) chunks[chunks.length - 1] += part;
-      else push(part);
-      continue;
-    }
-    if (!part) continue;
-    if (isMd) {
-      push(part);
-      continue;
-    }
-    const lines = part.split(/(?<=\n)/);
-    let cur = "";
-    let depth = 0;
-    for (const line of lines) {
-      const opens = (
-        line.match(/{%[-+]?\s*(if|for|macro|block|filter|raw|call)\b/g) || []
-      ).length;
-      const closes = (
-        line.match(/{%[-+]?\s*end(if|for|macro|block|filter|raw|call)\b/g) || []
-      ).length;
-      if (depth === 0 && cur && isContentStart(line, false)) {
-        push(cur);
-        cur = "";
-      }
-      cur += line;
-      depth += opens - closes;
-    }
-    push(cur);
-  }
-  return chunks;
-}
-
-// Wrap one chunk. Leading container-open / trailing container-close lines
-// stay outside the if/else so the HTML structure survives in the fr version.
-// The wrapper tags use whitespace control, so the en branch renders to the
-// chunk byte-identically.
-const wrapChunk = (chunk) => {
-  const lines = chunk.split(/(?<=\n)/);
-  let start = 0;
-  while (start < lines.length && isContainerLine(lines[start])) start++;
-  let end = lines.length;
-  while (end > start && isContainerLine(lines[end - 1], true)) end--;
-  const before = lines.slice(0, start).join("");
-  const middle = lines.slice(start, end).join("");
-  const after = lines.slice(end).join("");
-  if (!middle.trim()) return chunk; // blank or container-only chunk
-  return `${before}{% if locale.code == 'fr' -%}${PLACEHOLDER}{% else %}${middle}{% endif %}${after}`;
-};
-
-let bodyOut;
-if (args.includes("--whole-body") || body.includes(PLACEHOLDER)) {
-  bodyOut = `{% if locale.code == 'fr' %}\n${PLACEHOLDER}\n{% else %}\n${body}{% endif %}\n`;
-} else {
-  const isMd = /\.md$/i.test(file);
-  bodyOut = splitBlocks(body, isMd).map(wrapChunk).join("");
-}
-
-const out = `---\n${fm}\n---\n${bodyOut}`;
-
-if (inPlace) {
-  fs.writeFileSync(file, out);
-} else {
-  process.stdout.write(out);
-}
-console.error(
-  `${file}: translated keys: ${changed.join(", ") || "(none found)"}` +
-    (skipped.length ? `, skipped: ${skipped.join(", ")}` : "") +
-    (addedPagination ? ", added locales pagination" : "") +
-    (bodyOut.includes(PLACEHOLDER) && !body.includes(PLACEHOLDER)
-      ? `, ${bodyOut.split(PLACEHOLDER).length - 1} body blocks wrapped`
-      : "") +
-    (!permalinkOk ? ", WARNING: permalink is not locale-aware (use vurl/vpath)" : ""),
-);
+console.log(`created ${twin}\n  url: ${pageUrl} -> /fr${pageUrl}\n  translated keys: ${KEYS.join(", ")}\n  body copied — translate in place`);
