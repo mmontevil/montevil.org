@@ -18,7 +18,8 @@ const dry = args.includes("--dry");
 const target = args.find((a) => !a.startsWith("--")) || "src/publications";
 
 const normDoi = (d) =>
-  d.replace(/\u2011/g, "-").replace(/^[\s,;.]+|[\s,;.]+$/g, "").replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "");
+  d.replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&amp;/gi, "&")
+   .replace(/\u2011/g, "-").replace(/^[\s,;.]+|[\s,;.]+$/g, "").replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "");
 
 /* ---------- resolution checks ---------- */
 const handleCache = new Map();
@@ -95,12 +96,15 @@ function* walk(p) {
   } else if (/\.(njk|md|html)$/.test(p)) yield p;
 }
 
-const doiRe = /doi\.org\/([^\s"<>]+)/gi;
+// quoted attribute (href="…"): capture up to the closing quote, <> allowed inside
+// bare text: stop at whitespace/quote/angle bracket
+const doiRe = /doi\.org\/([^\s"]+)"|doi\.org\/([^\s"'<>]+)/gi;
+const rawOf = (m) => m[1] ?? m[2];
 
 for (const file of walk(target)) {
   let src = fs.readFileSync(file, "utf8");
   const raws = new Set();
-  for (const m of src.matchAll(doiRe)) raws.add(m[1]);
+  for (const m of src.matchAll(doiRe)) raws.add(rawOf(m));
   if (!raws.size) continue;
 
   // normalize + resolve all unique DOIs in this file
@@ -140,7 +144,8 @@ for (const file of walk(target)) {
       }
       if (!title || title.length < 15) title = text;
       for (const bm of inner.matchAll(doiRe)) {
-        if (!titleByRaw.has(bm[1])) titleByRaw.set(bm[1], { query: text, title });
+        const r = rawOf(bm);
+        if (!titleByRaw.has(r)) titleByRaw.set(r, { query: text, title });
       }
     }
     await pool(broken.map((b) => b.raw), async (raw) => {
@@ -158,7 +163,11 @@ for (const file of walk(target)) {
     const esc = raw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     if (d.action === "clean" || d.crossref) {
       const newDoi = d.crossref || d.clean;
-      out = out.split(`doi.org/${raw}`).join(`doi.org/${newDoi}`);
+      const escHtml = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      for (const v of new Set([raw, escHtml])) {
+        out = out.split(`doi.org/${v}`).join(`doi.org/${newDoi}`);
+        out = out.split(`>${v}<`).join(`>${newDoi}<`);
+      }
       if (d.crossref) { stats.crossref++; console.log(`  crossref ${raw} -> ${newDoi}`); }
       else if (d.clean !== raw) { stats.cleaned++; console.log(`  clean    ${raw} -> ${d.clean}`); }
     } else {
