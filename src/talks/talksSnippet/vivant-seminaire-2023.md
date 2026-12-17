@@ -53,7 +53,7 @@ Miguel BENASAYAG, psychanalyste et philosophe
 ## Reporté -- 28 février 2024, Johannes JÄGER
 16h-18h, Salle Camille MARBO (U205) -- 29, rue d'Ulm (2ème étage)\
 *Life beyond Computation and Formalization*\
-[Johannes JÄGER](https://www.csh.ac.at/researcher/johannes-jaeger/), philosophe, biologiste des systèmes, Complexity Science Hub (CSH), Vienna
+Johannes JÄGER, philosophe, biologiste des systèmes, Complexity Science Hub (CSH), Vienna
 
 ## 20 mars 2024, Mathilde TAHAR
 16h-18h, Salle Camille MARBO (U205) -- 29, rue d'Ulm (2ème étage)\

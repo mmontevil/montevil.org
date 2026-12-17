@@ -42,7 +42,7 @@ SAMA is released under the [Gnu Public License](http://www.gnu.org/licenses/gpl.
 
 [{% icon "download", "zip" -%}&nbsp;Download example dataset](http://montevil.theobio.org/sites/montevil.theobio.org/files/sama/example_SAMA.zip)
 
-[{% icon "download", "zip" -%}&nbsp;Alternative, computer generated example dataset.](http://montevil.theobio.org/sites/montevil.theobio.org/files/sama/cgi.zip)
+{% icon "download", "zip" -%}&nbsp;Alternative, computer generated example dataset.
 
 [{% icon "download", "zip" -%}&nbsp;Source code](https://montevil.org/assets/sama/Rbind_source.zip) for the Rbind plugin
 

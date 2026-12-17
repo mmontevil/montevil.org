@@ -145,7 +145,7 @@ On en discutera le 13 octobre tou.te.s ensemble :)
 
 ![Enregistrement](https://media.iri.centrepompidou.fr/video/recherche_contributive/cliniquecontributive/2019-01-31cliniquecontributive.mp4)
 
-📖 [Texte de G. Bateson, Cybernétique du soi](https://www.olivierhammam.fr/omh/imports/auteurs/bateson/eco-esprit/cybernetique%20du%20soi.htm)
+📖 Texte de G. Bateson, Cybernétique du soi
 
 ### Sur P. Delion, "La psychothérapie institutionnelle, d'où va-t-elle et où va-t-elle ?" : qu'est-ce que la psychothérapie institutionnelle ?
 

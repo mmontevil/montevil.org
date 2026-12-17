@@ -14,7 +14,7 @@ Nous vous invitons à une seconde rencontre du groupe Cardano. Dans le contexte 
 #### **Programme**
 
 9h15 Introduction  
-9h30 [**Jean-Baptiste Fini**](http://umr7221.mnhn.fr/spip.php?article66) (MNHN/CNRS), « Les conséquences de la non-régulation de perturbateurs endocriniens »  
+9h30 **Jean-Baptiste Fini** (MNHN/CNRS), « Les conséquences de la non-régulation de perturbateurs endocriniens »  
 10h30 [**Maël Montévil**](https://montevil.org/) (Institut de recherche et d’innovation du centre Pompidou), « Analogies entre les disruptions endocrinniennes, écologiques et sociales. »  
 11h30 [**Clément Morlat**](https://www.linkedin.com/in/cl%C3%A9ment-morlat-5791a239/) (Clersé/CNRS), « Développement soutenable, calcul économique et jugements de valeurs »  
 
@@ -22,6 +22,6 @@ Nous vous invitons à une seconde rencontre du groupe Cardano. Dans le contexte 
 15h30 [**Sami Biasoni**](http://republique-des-savoirs.fr/?membre=sami-biasoni) (Centre Cavaillès/République des savoirs/ENS), « Volatilité et crises financières : limites de la mathématisation ».  
 16h30 [**Antonin Pottier**](http://www.cerna.mines-paristech.fr/Equipe/Post-Doc/Antonin-Pottier/) (Centre d’économie de la Sorbonne), « Le double langage de l’économie : mathématisation et interprétation. »  
 
-**Table ronde** : [**Jean Lassègue** ](http://lias.ehess.fr/index.php?853)(CNRS/EHESS); [**Giuseppe Longo**](http://www.di.ens.fr/users/longo/) (Centre Cavaillès/République des savoirs/CNRS), [**Alessandro Sarti**](http://cams.ehess.fr/alessandro-sarti/) (CNRS/EHESS) et **les orateurs**.
+**Table ronde** : [**Jean Lassègue** ](http://lias.ehess.fr/index.php?853)(CNRS/EHESS); [**Giuseppe Longo**](http://www.di.ens.fr/users/longo/) (Centre Cavaillès/République des savoirs/CNRS), **Alessandro Sarti** (CNRS/EHESS) et **les orateurs**.
 
 Inscription recommandée auprès de Mme Cécile Alrivie : cecile.alrivie[at]ens.fr. 

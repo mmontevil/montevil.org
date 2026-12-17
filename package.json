@@ -50,7 +50,9 @@
     "benchmark": "DEBUG=Eleventy:Benchmark* npx @11ty/eleventy >bench.txt 2>&1",
     "linkrefs": "node _scripts/link-refs.mjs",
     "fixdoi": "node _scripts/fix-dois.mjs",
-    "doireview": "node _scripts/review-dois.mjs"
+    "doireview": "node _scripts/review-dois.mjs",
+    "unlinkdead": "node _scripts/unlink-dead.mjs",
+    "checklinks": "node _scripts/check-ext-links.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^4.0.0-alpha.10",

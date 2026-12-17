@@ -25,14 +25,10 @@ checker.on("pagestart", (url) => pagesChecked.push(url));
 await checker.check({ path: BASE_URL, recurse: true });
 
 // Report broken links
-if (brokenLinks.length > 0) {
-  console.log(`Found ${brokenLinks.length} broken links:`);
-  for (const brokenLink of brokenLinks) {
-    if (brokenLink.status == 404) {
-      console.log("");
-      console.log(brokenLink.url);
-      console.log("  ", "STATUS:", brokenLink.status);
-      console.log("  ", "SOURCE:", new URL(brokenLink.parent).pathname);
-    }
-  }
+console.log(`\nFound ${brokenLinks.length} broken links:`);
+for (const brokenLink of brokenLinks) {
+  console.log("");
+  console.log(brokenLink.url);
+  console.log("  ", "STATUS:", brokenLink.status, brokenLink.failure || "");
+  console.log("  ", "SOURCE:", brokenLink.parent ? new URL(brokenLink.parent).pathname : "?");
 }
