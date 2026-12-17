@@ -25,41 +25,47 @@ const handleCache = new Map();
 async function resolves(doi) {
   if (handleCache.has(doi)) return handleCache.get(doi);
   let ok = false;
-  try {
-    const r = await fetch(`https://doi.org/api/handles/${encodeURIComponent(doi)}`, {
-      headers: { accept: "application/json" },
-    });
-    ok = r.status === 200;
-  } catch {}
+  for (let attempt = 0; attempt < 3 && !ok; attempt++) {
+    try {
+      const r = await fetch(`https://doi.org/api/handles/${encodeURIComponent(doi)}`, {
+        headers: { accept: "application/json" },
+      });
+      ok = r.status === 200; // 404 twice+ = really dead; network errors retried
+    } catch {}
+    if (!ok) await sleep(400);
+  }
   handleCache.set(doi, ok);
   return ok;
 }
 
 const titleCache = new Map();
-async function crossrefDoi(title) {
-  if (!title || title.length < 15) return null;
-  if (titleCache.has(title)) return titleCache.get(title);
+// `query` is the full cleaned bibitem text (authors + year + title + journal):
+// query.bibliographic ranks the right work first. The candidate is accepted
+// only if its title shares enough words with the extracted article title.
+async function crossrefDoi(query, title) {
+  if (!query || query.length < 15) return null;
+  const key = query;
+  if (titleCache.has(key)) return titleCache.get(key);
   let out = null;
   try {
-    const q = new URLSearchParams({ "query.bibliographic": title, rows: "5", select: "DOI,title,score" });
+    const q = new URLSearchParams({ "query.bibliographic": query, rows: "8", select: "DOI,title,score" });
     const r = await fetch(`https://api.crossref.org/works?${q}`);
     const j = await r.json();
     const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    const a = norm(title);
+    const wa = new Set(norm(title || query).split(" ").filter((w) => w.length > 3));
     for (const it of j.message?.items || []) {
       const b = norm(it.title?.[0]);
       if (!b) continue;
-      // containment or high word overlap
-      const wa = new Set(a.split(" ")), wb = new Set(b.split(" "));
+      const wb = new Set(b.split(" "));
       const inter = [...wa].filter((w) => wb.has(w)).length;
-      const sim = (2 * inter) / (wa.size + wb.size);
-      if (sim >= 0.75 && it.DOI && (await resolves(it.DOI.toLowerCase()))) {
+      const sim = wa.size ? (2 * inter) / (wa.size + wb.size) : 0;
+      if (sim >= 0.5 && it.DOI && (await resolves(it.DOI.toLowerCase()))) {
         out = it.DOI.toLowerCase();
         break;
       }
     }
   } catch {}
-  titleCache.set(title, out);
+  titleCache.set(key, out);
   return out;
 }
 
@@ -114,16 +120,32 @@ for (const file of walk(target)) {
     while ((m = liRe.exec(src))) {
       if (!/class\s*=\s*(["'])bibitem\1/.test(m[1])) continue;
       const inner = m[2];
-      const text = inner.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
-      const q = text.match(/[“"]([^”"]{15,})[”"]/) || inner.match(/<em[^>]*>([\s\S]{15,200}?)<\/em>/);
-      const title = q ? q[1].replace(/<[^>]*>/g, "") : "";
+      const text = inner.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+      // article title: text after the year, before the first <em> (journal);
+      // fall back to quoted text, else the whole cleaned entry
+      const ym = text.match(/\b(?:1[5-9]|20)\d{2}[a-z]?\b/);
+      let title = "";
+      if (ym) {
+        const after = text.slice(ym.index + ym[0].length).replace(/^[.:\s]+/, "");
+        const emIdx = inner.indexOf("<em");
+        title = emIdx >= 0 ? after : after;
+        // cut at the journal: if the plain-text part before <em> contains the title
+        const plainBeforeEm = inner.slice(0, emIdx).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+        const t2 = plainBeforeEm.slice(plainBeforeEm.indexOf(ym[0]) + ym[0].length).replace(/^[.:\s]+/, "").trim();
+        if (t2.length >= 15) title = t2;
+      }
+      if (!title || title.length < 15) {
+        const q = text.match(/[“"]([^”"]{15,})[”"]/);
+        if (q) title = q[1];
+      }
+      if (!title || title.length < 15) title = text;
       for (const bm of inner.matchAll(doiRe)) {
-        if (!titleByRaw.has(bm[1])) titleByRaw.set(bm[1], title);
+        if (!titleByRaw.has(bm[1])) titleByRaw.set(bm[1], { query: text, title });
       }
     }
     await pool(broken.map((b) => b.raw), async (raw) => {
-      const title = titleByRaw.get(raw) || "";
-      const cand = await crossrefDoi(title);
+      const t = titleByRaw.get(raw) || { query: "", title: "" };
+      const cand = await crossrefDoi(t.query, t.title);
       if (cand) decision.get(raw).crossref = cand;
       return cand;
     });
