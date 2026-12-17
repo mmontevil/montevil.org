@@ -7,7 +7,29 @@
 import fs from "fs";
 
 const apply = process.argv.includes("--apply");
-const f = "_cache/people.json";
+const files = ["_cache/people.json", "src/_data/people.json"];
+
+// scholar2.json: cited-by author ids — blank dead gsids (keeps authors/authorsid aligned)
+{
+  const f = "_cache/scholar2.json";
+  const data = JSON.parse(fs.readFileSync(f, "utf8"));
+  const dead = new Set(JSON.parse(fs.readFileSync("_cache/dead-links.json", "utf8")).map((d) => d.u));
+  let m = 0;
+  for (const e of Object.values(data)) {
+    for (const c of e.citing || []) {
+      if (!Array.isArray(c.authorsid)) continue;
+      for (let i = 0; i < c.authorsid.length; i++) {
+        if (c.authorsid[i] && dead.has("https://scholar.google.fr/citations?user=" + c.authorsid[i])) {
+          console.log("scholar2 " + (e.title || "?").slice(0, 40) + ": dead gsid " + c.authorsid[i] + " blanked");
+          c.authorsid[i] = ""; m++;
+        }
+      }
+    }
+  }
+  if (apply && m) { fs.writeFileSync(f, JSON.stringify(data, null, 2)); console.log("APPLIED -> " + f + " (" + m + " gsids blanked)"); }
+  else console.log(f + ": " + m + " dead gsids" + (apply ? "" : " (dry)"));
+}
+for (const f of files) {
 const people = JSON.parse(fs.readFileSync(f, "utf8"));
 const dead = new Set(JSON.parse(fs.readFileSync("_cache/dead-links.json", "utf8")).map((d) => d.u));
 
@@ -29,7 +51,6 @@ for (const [k, v] of Object.entries(people)) {
 }
 fs.writeFileSync("_cache/people-removed.json", JSON.stringify(removed, null, 2));
 console.log(`\n${n} dead fields removed (${removed.length} logged to _cache/people-removed.json)`);
-if (apply && n) {
-  fs.writeFileSync(f, JSON.stringify(people, null, 2));
-  console.log("APPLIED -> " + f);
-} else if (!apply) console.log("(dry run — use --apply to write)");
+if (apply && n) { fs.writeFileSync(f, JSON.stringify(people, null, 2)); console.log("APPLIED -> " + f); }
+}
+if (!apply) console.log("(dry run — use --apply to write)");
