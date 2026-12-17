@@ -7,7 +7,7 @@
 //   2. if it resolves, rewrite the link to the clean https://doi.org/<doi>
 //   3. if it does not resolve, try a Crossref match by the bibitem title;
 //      use the candidate only if it resolves AND the title matches closely
-//   4. otherwise remove the dead link (keep the DOI as plain text)
+//   4. otherwise LEAVE the DOI untouched (dead links are kept, only reported)
 //
 //   node _scripts/fix-dois.mjs [path] [--dry]
 import fs from "fs";
@@ -140,11 +140,9 @@ for (const file of walk(target)) {
       if (d.crossref) { stats.crossref++; console.log(`  crossref ${raw} -> ${newDoi}`); }
       else if (d.clean !== raw) { stats.cleaned++; console.log(`  clean    ${raw} -> ${d.clean}`); }
     } else {
-      // unlink: <a href="...doi.org/RAW"...>TEXT</a> -> TEXT, bare text -> clean DOI
-      out = out.replace(new RegExp(`<a\\s[^>]*href="[^"]*doi\\.org/${esc}"[^>]*>([^<]*)</a>`, "gi"), "$1");
-      out = out.replace(new RegExp(`doi\\.org/${esc}`, "gi"), d.clean);
+      // no verified replacement: keep the DOI exactly as-is (only reported)
       stats.unlinked++;
-      console.log(`  UNLINK   ${raw}`);
+      console.log(`  KEEP(dead) ${raw}`);
     }
   }
 
