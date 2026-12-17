@@ -52,7 +52,8 @@
     "fixdoi": "node _scripts/fix-dois.mjs",
     "doireview": "node _scripts/review-dois.mjs",
     "unlinkdead": "node _scripts/unlink-dead.mjs",
-    "checklinks": "node _scripts/check-ext-links.mjs"
+    "checklinks": "node _scripts/check-ext-links.mjs",
+    "wayback": "node _scripts/wayback-check.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^4.0.0-alpha.10",
