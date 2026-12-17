@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // unlink-dead.mjs — remove dead external links found by the link checker.
-//   node _scripts/unlink-dead.mjs [--dry]
+//   node _scripts/unlink-dead.mjs           -> dry run, report only
+//   node _scripts/unlink-dead.mjs --apply   -> actually modify files
 // Reads _cache/dead-links.json ([{u, s, pages}]) and:
 //  - in _cache/bibconf*.json: drops entry fields whose value is a dead URL
 //  - in _cache/people.json: clears dead url / dead scholar gsid
@@ -9,7 +10,7 @@
 import fs from "fs";
 import path from "path";
 
-const dry = process.argv.includes("--dry");
+const dry = !process.argv.includes("--apply");
 const dead = JSON.parse(fs.readFileSync("_cache/dead-links.json", "utf8"));
 const skip = (u) => u.includes("doi.org") || u.includes("montevil.org") || new URL(u).pathname === "/";
 const deadSet = new Set(dead.map((d) => d.u).filter((u) => !skip(u)));
