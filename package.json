@@ -55,7 +55,8 @@
     "checklinks": "node _scripts/check-ext-links.mjs",
     "wayback": "node _scripts/wayback-check.mjs",
     "cleanpeople": "node _scripts/clean-people.mjs --apply",
-    "waybacksrc": "node _scripts/wayback-src.mjs --apply"
+    "waybacksrc": "node _scripts/wayback-src.mjs --apply",
+    "waybackrecheck": "node _scripts/wayback-recheck.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^4.0.0-alpha.10",

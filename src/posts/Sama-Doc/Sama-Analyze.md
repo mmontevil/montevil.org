@@ -20,7 +20,7 @@ _This plugin analyzes all the data generated from images processed in SAMA-image
 
 # **Preliminary: setConditions**
 
-***Important***: Before starting SAMA-analyze, it **is MANDATORY to save a file “conditions.csv”** __**in “SAMA-image data” folder and** __**describing every image stack**. Users should either start from the template (conditions.csv) provided [here](http://montevil.theobio.org/sites/montevil.theobio.org/files/sama/conditions.csv) or use the macro **setconditions** which will create automatically the id of every images and guide the user to input the other required informations._
+***Important***: Before starting SAMA-analyze, it **is MANDATORY to save a file “conditions.csv”** __**in “SAMA-image data” folder and** __**describing every image stack**. Users should either start from the template (conditions.csv) provided [here](http://montevil.org/assets/sama/conditions.csv) or use the macro **setconditions** which will create automatically the id of every images and guide the user to input the other required informations._
 
 To edit conditions.csv, Excel or Open Office can be used and the file should be saved in the .csv format (coma separated value). The different columns have to be separated by **commas**. It is also possible to do the changes with a text editor (wordpad).
 
