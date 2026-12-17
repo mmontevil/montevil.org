@@ -50,6 +50,35 @@ const FONT_TAG = {
   textsuperscript: "sup",
 };
 
+// Remove <span> tags that have no attributes, keeping their content.
+// A stack matches each bare open tag with its close, so nesting is safe.
+function unwrapBareSpans(s) {
+  const stack = [];
+  const cuts = [];
+  const re = /<span\b[^>]*>|<\/span>/g;
+  let m;
+  while ((m = re.exec(s))) {
+    const tok = m[0];
+    if (tok.startsWith("</")) {
+      const open = stack.pop();
+      if (open && open.bare)
+        cuts.push([open.start, open.end], [m.index, m.index + tok.length]);
+    } else {
+      stack.push({
+        bare: /^<span\s*>$/.test(tok),
+        start: m.index,
+        end: m.index + tok.length,
+      });
+    }
+  }
+  // unclosed bare <span> (malformed source): drop just the open tag
+  for (const open of stack)
+    if (open.bare) cuts.push([open.start, open.end]);
+  cuts.sort((a, b) => b[0] - a[0]);
+  for (const [a, b] of cuts) s = s.slice(0, a) + s.slice(b);
+  return s;
+}
+
 let filesChanged = 0;
 for (const f of walk(dir)) {
   if (!f.endsWith(".njk")) continue;
@@ -77,12 +106,10 @@ for (const f of walk(dir)) {
     return kept.length ? ` class=${q}${kept.join(" ")}${q}` : "";
   });
 
-  // 3. unwrap spans left with no attributes at all (innermost first)
-  let prev;
-  do {
-    prev = s;
-    s = s.replace(/<span>((?:(?!<\/?span[ >]).)*)<\/span>/gs, "$1");
-  } while (s !== prev);
+  // 3. unwrap attribute-less <span>...</span> (stack-based, nesting-safe)
+  s = unwrapBareSpans(s);
+  // cosmetic: collapse "<p >" left by removed class attributes
+  s = s.replace(/<([a-zA-Z][\w-]*)\s+>/g, "<$1>");
 
   if (s !== orig) {
     fs.writeFileSync(f, s);
