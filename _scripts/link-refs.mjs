@@ -356,19 +356,33 @@ function processFile(file) {
         scanFrom = yearStart - 1;
         if (text[yearEnd] === ")") wrapEnd = yearEnd + 1;
       }
-      // scan back over the author phrase
-      let j = scanFrom;
-      while (j > 0 && yearStart - j < 80 && /[\p{L}\s,;&.'’-]/u.test(text[j - 1])) j--;
-      let phrase = text.slice(j, scanFrom);
-      let wrapStart = j;
-      let firstTok = null;
-      const up = phrase.search(/[A-ZÀ-Þ]/u);
-      if (up >= 0) {
-        wrapStart = j + up;
-        firstTok = phrase.slice(up).split(/[\s,;&]+/u)[0] || "";
+      // scan back word-wise over a name list: capitalized names, initials,
+      // particles (and/et/al/de/van/...), separators — stops at prose words
+      // like "also"/"see", so "See also Smith 2020" only considers "Smith"
+      // a name word: optional leading open-paren/quote, capitalized name,
+      // optional trailing comma — anything else (e.g. 'Evolution”') stops
+      // the scan so we don't swallow the previous sentence
+      const NAMEISH = /^(?:[(\["'“‘]*[A-ZÀ-Þ][\p{L}'’.\-]*[,;)]?|[(\["'“‘]*[A-ZÀ-Þ]\.|[,;&]|and|And|et|Et|al\.?|Al\.?|de|van|von|der|den|di|du|la|le)$/u;
+      const before = text.slice(0, scanFrom);
+      const words = before.match(/\S+\s*/g) || [];
+      let pos = before.length, wrapStart = scanFrom, firstTok = null;
+      for (let k = words.length - 1; k >= 0; k--) {
+        const w = words[k].trim();
+        if (!w) continue;
+        if (!NAMEISH.test(w)) break;
+        wrapStart = pos - words[k].length;
+        pos = wrapStart;
+        if (scanFrom - wrapStart > 80) break;
+      }
+      while (/^[(\["'“‘]$/.test(text[wrapStart] || "")) wrapStart++;
+      let phrase = text.slice(wrapStart, scanFrom);
+      const lead = phrase.match(/^(?:(?:and|et|al\.?|[,;&])\s*)+/i);
+      if (lead) { wrapStart += lead[0].length; phrase = text.slice(wrapStart, scanFrom); }
+      if (phrase.trim()) {
+        firstTok = phrase.trim().split(/[\s,;&]+/u)[0] || "";
         lastAuthorStart = wrapStart;
         lastFamily = firstTok;
-        lastPhrase = text.slice(wrapStart, scanFrom);
+        lastPhrase = phrase;
       } else if (lastAuthorStart >= 0 && yearStart - lastAuthorStart < 90) {
         // "(2019a, 2019b)": link just this year, reusing the previous family
         wrapStart = yearStart;
