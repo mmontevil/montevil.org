@@ -146,7 +146,7 @@ function titleOf(inner) {
 }
 
 /* ---------- file processing ---------- */
-const liRe = /<li class="bibitem"([^>]*)>([\s\S]*?)<\/li>/g;
+const liRe = /<li\b([^>]*)>([\s\S]*?)<\/li>/g;
 
 function processFile(file) {
   let src = fs.readFileSync(file, "utf8");
@@ -158,10 +158,13 @@ function processFile(file) {
   let m;
   liRe.lastIndex = 0;
   while ((m = liRe.exec(src))) {
+    const attrs = m[1];
+    const cm = attrs.match(/class\s*=\s*(["'])bibitem\1/);
+    if (!cm) continue; // not a bibitem (real list item)
     items.push({
       start: m.index, end: liRe.lastIndex,
-      openAttrs: m[1], inner: m[2],
-      id: (m[1].match(/\sid="([^"]*)"/) || [])[1] || null,
+      attrs, inner: m[2], q: cm[1],
+      id: (attrs.match(/\sid\s*=\s*(["'])([^"']*)\1/) || [])[2] || null,
     });
   }
   let prevFamily = null;
@@ -196,10 +199,10 @@ function processFile(file) {
   }
   for (let i = items.length - 1; i >= 0; i--) {
     const it = items[i];
-    let open = `<li class="bibitem"${it.openAttrs}>`;
+    let open = `<li${it.attrs}>`;
     let inner = it.inner;
-    if (it.id && !it.openAttrs.includes("id="))
-      open = `<li class="bibitem" id="${it.id}"${it.openAttrs ? " " + it.openAttrs.trim() : ""}>`;
+    if (it.id && !/\sid\s*=/.test(it.attrs))
+      open = `<li${it.attrs} id=${it.q}${it.id}${it.q}>`;
     const doi = it.dbEntry?.doi;
     const hasDoiAlready = /doi\s*:/i.test(inner) || /doi\.org\//i.test(inner);
     if (it.id && doi && !hasDoiAlready && !stripTags(inner).includes(doi)) {
@@ -212,7 +215,7 @@ function processFile(file) {
       }
       stats.dois++;
     }
-    if (open !== `<li class="bibitem"${it.openAttrs}>` || inner !== it.inner) {
+    if (open !== `<li${it.attrs}>` || inner !== it.inner) {
       src = src.slice(0, it.start) + open + inner + "</li>" + src.slice(it.end);
     }
   }
