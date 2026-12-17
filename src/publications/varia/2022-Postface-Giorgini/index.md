@@ -16,17 +16,17 @@ illust: La-revolution-contributive.jpg
 ## Références
 <ol class="thebibliography">
 
-<li class="bibitem"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn0" >*</a></span> <em>La révolution contributive</em>, <span class="T11">2022,</span> Pierre Giorgini, <span class="T11">ISTE Editions</span></li>
+<li class="bibitem" id="contributive2022"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn0" >*</a></span> <em>La révolution contributive</em>, <span class="T11">2022,</span> Pierre Giorgini, <span class="T11">ISTE Editions</span></li>
 
 <li class="bibitem"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn1">1</a></span> Institut de Recherche et d’Innovation et IHPST, Université Paris 1.</li>
 
-<li class="bibitem"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn2" href="#body_ftn2">2</a></span> Blaise, G., &amp; Glachant, M. (2019). Quel est l’impact des travaux de rénovation énergétique des logements sur la consommation d’énergie?. <span class="T6"><em>La revue de l’énergie</em></span>, <span class="T6">646</span>, 46-60.</li>
+<li class="bibitem" id="blaise2019"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn2" href="#body_ftn2">2</a></span> Blaise, G., &amp; Glachant, M. (2019). Quel est l’impact des travaux de rénovation énergétique des logements sur la consommation d’énergie?. <span class="T6"><em>La revue de l’énergie</em></span>, <span class="T6">646</span>, 46-60.</li>
 
-<li class="bibitem"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn3" href="#body_ftn3">3</a></span> Stiegler, B &amp; le collectif Internation  (2020). <em>Bifurquer</em>, LLL.</li>
+<li class="bibitem" id="stiegler2020"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn3" href="#body_ftn3">3</a></span> Stiegler, B &amp; le collectif Internation  (2020). <em>Bifurquer</em>, LLL.</li>
 
-<li class="bibitem"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn4" href="#body_ftn4">4</a></span> <span class="T3">Noble D., <em>La Musique de la vie</em>, Paris, Le Seuil, 2007.</span></li>
+<li class="bibitem" id="d2007"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn4" href="#body_ftn4">4</a></span> <span class="T3">Noble D., <em>La Musique de la vie</em>, Paris, Le Seuil, 2007.</span></li>
 
-<li class="bibitem"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn5" href="#body_ftn5">5</a></span><span class="T7"> </span><span class="T9">Montévil, Maël. (Jan 2018). “Possibility Spaces And The Notion Of Novelty: From Music To Biology”. <em>Synthese</em>. DOI: <a href="https://doi.org/10.1007/s11229-017-1668-5">10.1007/s11229-017-1668-5</a></span></li>
+<li class="bibitem" id="montevil2018"><span class="footnodeNumber"><a class="Footnote_20_Symbol" id="ftn5" href="#body_ftn5">5</a></span><span class="T7"> </span><span class="T9">Montévil, Maël. (Jan 2018). “Possibility Spaces And The Notion Of Novelty: From Music To Biology”. <em>Synthese</em>. DOI: <a href="https://doi.org/10.1007/s11229-017-1668-5">10.1007/s11229-017-1668-5</a></span></li>
 
 </ol>
 
