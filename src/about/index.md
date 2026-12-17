@@ -46,7 +46,7 @@ Affiliation:
 * working in [Centre Cavaillès](https://republique-des-savoirs.fr/equipes/centre-cavailles/){.p-org}{.h-card}, [République des Savoirs UMR 8241](https://republique-des-savoirs.fr/){.p-org}{.h-card}, [École Normale Supérieure](https://www.ens.fr/){.p-org}{.h-card}
 
 
-Downloadable  <a class="" href=/assets/pdf/cv_Montevil_2019_en.pdf >CV {% icon "pdf", "pdf" %}</a>.
+Downloadable  <a class="" href="https://raw.githubusercontent.com/mmontevil/montevil.org/refs/heads/master/pdf/cv_Montevil_2019_en.pdf" >CV {% icon "pdf", "pdf" %}</a>.
 
 
 
@@ -60,7 +60,7 @@ Downloadable  <a class="" href=/assets/pdf/cv_Montevil_2019_en.pdf >CV {% icon "
 
 {%set links%}
 <div style="--flow-space: 1em;">
-<a  class="buttonlink" href=/assets/pdf/publications_Montevil2-en.pdf >{% icon "pdf", "pdf" %}  Publications </a> 
+<a  class="buttonlink" href="https://raw.githubusercontent.com/mmontevil/montevil.org/refs/heads/master/pdf/publications_Montevil2-en.pdf" >{% icon "pdf", "pdf" %}  Publications </a> 
 <a class="buttonlink" href=/assets/bib/bibM.bib >{% icon "bib", "bib" %}  Publication references </a>
 </div>
 {% endset %}
@@ -74,7 +74,7 @@ You may have a look at my [list of publications](/publications/publicationsbyTyp
 
 # Short CV
 
-Downloadable   <a class="" href=/assets/pdf/cv_Montevil_2019_en.pdf >long CV {% icon "pdf", "pdf" %}</a>.
+Downloadable   <a class="" href="https://raw.githubusercontent.com/mmontevil/montevil.org/refs/heads/master/pdf/cv_Montevil_2019_en.pdf" >long CV {% icon "pdf", "pdf" %}</a>.
 
  
 
