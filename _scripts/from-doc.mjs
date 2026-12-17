@@ -118,7 +118,141 @@ function cleanup(body, slug) {
       (c) => c !== titleEl && !authorEls.includes(c),
     );
     header.replaceWith(...front, ...rest);
+  } else {
+    // no metadata title block (odt/docx authored from converted HTML):
+    // leading <p><strong>…</strong></p> paragraphs are title / subtitle /
+    // authors, then an "Abstract:" label followed by the abstract paragraphs
+    const kids = [...root.children];
+    const isFullBold = (el) =>
+      el && el.tagName === "P" && el.children.length === 1 &&
+      /^(strong|b)$/i.test(el.children[0].tagName);
+    const mk = (cls, el) => {
+      const e = document.createElement("p");
+      e.setAttribute("class", cls);
+      // drop all-bold wrappers (possibly nested): the class carries the styling
+      let inner = el.innerHTML;
+      while (el.children.length === 1 && /^(strong|b)$/i.test(el.firstElementChild.tagName)) {
+        el = el.firstElementChild;
+        inner = el.innerHTML;
+      }
+      e.innerHTML = inner;
+      return e;
+    };
+    let i = 0;
+    const front = [];
+    if (isFullBold(kids[i])) {
+      const t = mk("titleHead", kids[i]);
+      t.setAttribute("id", slug);
+      front.push(t);
+      i++;
+    }
+    if (isFullBold(kids[i])) { front.push(mk("subtitleHead", kids[i])); i++; }
+    if (isFullBold(kids[i])) { front.push(mk("author", kids[i])); i++; }
+    if (kids[i] && kids[i].tagName === "P" &&
+        /^\s*abstract\s*:?\s*$/i.test(kids[i].textContent)) {
+      const h = document.createElement("h3");
+      h.setAttribute("class", "abstract");
+      h.textContent = "Abstract";
+      front.push(h);
+      i++;
+      // abstract paragraphs up to the first heading / section list
+      while (i < kids.length && kids[i].tagName === "P") {
+        const pe = kids[i];
+        const lead = pe.firstElementChild;
+        if (lead && /^(strong|b)$/i.test(lead.tagName) &&
+            /^\s*(keywords?|mots[- ]?clés)\s*:?\s*$/i.test(lead.textContent)) {
+          const span = document.createElement("span");
+          span.setAttribute("class", "paragraphHead");
+          span.innerHTML = lead.innerHTML;
+          pe.replaceChild(span, lead);
+        }
+        front.push(pe);
+        i++;
+      }
+    }
+    if (front.length) root.replaceChildren(...front, ...kids.slice(i));
   }
+
+  // tex4ht (and pandoc reading such HTML) wraps every section in
+  // <ul><li><hN>…</hN>…</li></ul>; flatten those structural lists while
+  // keeping real lists (an li is structural only if it starts with a heading)
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const li of root.querySelectorAll("li")) {
+      const f = li.firstElementChild;
+      if (f && /^h[1-6]$/i.test(f.tagName)) {
+        li.replaceWith(...li.childNodes);
+        changed = true;
+      }
+    }
+    for (const ul of root.querySelectorAll("ul")) {
+      if (![...ul.children].some((c) => c.tagName === "LI")) {
+        ul.replaceWith(...ul.childNodes);
+        changed = true;
+      }
+    }
+  }
+
+  // headings: unwrap a lone <strong>/<b> wrapping the whole title
+  for (const h of root.querySelectorAll("h1,h2,h3,h4,h5,h6")) {
+    while (h.children.length === 1 && /^(strong|b)$/i.test(h.firstElementChild.tagName))
+      h.firstElementChild.replaceWith(...h.firstElementChild.childNodes);
+  }
+
+  // references given as <div><blockquote><p>entry</p>…</blockquote></div>
+  // (odt/docx authored from converted HTML): normalize to
+  // <ol class="thebibliography"><li class="bibitem"> — ids are unknown from
+  // such sources and must be filled by hand (or matched against the BIB db)
+  for (const h of root.querySelectorAll("h1,h2,h3,h4")) {
+    if (!/^\s*references?\s*$/i.test(h.textContent)) continue;
+    let sib = h.nextElementSibling;
+    while (sib && sib.tagName === "DIV" && !sib.textContent.trim() &&
+           !sib.querySelector("blockquote, #refs, .thebibliography"))
+      sib = sib.nextElementSibling;
+    const src = sib && (sib.querySelector("blockquote") || sib.id === "refs" ||
+      sib.classList.contains("thebibliography")) ? sib : null;
+    if (!src) continue;
+    const holder = src.querySelector("blockquote") || src;
+    const entries = [...holder.children].filter(
+      (c) => c.tagName === "P" || c.tagName === "DIV");
+    if (!entries.length) continue;
+    const ol = document.createElement("ol");
+    ol.setAttribute("class", "thebibliography");
+    for (const entry of entries) {
+      const li = document.createElement("li");
+      li.setAttribute("class", "bibitem");
+      const keySpan = entry.querySelector("span[id]");
+      if (keySpan) {
+        li.setAttribute("id", keySpan.getAttribute("id"));
+        keySpan.remove();
+      } else if (entry.id && entry.id !== "refs") {
+        li.setAttribute("id", entry.id.replace(/^ref-/, ""));
+      }
+      li.append(...entry.childNodes);
+      ol.append(li);
+    }
+    src.replaceWith(ol);
+  }
+
+  // drop empty spacer divs
+  for (const d of root.querySelectorAll("div"))
+    if (!d.textContent.trim() && !d.querySelector("img,svg,iframe,video,audio")) d.remove();
+
+  // footnotes: <section id="footnotes" class="footnotes footnotes-end-of-document">
+  // -> <aside id="footnotes" class="footnotes" role="doc-endnotes">,
+  // blockquote inside footnote items unwrapped
+  for (const fn of root.querySelectorAll("section#footnotes, .footnotes")) {
+    if (fn.tagName !== "SECTION") continue;
+    const aside = document.createElement("aside");
+    aside.setAttribute("id", fn.getAttribute("id") || "footnotes");
+    aside.setAttribute("class", "footnotes");
+    aside.setAttribute("role", "doc-endnotes");
+    aside.append(...fn.childNodes);
+    fn.replaceWith(aside);
+  }
+  for (const bq of root.querySelectorAll(".footnotes blockquote"))
+    bq.replaceWith(...bq.childNodes);
 
   // unwrap junk spans: only a class attribute, and no known CSS class
   for (const span of root.querySelectorAll("span[class]")) {
@@ -137,7 +271,10 @@ function cleanup(body, slug) {
 
   // thebibliography -> <ol class="thebibliography"><li class="bibitem" id=key>
   for (const bib of root.querySelectorAll(".thebibliography, #refs")) {
-    const ol = document.createElement(bib.tagName === "OL" ? "ol" : "ol");
+    // already normalized by the references-heading pass above
+    if (bib.tagName === "OL" && [...bib.children].every((c) => c.tagName === "LI"))
+      continue;
+    const ol = document.createElement("ol");
     ol.setAttribute("class", "thebibliography");
     for (const p of [...bib.children]) {
       const li = document.createElement("li");
