@@ -49,14 +49,14 @@
     "c8build": "c8 npm run build && c8 --reporter=html report",
     "benchmark": "DEBUG=Eleventy:Benchmark* npx @11ty/eleventy >bench.txt 2>&1",
     "linkrefs": "node _scripts/link-refs.mjs",
-    "fixdoi": "node _scripts/fix-dois.mjs",
-    "doireview": "node _scripts/review-dois.mjs",
-    "unlinkdead": "node _scripts/unlink-dead.mjs",
     "checklinks": "node _scripts/check-ext-links.mjs",
     "wayback": "node _scripts/wayback-check.mjs",
-    "cleanpeople": "node _scripts/clean-people.mjs --apply",
-    "waybacksrc": "node _scripts/wayback-src.mjs --apply",
-    "waybackrecheck": "node _scripts/wayback-recheck.mjs"
+    "wayback:bibconf": "node _scripts/wayback-apply.mjs bibconf",
+    "wayback:src": "node _scripts/wayback-apply.mjs src",
+    "links:unlink": "node _scripts/unlink-dead.mjs",
+    "doi:review": "node _scripts/review-dois.mjs",
+    "doi:fix": "node _scripts/fix-dois.mjs",
+    "people:clean": "node _scripts/clean-people.mjs --apply"
   },
   "devDependencies": {
     "@11ty/eleventy": "^4.0.0-alpha.10",
