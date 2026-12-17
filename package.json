@@ -53,7 +53,6 @@
     "wayback": "node _scripts/wayback-check.mjs",
     "wayback:bibconf": "node _scripts/wayback-apply.mjs bibconf",
     "wayback:src": "node _scripts/wayback-apply.mjs src",
-    "links:unlink": "node _scripts/unlink-dead.mjs",
     "doi:review": "node _scripts/review-dois.mjs",
     "doi:fix": "node _scripts/fix-dois.mjs",
     "people:clean": "node _scripts/clean-people.mjs --apply"
