@@ -47,7 +47,8 @@
     "build:benchmark": "DEBUG=Eleventy:Benchmark* npm run build",
     "start:debug": "DEBUG=Eleventy* npm start",
     "c8build": "c8 npm run build && c8 --reporter=html report",
-    "benchmark": "DEBUG=Eleventy:Benchmark* npx @11ty/eleventy >bench.txt 2>&1"
+    "benchmark": "DEBUG=Eleventy:Benchmark* npx @11ty/eleventy >bench.txt 2>&1",
+    "linkrefs": "node _scripts/link-refs.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^4.0.0-alpha.10",
