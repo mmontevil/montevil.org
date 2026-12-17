@@ -150,7 +150,7 @@ const liRe = /<li class="bibitem"([^>]*)>([\s\S]*?)<\/li>/g;
 
 function processFile(file) {
   let src = fs.readFileSync(file, "utf8");
-  const stats = { ids: 0, dois: 0, links: 0, skipped: [] };
+  const stats = { ids: 0, dois: 0, links: 0, unfound: 0, skipped: [] };
   const bibSpans = [];
 
   /* pass 1: bibitems — assign ids, add dois */
@@ -310,10 +310,12 @@ function processFile(file) {
   // resolve first-family + year (+ letter) against the file's bibitems.
   const reYear = /((?:1[5-9]|20)\d{2})([a-z]?)(?![\d\p{L}])/gu;
 
+  const MARK = "<!-- ***tocheck*** -->";
   const edits = [];
+  let prevTag = null;
   for (const t of tokens) {
-    if (!t.text || t.start < fmEnd) continue;
-    if (inSpan(t.start, bibSpans) || inSpan(t.start, aSpans)) continue;
+    if (!t.text || t.start < fmEnd) { prevTag = t.tag || prevTag; continue; }
+    if (inSpan(t.start, bibSpans) || inSpan(t.start, aSpans)) { prevTag = t.tag || prevTag; continue; }
     const text = t.text, base = t.start;
     const consumed = [];
     const overlap = (a, b) => consumed.some(([x, y]) => a < y && b > x);
@@ -326,11 +328,16 @@ function processFile(file) {
       if (/[\p{L}\d/=@]/.test(prev)) continue;
       const r = resolve(mm[1], mm[2], mm[3]);
       if (r) {
-        const mark = r.ambiguous ? '<!-- ***tocheck*** -->' : "";
+        const mark = r.ambiguous ? MARK : "";
         edits.push([base + mm.index, base + mm.index + mm[0].length,
           `${mark}<a href="#${r.id}">${mm[0]}</a>`]);
         consumed.push([mm.index, mm.index + mm[0].length]);
         stats.links++;
+      } else if (prevTag !== MARK) {
+        // unfound long-form reference: mark it
+        edits.push([base + mm.index, base + mm.index, MARK]);
+        consumed.push([mm.index, mm.index + mm[0].length]);
+        stats.unfound++;
       }
     }
     // short forms, year-anchored
@@ -370,13 +377,25 @@ function processFile(file) {
       const phraseForResolve = wrapStart === yearStart ? lastPhrase : text.slice(wrapStart, scanFrom);
       const r = resolve(phraseForResolve || firstTok, year, letter);
       if (r) {
-        const mark = r.ambiguous ? '<!-- ***tocheck*** -->' : "";
+        const mark = r.ambiguous ? MARK : "";
         edits.push([base + wrapStart, base + wrapEnd,
           `${mark}<a href="#${r.id}">${text.slice(wrapStart, wrapEnd)}</a>`]);
         consumed.push([wrapStart, wrapEnd]);
         stats.links++;
+      } else {
+        // unfound citation: mark it if clearly citation-like — letter
+        // suffix, parenthesized year, or multi-author phrase (avoids
+        // flagging prose like "In 2020, ...")
+        const parenthesized = text[yearStart - 1] === "(" || text[yearEnd] === ")";
+        const multiAuthor = /[\s,;&]|\b(and|et|al)\b/i.test(text.slice(wrapStart, scanFrom).trim());
+        if ((letter || parenthesized || multiAuthor) && prevTag !== MARK) {
+          edits.push([base + wrapStart, base + wrapStart, MARK]);
+          consumed.push([wrapStart, wrapEnd]);
+          stats.unfound++;
+        }
       }
     }
+    prevTag = t.tag || prevTag;
   }
   edits.sort((a, b) => b[0] - a[0]);
   for (const [a, b, r] of edits) src = src.slice(0, a) + r + src.slice(b);
@@ -396,18 +415,18 @@ function* walk(p) {
   } else if (/\.(njk|md|html)$/.test(p)) yield p;
 }
 
-let files = 0, tot = { ids: 0, dois: 0, links: 0 };
+let files = 0, tot = { ids: 0, dois: 0, links: 0, unfound: 0 };
 for (const f of walk(target)) {
   const { src, stats } = processFile(f);
-  if (stats.ids || stats.dois || stats.links || stats.skipped.length) {
+  if (stats.ids || stats.dois || stats.links || stats.unfound || stats.skipped.length) {
     files++;
-    tot.ids += stats.ids; tot.dois += stats.dois; tot.links += stats.links;
-    console.log(`${dry ? "[dry] " : ""}${f}: +${stats.ids} id, +${stats.dois} doi, +${stats.links} link` +
+    tot.ids += stats.ids; tot.dois += stats.dois; tot.links += stats.links; tot.unfound += stats.unfound;
+    console.log(`${dry ? "[dry] " : ""}${f}: +${stats.ids} id, +${stats.dois} doi, +${stats.links} link, ${stats.unfound} unfound` +
       (stats.skipped.length ? `, skipped: ${stats.skipped.slice(0, 3).join("; ")}` : ""));
-    if (!dry && (stats.ids || stats.dois || stats.links)) {
+    if (!dry && (stats.ids || stats.dois || stats.links || stats.unfound)) {
       const orig = fs.readFileSync(f, "utf8");
       if (orig !== src) fs.writeFileSync(f, src);
     }
   }
 }
-console.log(`${dry ? "[dry] would update" : "updated"} ${files} file(s): ${tot.ids} ids, ${tot.dois} dois, ${tot.links} links under ${target}`);
+console.log(`${dry ? "[dry] would update" : "updated"} ${files} file(s): ${tot.ids} ids, ${tot.dois} dois, ${tot.links} links, ${tot.unfound} unfound-marked under ${target}`);
