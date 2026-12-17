@@ -4,8 +4,8 @@ illust: cover.jpg
 illustClass: darkFilter
 date: 2024-01-26
 ---
-<p dir="ltr" style="text-align:center"><span style="font-weight:bold;font-size:20.0pt">Mathematical modeling in the study of organisms and their parts</span></p>
-<p dir="ltr" style="text-align:center"><span style="font-style:normal;font-size:13.0pt">Maël Montévil</span><span class="FootnoteSymbol"><span style="font-style:normal;font-size:13.0pt"><a href="#ftn1" id="bodyftn1">1</a></span></span></p>
+<p dir="ltr" style="text-align:center"><strong style="font-size:20.0pt">Mathematical modeling in the study of organisms and their parts</strong></p>
+<p dir="ltr" style="text-align:center"><span style="font-size:13.0pt">Maël Montévil</span><span class="FootnoteSymbol"><span style="font-size:13.0pt"><a href="#ftn1" id="bodyftn1">1</a></span></span></p>
 <h3 class="abstract" id="----abstract">Abstract:</h3>
 <p class="indent">Mathematical modeling is a very powerful tool to understand natural phenomena. Such a tool carries its own assumptions and should always be used critically. In this chapter we highlight the key ingredients and steps of modeling and focus on their biological interpretation. In particular, we discuss the role of theoretical principles in writing models. We also highlight the meaning and interpretation of equations. The main aim of this chapter is to facilitate the interaction between biologists and mathematical modelers. We focus on the case of cell proliferation and motility in the context of multicellular organisms.</p>
 <p class="indent"><span class="paragraphHead">Keywords : </span>mathematical modeling, proliferation, theory, equations, parameters</p>
@@ -20,28 +20,28 @@ date: 2024-01-26
     <p>Current organisms are the result of an evolutionary and developmental history which means that many contingent events are deeply inscribed in the organization of living being. By contrast the aim of mathematical modeling is usually to make explicit the necessity of an outcome. For more on this issue, see [<a href="#bkmRefNumPara18051924949141">3</a>].</p>
   </li>
   <li>
-    <p>The study of a part <span style="font-style:italic">X</span> of an organism is not completely meaningful by itself. Instead, the inscription of this part inside the organism and in particular the role that this part plays is a mandatory object of study to assess the biological relevance of the properties of <span style="font-style:italic">X </span>that are under study. As such, the modelization of <span style="font-style:italic">X per se</span> is insufficient and requires a supplementary discussion [<a href="#bkmRefNumPara18071924949141">4</a>]. There is no mathematical method to do so, but schematization starts to be available.</p>
+    <p>The study of a part <em>X</em> of an organism is not completely meaningful by itself. Instead, the inscription of this part inside the organism and in particular the role that this part plays is a mandatory object of study to assess the biological relevance of the properties of <em>X </em>that are under study. As such, the modelization of <em>X per se</em> is insufficient and requires a supplementary discussion [<a href="#bkmRefNumPara18071924949141">4</a>]. There is no mathematical method to do so, but schematization starts to be available.</p>
   </li>
 </ul>
 <p>The third difficulty is that there are no well established theoretical principles to frame model writing in physiology or developmental biology [<a href="#bkmRefNumPara30321924949141">5</a>]. In particular, cells are elementary objects since the cell theory states that there is no living things without cells. However, cells have complex organizations themselves. Modeling their behavior (note <a href="#bkmRefNumPara17981924949141">1</a>) is therefore challenging and requires appropriate theoretical assumptions to ensure that this modeling has a robust biological meaning.</p>
-<p>A theoretical way to organize the mathematical modeling of cell behaviors is to propose a default state, that is to say to make explicit a state of reference that takes place without the need of particular constraints, input or signal. We assume that proliferation with variation and motility should be used as a default state [<a href="#bkmRefNumPara18091924949141">6</a>,<a href="#bkmRefNumPara18111924949141">7</a>]. Under this assumption, cells spontaneously proliferate and quiescence has to be explained by constraints explicitly limiting or even preventing cell proliferation. The same reasoning applies <span style="font-style:italic">mutadis mutandis</span> to motility. This assumption has been used to model mammary gland morphogenesis and helps to systematize the mathematical analysis of cellular populations [<a href="#bkmRefNumPara18131924949141">8</a>].</p>
-<p>In this chapter we will focus on model writing. Our aim is not to emphasize the technical aspects of mathematical analysis. Instead, this text aims to help biologists to understand modelization in order to better interact with modelers, or in other words to raise questions to better modelization. Reciprocally, we also highlight theoretical specificities of biology which may be of help to modelers. Of course, the usual way to divide chapters in this book series, with materials and methods, is not entirely appropriate for the topic of our chapter. We still kept this structure and follow it in a metaphorical sense. In materials, we are describing key conceptual and mathematical ingredients of models. In methods, we will focus on the writing and analysis of models <span style="font-style:italic">per se</span>.</p>
+<p>A theoretical way to organize the mathematical modeling of cell behaviors is to propose a default state, that is to say to make explicit a state of reference that takes place without the need of particular constraints, input or signal. We assume that proliferation with variation and motility should be used as a default state [<a href="#bkmRefNumPara18091924949141">6</a>,<a href="#bkmRefNumPara18111924949141">7</a>]. Under this assumption, cells spontaneously proliferate and quiescence has to be explained by constraints explicitly limiting or even preventing cell proliferation. The same reasoning applies <em>mutadis mutandis</em> to motility. This assumption has been used to model mammary gland morphogenesis and helps to systematize the mathematical analysis of cellular populations [<a href="#bkmRefNumPara18131924949141">8</a>].</p>
+<p>In this chapter we will focus on model writing. Our aim is not to emphasize the technical aspects of mathematical analysis. Instead, this text aims to help biologists to understand modelization in order to better interact with modelers, or in other words to raise questions to better modelization. Reciprocally, we also highlight theoretical specificities of biology which may be of help to modelers. Of course, the usual way to divide chapters in this book series, with materials and methods, is not entirely appropriate for the topic of our chapter. We still kept this structure and follow it in a metaphorical sense. In materials, we are describing key conceptual and mathematical ingredients of models. In methods, we will focus on the writing and analysis of models <em>per se</em>.</p>
 <h2 id="--materials">Materials</h2>
 <h3 id="--parameters-and-states">Parameters and states</h3>
 <h4 id="-parameters">Parameters</h4>
-<p>Parameters are quantities that play a role in the system but which are not significantly impacted by the system’s behavior at the time scale of the phenomenon under study. From an experimentalist’s point of view, there are two kinds of parameters. Some parameters correspond to a quantity that is explicitly set by the experimenter such as the temperature, the size of a plate or the concentration of a relevant compound in the media. Other parameters, constraints, correspond to properties of parts under study, such as the speed of a chemical reaction, the elasticity of collagen or the division rate <span style="font-family:'Times New Roman',serif;font-style:italic">τ </span>of a cell without constraints. Changing the value of these parameters require to change the part in question, see also note <a href="#bkmRefNumPara18611924949141">2</a>.</p>
+<p>Parameters are quantities that play a role in the system but which are not significantly impacted by the system’s behavior at the time scale of the phenomenon under study. From an experimentalist’s point of view, there are two kinds of parameters. Some parameters correspond to a quantity that is explicitly set by the experimenter such as the temperature, the size of a plate or the concentration of a relevant compound in the media. Other parameters, constraints, correspond to properties of parts under study, such as the speed of a chemical reaction, the elasticity of collagen or the division rate <em style="font-family:'Times New Roman',serif">τ </em>of a cell without constraints. Changing the value of these parameters require to change the part in question, see also note <a href="#bkmRefNumPara18611924949141">2</a>.</p>
 <p>Identifying relevant parameters has actually two different meaning:</p>
 <ul>
   <li>
-    <p>Parameters that will be used explicitly in the model are parameters whose value is required to deduce the behavior of the system. The dynamics of the system depends explicitly on the value of these parameters. <span style="font-style:italic">A fortiori</span>, parameters that correspond to different treatments leading to a response will fall under this category. Note that the significance of some parameters usually appear in other steps of modeling. For example, we may think that gravitation is not relevant to a morphogenetic process, and find it is not the case, or the other way around.</p>
+    <p>Parameters that will be used explicitly in the model are parameters whose value is required to deduce the behavior of the system. The dynamics of the system depends explicitly on the value of these parameters. <em>A fortiori</em>, parameters that correspond to different treatments leading to a response will fall under this category. Note that the significance of some parameters usually appear in other steps of modeling. For example, we may think that gravitation is not relevant to a morphogenetic process, and find it is not the case, or the other way around.</p>
   </li>
   <li>
-    <p>Theoretical parameters correspond to parameters that we know are relevant and even mandatory for the process to take place but that we can keep implicit in our model. For example, the concentration of oxygen in the media is usually not made explicit in a model of an <span style="font-style:italic">in vitro </span>experiment even though it is relevant for the very survival of the cells studied. Of course, there is usually a cornucopia of this sort of parameters, for example the many components of the serum many of them being unknown.</p>
+    <p>Theoretical parameters correspond to parameters that we know are relevant and even mandatory for the process to take place but that we can keep implicit in our model. For example, the concentration of oxygen in the media is usually not made explicit in a model of an <em>in vitro </em>experiment even though it is relevant for the very survival of the cells studied. Of course, there is usually a cornucopia of this sort of parameters, for example the many components of the serum many of them being unknown.</p>
   </li>
 </ul>
 <h4 id="state-space">State space</h4>
-<p>The state of an object describes its situation at a given time. The state is composed of one or several quantities, see note <a href="#bkmRefNumPara28701924949141">3</a>. By contrast with parameters, the notion of state is restricted to those aspects of the system which will change as a result of explicit causes or randomness intrinsic to the system described. The usual approach, inherited from physics, is to propose a set of possible states that does not change during the dynamics. Then the changes of the system will be changes of states while staying among these possible states. For example, we can describe a cell population in a very simple manner by the number of cells as a function of time <span style="font-style:italic">n(t)</span>. Then, the state space is all the possible values for <span style="font-style:italic">n</span>, that is to say the positive integers.</p>
-<p>Usually, the changes of state depend on the state of the system which means that the state has a causal role, which can be either direct or indirect. A direct causal power is illustrated by <span style="font-style:italic">n</span> which is the number of cells that are actively proliferating in the example above and thus trigger the changes in <span style="font-style:italic">n</span>, that is to say <span style="font-style:italic">n</span> represent cells and cells are that which proliferates. An indirect causal power corresponds, for example, to the position of a cell provided that some positions are too crowded for cells to proliferate. It is not the position of cells <span style="font-style:italic">per se</span> that limits proliferation, it is the constraints on cells.</p>
+<p>The state of an object describes its situation at a given time. The state is composed of one or several quantities, see note <a href="#bkmRefNumPara28701924949141">3</a>. By contrast with parameters, the notion of state is restricted to those aspects of the system which will change as a result of explicit causes or randomness intrinsic to the system described. The usual approach, inherited from physics, is to propose a set of possible states that does not change during the dynamics. Then the changes of the system will be changes of states while staying among these possible states. For example, we can describe a cell population in a very simple manner by the number of cells as a function of time <em>n(t)</em>. Then, the state space is all the possible values for <em>n</em>, that is to say the positive integers.</p>
+<p>Usually, the changes of state depend on the state of the system which means that the state has a causal role, which can be either direct or indirect. A direct causal power is illustrated by <em>n</em> which is the number of cells that are actively proliferating in the example above and thus trigger the changes in <em>n</em>, that is to say <em>n</em> represent cells and cells are that which proliferates. An indirect causal power corresponds, for example, to the position of a cell provided that some positions are too crowded for cells to proliferate. It is not the position of cells <em>per se</em> that limits proliferation, it is the constraints on cells.</p>
 <h4 id="-parameter-versus-state----">Parameter versus state</h4>
 <p>Deciding whether a given quantity should be described as a parameter or as an element of the state space is a theoretical decision that is sometimes difficult, see also note <a href="#bkmRefNumPara27161924949141">4</a>. The heart of the matter is to analyze the role of this quantity but it also depends on the modeling aims. Let us provide some criteria which pertain to two distinct concept: significant changes and causality.</p>
 <ul>
@@ -61,7 +61,7 @@ date: 2024-01-26
 <p>The basic rule of modeling is extremely simple. Parameters do not require equations since they are set externally. However, the value of states are unspecified. As a result, equations are required to describe how states change. More precisely, modelers require an equation for each quantity describing the state. Quantities of the state space are degrees of freedom, and these degrees of freedom have to be “removed” by equations for the model to perform predictions. These equations need to be independent in the sense that they need to capture different aspects of the system: copying twice the same equation obviously does not constrain the states. Equations typically come in two kinds:</p>
 <ul>
   <li>
-    <p>Equations that relate different quantities of the state space. For example, if we have <span style="font-style:italic">n</span> the total number of cells and two possible cell types with cell counts <span style="font-style:italic">n</span><span style="font-style:italic;font-size:58%;vertical-align:sub">1</span> and <span style="font-style:italic">n</span><span style="font-style:italic;font-size:58%;vertical-align:sub">2</span>, then we will always have<span style="font-style:italic;font-size:58%;vertical-align:sub"> </span>
+    <p>Equations that relate different quantities of the state space. For example, if we have <em>n</em> the total number of cells and two possible cell types with cell counts <em>n</em><em><sub style="font-size:58%">1</sub></em> and <em>n</em><em><sub style="font-size:58%">2</sub></em>, then we will always have<em><sub style="font-size:58%"> </sub></em>
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mstyle mathsize="12pt">
@@ -86,7 +86,7 @@ date: 2024-01-26
           </mstyle>
           <mrow></mrow>
         </mrow>
-      </math> <span style="font-style:italic">. </span>As a result, it is sufficient to describe how two of these three variables change in order obtain the third one.
+      </math> <em>. </em>As a result, it is sufficient to describe how two of these three variables change in order obtain the third one.
     </p>
   </li>
   <li>
@@ -108,7 +108,7 @@ date: 2024-01-26
           </mstyle>
           <mrow></mrow>
         </mrow>
-      </math> . This equation means that the change of <span style="font-style:italic">n</span> (<span style="font-style:italic">dn)</span> during a short time (<span style="font-style:italic">dt)</span> is equal to <span style="font-style:italic">ndt/τ</span>. This change follows from cell proliferation and we will expand on this equation in the next section. In discrete time, 
+      </math> . This equation means that the change of <em>n</em> (<em>dn)</em> during a short time (<em>dt)</em> is equal to <em>ndt/τ</em>. This change follows from cell proliferation and we will expand on this equation in the next section. In discrete time, 
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mstyle mathsize="12pt">
@@ -257,9 +257,9 @@ date: 2024-01-26
       </mstyle>
       <mrow></mrow>
     </mrow>
-  </math> . What is the meaning of such an equation? This equation states that the change of <span style="font-style:italic">n, dn/dt,</span> is proportional to <span style="font-style:italic">n</span>. 1) In conformity, with the cell theory, there is no spontaneous generation. There is no migration from outside the system described, which is an assumption proper to a given situation. The only source of cells is then cell proliferation. 2) Every cell divides at a given rate, independently. As a conclusion, the appearance of new cells is proportional to the number of cells which are dividing unconstrained, that is to say <span style="font-style:italic">n</span>. A cell needs a duration of <span style="font-style:italic">τ</span> to generate two cells (that is to say increase the cell count by one) which is exemplified by the fact that<span style="font-style:italic"> </span>for<span style="font-style:italic"> n=1, dn/dt=1/ </span><span style="font-style:italic">τ.</span><span style="font-style:italic"></span>
+  </math> . What is the meaning of such an equation? This equation states that the change of <em>n, dn/dt,</em> is proportional to <em>n</em>. 1) In conformity, with the cell theory, there is no spontaneous generation. There is no migration from outside the system described, which is an assumption proper to a given situation. The only source of cells is then cell proliferation. 2) Every cell divides at a given rate, independently. As a conclusion, the appearance of new cells is proportional to the number of cells which are dividing unconstrained, that is to say <em>n</em>. A cell needs a duration of <em>τ</em> to generate two cells (that is to say increase the cell count by one) which is exemplified by the fact that<em> </em>for<em> n=1, dn/dt=1/ </em><em>τ.</em><em></em>
 </p>
-<p>Alternatively, this equation is equivalent to<span style="font-style:italic"> </span>
+<p>Alternatively, this equation is equivalent to<em> </em>
   <math xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mstyle mathsize="12pt">
@@ -308,7 +308,7 @@ date: 2024-01-26
       </mstyle>
       <mrow></mrow>
     </mrow>
-  </math> which is equal to<span style="font-style:italic"> </span>1/<span style="font-style:italic">τ </span>for all values of <span style="font-style:italic">n. </span>Doubling <span style="font-style:italic">dn/dt </span>thus requires to double <span style="font-style:italic">n. </span>In this sense, the joint transformation<span style="font-style:italic"> </span>
+  </math> which is equal to<em> </em>1/<em>τ </em>for all values of <em>n. </em>Doubling <em>dn/dt </em>thus requires to double <em>n. </em>In this sense, the joint transformation<em> </em>
   <math xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mstyle mathsize="12pt">
@@ -350,13 +350,13 @@ date: 2024-01-26
       </mstyle>
       <mrow></mrow>
     </mrow>
-  </math> is a symmetry, that is to say a transformation that leaves invariant a key aspect of the system<span style="font-style:italic">. </span>This transformation leads from one time point to another.<span style="font-style:italic"> </span>Discussing symmetries of equations is a method to show their meaning. Here, in a sense, the size of the population does not matter. Symmetries can also be multi-scale, for example fractal analysis is based on a symmetry between the different scales that is very fruitful in biology [<a href="#bkmRefNumPara36521924949141">9</a>,<a href="#bkmRefNumPara36541924949141">10</a>].
+  </math> is a symmetry, that is to say a transformation that leaves invariant a key aspect of the system<em>. </em>This transformation leads from one time point to another.<em> </em>Discussing symmetries of equations is a method to show their meaning. Here, in a sense, the size of the population does not matter. Symmetries can also be multi-scale, for example fractal analysis is based on a symmetry between the different scales that is very fruitful in biology [<a href="#bkmRefNumPara36521924949141">9</a>,<a href="#bkmRefNumPara36541924949141">10</a>].
 </p>
 <p>Probabilities may also be analyzed on the basis of symmetries. To define probabilities, two steps have to be performed. The modeler needs to define a space of possibilities and then to define the probabilities of these possibilities. The most meaningful way to do the latter is to figure out possibilities that are equivalent, that is to say symmetric. For example, in a homogeneous environment, all directions are equivalent and thus would be assigned the same probabilities. A cell, in this situation, would have the same chance to choose any of these directions assuming that the cell’s organization is not already oriented in space, see also note <a href="#bkmRefNumPara22321924949141">6</a>. In physics, a common assumption is to consider that states which have the same energy have the same probabilities.</p>
-<p dir="ltr" style="text-align:justify;font-style:normal">Now there are several ways to write equations, independently of their deterministic or stochastic nature:</p>
+<p dir="ltr" style="text-align:justify">Now there are several ways to write equations, independently of their deterministic or stochastic nature:</p>
 <ul>
   <li>
-    <p dir="ltr" style="text-align:justify;font-style:normal">Symmetry based writing is exemplified by the model of exponential growth above. In this case, the equation has a genuine meaning. Of course the model conveys approximations which are not always valid, but the terms of the equation are biologically meaningful and explicit. This also ensure that all mathematical outputs of the model may be interpreted biologically.</p>
+    <p dir="ltr" style="text-align:justify">Symmetry based writing is exemplified by the model of exponential growth above. In this case, the equation has a genuine meaning. Of course the model conveys approximations which are not always valid, but the terms of the equation are biologically meaningful and explicit. This also ensure that all mathematical outputs of the model may be interpreted biologically.</p>
   </li>
   <li>
     <p>Equations may also be based on a mathematical reasoning which provides a legitimacy to their form but restricts their biological interpretations. For example, many mathematical functions may be approximated around 0 by the sum 
@@ -458,8 +458,8 @@ date: 2024-01-26
     </mrow>
   </math>
 </p>
-<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:justify">where <span style="font-style:italic">k</span> is the maximum of the population. Le us remark that we have written the equation in two different forms, we come back on this in note <a href="#bkmRefNumPara1233547012894">7</a>. The solution of this equation is the classical logistic function.</p>
-<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:justify">Note however that this equation has symmetries which are dubious from a biological viewpoint: the way the population takes off is identical to the way it saturates because the logistic equation has a center of symmetry, <span style="font-style:italic">A</span> in figure, see also [<a href="#bkmRefNumPara18291924949141">11</a>].</p>
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:justify">where <em>k</em> is the maximum of the population. Le us remark that we have written the equation in two different forms, we come back on this in note <a href="#bkmRefNumPara1233547012894">7</a>. The solution of this equation is the classical logistic function.</p>
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-align:justify">Note however that this equation has symmetries which are dubious from a biological viewpoint: the way the population takes off is identical to the way it saturates because the logistic equation has a center of symmetry, <em>A</em> in figure, see also [<a href="#bkmRefNumPara18291924949141">11</a>].</p>
  <figure class="figure">
     <img alt="The logistic function." src="montevil_method_2023-img001.png" width="500" class="darkFilter darkFilterT" />
     <figcaption>
@@ -468,7 +468,7 @@ date: 2024-01-26
       initial growth leading for example to cell death  [<a href="#bkmRefNumPara32861924949141">12</a>].</figcaption></figure>
 <ul>
   <li>
-    <p dir="ltr" style="text-align:justify;font-style:normal">The last way to write equations is called heuristic. The idea is to use functions that mimic quantitatively and to some extent qualitatively the phenomenon under study. Of course this method is less meaningful that the others but it is often required when the knowledge of the underlying phenomenon is not sufficient. Heuristic equations means that the modeler make no claim on its meaning and interpretation, it is just aimed at mimicking the phenomenon.</p>
+    <p dir="ltr" style="text-align:justify">The last way to write equations is called heuristic. The idea is to use functions that mimic quantitatively and to some extent qualitatively the phenomenon under study. Of course this method is less meaningful that the others but it is often required when the knowledge of the underlying phenomenon is not sufficient. Heuristic equations means that the modeler make no claim on its meaning and interpretation, it is just aimed at mimicking the phenomenon.</p>
   </li>
 </ul>
 <h3 id="----theoretical-principles----">Theoretical principles</h3>
@@ -496,7 +496,7 @@ date: 2024-01-26
     <p>Specify the aims of the model. Models cannot answer all questions at once, and it is crucial to be clear on the aim of a model before attempting to write it. Of course, these aims may be adjusted afterwards. The scope of the model should also depend on the experimental methods that link it to reality.</p>
   </li>
   <li>
-    <p>Analyze the levels of description that are mandatory for the model to explain the target phenomenon. Usually, the simplest the description is the better. When cells do not constrain each other, describing cells by their count <span style="font-style:italic">n</span> is sufficient. By contrast, if cells constrain each other, for example if they are in organized 3d structures it can be necessary to take into account the position of each individual cell which leads to a list of positions 
+    <p>Analyze the levels of description that are mandatory for the model to explain the target phenomenon. Usually, the simplest the description is the better. When cells do not constrain each other, describing cells by their count <em>n</em> is sufficient. By contrast, if cells constrain each other, for example if they are in organized 3d structures it can be necessary to take into account the position of each individual cell which leads to a list of positions 
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mstyle mathsize="12pt">
@@ -564,7 +564,7 @@ date: 2024-01-26
     <p>Steady states analysis. In fairly complex situations, for example when both space and time are involved, a usual approach is to analyze states that are sustained over time because it is a method to singularize specific states. For example, in the analysis of epithelial morphogenesis, it is possible to consider how the shape of a duct is sustained over time.</p>
   </li>
   <li>
-    <p>Stability analysis. A further step is to find equibria, that is to say situations where the changes stop (<span style="font-style:italic">dx/dt=0</span> for all state variable <span style="font-style:italic">x</span>). For example, 
+    <p>Stability analysis. A further step is to find equibria, that is to say situations where the changes stop (<em>dx/dt=0</em> for all state variable <em>x</em>). For example, 
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mstyle mathsize="12pt">
@@ -599,7 +599,7 @@ date: 2024-01-26
           </mstyle>
           <mrow></mrow>
         </mrow>
-      </math> has two equilibria for <span style="font-style:italic">n=k </span>and<span style="font-style:italic"> n=0</span>. Stability analysis look at the consequences of equation near an equilibrium point. Near the equilibrium value <span style="font-style:italic">n</span><span style="font-style:italic;vertical-align:sub">e</span>, 
+      </math> has two equilibria for <em>n=k </em>and<em> n=0</em>. Stability analysis look at the consequences of equation near an equilibrium point. Near the equilibrium value <em>n</em><em><sub>e</sub></em>, 
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mstyle mathsize="12pt">
@@ -776,9 +776,9 @@ date: 2024-01-26
       </mstyle>
       <mrow></mrow>
     </mrow>
-  </math> therefore this variation is amplified and this equilibrium is not stable. We should not forget the biology here. For a population of cells or animals of a given large size, a small variation is possible. However, a small variation from a population of size 0 is only possible through migration because spontaneous generation does not happen. Nevertheless this analysis shows that a small population, close to <span style="font-style:italic">n=0</span>, should not collapse but instead will expand.
+  </math> therefore this variation is amplified and this equilibrium is not stable. We should not forget the biology here. For a population of cells or animals of a given large size, a small variation is possible. However, a small variation from a population of size 0 is only possible through migration because spontaneous generation does not happen. Nevertheless this analysis shows that a small population, close to <em>n=0</em>, should not collapse but instead will expand.
 </p>
-<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">Near <span style="font-style:italic">k</span>, let us write 
+<p dir="ltr" style="margin-left:0.5in;margin-right:0.0in;text-indent:0.0in;text-align:justify">Near <em>k</em>, let us write 
   <math xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
       <mstyle mathsize="12pt">
@@ -938,7 +938,7 @@ date: 2024-01-26
 </p>
 <ol>
   <li>
-    <p>Special cases. In some situations, qualitatively remarkable behaviors appear for specific values of the parameters. Studying these cases is interesting <span style="font-style:italic">per se, e</span>ven though the odds for parameters to have specific value are slim without an explicit reason for this parameter to be set at this value. However, in biology the value of some parameters are the result of biological evolution and specific value can become relevant when the associated qualitative behavior is biologically meaningful [<a href="#bkmRefNumPara18331924949141">13</a>,<a href="#bkmRefNumPara18351924949141">14</a>].</p>
+    <p>Special cases. In some situations, qualitatively remarkable behaviors appear for specific values of the parameters. Studying these cases is interesting <em>per se, e</em>ven though the odds for parameters to have specific value are slim without an explicit reason for this parameter to be set at this value. However, in biology the value of some parameters are the result of biological evolution and specific value can become relevant when the associated qualitative behavior is biologically meaningful [<a href="#bkmRefNumPara18331924949141">13</a>,<a href="#bkmRefNumPara18351924949141">14</a>].</p>
   </li>
   <li>
     <p>Parameter rewriting. One of the major practical advantages of analytical methods is to prove the relevance of parameters that are key to understand the behavior of a system. These “new” parameters are usually combinations of the initial parameters. We have implicitly done this operation in section 2.3. Instead of writing 
@@ -983,12 +983,12 @@ date: 2024-01-26
           </mstyle>
           <mrow></mrow>
         </mrow>
-      </math> . The point here is to introduce <span style="font-style:italic">τ </span>the characteristic time for a cell division and <span style="font-style:italic">k</span> which is the maximum size of the population. By contrast, <span style="font-style:italic">a </span>and especially<span style="font-style:italic"> b </span>are less meaningful. These key parameters and their meaning are an outcome of models and at the same time should be the target of precise experiments to explore the validity of models.
+      </math> . The point here is to introduce <em>τ </em>the characteristic time for a cell division and <em>k</em> which is the maximum size of the population. By contrast, <em>a </em>and especially<em> b </em>are less meaningful. These key parameters and their meaning are an outcome of models and at the same time should be the target of precise experiments to explore the validity of models.
     </p>
   </li>
 </ol>
 <h4 id="numerical-methods--simulations----">Numerical methods – simulations</h4>
-<p>Simulations have a major strength and a major weakness. Their strength lies in their ability to handle complicated situations that are not tractable analytically. Their weakness is that each simulation run provides a particular trajectory which cannot <span style="font-style:italic">a priori</span> be assumed to be representative of the dynamical possibilities of the model.</p>
+<p>Simulations have a major strength and a major weakness. Their strength lies in their ability to handle complicated situations that are not tractable analytically. Their weakness is that each simulation run provides a particular trajectory which cannot <em>a priori</em> be assumed to be representative of the dynamical possibilities of the model.</p>
 <p>In this sense, the outcome of simulations may be compared to empirical results, except that simulation are transparent: it is possible to track all variables of interest over time. Of course, the outcome of simulations is artificial and only as good as the initial model.</p>
 <p>Last, there is almost always a loss when going from a mathematical model to a computer simulation. Computer simulation are always about discrete objects and deterministic functions. Randomness and continua are always approximated in simulations and mathematical care is required to ensure that the qualitative features of simulations are feature of the mathematical model and not artifacts of the transposition of the model into a computer program. A subfield of mathematics, numerical analysis, is devoted to this issue. Even in mathematical models designed for simulations, such as agent based models, this issue remains relevant.</p>
 <h4 id="results">Results</h4>
@@ -1001,10 +1001,10 @@ date: 2024-01-26
     <p><a id="RefNumPara17981924949141"></a><a id="bkmRefNumPara17981924949141"></a>In biology, behavior usually has an ethological meaning and evolution refers to the theory evolution. In the mathematical context, these words have a broader meaning. They both typically refer to the properties of dynamics. For example, the behavior of a population without constrain is exponential growth.</p>
   </li>
   <li>
-    <p><a id="RefNumPara18611924949141"></a><a id="bkmRefNumPara18611924949141"></a>Parameters that play a role in an equation are defined in two different ways. They are defined by their role in the equation and by their biological interpretation. For example, the division rate <span style="font-style:italic">τ</span> corresponds to the division rate of the cells without the constraint that is represented by <span style="font-style:italic">k</span>. <span style="font-style:italic">τ</span> may also embed<span style="font-style:italic"> </span>constant constraints on cell proliferation, for example chemical constraints from the serum or the temperature. Thus, <span style="font-style:italic">τ</span> is what physicists call an effective parameter it carries implicitly constraints beyond the explicit constraints of the model.</p>
+    <p><a id="RefNumPara18611924949141"></a><a id="bkmRefNumPara18611924949141"></a>Parameters that play a role in an equation are defined in two different ways. They are defined by their role in the equation and by their biological interpretation. For example, the division rate <em>τ</em> corresponds to the division rate of the cells without the constraint that is represented by <em>k</em>. <em>τ</em> may also embed<em> </em>constant constraints on cell proliferation, for example chemical constraints from the serum or the temperature. Thus, <em>τ</em> is what physicists call an effective parameter it carries implicitly constraints beyond the explicit constraints of the model.</p>
   </li>
   <li>
-    <p><a id="RefNumPara28701924949141"></a><a id="bkmRefNumPara28701924949141"></a>A state may be composed of several quantities, let’s say <span style="font-style:italic">k, n, m</span>. It is possible to write the state by the three quantities independently or to join them in one vector <span style="font-style:italic">X=(k,n,m)</span>. The two viewpoints are of course equivalent but they lead to different mathematical methods and ways to see the problem. The second viewpoint shows that it is always valid to consider that the state is a single mathematical object and not just a plurality of quantities.</p>
+    <p><a id="RefNumPara28701924949141"></a><a id="bkmRefNumPara28701924949141"></a>A state may be composed of several quantities, let’s say <em>k, n, m</em>. It is possible to write the state by the three quantities independently or to join them in one vector <em>X=(k,n,m)</em>. The two viewpoints are of course equivalent but they lead to different mathematical methods and ways to see the problem. The second viewpoint shows that it is always valid to consider that the state is a single mathematical object and not just a plurality of quantities.</p>
   </li>
   <li>
     <p><a id="RefNumPara27161924949141"></a><a id="bkmRefNumPara27161924949141"></a>The notion of organization in the sense of a specific interdependence between parts [<a href="#bkmRefNumPara18071924949141">4</a>] implies that most parameters are a consequence of others parts, at other time scales. As a result, modeling a given quantity as a parameter is only valid for some time scales, and is acceptable when these time scales are the ones at which the process modeled takes place.</p>
@@ -1013,7 +1013,7 @@ date: 2024-01-26
     <p><a id="RefNumPara18651924949141"></a><a id="bkmRefNumPara18651924949141"></a>The choice between a model based on discrete or on continuous time is base on several criteria. For example, if the proliferation of cells is synchronized, there is a discrete nature of the phenomenon that strongly suggests to represent the dynamics in discrete time. In this case the discrete time corresponds to an objective aspect of the phenomenon. On the opposite, when cells divide at all times in the population, a representation in continuous time is more adequate. In order to perform simulations, time may still be discretized but the status of the discrete structure is then different than in the first case: discretization is then arbitrary and serves the purpose of approximating the continuum. To distinguish the two situations, a simple question should be asked. What is the meaning of the time difference between two time points. In the first case, this time difference has a biological meaning, in the second it is arbitrary and just small enough for the approximation to be acceptable.</p>
   </li>
   <li>
-    <p><a id="RefNumPara22321924949141"></a><a id="bkmRefNumPara22321924949141"></a>Probabilities over continuous possibilities are somewhat subtle. Let us show why: let us say that all directions are equivalent, thus all angles in the interval [0,360[ are equivalent. They are equivalent, so their probabilities are all the same value <span style="font-style:italic">p. </span>However, there is an infinite number of possible angles, so the sum of all the probabilities of all possibilities would be infinite. Over the continuum, probabilities are assigned to sets and in particular to intervals, not individual possibilities. Elements only have a density of probability.</p>
+    <p><a id="RefNumPara22321924949141"></a><a id="bkmRefNumPara22321924949141"></a>Probabilities over continuous possibilities are somewhat subtle. Let us show why: let us say that all directions are equivalent, thus all angles in the interval [0,360[ are equivalent. They are equivalent, so their probabilities are all the same value <em>p. </em>However, there is an infinite number of possible angles, so the sum of all the probabilities of all possibilities would be infinite. Over the continuum, probabilities are assigned to sets and in particular to intervals, not individual possibilities. Elements only have a density of probability.</p>
   </li>
   <li>
     <p><a id="RefNumPara1233547012894"></a><a id="bkmRefNumPara1233547012894"></a>There are many equivalent ways to write a mathematical term. The choice of a specific way to write a term conveys meaning and corresponds to an interpretation of this term. For example, in the text, we transformed
@@ -1086,7 +1086,7 @@ date: 2024-01-26
           </mstyle>
           <mrow></mrow>
         </mrow>
-      </math> implies that when n/k is very small by comparison with 1, cells are not constraining each other. On the opposite, when <span style="font-style:italic">n=k</span> there is no proliferation. The consequence of cells constraining each other can be interpreted as a proportion <span style="font-style:italic">1-n/k</span> of cells proliferating and a proportion <span style="font-style:italic">n/k</span> of cells not proliferating. Now, there is another way to write the same term which is: 
+      </math> implies that when n/k is very small by comparison with 1, cells are not constraining each other. On the opposite, when <em>n=k</em> there is no proliferation. The consequence of cells constraining each other can be interpreted as a proportion <em>1-n/k</em> of cells proliferating and a proportion <em>n/k</em> of cells not proliferating. Now, there is another way to write the same term which is: 
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mstyle mathsize="12pt">
@@ -1128,14 +1128,14 @@ date: 2024-01-26
           </mstyle>
           <mrow></mrow>
         </mrow>
-      </math> . Here, the division time becomes <span style="font-style:italic">τ/(1-n/k)</span> and the more cells there are, the longer the division time becomes. This division time becomes infinite when <span style="font-style:italic">n=k</span> which means that cells are quiescent. These two interpretations are biologically different. In the first interpretation, a proportion of cells are completely constrained, for example due to spatial constraints, while the other proliferate freely. In the second, all cells are impacted equally, for example by a lack of nutrient. Nevertheless, the initial term is compatible with both interpretations and they hhave the same consequences at this level of analysis.
+      </math> . Here, the division time becomes <em>τ/(1-n/k)</em> and the more cells there are, the longer the division time becomes. This division time becomes infinite when <em>n=k</em> which means that cells are quiescent. These two interpretations are biologically different. In the first interpretation, a proportion of cells are completely constrained, for example due to spatial constraints, while the other proliferate freely. In the second, all cells are impacted equally, for example by a lack of nutrient. Nevertheless, the initial term is compatible with both interpretations and they hhave the same consequences at this level of analysis.
     </p>
   </li>
   <li>
-    <p dir="ltr" style="text-align:justify;font-style:normal"><a id="RefNumPara23301924949141"></a><a id="bkmRefNumPara23301924949141"></a>The number of quantities that form the state space is called its dimension. The dimension of the phase space is a crucial matter for its mathematical analysis. Basically, low dimensions such as 3 or below are more tractable and easier to represent. High dimensions may also be tractable if many dimensions play equivalent roles (even in infinite dimension). A large number of heterogeneous quantities (10 or 20) is complicated to analyze even with computer simulations because this situation is associated with many possibilities for the initial conditions and for the parameters making it difficult to “probe” the different qualitative possibilities of the model.</p>
+    <p dir="ltr" style="text-align:justify"><a id="RefNumPara23301924949141"></a><a id="bkmRefNumPara23301924949141"></a>The number of quantities that form the state space is called its dimension. The dimension of the phase space is a crucial matter for its mathematical analysis. Basically, low dimensions such as 3 or below are more tractable and easier to represent. High dimensions may also be tractable if many dimensions play equivalent roles (even in infinite dimension). A large number of heterogeneous quantities (10 or 20) is complicated to analyze even with computer simulations because this situation is associated with many possibilities for the initial conditions and for the parameters making it difficult to “probe” the different qualitative possibilities of the model.</p>
   </li>
   <li>
-    <p><a id="RefNumPara18631924949141"></a><a id="bkmRefNumPara18631924949141"></a>It is very common in modeling to use the words “small” and “large”. A small (resp. large) quantity is a quantity that is assumed to be small (resp. large) enough so that a given approximation can be performed. For example, a large time in the context of the logistic equation means that the population is approximately at the maximum <span style="font-style:italic">k</span>. Similarly, infinite and large are very close notions in most practical cases. For example, a very large capacity <span style="font-style:italic">k</span> leads to 
+    <p><a id="RefNumPara18631924949141"></a><a id="bkmRefNumPara18631924949141"></a>It is very common in modeling to use the words “small” and “large”. A small (resp. large) quantity is a quantity that is assumed to be small (resp. large) enough so that a given approximation can be performed. For example, a large time in the context of the logistic equation means that the population is approximately at the maximum <em>k</em>. Similarly, infinite and large are very close notions in most practical cases. For example, a very large capacity <em>k</em> leads to 
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mstyle mathsize="12pt">
@@ -1177,7 +1177,7 @@ date: 2024-01-26
           </mstyle>
           <mrow></mrow>
         </mrow>
-      </math> which is an exponential growth as long as <span style="font-style:italic">n</span> is far smaller than <span style="font-style:italic">k.</span>
+      </math> which is an exponential growth as long as <em>n</em> is far smaller than <em>k.</em>
     </p>
   </li>
 </ol>

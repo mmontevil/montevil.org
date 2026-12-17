@@ -23,6 +23,7 @@ import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
 import { DOMParser } from "linkedom";
+import { cleanHtml } from "./clean-classes.mjs";
 
 const TYPES = ["articles", "books", "chapters", "varia"];
 const args = process.argv.slice(2);
@@ -271,7 +272,7 @@ try {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 
-body = cleanup(body, slug);
+body = cleanHtml(cleanup(body, slug));
 
 const frontMatter = `---
 excerpt: "TODO: one-sentence summary"
