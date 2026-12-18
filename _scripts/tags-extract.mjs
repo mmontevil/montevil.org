@@ -6,7 +6,10 @@
 //   - top keyphrases overall, split into "matches existing tag" vs
 //     "NEW candidate tag"
 //   - per-page top keyphrases (for pages whose frontmatter has no tags)
-// Writes _sanitation/tags-extract.json. Modifies nothing.
+//   - per-publication tag suggestions: existing-vocabulary tags scored by
+//     token hits x tag rarity weight (idf over tag usage: rare = specific)
+// Writes _sanitation/tags-extract.json. Modifies nothing unless --apply
+// (--apply adds the top 3 tags with score >= --min-score, default 2.5).
 import fs from "fs";
 import path from "path";
 import tagFilter from "../src/_utils/tagfilter.js";
@@ -94,6 +97,36 @@ const stem = (w) => w.slice(0, 6);
 const vocabStems = new Set([...vocabTokens].map(stem));
 const touchesVocab = (g) => [...vocab].includes(g) || g.split(/\s+/).some((w) => vocabStems.has(stem(w)));
 
+// Tag rarity weight: good tags are not used everywhere. df(v) = number of
+// tagged pages using v; a tag on few pages is specific and gets a high weight,
+// a ubiquitous tag is generic and gets downweighted (idf over tag usage).
+const tagDf = new Map();
+let taggedPages = 0;
+for (const p of pages) {
+  const ts = tagFilter(p.tags);
+  if (!ts.length) continue;
+  taggedPages++;
+  for (const t of ts) tagDf.set(t, (tagDf.get(t) || 0) + 1);
+}
+const tagWeight = (v) => Math.log(1 + taggedPages / (1 + (tagDf.get(v) || 0)));
+
+// score every existing-vocabulary tag against a page's tokens:
+// score = token hits x tag rarity weight
+function scoreVocab(p) {
+  const have = new Set(tagFilter(p.tags).map((t) => t.toLowerCase()));
+  const haveStems = new Set([...have].flatMap((v) => v.split(/\s+/)).map((w) => w.slice(0, 6)));
+  const words = new Set(p.tokens);
+  return [...vocab]
+    .map((v) => {
+      const toks = v.split(/\s+/);
+      const hit = toks.filter((w) => words.has(w) || [...words].some((x) => x.startsWith(w.slice(0, 6)))).length;
+      const w = tagWeight(v);
+      return { v, hit, df: tagDf.get(v) || 0, weight: +w.toFixed(3), score: +(hit * w).toFixed(3) };
+    })
+    .filter((x) => x.hit > 0 && !have.has(x.v) && !x.v.split(/\s+/).some((w) => haveStems.has(w.slice(0, 6))))
+    .sort((a, b) => b.score - a.score || b.hit - a.hit);
+}
+
 const BOILER = 0.6 * N;
 const ranked = [...score.entries()].filter(([g]) => (df.get(g) || 0) <= BOILER).sort((a, b) => b[1] - a[1]);
 // corroboration: same TF-IDF scoring over the publications-only corpus (no talk abstracts)
@@ -134,32 +167,33 @@ const topGrams = ranked.slice(0, top);
 const tagged = topGrams.filter(([g]) => touchesVocab(g));
 const newCand = topGrams.filter(([g]) => !touchesVocab(g));
 
-// per-page suggestions for untagged pages
+// per-page suggestions for untagged pages (skip boilerplate pages like 404)
 const perPage = [];
 for (const { p, grams } of pageGrams) {
-  if (p.tags.length || !p.title || p.talk) continue;
-  const sc = [...grams.entries()].map(([g, tf]) => [g, tf * idf(g)]).sort((a, b) => b[1] - a[1]).slice(0, 8)
+  if (p.tags.length || !p.title || p.talk || p.tokens.length < 10) continue;
+  const sc = [...grams.entries()].map(([g, tf]) => [g, tf * idf(g)]).sort((a, b) => b[1] - a[1]).slice(0, 12)
     .filter(([g]) => g.split(" ").length > 1 || vocabTokens.has(g)); // prefer phrases or known-tag words
   if (sc.length) perPage.push({ file: p.file, title: p.title.slice(0, 80), keyphrases: sc.map(([g]) => g) });
 }
 
+// per-publication suggestions: top existing-vocabulary tags by hit x rarity weight
+const tagSuggestions = [];
+for (const p of pages) {
+  if (p.talk || !p.file.startsWith("src/publications/") || !p.tokens.length) continue;
+  const sc = scoreVocab(p).slice(0, 10);
+  if (sc.length) tagSuggestions.push({ file: p.file, title: p.title.slice(0, 80), suggestions: sc });
+}
+
 // --apply: add suggested existing-vocabulary tags to publication pages
+// score = token hits x tag rarity weight; --min-score filters weak suggestions
 const apply = process.argv.includes("--apply");
+const minScore = Number(process.argv.find((a) => a.startsWith("--min-score="))?.split("=")[1] || 2.5);
 if (apply) {
   let added = 0;
   const changes = [];
   for (const p of pages) {
     if (p.talk || !p.file.startsWith("src/publications/") || !p.tokens.length) continue;
-    const have = new Set(tagFilter(p.tags).map((t) => t.toLowerCase()));
-    const haveStems = new Set([...have].flatMap((v) => v.split(/\s+/)).map((w) => w.slice(0, 6)));
-    // score vocab tags by overlap with page tokens
-    const words = new Set(p.tokens);
-    const scored = [...vocab].map((v) => {
-      const toks = v.split(/\s+/);
-      const hit = toks.filter((w) => words.has(w) || words.has(w.slice(0, 6)) || [...words].some((x) => x.startsWith(w.slice(0, 6)))).length;
-      return { v, hit };
-    }).filter((x) => x.hit > 0 && !have.has(x.v) && !x.v.split(/\s+/).some((w) => haveStems.has(w.slice(0, 6))))
-      .sort((a, b) => b.hit - a.hit).slice(0, 3).map((x) => x.v);
+    const scored = scoreVocab(p).filter((x) => x.score >= minScore).slice(0, 3).map((x) => x.v);
     if (!scored.length) continue;
     added += scored.length;
     changes.push({ file: p.file, add: scored });
@@ -183,7 +217,7 @@ if (apply) {
   for (const c of changes.slice(0, 15)) console.log(`  ${c.file.split("/").slice(-2).join("/")} + ${c.add.join(", ")}`);
 }
 
-const report = { pages: N, topKeyphrases: topGrams.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), existingTag: touchesVocab(g) })), newCandidates: newCand.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), corroboratedByTalks: pubRanked.has(g) })), untaggedPages: perPage };
+const report = { pages: N, tagVocabSize: vocab.size, taggedPages, topKeyphrases: topGrams.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), existingTag: touchesVocab(g) })), newCandidates: newCand.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), corroboratedByTalks: pubRanked.has(g) })), tagSuggestions, untaggedPages: perPage };
 fs.mkdirSync("_sanitation", { recursive: true });
 fs.writeFileSync("_sanitation/tags-extract.json", JSON.stringify(report, null, 1));
 console.log(`pages: ${N} | top ${top} keyphrases: ${tagged.length} touch existing tags, ${newCand.length} NEW candidates`);
@@ -191,4 +225,8 @@ console.log("\nNEW candidate tags (top 25):");
 for (const [g, s] of newCand.slice(0, 25)) console.log(`  ${s.toFixed(1).padStart(7)}  ${g}`);
 console.log("\nexisting-tag keyphrases (top 15):");
 for (const [g, s] of tagged.slice(0, 15)) console.log(`  ${s.toFixed(1).padStart(7)}  ${g}`);
-console.log("\nuntagged pages with keyphrases:", perPage.length, "-> _sanitation/tags-extract.json");
+console.log("\nuntagged pages with keyphrases:", perPage.length);
+console.log("publication tag suggestions (top 10 each, hit x rarity weight):", tagSuggestions.length, "-> _sanitation/tags-extract.json");
+console.log("\nsample suggestions (first 8 pages):");
+for (const t of tagSuggestions.slice(0, 8))
+  console.log(`  ${t.file.split("/").slice(-2).join("/")}\n    ${t.suggestions.slice(0, 4).map((s) => `${s.v} (hit ${s.hit}, df ${s.df}, score ${s.score})`).join(" | ")}`);
