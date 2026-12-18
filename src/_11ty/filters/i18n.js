@@ -15,3 +15,8 @@ export const vpath = (stem, locale) => {
   const s = stem === '/index' ? '' : String(stem).replace(/\/index$/, '');
   return `${locale?.prefix ?? ''}${s}/`;
 };
+
+// Strip the -fr twin suffix from a file stem, so a -fr twin builds at the same
+// URL shape as its English original (only the version prefix differs):
+// "/about/the-website-fr" | destem → "/about/the-website"
+export const destem = (stem) => String(stem).replace(/-fr$/, '');
