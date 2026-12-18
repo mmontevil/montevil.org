@@ -12,6 +12,11 @@ seeAlso:
     grub: "articles/2016-PMS-Sama-Method-Morphometry"
     text: See the corresponding  
     textLink: article
+tags:
+  - open source software
+  - computer software
+  - image analysis
+
 ---
 
 </div>

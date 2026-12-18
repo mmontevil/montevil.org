@@ -24,6 +24,13 @@ function* walk(p) {
 }
 
 const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+// bibM lookup for publication pages (title/abstract live in the bib, not frontmatter)
+const bibM = new Map();
+try {
+  const arr = JSON.parse(fs.readFileSync("_cache/bibM.json", "utf8"));
+  for (const e of Array.isArray(arr) ? arr : Object.values(arr)) bibM.set(e.id, e);
+} catch {}
+
 const pages = [];
 for (const f of walk("src")) {
   const s = fs.readFileSync(f, "utf8");
@@ -33,8 +40,13 @@ for (const f of walk("src")) {
   const get = (k) => (fm.match(new RegExp(`^${k}:\\s*(.*)$`, "m")) || [])[1] || "";
   const tagsBlock = fm.match(/^tags:\s*\n((?:\s*-\s*.*\n?)*)/m);
   const tags = tagsBlock ? tagsBlock[1].split("\n").map((l) => l.replace(/^\s*-\s*/, "").replace(/^["']|["']$/g, "").trim()).filter(Boolean) : [];
-  const title = get("title").replace(/^["']|["']$/g, "");
-  const abstract = get("abstract").replace(/^["']|["']$/g, "");
+  let title = get("title").replace(/^["']|["']$/g, "");
+  let abstract = get("abstract").replace(/^["']|["']$/g, "");
+  if ((!title || !abstract) && f.startsWith("src/publications/")) {
+    const slug = f.replace(/^src\/publications\/[^/]+\//, "").replace(/\/index\.(njk|md)$/, "");
+    const bib = bibM.get(slug);
+    if (bib) { title = title || bib.title || ""; abstract = abstract || bib.abstract || ""; }
+  }
   // abstract only (plus title, weighted higher) — body text adds noise
   const text = norm([title, title, title, abstract, abstract].join(" "));
   pages.push({ file: f, tags, title, tokens: text ? text.split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)) : [] });
@@ -129,6 +141,46 @@ for (const { p, grams } of pageGrams) {
   const sc = [...grams.entries()].map(([g, tf]) => [g, tf * idf(g)]).sort((a, b) => b[1] - a[1]).slice(0, 8)
     .filter(([g]) => g.split(" ").length > 1 || vocabTokens.has(g)); // prefer phrases or known-tag words
   if (sc.length) perPage.push({ file: p.file, title: p.title.slice(0, 80), keyphrases: sc.map(([g]) => g) });
+}
+
+// --apply: add suggested existing-vocabulary tags to publication pages
+const apply = process.argv.includes("--apply");
+if (apply) {
+  let added = 0;
+  const changes = [];
+  for (const p of pages) {
+    if (p.talk || !p.file.startsWith("src/publications/") || !p.tokens.length) continue;
+    const have = new Set(tagFilter(p.tags).map((t) => t.toLowerCase()));
+    const haveStems = new Set([...have].flatMap((v) => v.split(/\s+/)).map((w) => w.slice(0, 6)));
+    // score vocab tags by overlap with page tokens
+    const words = new Set(p.tokens);
+    const scored = [...vocab].map((v) => {
+      const toks = v.split(/\s+/);
+      const hit = toks.filter((w) => words.has(w) || words.has(w.slice(0, 6)) || [...words].some((x) => x.startsWith(w.slice(0, 6)))).length;
+      return { v, hit };
+    }).filter((x) => x.hit > 0 && !have.has(x.v) && !x.v.split(/\s+/).some((w) => haveStems.has(w.slice(0, 6))))
+      .sort((a, b) => b.hit - a.hit).slice(0, 3).map((x) => x.v);
+    if (!scored.length) continue;
+    added += scored.length;
+    changes.push({ file: p.file, add: scored });
+    // rewrite frontmatter tags
+    let s2 = fs.readFileSync(p.file, "utf8");
+    const m2 = s2.match(/^---\n([\s\S]*?)\n---\n?/);
+    let fm = m2[1];
+    const indentMatch = fm.match(/^tags:\s*\n(\s*)-/m);
+    const ind = indentMatch ? indentMatch[1] : "  ";
+    const newLines = scored.map((t) => `${ind}- ${t}`).join("\n");
+    if (/^tags:\s*\n/m.test(fm)) {
+      fm = fm.replace(/^tags:(\s*\n(?:(?:\s*-.*)?\n)*)/m, (mm, ws) => `tags:${ws}${newLines}\n`);
+    } else {
+      fm = fm + `\ntags:\n${newLines}\n`;
+    }
+    s2 = s2.replace(m2[0], `---\n${fm}\n---\n`);
+    fs.writeFileSync(p.file, s2);
+  }
+  fs.writeFileSync("_sanitation/tags-applied.json", JSON.stringify(changes, null, 1));
+  console.log(`\n--apply: added ${added} tags to ${changes.length} publication pages -> _sanitation/tags-applied.json`);
+  for (const c of changes.slice(0, 15)) console.log(`  ${c.file.split("/").slice(-2).join("/")} + ${c.add.join(", ")}`);
 }
 
 const report = { pages: N, topKeyphrases: topGrams.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), existingTag: touchesVocab(g) })), newCandidates: newCand.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), corroboratedByTalks: pubRanked.has(g) })), untaggedPages: perPage };

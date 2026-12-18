@@ -6,6 +6,11 @@ hasFullText: true
 typepub: commentary 
 lang: fr
 illust: La-revolution-contributive.jpg
+tags:
+  - possibility space
+  - systematics
+  - organization
+
 ---
 
 # Postface

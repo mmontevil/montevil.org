@@ -13,6 +13,9 @@ tags:
     - epistemology
     - space-time
     - closure
+    - historicity
+    - theoretical principles
+    - entropy
 tweets_mentions:
   - "129935666430746624"
 ---

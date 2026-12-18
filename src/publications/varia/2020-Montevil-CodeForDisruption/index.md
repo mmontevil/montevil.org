@@ -4,6 +4,11 @@ noToc: true
 hasPDF: false
 hasFullText: false
 typepub: software
+tags:
+  - disruption
+  - endocrine disruptors
+  - theoretical biology
+
 ---
 
 # disruption-phenology

@@ -6,6 +6,9 @@ hasFullText: true
 typepub: commentary 
 lang: fr
 illust: b-stiegler.jpg
+tags:
+  - stiegler
+
 ---
 
 # Bernard Stiegler (1952-2020)
