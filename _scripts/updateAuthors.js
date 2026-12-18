@@ -82,9 +82,11 @@ let res = {};
             (await nameel.textContent()) || ""
           ).replaceAll('"', "");
 
-          const affiliationel = page.locator(
-            "xpath=//div[@id='gsc_prf_i']/div[@class='gsc_prf_il']",
-          );
+          // the first gsc_prf_il under gsc_prf_i is the affiliation; Scholar now
+          // renders several of them (affiliation, homepage, interests)
+          const affiliationel = page
+            .locator("xpath=//div[@id='gsc_prf_i']/div[@class='gsc_prf_il']")
+            .first();
 
           res[slugify(entry.shortname)].affiliation = (
             (await affiliationel.textContent()) || ""
