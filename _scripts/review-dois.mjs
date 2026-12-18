@@ -5,7 +5,7 @@
 //
 // Collects every dead doi.org/... link in src/publications, finds the best
 // verified Crossref candidate for each, and serves a page where you mark
-// each candidate ok / bad. Decisions persist in _cache/doi-review.json.
+// each candidate ok / bad. Decisions persist in _sanitation/doi-review.json.
 // "Apply OK" rewrites the source files for the ok decisions.
 import fs from "fs";
 import path from "path";
@@ -14,7 +14,7 @@ import http from "http";
 const args = process.argv.slice(2);
 const port = Number(args[args.indexOf("--port") + 1] || 8090);
 const rebuild = args.includes("--rebuild");
-const CACHE = "_cache/doi-review.json";
+const CACHE = "_sanitation/doi-review.json";
 const TARGET = "src/publications";
 
 const normDoi = (d) =>

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // check-ext-links.mjs — check every unique external URL in the built site.
 //   node _scripts/check-ext-links.mjs [siteDir]   (default _site)
-// Writes _cache/ext-results.json (url -> status) and _cache/dead-links.json
+// Writes _sanitation/ext-results.json (url -> status) and _sanitation/dead-links.json
 // (hard-dead: 404/410/ENOTFOUND/expired cert, excluding doi.org and
-// montevil.org self-links), plus _cache/ext-pages.json (url -> pages).
+// montevil.org self-links), plus _sanitation/ext-pages.json (url -> pages).
 import fs from "fs";
 import path from "path";
 import { execSync } from "child_process";
@@ -44,14 +44,14 @@ await Promise.all(Array.from({ length: CONC }, async () => {
     if (results.length % 500 === 0) console.log(`${results.length}/${links.length} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
   }
 }));
-fs.writeFileSync("_cache/ext-results.json", JSON.stringify(results));
-fs.writeFileSync("_cache/ext-pages.json", JSON.stringify([...pageMap]));
+fs.writeFileSync("_sanitation/ext-results.json", JSON.stringify(results));
+fs.writeFileSync("_sanitation/ext-pages.json", JSON.stringify([...pageMap]));
 const hard = results.filter((r) => [404, 410].includes(r.status) || ["ENOTFOUND", "CERT_HAS_EXPIRED"].includes(r.err));
 const dead = hard
   .filter((r) => !r.u.includes("doi.org") && !r.u.includes("montevil.org"))
   .map((r) => ({ u: r.u, s: r.status || r.err, pages: (pageMap.get(r.u) || []).slice(0, 6) }));
-fs.writeFileSync("_cache/dead-links.json", JSON.stringify(dead, null, 1));
+fs.writeFileSync("_sanitation/dead-links.json", JSON.stringify(dead, null, 1));
 const byStatus = {};
 for (const r of results) { const k = r.status || r.err; byStatus[k] = (byStatus[k] || 0) + 1; }
 console.log("done in", ((Date.now() - t0) / 1000).toFixed(0) + "s", JSON.stringify(byStatus));
-console.log(`hard-dead: ${hard.length}, actionable dead links written: ${dead.length} -> _cache/dead-links.json`);
+console.log(`hard-dead: ${hard.length}, actionable dead links written: ${dead.length} -> _sanitation/dead-links.json`);

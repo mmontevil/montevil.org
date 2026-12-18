@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // wayback-apply.mjs — replace dead website links with their Wayback snapshot
-// (from _cache/wayback.json), in one target at a time. Dry run by default.
+// (from _sanitation/wayback.json), in one target at a time. Dry run by default.
 //   node _scripts/wayback-apply.mjs <bibconf|src> [--apply]
 // bibconf: BIB/bibconf.bib, originals kept as "% deadlink ..." comments above
 //          the entry.
 // src:     src/**/*.njk|md, href/src attributes and markdown [t](url) links;
 //          originals kept as <!-- deadlink: ... --> comments after front matter
-//          and in _cache/src-deadlinks-report.json. Links without a snapshot
+//          and in _sanitation/src-deadlinks-report.json. Links without a snapshot
 //          are left untouched.
 import fs from "fs";
 import path from "path";
@@ -17,8 +17,8 @@ if (!["bibconf", "src"].includes(target)) {
   console.error("usage: wayback-apply.mjs <bibconf|src> [--apply]");
   process.exit(1);
 }
-const dead = JSON.parse(fs.readFileSync("_cache/dead-links.json", "utf8"));
-const w = JSON.parse(fs.readFileSync("_cache/wayback.json", "utf8"));
+const dead = JSON.parse(fs.readFileSync("_sanitation/dead-links.json", "utf8"));
+const w = JSON.parse(fs.readFileSync("_sanitation/wayback.json", "utf8"));
 const snap = new Map(w.filter((x) => x.snapshotUrl).map((x) => [x.u, x]));
 const deadSet = new Set(dead.map((d) => d.u).filter((u) => !u.includes("doi.org") && new URL(u).pathname !== "/"));
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -79,6 +79,6 @@ if (target === "bibconf") {
       if (apply) fs.writeFileSync(file, s);
     }
   }
-  fs.writeFileSync("_cache/src-deadlinks-report.json", JSON.stringify(report, null, 1));
+  fs.writeFileSync("_sanitation/src-deadlinks-report.json", JSON.stringify(report, null, 1));
   console.log(`src: ${report.filter((r) => r.action === "wayback").length} replacements, ${report.filter((r) => r.action.startsWith("kept")).length} kept, ${changed} files ${apply ? "WRITTEN" : "(dry run — use --apply)"}`);
 }

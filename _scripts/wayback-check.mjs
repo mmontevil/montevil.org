@@ -3,13 +3,13 @@
 //   node _scripts/wayback-check.mjs           availability API, all dead links
 //   node _scripts/wayback-check.mjs --cdx     CDX API, only links with no
 //                                             snapshot yet (more thorough)
-// Writes _cache/wayback.json: [{u, s, status, timestamp, snapshotUrl|null}]
+// Writes _sanitation/wayback.json: [{u, s, status, timestamp, snapshotUrl|null}]
 // Media files (.mp3/.mp4/…) and doi.org links are skipped.
 import fs from "fs";
 
 const cdx = process.argv.includes("--cdx");
-const dead = JSON.parse(fs.readFileSync("_cache/dead-links.json", "utf8"));
-const prev = cdx ? new Map(JSON.parse(fs.readFileSync("_cache/wayback.json", "utf8")).map((x) => [x.u, x])) : new Map();
+const dead = JSON.parse(fs.readFileSync("_sanitation/dead-links.json", "utf8"));
+const prev = cdx ? new Map(JSON.parse(fs.readFileSync("_sanitation/wayback.json", "utf8")).map((x) => [x.u, x])) : new Map();
 let links = dead.filter((d) => !d.u.includes("doi.org") && !/\.(mp3|mp4|m4a|ogg|wav|mov|avi)(\?|$)/i.test(d.u));
 if (cdx) links = links.filter((d) => !prev.get(d.u)?.snapshotUrl);
 
@@ -46,6 +46,6 @@ await Promise.all(Array.from({ length: CONC }, async () => {
 }));
 // merge with previous results when in --cdx mode
 const merged = cdx ? [...prev.values()].map((x) => out.find((y) => y.u === x.u) || x) : out;
-fs.writeFileSync("_cache/wayback.json", JSON.stringify(merged, null, 1));
+fs.writeFileSync("_sanitation/wayback.json", JSON.stringify(merged, null, 1));
 const ok = merged.filter((x) => x.snapshotUrl);
-console.log(`${cdx ? "cdx recheck" : "check"}: ${out.length} queried, ${ok.length}/${merged.length} total have snapshots -> _cache/wayback.json`);
+console.log(`${cdx ? "cdx recheck" : "check"}: ${out.length} queried, ${ok.length}/${merged.length} total have snapshots -> _sanitation/wayback.json`);
