@@ -13,9 +13,6 @@ tags:
     - evolution
     - allometry
     - epistemology
-    - theoretical biology
-    - theoretical physics
-    - image analysis
 tweets_mentions:
   - "426348242537054208"
   - "427305343132389376"
