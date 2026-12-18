@@ -32,3 +32,4 @@ edited manually — no script removes them.
 | `npm run autoref:apply` | `apply-autoref.mjs` | apply autoref matches |
 | `npm run checkAnchor` | `testanchors.js` | check anchors |
 | `npm run sprite` | `generate-svg-sprite.js` | rebuild the SVG sprite |
+| `npm run tags:suggest` | `tags-suggest.mjs` | report-only tag helper: vocabulary + counts, near-duplicate tags, keywords missing from the tagFilter substitution map, and suggested tags for untagged pages -> `_sanitation/tags-report.json` |

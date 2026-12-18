@@ -55,7 +55,8 @@
     "doi:fix": "node _scripts/fix-dois.mjs",
     "people:clean": "node _scripts/clean-people.mjs --apply",
     "links:internal": "node _scripts/linkcheck-internal.js",
-    "links:external": "node _scripts/linkcheck-external.mjs"
+    "links:external": "node _scripts/linkcheck-external.mjs",
+    "tags:suggest": "node _scripts/tags-suggest.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^4.0.0-alpha.10",
