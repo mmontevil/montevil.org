@@ -8,8 +8,8 @@ edited manually — no script removes them.
 
 | command | script | what it does |
 |---|---|---|
-| `npm run checkLink` | `linkcheck.js` | crawl the dev server (localhost:8080), report broken links with status |
-| `npm run checklinks` | `check-ext-links.mjs` | check every unique external URL of the built `_site` in parallel; writes `_cache/dead-links.json` (hard-dead only: 404/410/ENOTFOUND/expired cert, excluding doi.org and montevil.org self-links) |
+| `npm run links:internal` | `linkcheck-internal.js` | crawl the dev server (localhost:8080) with linkinator, report broken links (internal + external) with status |
+| `npm run links:external` | `linkcheck-external.mjs` | check every unique external URL of the built `_site` in parallel; writes `_cache/dead-links.json` (hard-dead only: 404/410/ENOTFOUND/expired cert, excluding doi.org and montevil.org self-links) |
 | `npm run wayback` | `wayback-check.mjs` | Wayback availability API for the dead website links → `_cache/wayback.json`; `-- --cdx` re-queries the snapshot-less ones via the CDX API (skips media files and dois) |
 | `npm run wayback:bibconf` / `wayback:src` | `wayback-apply.mjs` | replace dead links with their Wayback snapshot in `BIB/bibconf.bib` / `src/**`; originals preserved as comments + report; `--apply` to write |
 | `npm run doi:fix` | `fix-dois.mjs` | normalize DOI links in publications, verify via doi.org/Crossref, keep dead ones |
