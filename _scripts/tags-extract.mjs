@@ -43,7 +43,7 @@ for (const f of walk("src")) {
 }
 
 // talk abstracts from the bibconf cache: mined for tag candidates, never tagged themselves
-try {
+if (!process.argv.includes("--no-talks")) try {
   const bibconf2 = JSON.parse(fs.readFileSync("_cache/bibconf2.json", "utf8"));
   for (const e of Object.values(bibconf2)) {
     const f = e.fields || {};
