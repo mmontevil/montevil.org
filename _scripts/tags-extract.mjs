@@ -82,6 +82,40 @@ const vocabTokens = new Set([...vocab].flatMap((v) => v.split(/\s+/)));
 
 const BOILER = 0.6 * N;
 const ranked = [...score.entries()].filter(([g]) => (df.get(g) || 0) <= BOILER).sort((a, b) => b[1] - a[1]);
+// corroboration: same TF-IDF scoring over the publications-only corpus (no talk abstracts)
+const pubPages = pages.filter((p) => !p.talk);
+const pdf = new Map();
+const pubScore = new Map();
+for (const p of pubPages) {
+  const t = p.tokens;
+  const g = new Set();
+  for (let n = 1; n <= 3; n++)
+    for (let i = 0; i + n <= t.length; i++) {
+      const gram = t.slice(i, i + n).join(" ");
+      if (STOP.has(t[i]) || STOP.has(t[i + n - 1])) continue;
+      g.add(gram);
+    }
+  for (const g2 of g) pdf.set(g2, (pdf.get(g2) || 0) + 1);
+}
+for (const p of pubPages) {
+  const t = p.tokens;
+  const g = new Set();
+  for (let n = 1; n <= 3; n++)
+    for (let i = 0; i + n <= t.length; i++) {
+      const gram = t.slice(i, i + n).join(" ");
+      if (STOP.has(t[i]) || STOP.has(t[i + n - 1])) continue;
+      g.add(gram);
+    }
+  for (const g2 of g) pubScore.set(g2, (pubScore.get(g2) || 0) + Math.log(1 + pubPages.length / (1 + (pdf.get(g2) || 0))));
+}
+const pubRanked = new Set(
+  [...pubScore.entries()]
+    .filter(([g]) => (pdf.get(g) || 0) <= 0.6 * pubPages.length)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, top * 3)
+    .map(([g]) => g)
+);
+
 const topGrams = ranked.slice(0, top);
 const tagged = topGrams.filter(([g]) => [...vocabTokens].some((w) => g.includes(w)) || [...vocab].includes(g));
 const newCand = topGrams.filter(([g]) => ![...vocabTokens].some((w) => g.includes(w)) && ![...vocab].includes(g));
@@ -95,7 +129,7 @@ for (const { p, grams } of pageGrams) {
   if (sc.length) perPage.push({ file: p.file, title: p.title.slice(0, 80), keyphrases: sc.map(([g]) => g) });
 }
 
-const report = { pages: N, topKeyphrases: topGrams.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), existingTag: vocab.has(g) || [...vocabTokens].some((w) => g.includes(w)) })), newCandidates: newCand.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2) })), untaggedPages: perPage };
+const report = { pages: N, topKeyphrases: topGrams.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), existingTag: vocab.has(g) || [...vocabTokens].some((w) => g.includes(w)) })), newCandidates: newCand.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), corroboratedByTalks: pubRanked.has(g) })), untaggedPages: perPage };
 fs.mkdirSync("_sanitation", { recursive: true });
 fs.writeFileSync("_sanitation/tags-extract.json", JSON.stringify(report, null, 1));
 console.log(`pages: ${N} | top ${top} keyphrases: ${tagged.length} touch existing tags, ${newCand.length} NEW candidates`);
