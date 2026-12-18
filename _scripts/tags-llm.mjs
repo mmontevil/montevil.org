@@ -4,7 +4,8 @@
 // the word-overlap candidates from tags-extract.json, propose better-fitting
 // tags from the existing vocabulary, and optionally suggest new topic phrases.
 // It also asks once for merge proposals over the whole tag vocabulary.
-//   node _scripts/tags-llm.mjs [--model qwen3.5:4b] [--limit 10] [--concurrency 4]
+//   node _scripts/tags-llm.mjs [--model qwen3.5:4b] [--limit 10] [--concurrency 4] [--from-partial]
+// --from-partial reuses pages from _sanitation/tags-llm-partial.json (skips re-querying)
 // Writes _sanitation/tags-llm.json. Modifies nothing — manual review only.
 import fs from "fs";
 import path from "path";
@@ -95,13 +96,17 @@ async function onePage(entry) {
 }
 
 // global vocabulary merge pass
+const vocabJson = JSON.stringify([...tagDf.keys()].sort());
+const countsJson = JSON.stringify(Object.fromEntries([...tagDf.entries()].sort((a, b) => b[1] - a[1])));
 const merges = await ask([
-  { role: "system", content: sys },
-  { role: "user", content: `VOCABULARY (tag: pages using it):\n${vocab.map(([t, d]) => `${t}: ${d}`).join("\n")}\nPropose merges of near-duplicate TOPICS (e.g. same concept in two languages or singular/plural variants that tagFilter does not catch). Reply ONLY JSON: {"merges":[["tagA","tagB"],...],"notes":"one line"}` },
+  { role: "system", content: "You merge near-duplicate TOPIC tags. Reply ONLY with a JSON object with exactly one key: {\"merges\":[[\"tagA\",\"tagB\"]]}. No other keys, no prose." },
+  { role: "user", content: `Here is the site's tag VOCABULARY as a JSON array of strings:\n${vocabJson}\nwith page counts: ${countsJson}\nPropose merges of near-duplicate TOPICS (same concept in two languages, singular/plural, or rephrasings that tagFilter does not catch). Use the exact strings from the array. Only merge tags you are confident about. Reply ONLY: {"merges":[["tagA","tagB"],...]}` },
 ]).catch((e) => ({ error: String(e.message || e) }));
 
+// --from-partial: reuse completed pages from a previous run, skip re-querying
+const fromPartial = process.argv.includes("--from-partial");
 // pool over pages
-const entries = extract.tagSuggestions.slice(0, limit || undefined);
+const entries = fromPartial ? [] : extract.tagSuggestions.slice(0, limit || undefined);
 const results = [];
 let i = 0;
 const t0 = Date.now();
@@ -115,14 +120,39 @@ async function worker() {
     console.log(`  ${results.length}/${entries.length} ${((Date.now() - t0) / 1000 / results.length).toFixed(0)}s/page ${r.error ? "ERROR " + r.error : e.file.split("/").slice(-2).join("/")}`);
   }
 }
-await Promise.all(Array.from({ length: Math.min(concurrency, entries.length) }, worker));
+if (fromPartial) {
+  const prev = JSON.parse(fs.readFileSync("_sanitation/tags-llm-partial.json", "utf8"));
+  results.push(...prev.pages);
+  console.log(`--from-partial: reusing ${results.length} pages from tags-llm-partial.json`);
+} else {
+  await Promise.all(Array.from({ length: Math.min(concurrency, entries.length) }, worker));
+}
 results.sort((a, b) => a.file.localeCompare(b.file));
 
-const out = { model, ollama: OLLAMA, generatedAt: new Date().toISOString(), vocabSize: tagDf.size, vocabMerges: merges, pages: results };
+// post-process: verify better/keep against the vocabulary, normalize newTopics
+// (lowercase, dedupe, reclassify to vocab when they match an existing tag)
+const vocabSet = new Set(tagDf.keys());
+const vocabStems = new Set([...vocabSet].flatMap((v) => v.split(/\s+/)).map((w) => w.slice(0, 6)));
+const normTopic = (t) => String(t).toLowerCase().trim().replace(/\s+/g, " ");
+const isVocab = (t) => vocabSet.has(normTopic(t)) || normTopic(t).split(/\s+/).some((w) => vocabStems.has(w.slice(0, 6)));
+const cleanArr = (a) => [...new Set((a || []).map(normTopic).filter(Boolean))];
+for (const r of results) {
+  if (r.error) continue;
+  const keep = cleanArr(r.keep);
+  const better = cleanArr(r.better).filter(isVocab);
+  const newTopics = cleanArr(r.newTopics).filter((t) => !isVocab(t));
+  const drop = cleanArr(r.drop).filter((t) => !keep.includes(t));
+  r.keep = keep; r.drop = drop; r.better = better; r.newTopics = newTopics;
+  r.questionableCurrent = cleanArr(r.questionableCurrent);
+}
+const allNewTopics = [...new Set(results.filter((r) => !r.error).flatMap((r) => r.newTopics))].sort();
+
+const out = { model, ollama: OLLAMA, generatedAt: new Date().toISOString(), vocabSize: tagDf.size, vocabMerges: merges, newTopicCandidates: allNewTopics, pages: results };
 fs.mkdirSync("_sanitation", { recursive: true });
 fs.writeFileSync("_sanitation/tags-llm.json", JSON.stringify(out, null, 1));
 
 const ok = results.filter((r) => !r.error);
 console.log(`\nmodel ${model}: ${ok.length}/${results.length} pages answered -> _sanitation/tags-llm.json`);
-console.log(`keep: ${ok.reduce((n, r) => n + r.keep.length, 0)}, better: ${ok.reduce((n, r) => n + r.better.length, 0)}, newTopics: ${ok.reduce((n, r) => n + r.newTopics.length, 0)}, flagged current: ${ok.reduce((n, r) => n + r.questionableCurrent.length, 0)}`);
+console.log(`keep: ${ok.reduce((n, r) => n + r.keep.length, 0)}, drop: ${ok.reduce((n, r) => n + r.drop.length, 0)}, better(vocab): ${ok.reduce((n, r) => n + r.better.length, 0)}, newTopics: ${ok.reduce((n, r) => n + r.newTopics.length, 0)} (${allNewTopics.length} distinct), flagged current: ${ok.reduce((n, r) => n + r.questionableCurrent.length, 0)}`);
 console.log("vocab merges proposed:", JSON.stringify(merges.merges || merges.error || merges));
+console.log("distinct new topic candidates:", allNewTopics.join(" | "));
