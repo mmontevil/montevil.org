@@ -57,7 +57,8 @@
     "links:internal": "node _scripts/linkcheck-internal.js",
     "links:external": "node _scripts/linkcheck-external.mjs",
     "tags:suggest": "node _scripts/tags-suggest.mjs",
-    "tags:extract": "node _scripts/tags-extract.mjs"
+    "tags:extract": "node _scripts/tags-extract.mjs",
+    "tags:llm": "node _scripts/tags-llm.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^4.0.0-alpha.10",
