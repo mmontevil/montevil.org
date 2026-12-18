@@ -42,6 +42,16 @@ for (const f of walk("src")) {
   pages.push({ file: f, tags, title, tokens: text.split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)) });
 }
 
+// talk abstracts from the bibconf cache: mined for tag candidates, never tagged themselves
+try {
+  const bibconf2 = JSON.parse(fs.readFileSync("_cache/bibconf2.json", "utf8"));
+  for (const e of Object.values(bibconf2)) {
+    const f = e.fields || {};
+    const t = norm((f.title || "") + " " + (f.abstract || ""));
+    if (t) pages.push({ file: "bibconf2:" + (e.entrykey || "?"), tags: [], title: f.title || "", tokens: t.split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)), talk: true });
+  }
+} catch {}
+
 // n-grams 1-3 per page
 const pageGrams = pages.map((p) => {
   const g = new Map();
@@ -79,7 +89,7 @@ const newCand = topGrams.filter(([g]) => ![...vocabTokens].some((w) => g.include
 // per-page suggestions for untagged pages
 const perPage = [];
 for (const { p, grams } of pageGrams) {
-  if (p.tags.length || !p.title) continue;
+  if (p.tags.length || !p.title || p.talk) continue;
   const sc = [...grams.entries()].map(([g, tf]) => [g, tf * idf(g)]).sort((a, b) => b[1] - a[1]).slice(0, 8)
     .filter(([g]) => g.split(" ").length > 1 || vocabTokens.has(g)); // prefer phrases or known-tag words
   if (sc.length) perPage.push({ file: p.file, title: p.title.slice(0, 80), keyphrases: sc.map(([g]) => g) });

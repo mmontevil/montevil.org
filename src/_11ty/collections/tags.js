@@ -9,6 +9,7 @@ export function tags(collection) {
 
   for (const item of collection.getAll()) {
     if (!isMainVersion(item)) continue;
+    if (item.data.layout === "talk") continue; // talks are not tagged
     let itemTags = item.data.tags || [];
     let tagst = item.data.keyword ? item.data.keyword.split(",") : [];
     itemTags = [...new Set([...itemTags, ...tagst])];
