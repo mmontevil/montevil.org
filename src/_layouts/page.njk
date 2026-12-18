@@ -1,6 +1,6 @@
 ---
 layout: default
-permalink: "{{ (page.filePathStem ~ '.html') | vurl(locale.prefix) }}"
+permalink: "{{ (page.filePathStem ~ '.html') | vurl(locale) }}"
 ---
 {% if abstract or illustration %}
 <article class="main" lang="{{ lang }}">

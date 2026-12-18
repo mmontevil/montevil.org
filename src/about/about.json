@@ -4,5 +4,5 @@
     "size": 1,
     "alias": "locale"
   },
-  "permalink": "{{ (page.filePathStem | destem ~ '.html') | vurl(locale.prefix) }}"
+  "permalink": "{{ (page.filePathStem ~ '.html') | vurl(locale) }}"
 }

@@ -5,18 +5,19 @@ import i18n from '../../_data/i18n.json' with { type: 'json' };
 // {{ "nav.home" | t(lang) }} — falls back to English, then to the key itself.
 export const t = (key, lang) => i18n[lang]?.[key] ?? i18n.en[key] ?? key;
 
-// Prefix an internal URL with the current site version ("/fr/..." pages).
-export const vurl = (url, vprefix = '') =>
-  typeof url === 'string' && url.startsWith('/') ? vprefix + url : url;
-
-// Directory-style permalink for a paginated page, version-prefixed:
-// {{ page.filePathStem | vpath(locale) }} → "/fr/posts/foo/" on the fr version.
-export const vpath = (stem, locale) => {
-  const s = stem === '/index' ? '' : String(stem).replace(/\/index$/, '');
-  return `${locale?.prefix ?? ''}${s}/`;
+// One filter for all version-prefixed URLs. Accepts a locale object
+// ({ code, prefix }) or a plain prefix string:
+//   {{ '/tags/' ~ tag.slug ~ '/' | vurl(locale) }}   URL → "/fr/tags/foo/"
+//   {{ page.filePathStem | vurl(locale) }}            stem → "/fr/posts/foo/"
+//   {{ (page.filePathStem ~ '.html') | vurl(locale) }} stem+ext → "/fr/about/x.html"
+// Rules: a -fr twin suffix is stripped (so twins share the English URL shape),
+// an extensionless stem is turned into a directory URL (/index dropped), and an
+// already-prefixed path is returned unchanged.
+export const vurl = (x, loc) => {
+  const prefix = typeof loc === "string" ? loc : (loc?.prefix ?? "");
+  if (typeof x !== "string" || !x.startsWith("/")) return x;
+  let p = x.replace(/-fr(?=\.[a-z0-9]+$|$)/i, "");
+  if (!p.endsWith("/") && !/\.[a-z0-9]+$/i.test(p)) p = p.replace(/\/index$/, "") + "/";
+  if (prefix && (p === prefix || p.startsWith(prefix + "/"))) return p;
+  return prefix + p;
 };
-
-// Strip the -fr twin suffix from a file stem, so a -fr twin builds at the same
-// URL shape as its English original (only the version prefix differs):
-// "/about/the-website-fr" | destem → "/about/the-website"
-export const destem = (stem) => String(stem).replace(/-fr$/, '');

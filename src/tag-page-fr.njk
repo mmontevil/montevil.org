@@ -11,6 +11,6 @@ pagination:
 layout: default
 eleventyComputed:
   title: Contenu étiqueté “{{ tag.tag }}”
-permalink: "{{ ('/tags/' ~ tag.slug ~ '/') | vurl(locale.prefix) }}"
+permalink: "{{ ('/tags/' ~ tag.slug ~ '/') | vurl(locale) }}"
 ---
 {% include "tag-page-body.njk" %}

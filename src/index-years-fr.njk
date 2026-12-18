@@ -5,7 +5,7 @@ pagination:
   data: collections.allKeys
   size: 1
   alias: pathKey
-permalink: "{{ ('/' ~ pathKey ~ '/') | vurl(locale.prefix) }}"
+permalink: "{{ ('/' ~ pathKey ~ '/') | vurl(locale) }}"
 eleventyComputed:
   title: '{%- set seg = page.url | split("/") -%}
     {%- if seg[1] === "fr" -%}{%- set seg = seg | offset(1) -%}{%- endif -%}
