@@ -35,11 +35,9 @@ for (const f of walk("src")) {
   const tags = tagsBlock ? tagsBlock[1].split("\n").map((l) => l.replace(/^\s*-\s*/, "").replace(/^["']|["']$/g, "").trim()).filter(Boolean) : [];
   const title = get("title").replace(/^["']|["']$/g, "");
   const abstract = get("abstract").replace(/^["']|["']$/g, "");
-  // full body, no truncation; title/abstract repeated to weight them higher
-  const body = m[2].replace(/<!--[\s\S]*?-->/g, " ").replace(/https?:\/\/\S+/g, " ").replace(/&[a-z#0-9]+;/g, " ").replace(/<[^>]*>/g, " ").replace(/\{[^}]*\}/g, " ");
-  const text = norm([title, title, title, abstract, abstract, body].join(" "));
-  if (!text) continue;
-  pages.push({ file: f, tags, title, tokens: text.split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)) });
+  // abstract only (plus title, weighted higher) — body text adds noise
+  const text = norm([title, title, title, abstract, abstract].join(" "));
+  pages.push({ file: f, tags, title, tokens: text ? text.split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)) : [] });
 }
 
 // talk abstracts from the bibconf cache: mined for tag candidates, never tagged themselves
@@ -53,7 +51,8 @@ if (!process.argv.includes("--no-talks")) try {
 } catch {}
 
 // n-grams 1-3 per page
-const pageGrams = pages.map((p) => {
+const gramPages = pages.filter((p) => p.tokens.length);
+const pageGrams = gramPages.map((p) => {
   const g = new Map();
   const t = p.tokens;
   for (let n = 1; n <= 3; n++)
@@ -68,7 +67,7 @@ const pageGrams = pages.map((p) => {
 // idf over pages
 const df = new Map();
 for (const { grams } of pageGrams) for (const g of grams.keys()) df.set(g, (df.get(g) || 0) + 1);
-const N = pages.length;
+const N = gramPages.length;
 const idf = (g) => Math.log(1 + N / (1 + (df.get(g) || 0)));
 
 // score = sum over pages of tf*idf
@@ -79,11 +78,14 @@ for (const { grams } of pageGrams) for (const [g, tf] of grams) score.set(g, (sc
 const vocab = new Set();
 for (const p of pages) for (const t of tagFilter(p.tags)) vocab.add(t);
 const vocabTokens = new Set([...vocab].flatMap((v) => v.split(/\s+/)));
+const stem = (w) => w.slice(0, 6);
+const vocabStems = new Set([...vocabTokens].map(stem));
+const touchesVocab = (g) => [...vocab].includes(g) || g.split(/\s+/).some((w) => vocabStems.has(stem(w)));
 
 const BOILER = 0.6 * N;
 const ranked = [...score.entries()].filter(([g]) => (df.get(g) || 0) <= BOILER).sort((a, b) => b[1] - a[1]);
 // corroboration: same TF-IDF scoring over the publications-only corpus (no talk abstracts)
-const pubPages = pages.filter((p) => !p.talk);
+const pubPages = gramPages.filter((p) => !p.talk);
 const pdf = new Map();
 const pubScore = new Map();
 for (const p of pubPages) {
@@ -117,8 +119,8 @@ const pubRanked = new Set(
 );
 
 const topGrams = ranked.slice(0, top);
-const tagged = topGrams.filter(([g]) => [...vocabTokens].some((w) => g.includes(w)) || [...vocab].includes(g));
-const newCand = topGrams.filter(([g]) => ![...vocabTokens].some((w) => g.includes(w)) && ![...vocab].includes(g));
+const tagged = topGrams.filter(([g]) => touchesVocab(g));
+const newCand = topGrams.filter(([g]) => !touchesVocab(g));
 
 // per-page suggestions for untagged pages
 const perPage = [];
@@ -129,7 +131,7 @@ for (const { p, grams } of pageGrams) {
   if (sc.length) perPage.push({ file: p.file, title: p.title.slice(0, 80), keyphrases: sc.map(([g]) => g) });
 }
 
-const report = { pages: N, topKeyphrases: topGrams.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), existingTag: vocab.has(g) || [...vocabTokens].some((w) => g.includes(w)) })), newCandidates: newCand.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), corroboratedByTalks: pubRanked.has(g) })), untaggedPages: perPage };
+const report = { pages: N, topKeyphrases: topGrams.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), existingTag: touchesVocab(g) })), newCandidates: newCand.map(([g, s]) => ({ phrase: g, score: +s.toFixed(2), corroboratedByTalks: pubRanked.has(g) })), untaggedPages: perPage };
 fs.mkdirSync("_sanitation", { recursive: true });
 fs.writeFileSync("_sanitation/tags-extract.json", JSON.stringify(report, null, 1));
 console.log(`pages: ${N} | top ${top} keyphrases: ${tagged.length} touch existing tags, ${newCand.length} NEW candidates`);
