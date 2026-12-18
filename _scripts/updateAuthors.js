@@ -27,8 +27,12 @@ const __dirname = path.dirname(__filename);
  */
 const appRoot = path.resolve(__dirname, "..");
 const cachePath = path.join(appRoot, "_cache", "people.json");
+const scholar2Path = path.join(appRoot, "_cache", "scholar2.json");
+const removedPath = path.join(appRoot, "_sanitation", "people-removed.json");
 
 let res = {};
+const deadGsids = new Set(); // scholar profiles found dead this run
+const removed = []; // {key, field, value} — logged, never silently dropped
 
 (async function example() {
   // Persistent profile so a manually solved captcha / cookies are kept between runs
@@ -66,7 +70,22 @@ let res = {};
 
         const titre = await page.title();
 
-        if (titre !== "Error 404 (Not Found)!!1") {
+        if (titre === "Error 404 (Not Found)!!1") {
+          // dead account: drop the gsid (and a scholar url) so the dead link
+          // does not reappear; everything removed is logged, not lost
+          const key = slugify(entry.shortname);
+          deadGsids.add(gsid);
+          if (res[key] && res[key].gsid) {
+            removed.push({ key, field: "gsid", value: res[key].gsid });
+            console.log(`  DEAD account ${key}: gsid ${res[key].gsid} removed`);
+            delete res[key].gsid;
+          }
+          if (res[key] && typeof res[key].url === "string" && res[key].url.includes("scholar.google")) {
+            removed.push({ key, field: "url", value: res[key].url });
+            console.log(`  DEAD account ${key}: scholar url removed`);
+            delete res[key].url;
+          }
+        } else {
           const urls = await page
             .locator("xpath=//div[@id='gsc_prf_ivh']/a")
             .all();
@@ -98,5 +117,41 @@ let res = {};
     await context.close();
     const likeJSON = JSON.stringify(res, null, 2);
     syncFs.writeFileSync(cachePath, likeJSON);
+
+    // blank dead gsids in scholar2.json cited-by lists (keeps authors/authorsid
+    // aligned so dead scholar links stop reappearing on publication pages)
+    if (deadGsids.size) {
+      try {
+        const s2 = JSON.parse(syncFs.readFileSync(scholar2Path, "utf8"));
+        let blanked = 0;
+        for (const e of Object.values(s2)) {
+          for (const c of e.citing || []) {
+            if (!Array.isArray(c.authorsid)) continue;
+            for (let i = 0; i < c.authorsid.length; i++) {
+              if (c.authorsid[i] && deadGsids.has(c.authorsid[i])) {
+                removed.push({ key: "scholar2:" + (e.entrykey || e.id || "?"), field: "authorsid", value: c.authorsid[i] });
+                c.authorsid[i] = "";
+                blanked++;
+              }
+            }
+          }
+        }
+        if (blanked) {
+          syncFs.writeFileSync(scholar2Path, JSON.stringify(s2, null, 2));
+          console.log(`scholar2.json: ${blanked} dead gsids blanked`);
+        }
+      } catch (e) {
+        console.log("scholar2.json: skipped (" + e.message + ")");
+      }
+
+      // merge this run's removals with previous ones
+      let prev = [];
+      try { prev = JSON.parse(syncFs.readFileSync(removedPath, "utf8")); } catch {}
+      const seen = new Set(prev.map((r) => r.key + "|" + r.field + "|" + r.value));
+      for (const r of removed) if (!seen.has(r.key + "|" + r.field + "|" + r.value)) prev.push(r);
+      syncFs.mkdirSync(path.dirname(removedPath), { recursive: true });
+      syncFs.writeFileSync(removedPath, JSON.stringify(prev, null, 2));
+      console.log(`${removed.length} removals this run -> ${removedPath} (${prev.length} total logged)`);
+    }
   }
 })();

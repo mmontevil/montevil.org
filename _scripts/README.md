@@ -25,7 +25,7 @@ edited manually — no script removes them.
 | `npm run fromdoc` | `from-doc.mjs` | build a publication page from a latex/docx/odt file |
 | `npm run clean-classes` | `clean-classes.mjs` | normalize class attributes in publication njk |
 | `npm run people:clean` | `clean-people.mjs` | remove dead gsid/url/site from `_cache/people.json`, `src/_data/people.json`, and blank dead gsids in `_cache/scholar2.json`; removed values logged to `_sanitation/people-removed.json` |
-| `npm run people` | `updateAuthors.js` | refresh scholar data (needs a visible browser for captcha) |
+| `npm run people` | `updateAuthors.js` | refresh scholar data (needs a visible browser for captcha); profiles that 404 are cleaned up on the spot: gsid and scholar url removed from `_cache/people.json`, matching gsids blanked in `_cache/scholar2.json` cited-by lists, all removals logged to `_sanitation/people-removed.json` |
 | `npm run scholar` | `scholar.js` | refresh `_cache/scholar2.json` (cited-by) |
 | `npm run webmention` | `update-webmention.cjs` | refresh webmention cache |
 | `npm run addlink` | `addInternalCitations.js` | add internal cross-citations |
