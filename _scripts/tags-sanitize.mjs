@@ -81,11 +81,11 @@ for (const p of pages) for (const t of p.tags) tagDf.set(t, (tagDf.get(t) || 0) 
 const vocabList = [...tagDf.entries()].sort((a, b) => b[1] - a[1]);
 const vocab = vocabList.map(([t, d]) => `${t} (${d})`).join(", ");
 
-async function ask(messages) {
+async function ask(messages, numPredict = 400) {
   const res = await fetch(`${OLLAMA}/api/chat`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ model, messages, stream: false, format: "json", think: false, options: { temperature: 0, num_predict: 400 } }),
+    body: JSON.stringify({ model, messages, stream: false, format: "json", think: false, options: { temperature: 0, num_predict: numPredict } }),
   });
   if (!res.ok) throw new Error(`ollama ${res.status}: ${await res.text()}`);
   const j = await res.json();
@@ -94,16 +94,32 @@ async function ask(messages) {
 }
 
 // ---- global vocabulary sanitization pass ----
-const vocabSys = `You sanitize a website's tag vocabulary. Tags are TOPICS. Rules:
-- a tag used on <= 2 pages is too specific: propose merging it into a broader EXISTING tag (merges), or drop it if nothing fits
-- a tag used on >= 20 pages is too generic: list it in tooGeneric
-- irrelevant tags: list in drop
-Use exact strings from the vocabulary. Reply ONLY JSON with exactly these keys:
-{"merges":[["specificTag","broaderTag"]],"drop":[...],"tooGeneric":[...],"notes":"one line"}`;
-const vocabRes = await ask([
-  { role: "system", content: vocabSys },
-  { role: "user", content: `VOCABULARY (tag: pages using it):\n${vocabList.map(([t, d]) => `${t}: ${d}`).join("\n")}` },
-]).catch((e) => ({ error: String(e.message || e) }));
+// Local triage first (deterministic): case-variant duplicates merge by
+// lowercasing; df <= 2 tags are "rare"; df >= 20 would be "generic".
+const lowerMap = new Map();
+for (const t of tagDf.keys()) {
+  const l = t.toLowerCase();
+  if (!lowerMap.has(l)) lowerMap.set(l, []);
+  lowerMap.get(l).push(t);
+}
+const caseMerges = [...lowerMap.values()].filter((g) => g.length > 1).map((g) => g.sort());
+const rare = vocabList.filter(([, d]) => d <= 2).map(([t]) => t);
+const generic = vocabList.filter(([, d]) => d >= 20).map(([t]) => t);
+// The LLM only proposes merge targets for the rare tags (small output).
+const rareTargets = vocabList.filter(([, d]) => d > 2).map(([t]) => t);
+const vocabSys = `You sanitize a website's tag vocabulary. Tags are TOPICS.
+Only tags used on <= 2 pages (RARE, too specific) need action: for each, either merge it into ONE broader tag from TARGETS, or drop it. Never touch TARGETS themselves.
+Use exact strings. Reply ONLY JSON with exactly these keys:
+{"merges":[["rareTag","targetTag"]],"drop":["rareTag",...]}`;
+const vocabRes = await ask(
+  [
+    { role: "system", content: vocabSys },
+    { role: "user", content: `RARE TAGS (df <= 2):\n${rare.join(", ")}\n\nTARGETS (broader existing tags, df > 2):\n${rareTargets.join(", ")}` },
+  ],
+  1200
+).catch((e) => ({ error: String(e.message || e) }));
+vocabRes.caseMerges = caseMerges;
+vocabRes.tooGeneric = generic;
 
 // ---- per-page pass with the longer excerpt ----
 const pageSys = `You curate topic tags for one publication of a theoretical-biology researcher. Tags are TOPICS.
