@@ -11,10 +11,10 @@ export function tags(collection) {
   for (const item of collection.getAll()) {
     if (!isMainVersion(item)) continue;
     if (item.data.layout === "talk") continue; // talks are not tagged
-    let itemTags = item.data.tags || [];
-    let tagst = item.data.keyword ? item.data.keyword.split(",") : [];
-    itemTags = [...new Set([...itemTags, ...tagst])];
-    itemTags = tagFilter(itemTags);
+    // Only the curated frontmatter `tags` are site tags. The bib `keyword`
+    // field (journal keywords) still shows in publication meta but must not
+    // create tag pages.
+    let itemTags = tagFilter(item.data.tags || []);
 
     for (const tag of itemTags) {
       const number = (tagsCollection.get(tag) || 0) + 1;

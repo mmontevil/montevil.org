@@ -6,8 +6,8 @@ link: https://cardano.visions-des-sciences.eu/
 authors:
   - name: "Cardano"
     site: "https://cardano.visions-des-sciences.eu/"
-tags: [Mathematics, Philosophy]
 ---
+
 
 > Nous sommes un groupe de mathématiciens qui dénonçons une mathématisation du monde orientée vers le contrôle, le quantitatif et le réductionnisme plutôt que vers l’invention et la construction de compréhensions.
 

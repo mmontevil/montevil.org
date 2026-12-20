@@ -207,13 +207,10 @@ function tagToHashtag(tag = "") {
 }
 
 export function tags(data) {
-  let t = [];
-  if (data.layout === "publication" && data.keyword) {
-    t = data.keyword.split(",");
-  }
-  if (data.tags !== undefined) {
-    t = [...new Set([].concat(...t, ...data.tags))];
-  }
+  // Only the curated frontmatter `tags` are site tags. The bib `keyword`
+  // field (journal keywords) stays available as data.keyword for meta tags
+  // but must not become site tags.
+  const t = data.tags !== undefined ? [...data.tags] : [];
   return tagFilter(t).sort((a, b) =>
     a.localeCompare(b, "en", { ignorePunctuation: true }),
   );

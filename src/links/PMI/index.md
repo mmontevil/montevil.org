@@ -6,9 +6,10 @@ link: https://tac93.fr/activities/pmi/
 authors:
   - name: "Institut de recherche et d’innovation (IRI)"
     site: "https://www.iri.centrepompidou.fr/"
-tags: [Education, Science, Health]
+
 inscriptprogram: CC
 ---
+
 
 # Ateliers Clinique Contributive
 

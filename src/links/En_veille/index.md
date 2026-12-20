@@ -6,9 +6,10 @@ link: https://enveille.org/
 authors:
   - name: "En veille"
     site: "https://enveille.org/"
-tags: [Education, Science, Politics]
+tags: [Politics]
 inscriptprogram: CC
 ---
+
 
 ## La Clinique contributive comme point de départ
 

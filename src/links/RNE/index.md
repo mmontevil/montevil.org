@@ -6,9 +6,10 @@ link: https://tac93.fr/activities/rne/
 authors:
   - name: "Territoire Apprenant Contributif (TAC)"
     site: "https://tac93.fr/"
-tags: [Education, Science, Technology]
+tags: [Technology]
 inscriptprogram: CC
 ---
+
 
 Depuis 2022 et pour trois ans, l’activité de la Clinique Contributive s’est étendue à un projet de formations intitulées « Raisonnons nos écrans » pour les parents et les professionnels de santé, dans le cadre d’un **partenariat avec la Mission interministérielle de lutte contre les drogues et les conduites addictives et la Mairie de Saint-Denis**. Ces formations ont lieu à Saint-Denis et alternent entre maisons de quartier, médiathèques et centres sociaux.
 
