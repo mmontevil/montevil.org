@@ -47,7 +47,11 @@ export function tags(collection) {
 
     const tagContentPath = `src/tags/${tagSlug}.md`;
     if (fs.existsSync(tagContentPath)) {
-      newTag.description = fs.readFileSync(tagContentPath, "utf8");
+      newTag.description = fs.readFileSync(tagContentPath, "utf8").replace(/^---\n[\s\S]*?\n---\n?/, "");
+    }
+    const tagContentFrPath = `src/tags/${tagSlug}-fr.md`;
+    if (fs.existsSync(tagContentFrPath)) {
+      newTag.descriptionFr = fs.readFileSync(tagContentFrPath, "utf8").replace(/^---\n[\s\S]*?\n---\n?/, "");
     }
 
     tags.push(newTag);

@@ -34,7 +34,7 @@
         margin-top: {{marginv | round(2)}}em;
         margin-bottom: {{marginv | round(2)}}em;
         "
-      rel="tag">{{ tag.tag }}</a> 
+      rel="tag">{{ tag.tag | tagLabel(lang) }}</a> 
   </li>
   {% endfor %}
 </ol>

@@ -2,22 +2,23 @@
 </h2>
 {% from "macros/itemCard.njk" import itemCard %}
 
-{% if tag.logo or tag.description %}
+{% set tagDesc = tag.descriptionFr if (locale.code == "fr" and tag.descriptionFr) else tag.description %}
+{% if tag.logo or tagDesc %}
   <div class="intro clearfix indent snapper">
   {% if tag.logo %}
       <img src="/{{ tag.logo }}" class="logo"/>
   {% endif %}
 
-  {% if tag.description %}
-      {{ tag.description | markdownify | safe }}
+  {% if tagDesc %}
+      {{ tagDesc | markdownify | safe }}
   {% endif %}
   </div>
 {% endif %}
 
 {% if tag.number > 1 %}
-  <p class="wrap">There are {{ tag.number }} contents with the tag “{{tag.tag}}”:</p>
+  <p class="wrap">{{ "tagpage.many" | t(lang) }} {{ tag.number }} {{ "tagpage.contents" | t(lang) }} “{{ tag.tag | tagLabel(lang) }}”:</p>
 {% else %}
-  <p class="wrap">There is only one content with the tag “{{tag.tag}}”:</p>
+  <p class="wrap">{{ "tagpage.one" | t(lang) }} “{{ tag.tag | tagLabel(lang) }}”:</p>
 {% endif %}
 
 <ol class="cards-list">
@@ -26,4 +27,4 @@
     {{ itemCard(contentItem) }}
 {% endfor %}
 </ol>
-<p class="more wrap">See <a href="/tags/">all tags</a>.</p>
+<p class="more wrap">{{ "tagpage.seeAll" | t(lang) }} <a href="/tags/">all tags</a>.</p>

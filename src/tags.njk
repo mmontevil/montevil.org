@@ -11,8 +11,8 @@ css: ["page-tagscloud.css"]
 
 
 
-{% from "macros/tagsCloud.njk" import tagsCloud %}
+{% from "macros/tagsCloud.njk" import tagsCloud with context %}
 
-<p class="intro">These are all tags used in contents from this site:</p>
+<p class="intro">{{ "tagspage.intro" | t(lang) }}</p>
 
 {{ tagsCloud(collections.tags) }}

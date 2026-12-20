@@ -10,7 +10,7 @@ pagination:
   addAllPagesToCollections: true
 layout: default
 eleventyComputed:
-  title: Contents tagged “{{ tag.tag }}”
+  title: Contents tagged “{{ tag.tag | tagLabel(locale.code) }}”
 permalink: "{{ ('/tags/' ~ tag.slug ~ '/') | vurl(locale) }}"
 ---
 {% include "tag-page-body.njk" %}
