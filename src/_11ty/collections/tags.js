@@ -1,6 +1,7 @@
 import fs from "fs";
 import slugify from "../../_utils/slugify.js";
 import tagFilter from "../../_utils/tagfilter.js";
+import { refpubMarkers } from "../../_utils/bibref.js";
 import { isMainVersion } from "./archive.js";
 
 export function tags(collection) {
@@ -47,11 +48,11 @@ export function tags(collection) {
 
     const tagContentPath = `src/tags/${tagSlug}.md`;
     if (fs.existsSync(tagContentPath)) {
-      newTag.description = fs.readFileSync(tagContentPath, "utf8").replace(/^---\n[\s\S]*?\n---\n?/, "");
+      newTag.description = refpubMarkers(fs.readFileSync(tagContentPath, "utf8").replace(/^---\n[\s\S]*?\n---\n?/, ""));
     }
     const tagContentFrPath = `src/tags/${tagSlug}-fr.md`;
     if (fs.existsSync(tagContentFrPath)) {
-      newTag.descriptionFr = fs.readFileSync(tagContentFrPath, "utf8").replace(/^---\n[\s\S]*?\n---\n?/, "");
+      newTag.descriptionFr = refpubMarkers(fs.readFileSync(tagContentFrPath, "utf8").replace(/^---\n[\s\S]*?\n---\n?/, ""));
     }
 
     tags.push(newTag);

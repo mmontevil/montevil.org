@@ -3,6 +3,7 @@
 import i18n from '../../_data/i18n.json' with { type: 'json' };
 import tagLabels from '../../_data/tagLabels.js';
 import slugify from '../../_utils/slugify.js';
+import { refpubMd } from '../../_utils/bibref.js';
 
 // {{ "nav.home" | t(lang) }} — falls back to English, then to the key itself.
 export const t = (key, lang) => i18n[lang]?.[key] ?? i18n.en[key] ?? key;
@@ -13,6 +14,10 @@ export const tagLabel = (tag, lang) => {
   const entry = tagLabels[slugify(String(tag))];
   return entry?.[lang] ?? entry?.en ?? tag;
 };
+
+// {{ "2015-MM-Organisation-Closure-Constraints" | refpub }} — markdown link
+// [title](/publications/.../key/) resolved from the bib key (folder slug).
+export const refpub = (key) => refpubMd(String(key).trim());
 
 // One filter for all version-prefixed URLs. Accepts a locale object
 // ({ code, prefix }) or a plain prefix string:
