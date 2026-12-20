@@ -1,0 +1,21 @@
+---
+layout: default
+title: "Page indisponible hors ligne"
+permalink: "/fr/offline-fallback.html"
+eleventyExcludeFromCollections: true
+lang: fr
+locale: { code: "fr", prefix: "/fr" }
+---
+<div class="wrap">
+<div class="notification notification-warning">
+  <div class="wrap">
+    <p class="notification__icon">
+{% icon "offline", "Hors ligne" %}
+    </p>
+    <p class="notification__message">
+      <strong>Il semble que la connexion soit perdue</strong>, et la page que vous demandez n'est pas dans votre cache.</p>
+  </div>
+</div>
+<p>En attendant la reconnexion, vous pouvez voir <a href="/fr/offline.html">quelles pages restent disponibles hors ligne</a>.</p>
+
+</div>

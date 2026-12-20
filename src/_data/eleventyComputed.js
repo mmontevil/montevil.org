@@ -251,6 +251,9 @@ export const lang = (data) => {
   let language = data.lang;
   if (data.bibentryconf?.fields?.language) {
     language = data.bibentryconf.fields.language;
+  } else if (!language && data.bibentry?.language) {
+    // pandoc drops bibtex `language`; merge-lang.js re-adds it to bibM.json
+    language = data.bibentry.language;
   }
   return language === "fr" || language === "en" ? language : "en";
 };

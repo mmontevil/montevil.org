@@ -2,6 +2,8 @@
 label: chi
 ---
 
-The formal χ characterizing the identity of organisms in scientific practice.
+The term chi characterizing the historical identity of organisms in scientific practice, formalized through closure of constraints. Chi thus links organization to the question of what an individual organism is.
 
-Reference publication : [[ref:2015-MM-Organisation-Closure-Constraints]]
+See also [closure](/tags/closure/), [organization](/tags/organization/), [historicity](/tags/historicity/), [individuation](/tags/individuation/).
+
+Reference publication : [[ref:2020-MM-Identity-Organism]]

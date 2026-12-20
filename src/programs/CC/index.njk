@@ -3,20 +3,19 @@ layout: page
 upnav: true
 css: ["page-archives.css","page-text.css"]
 order: ccc 
-title: Clinique Contributive
-description: blabla
+title: "Contributive Clinic"
 illustration: {
       src: '/assets/logos/membres_association.png',
       classes: "noDarkFilter onehalf"
   }
-abstract: "L’Atelier « Clinique contributive » est un dispositif expérimental que j'ai contribué à créer en 2019 et auquel je participe. Il regroupe l’équipe professionnelle de la PMI Pierre Sémard, des parents concernés par la question des écrans et des chercheurs, sous la direction scientifique de la pédopsychiatre Marie-Claude Bossière et de moi-même. 
+abstract: "The \"Contributive Clinic\" workshop is an experimental set-up that I helped create in 2019 and in which I take part. It brings together the professional team of the PMI Pierre Sémard, parents concerned by the issue of screens, and researchers, under the scientific direction of the pediatric psychiatrist Marie-Claude Bossière and myself. 
 
 
-  La méthode employée est une variante de la recherche-action où les questions théoriques sont structurantes. De ce fait, le travail couple des ateliers bimensuels ainsi qu'un séminaire théorique (2 par trimestre). Cette méthode est une réponse à la rapidité des changements technologiques qui conduit au fait que l'articulation antérieure entre recherche scientifique et régulations et prescriptions est trop lente pour répondre à ces changements; et *a fortiori* les générations antérieures n'ont pas les savoirs pour surmonter ces situations. Il s'agit donc d'expérimenter un travail conjoint entre professionnels, parents et chercheurs pour accélérer l'émergence d'une culture, c'est-à-dire un ensemble de savoirs théoriques et pratiques sur cette question. 
+  The method used is a variant of action research in which theoretical questions are structuring. The work thus combines biweekly workshops with a theoretical seminar (two per term). This method responds to the speed of technological change, which makes the former articulation between scientific research and regulation and prescription too slow to address these changes; and *a fortiori*, earlier generations do not have the knowledge to cope with these situations. We are therefore experimenting with joint work between professionals, parents and researchers to accelerate the emergence of a culture, i.e. a body of theoretical and practical knowledge on this issue. 
 
 
-  Il s'agit donc d’inventer collectivement de nouvelles pratiques éducatives pour lutter contre les disruptions engendrées par les écrans sur le développement des jeunes enfants (0-6 ans et plus particulièrement 0-3 ans). Tout en aidant les participants à (re)gagner la maîtrise de leur usage des écrans et la maîtrise de l’exposition de leurs enfants. Il s’agit pour cela de développer de nouvelles pratiques contributives du soin, pratiques non « psychiatrisantes »  s’inspirant notamment des groupes d’entraide mutuelle et de la psychothérapie institutionnelle. Ici, les éléments théoriques (philosophique, psychologiques, biologiques, épidémiologiques ...) aident les participants à penser les problèmes auxquels ils sont confrontés et, réciproquement, les discussions et cas concrets viennent alimenter la réflexion théorique. "
-
+  The aim is thus to collectively invent new educational practices to counter the disruptions caused by screens on the development of young children (0-6 years old, and especially 0-3). While helping participants to (re)gain control over their own screen use and over their children's exposure. To this end, the goal is to develop new contributive care practices, non-\"psychiatrizing\" practices, inspired in particular by mutual-aid groups and institutional psychotherapy. Here, theoretical elements (philosophical, psychological, biological, epidemiological, ...) help participants think about the problems they face and, conversely, discussions and concrete cases feed theoretical reflection."
+pagination: { data: "localesEn", size: 1, alias: "locale" }
 ---
 
 {% from "macros/itemCard.njk" import itemCard %}
@@ -38,7 +37,7 @@ abstract: "L’Atelier « Clinique contributive » est un dispositif expérime
 {% from "macros/itemCard.njk" import itemCard %}
 {% for article in collections.linksall| sortByOrder| reverse%}
   {% if loop.first%}
-        <h2   class="wrap titleDiag titleDiag2" id="Composantes">Composantes</h2>
+        <h2   class="wrap titleDiag titleDiag2" id="Components">Components</h2>
          <ol class="cards-list">
   {% endif %}
   {% if article.data.inscriptprogram === "CC"%}
@@ -52,7 +51,7 @@ abstract: "L’Atelier « Clinique contributive » est un dispositif expérime
 
 {% for article in collections.talksall| sortByOrder| reverse%}
   {% if loop.first%}
-        <h2   class="wrap titleDiag titleDiag2" id="Enregistrements">Enregistrements</h2>
+        <h2   class="wrap titleDiag titleDiag2" id="Recordings">Recordings</h2>
          <ol class="cards-list">
   {% endif %}
   {% if article.data.inscriptprogram === "CC" %}

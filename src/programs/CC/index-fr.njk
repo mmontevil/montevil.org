@@ -1,0 +1,69 @@
+---
+layout: page
+upnav: true
+css: ["page-archives.css","page-text.css"]
+order: ccc 
+title: Clinique Contributive
+illustration: {
+      src: '/assets/logos/membres_association.png',
+      classes: "noDarkFilter onehalf"
+  }
+abstract: "L’Atelier « Clinique contributive » est un dispositif expérimental que j'ai contribué à créer en 2019 et auquel je participe. Il regroupe l’équipe professionnelle de la PMI Pierre Sémard, des parents concernés par la question des écrans et des chercheurs, sous la direction scientifique de la pédopsychiatre Marie-Claude Bossière et de moi-même. 
+
+
+  La méthode employée est une variante de la recherche-action où les questions théoriques sont structurantes. De ce fait, le travail couple des ateliers bimensuels ainsi qu'un séminaire théorique (2 par trimestre). Cette méthode est une réponse à la rapidité des changements technologiques qui conduit au fait que l'articulation antérieure entre recherche scientifique et régulations et prescriptions est trop lente pour répondre à ces changements; et *a fortiori* les générations antérieures n'ont pas les savoirs pour surmonter ces situations. Il s'agit donc d'expérimenter un travail conjoint entre professionnels, parents et chercheurs pour accélérer l'émergence d'une culture, c'est-à-dire un ensemble de savoirs théoriques et pratiques sur cette question. 
+
+
+  Il s'agit donc d’inventer collectivement de nouvelles pratiques éducatives pour lutter contre les disruptions engendrées par les écrans sur le développement des jeunes enfants (0-6 ans et plus particulièrement 0-3 ans). Tout en aidant les participants à (re)gagner la maîtrise de leur usage des écrans et la maîtrise de l’exposition de leurs enfants. Il s’agit pour cela de développer de nouvelles pratiques contributives du soin, pratiques non « psychiatrisantes »  s’inspirant notamment des groupes d’entraide mutuelle et de la psychothérapie institutionnelle. Ici, les éléments théoriques (philosophique, psychologiques, biologiques, épidémiologiques ...) aident les participants à penser les problèmes auxquels ils sont confrontés et, réciproquement, les discussions et cas concrets viennent alimenter la réflexion théorique. "
+
+lang: fr
+locale: { code: "fr", prefix: "/fr" }
+permalink: "/fr/programs/CC/"
+pagination: { data: "localesFr", size: 1, alias: "locale" }
+---
+
+{% from "macros/itemCard.njk" import itemCard %}
+{% for article in collections.talksall| sortByOrder| reverse%}
+  {% if loop.first%}
+        <h2   class="wrap titleDiag titleDiag2" id="Current">En cours</h2>
+         <ol class="cards-list">
+  {% endif %}
+  {% if article.data.inscriptprogram === "CC"%}
+    {% if article.data.now === "now" %}
+        {{ itemCard(article, "talk") }}
+    {% endif %}
+  {% endif %}
+  {% if loop.last%}
+  </ol>
+  {% endif %}
+{% endfor %}
+
+{% from "macros/itemCard.njk" import itemCard %}
+{% for article in collections.linksall| sortByOrder| reverse%}
+  {% if loop.first%}
+        <h2   class="wrap titleDiag titleDiag2" id="Composantes">Composantes</h2>
+         <ol class="cards-list">
+  {% endif %}
+  {% if article.data.inscriptprogram === "CC"%}
+        {{ itemCard(article, "link") }}
+  {% endif %}
+  {% if loop.last%}
+  </ol>
+  {% endif %}
+{% endfor %}
+
+
+{% for article in collections.talksall| sortByOrder| reverse%}
+  {% if loop.first%}
+        <h2   class="wrap titleDiag titleDiag2" id="Enregistrements">Enregistrements</h2>
+         <ol class="cards-list">
+  {% endif %}
+  {% if article.data.inscriptprogram === "CC" %}
+    
+        {{ itemCard(article, "talk") }}
+    
+  {% endif %}
+  {% if loop.last%}
+  </ol>
+  {% endif %}
+{% endfor %}

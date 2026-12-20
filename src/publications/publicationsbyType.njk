@@ -1,12 +1,13 @@
 ---
 layout: lists
-title: Publication list by category
+eleventyComputed:
+  title: "{{ 'pubs.byType.title' | t(locale.code) }}"
 eleventyExcludeFromCollections: true
 tocOver: tocCenter
 ---
 
 {% from "macros/colByYear.njk" import colByYear %}
-<p class="center">See also the <a href="/publications/publicationsbyYear/">complete Publication list by year</a> </p>
+<p class="center">{{ "pubs.seeAlso" | t(locale.code) }} <a href="{{ '/publications/publicationsbyYear/' | vurl(locale) }}">{{ "toc.pubByYear" | t(locale.code) }}</a> </p>
 
 
     <hr class="wrap">
@@ -14,28 +15,26 @@ tocOver: tocCenter
       
       
       
-  <h2 class="wrap sectionHeadList" id="books">Books</h2>
+  <h2 class="wrap sectionHeadList" id="books">{{ "books" | t(locale.code) | capitalize }}</h2>
   
    {{ colByYear(collections.booksall,"h3","book-"," titleHead ") |safe }}
    
 
-  <h2 class="wrap sectionHeadList" id="articles">Articles</h2>
+  <h2 class="wrap sectionHeadList" id="articles">{{ "articles" | t(locale.code) | capitalize }}</h2>
    
    {{ colByYear(collections.articlesall,"h3","article-"," titleHead ") |safe }}
 
-      
-  <h2 class="wrap sectionHeadList" id="chapters">Chapters</h2>
+     
+  <h2 class="wrap sectionHeadList" id="chapters">{{ "chapters" | t(locale.code) | capitalize }}</h2>
    
      {{ colByYear(collections.chaptersall,"h3","chapter-"," titleHead ") |safe}}
 
 
 
   
-    <h2 class="wrap sectionHeadList" id="varia">Varia</h2>
+    <h2 class="wrap sectionHeadList" id="varia">{{ "varia" | t(locale.code) | capitalize }}</h2>
   
         {{ colByYear(collections.variaall,"h3","varia-"," titleHead ") |safe }}
 
   
   
-
-

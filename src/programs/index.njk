@@ -1,14 +1,22 @@
 ---
-title: Programs
+title: Research Programs
 layout: default
 upnav: true
 css: ["page-archives.css","page-text.css"]
+eleventyComputed:
+  title: "{{ 'Research Programs' | t(locale.code) }}"
 ---
+<div class="wrap">
+<h1>{{ title }}</h1>
+<p> {{ 'Axes de recherches supportés par un programme institué.' | t(locale.code) }}
+</p>
+</div>
 
 {% from "macros/itemCard.njk" import itemCard %} 
  <ol class="cards-list">
 
-{% for p in collections.programs %}
+{% for p0 in collections.programs %}
+ {% set p = p0 | langTwin(locale, collections.all) %}
  {{ itemCard(p, "post") }}
 {% endfor %}
 </ol>

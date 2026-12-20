@@ -1,29 +1,25 @@
 #!/usr/bin/env node
 // Scaffold the French twin of a content page (suffix convention):
-//   node _scripts/make-bilingual.mjs <file> [--keys=a,b,c]
+//   node _scripts/make-bilingual.mjs <file>
 //     e.g.  npm run translate -- src/about/index.md
 //     creates src/about/index-fr.md (does not touch the original).
 //
-// The twin gets:
+// The twin is a verbatim copy of the original (front matter and body) with:
 //   - lang: fr and locale: { code: "fr", prefix: "/fr" } in front matter
-//   - permalink prefixed with vurl(locale.prefix) → the /fr/... URL
-//   - whitelisted text keys (default title,excerpt,description,abstract)
-//     set to ***a traduire***
-//   - the body copied verbatim, with a <!-- ***a traduire*** --> marker on top
-// Pages already paginating over `locales` don’t need a twin (warns and exits).
+//   - permalink set to the /fr/... URL
+// Translate the twin in place afterwards.
+// Pages paginating over `locales` (own front matter or an ancestor directory
+// data file) are narrowed: original to en-only, twin to fr-only, otherwise
+// both build both URL versions and Eleventy conflicts.
 
 import fs from "fs";
 import path from "path";
 
-const PLACEHOLDER = "***a traduire***";
 const args = process.argv.slice(2);
-const keysArg = args.find((a) => a.startsWith("--keys="));
-const KEYS = (keysArg ? keysArg.slice("--keys=".length) : "title,excerpt,description,abstract")
-  .split(",").map((s) => s.trim()).filter(Boolean);
 const file = args.find((a) => !a.startsWith("--"));
 
 if (!file || !fs.existsSync(file)) {
-  console.error("usage: make-bilingual.mjs <file> [--keys=a,b,c]");
+  console.error("usage: make-bilingual.mjs <file>");
   process.exit(1);
 }
 
@@ -35,16 +31,23 @@ if (!m) {
 }
 const [, fm, body] = m;
 
-// Does this file (or its directory data file) paginate over `locales`?
-// If so, the original must be narrowed to en-only and the twin to fr-only,
-// otherwise both build both URL versions and Eleventy conflicts.
-const dir = path.dirname(file);
-const dirData = fs.readdirSync(dir).filter((f) => /\.(json|11tydata\.js)$/.test(f) && f.startsWith(path.basename(dir)));
-let paginatesLocales = /["\x27]?data["\x27]?\s*:\s*["\x27]locales["\x27]/.test(fm);
+// Does this file paginate over `locales`, via its own front matter or a
+// directory data file in its directory or any ancestor up to src/ (directory
+// data files cascade)? If so, the original must be narrowed to en-only and
+// the twin to fr-only, otherwise both build both URL versions and conflict.
+const LOCALES_RE = /["']?data["']?\s*:\s*["']locales["']/;
+let paginatesLocales = LOCALES_RE.test(fm);
 if (!paginatesLocales) {
-  for (const df of dirData) {
-    const c = fs.readFileSync(path.join(dir, df), "utf8");
-    if (/["']?data["']?\s*:\s*["']locales["']/.test(c)) { paginatesLocales = true; break; }
+  let dir = path.dirname(path.resolve(file));
+  const srcRoot = path.resolve("src");
+  while (!paginatesLocales && dir.startsWith(srcRoot) && dir.length >= srcRoot.length) {
+    for (const f of fs.readdirSync(dir)) {
+      if (/\.(json|11tydata\.js)$/.test(f) && f.startsWith(path.basename(dir))) {
+        if (LOCALES_RE.test(fs.readFileSync(path.join(dir, f), "utf8"))) { paginatesLocales = true; break; }
+      }
+    }
+    if (dir === srcRoot) break;
+    dir = path.dirname(dir);
   }
 }
 
@@ -57,23 +60,18 @@ const pageUrl = (stem === "index" ? "/" : `/${stem}/`);
 // transform front matter line by line
 const fmLines = fm.split("\n");
 const out = [];
-let permalinkSeen = false;
 for (const line of fmLines) {
   const km = line.match(/^(\s*)([A-Za-z0-9_-]+):\s*(.*)$/);
-  if (km && KEYS.includes(km[2])) {
-    out.push(`${km[1]}${km[2]}: "${PLACEHOLDER}"`);
-    continue;
-  }
   if (km && km[2] === "lang") {
     out.push(`${km[1]}lang: fr`);
     continue;
   }
   if (km && km[2] === "permalink") {
-    permalinkSeen = true;
     continue; // replaced by the literal /fr permalink below
   }
   out.push(line);
 }
+if (!/^\s*lang\s*:/m.test(fm)) out.push(`lang: fr`);
 if (!/\blocale\s*:/.test(fm)) out.push(`locale: { code: "fr", prefix: "/fr" }`);
 out.push(`permalink: "/fr${pageUrl}"`);
 let fmOut = out.join("\n");
@@ -87,7 +85,7 @@ if (fs.existsSync(twin)) {
   console.error(`${twin} already exists — not overwriting`);
   process.exit(1);
 }
-const content = `---\n${fmOut}\n---\n<!-- ${PLACEHOLDER} -->\n${body}`;
+const content = `---\n${fmOut}\n---\n${body}`;
 fs.writeFileSync(twin, content);
 
 // narrow the original to the en version when locales-pagination applies
@@ -102,4 +100,4 @@ if (paginatesLocales) {
   fs.writeFileSync(file, `---\n${origFm}\n---\n${body}`);
   console.log(`narrowed ${file} to en-only pagination`);
 }
-console.log(`created ${twin}\n  url: ${pageUrl} -> /fr${pageUrl}\n  translated keys: ${KEYS.join(", ")}\n  body copied — translate in place`);
+console.log(`created ${twin}\n  url: ${pageUrl} -> /fr${pageUrl}\n  content copied verbatim — translate in place`);

@@ -4,6 +4,7 @@ array=($(cat bibM.bib | awk -e ' /@.*,/ {print $0}'| awk -e ' gsub(/.*\{/,"" ) {
 
 rm -fr ../src/assets/bib/*.bib
 pandoc -f bibtex -t csljson bibM.bib  > bibM.json
+node merge-lang.js bibM.bib bibM.json
 pandoc -f bibtex -t csljson  bibconf.bib  > bibconf.json
 node bibjson.js   > bibconf2.json
 

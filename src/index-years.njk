@@ -13,15 +13,11 @@ eleventyComputed:
     {%- set currentLang = seg | offset(1) | first -%}
     {%- set currentType = seg | offset(2) | first -%}
     {%- set currentYear = seg | offset(3) | first -%}
-    {{- currentType |capitalize-}}
+    {{- (currentType | t(locale.code)) | capitalize }}
     {%- set regExpYear = r/^[0-9]{4}/g -%}
-    {%- if not currentYear -%}
-      {%- set currentYear = false -%}
-      {%-else%} {% if regExpYear.test(currentYear) -%} of {%- endif %}  {{currentYear-}}
-    {%- endif -%}
-    {%- if currentLang ==="fr" %} in french
-    {%- elif currentLang ==="en" %} in english
-    {%-endif-%}'
+    {%- if currentYear and regExpYear.test(currentYear) %} {{ "archive.of" | t(locale.code) }} {{ currentYear }}{%- endif -%}
+    {%- set langLabel = ("archive.lang." ~ currentLang) | t(locale.code) -%}
+    {%- if langLabel %} {{ langLabel }}{%- endif -%}'
   excerpt: "Archive of Maël Montévil's work in philosophy and theoretical biology. {{title}}"
 eleventyExcludeFromCollections: true
 ---

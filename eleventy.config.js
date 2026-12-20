@@ -79,6 +79,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.on("eleventy.after", () => {
     savePeopleCache();
     saveAutorefCache();
+    i18nFilters.saveMissingTranslations();
   });
 
   eleventyConfig.addGlobalData(

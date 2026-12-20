@@ -1,0 +1,28 @@
+---
+layout: default
+title: "Page introuvable"
+eleventyExcludeFromCollections: true
+css: ["page-home.css"]
+lang: fr
+locale: { code: "fr", prefix: "/fr" }
+permalink: "/fr/404.html"
+---
+<h1 class="titleHead indent">Page introuvable ☹</h1>
+<div class="wrap">
+<p class="indent">Désolé, cette URL n'existe pas, ou la page a été engloutie par <a href="/fr/tags/entropy">l'entropie</a>.</p>
+
+<p class="indent">Vous pouvez </p> 
+<ul class="indent">
+<li> aller à la <a href="/fr/">page d'accueil</a></li>
+<li> chercher dans les <a href="/fr/archive/all/archives">archives</a></li>
+<li> contribuer à <a href="https://github.com/mmontevil/montevil.org/issues">l'anti-entropie 😉</a>  </li>
+<li> jeter un œil aux articles aléatoires ci-dessous </li>
+</ul>
+</div>
+{% from "macros/pubCard.njk" import pubCard %}
+
+  <ol class="cards-list">
+{% for article in collections.publicationsall |randomPost|limit(3)%}
+      {{ pubCard(article) }}
+{% endfor %}
+  </ol>

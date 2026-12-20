@@ -6,7 +6,7 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>{{websiteid.name}} - Talks</title>
+  <title>{{websiteid.name}} - {{ "talks" | t(locale.code) | capitalize }}</title>
   <link href="{{ pkg.homepage }}{{ vprefix }}/feeds/talks.xml" rel="self"/>
   <link href="{{ pkg.homepage }}{{ vprefix }}/archive/all/talks/"/>
   <link rel="hub" href="http://pubsubhubbub.superfeedr.com/" />

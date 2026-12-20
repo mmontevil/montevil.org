@@ -3,6 +3,7 @@ title: Feeds
 layout: page
 lang: en
 isFeed: true
+pagination: { data: "localesEn", size: 1, alias: "locale" }
 ---
 <div class="wrap">
 

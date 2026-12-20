@@ -44,11 +44,11 @@
     {% if type == currentType -%}
              
                 
-                  <a class="selected-A " href="{{ vprefix }}/archive/{{ currentLang }}/archives/{% if currentYear %}{{ currentYear}}/{% endif %}{% if currentMonth %}{{ currentMonth}}/{% endif %}">{{ type }}</a>
+                  <a class="selected-A " href="{{ vprefix }}/archive/{{ currentLang }}/archives/{% if currentYear %}{{ currentYear}}/{% endif %}{% if currentMonth %}{{ currentMonth}}/{% endif %}">{{ type | t(chromeLang)}}</a>
 
     {% else %}
                 
-                  <a href="{{ vprefix }}/archive/{{ currentLang }}/{{ type }}/">{{ type }}</a>
+                  <a href="{{ vprefix }}/archive/{{ currentLang }}/{{ type }}/">{{ type | t(chromeLang)}}</a>
     {%- endif -%}{%- endif -%}
                 <span class="ais-RefinementList-count">{{ collections.contentItems | byTypeLang(type, currentLang) | length }}</span>
                 </li>

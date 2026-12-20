@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
 {%- from "macros/pubCard.njk" import pubCard -%}
-  <title>{{websiteid.name}} - Publications</title>
+  <title>{{websiteid.name}} - {{ "publications" | t(locale.code) | capitalize }}</title>
   <link href="{{ pkg.homepage }}{{ vprefix }}/feeds/publications.xml" rel="self"/>
   <link href="{{ pkg.homepage }}{{ vprefix }}/archive/all/publications/"/>
   <link rel="hub" href="http://pubsubhubbub.superfeedr.com/" />
@@ -33,9 +33,9 @@ eleventyExcludeFromCollections: true
        />
         
       {% endif %}{% endif %}
-        <h2>Reference: </h2>
+        <h2>{{ "feed.reference" | t(locale.code) }}</h2>
 <p>{{ entry.data.bibentry | bibcite2| safe}} </p>
-      <h2>Abstract: </h2>
+      <h2>{{ "feed.abstract" | t(locale.code) }}</h2>
       <p>{{ entry.data.abstract }}</p>
     {% endset %}
       <![CDATA[{{ contenthtml |safe}}]]>

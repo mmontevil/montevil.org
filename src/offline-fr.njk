@@ -1,0 +1,121 @@
+---
+layout: default
+title: "Contenu hors ligne"
+permalink: "/fr/offline.html"
+eleventyExcludeFromCollections: true
+css: ["page-home.css"]
+lang: fr
+locale: { code: "fr", prefix: "/fr" }
+---
+<div class="wrap">
+<h1 class="titleHead indent">Contenu hors ligne</h1> 
+
+<p class=" indent">Même si vous n'êtes pas connecté, vous pouvez lire certaines pages, notamment celles <a href="/fr/about/">sur moi</a> et <a href="/fr/about/the-website.html">sur ce site</a>.</p>
+<p>
+
+Les publications ci-dessous devraient être disponibles ; sinon, vous pouvez parcourir le site et cette page s'affichera si la page demandée n'est pas dans votre cache. 
+</p>
+</div>
+
+<section class="hidden"  id="cachedPublications">
+
+  <h2 class="wrap titleDiag titleDiag2">Publications</h2>
+
+  <ol class="cards-list"></ol>
+</section>
+
+<section class="hidden" id="cachedPosts">
+
+  <h2 class="wrap titleDiag titleDiag2">Billets</h2>
+
+  <ol class="cards-list"></ol>
+</section>
+
+<section class="hidden"  id="cachedTalks">
+
+  <h2 class="wrap titleDiag titleDiag2">Conférences</h2>
+
+  <ol class="cards-list"></ol>
+</section>
+
+
+
+<script>
+// https://googlechrome.github.io/samples/service-worker/window-caches/
+
+['htmlpages','workbox-precache-v2-https://montevil.org/'].forEach(
+  (cacheName) => {
+
+window.caches.open(cacheName).then(cache => {
+return cache.keys();
+}).then(requests => {
+requests.forEach(request => {
+  const requestUrl = new URL(request.url);
+  const requestPath = requestUrl.pathname;
+  if (/^\\/publications\\/*\\/./.test(requestPath)) {
+    addRequestToList(request, "cachedPublications");
+    
+  } else {
+    if (/^\\/talks\\/*\\/./.test(requestPath)) {
+      addRequestToList(request, "cachedTalks");
+    } else {
+      if (/^\\/posts\\/*\\/./.test(requestPath)) {
+        addRequestToList(request, "cachedPosts");
+      }
+    }
+  }
+});
+});
+
+function addRequestToList(request, group) {
+const requestUrl = new URL(request.url);
+const requestPath = requestUrl.pathname;
+
+window.caches.open(cacheName).then(cache => {
+  cache.match(request).then(item => {
+  
+      item.text().then(pageHtml => {
+          let pageDom = document.createElement("html");
+          pageDom.innerHTML = pageHtml;
+         
+          let pageTitle = pageDom.querySelector("h1").innerText;
+          let linkElement = document.createElement("a");
+          linkElement.href = requestPath;
+          linkElement.className = "u-url";
+          linkElement.textContent = pageTitle;
+
+          let pElement = document.createElement("p");
+          pElement.className = "card__title p-name wrap";
+          pElement.appendChild(linkElement);
+
+          let liElement = document.createElement("li");
+          liElement.className = "card-list__item ";
+         
+          let pageWrap = document.createElement("div");
+          pageWrap.className = "card wrap";
+
+          pageWrap.appendChild(pElement);
+          liElement.appendChild(pageWrap);
+
+          // TODO: check this 
+        if (pageDom.querySelector("#CitationAnchor")) {
+            let pageMeta = document.createElement("div");
+            let pageMeta0 = document.createElement("div");
+
+            pageMeta0.innerHTML = pageDom.querySelector("#CitationAnchor *:first-child, #CitationAnchor div:first-child ").innerHTML;
+            pageMeta.className = "wrap ";
+            pageMeta.appendChild(pageMeta0);
+
+            pageWrap.appendChild(pageMeta);
+          }
+
+
+          document.querySelector("#" + group + " > ol").appendChild(liElement);
+          document.getElementById(group).classList.remove("hidden");
+        });
+    });
+});
+}
+})
+
+</script>
