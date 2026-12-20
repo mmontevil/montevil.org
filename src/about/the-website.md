@@ -2,6 +2,7 @@
 title: About this website
 layout: page
 lang: en
+pagination: { data: "localesEn", size: 1, alias: "locale" }
 ---
 ![11ty logo](/assets/logos/eleventy.png){.biglogo}{.right}{.noDarkFilter}
 ::: lead

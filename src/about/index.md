@@ -12,7 +12,7 @@ pagination: { data: "localesEn", size: 1, alias: "locale" }
 ![Maël Montévil](/assets/me/Montevil.jpg){.logo}{.right}{.portrait}{.noDarkFilter}{.u-photo}
 
 ::: lead
-I am a *theoretical biologist* working at the crossroads of experimental biology, mathematics, and philosophy. I work both on the ways to understand living things and to take care of them in the Anthropocene, among [many more specific topics](/tags/). {.p-note}
+I am a *theoretical biologist* and *philosopher* working at the crossroads of experimental biology, mathematics, and philosophy. I work both on the ways to understand living things and to take care of them in the Anthropocene, among [many more specific topics](/tags/). {.p-note}
 ::: 
  </div>
  

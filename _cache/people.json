@@ -2952,8 +2952,8 @@
     "photo": "/assets/avatars/gs/Z-1McW4AAAAJ.jpg",
     "affiliation": "Professor of Philosophy University of Pittsburgh",
     "fullName": "Robert Batterman",
-    "gsid": "Z-1McW4AAAAJ",
-    "url": "https://scholar.google.fr/citations?user=miJ2WNAAAAAJ"
+    "url": "https://scholar.google.fr/citations?user=miJ2WNAAAAAJ",
+    "gsid": "miJ2WNAAAAAJ"
   },
   "s-green": {
     "shortname": "S Green",
@@ -3102,10 +3102,10 @@
   "jm-githaka": {
     "shortname": "JM Githaka",
     "photo": "/assets/avatars/gs/R7I6XyAAAAAJ.jpg",
-    "gsid": "R7I6XyAAAAAJ",
     "affiliation": "University of Alberta",
     "fullName": "John Maringa Githaka",
-    "url": "https://scholar.google.fr/citations?user=duNWaVMAAAAJ"
+    "url": "https://scholar.google.fr/citations?user=duNWaVMAAAAJ",
+    "gsid": "duNWaVMAAAAJ"
   },
   "a-saini": {
     "shortname": "A Saini",
@@ -3415,7 +3415,7 @@
     "gsid": "vgqiO4EAAAAJ",
     "affiliation": "University of Mainz",
     "fullName": "Wolfgang I. Schöllhorn",
-    "url": "https://scholar.google.fr/citations?user=vgqiO4EAAAAJ"
+    "url": "https://sport.uni-mainz.de/schoellhorn-prof-dr-wolfgang/"
   },
   "n-rizzi": {
     "shortname": "N Rizzi",
@@ -3457,9 +3457,10 @@
   "a-ponce": {
     "shortname": "A Ponce",
     "photo": "/assets/avatars/gs/NV7hJ_cAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=NV7hJ_cAAAAJ",
+    "url": "http://ponce.caltech.edu/",
     "gsid": "NV7hJ_cAAAAJ",
-    "affiliation": ""
+    "affiliation": "Jet Propulsion Laboratory",
+    "fullName": "Adrian Ponce"
   },
   "t-felin": {
     "shortname": "T Felin",
@@ -4118,7 +4119,7 @@
     "gsid": "j9pdAloAAAAJ",
     "affiliation": "Faculty of Physics, Warsaw University of Technology",
     "fullName": "Krzysztof Wojciech Fornalski",
-    "url": "https://scholar.google.fr/citations?user=j9pdAloAAAAJ"
+    "url": "https://www.ncbj.gov.pl/osoby/krzysztof-fornalski"
   },
   "j-reszczynska": {
     "shortname": "J Reszczyńska",
@@ -4147,7 +4148,7 @@
     "gsid": "a0tnxoAAAAAJ",
     "affiliation": "Liverpool John Moores University",
     "fullName": "Ivo Siekmann",
-    "url": "https://scholar.google.fr/citations?user=a0tnxoAAAAAJ"
+    "url": "https://www.ljmu.ac.uk/about-us/staff-profiles/faculty-of-engineering-and-technology/department-of-applied-mathematics/ivo-siekmann"
   },
   "jm-brooke": {
     "shortname": "JM Brooke",
@@ -4261,7 +4262,7 @@
     "gsid": "P--mLB4AAAAJ",
     "affiliation": "CNRS; Institut Gustave Roussy; Campus Biomedico of Rome",
     "fullName": "Guglielmo Militello",
-    "url": "https://scholar.google.fr/citations?user=P--mLB4AAAAJ"
+    "url": "https://www.ias-research.net/people/guglielmo-militello/"
   },
   "a-cooper": {
     "shortname": "A Cooper",
@@ -4478,7 +4479,7 @@
     "photo": "/assets/avatars/gs/cWD0KeoAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=cWD0KeoAAAAJ",
     "gsid": "cWD0KeoAAAAJ",
-    "affiliation": "Affiliation inconnue",
+    "affiliation": "Unknown affiliation",
     "fullName": "Ramiro Frick"
   },
   "a-hammond": {
@@ -4498,7 +4499,7 @@
   "a-moreno": {
     "shortname": "A Moreno",
     "photo": "/assets/avatars/gs/t_5jdAsAAAAJ.jpg",
-    "affiliation": "Professor of Philosophy, University of the Basque Country",
+    "affiliation": "Emeritus Professor of Philosophy of science, university of the Basque Country",
     "fullName": "Alvaro Moreno",
     "url": "https://scholar.google.fr/citations?user=tNN1AvcAAAAJ",
     "gsid": "tNN1AvcAAAAJ"
@@ -4594,7 +4595,7 @@
     "gsid": "KtiMWiAAAAAJ",
     "affiliation": "towson university",
     "fullName": "Brian Fath",
-    "url": "https://scholar.google.fr/citations?user=KtiMWiAAAAAJ"
+    "url": "http://pages.towson.edu/bfath/"
   },
   "w-hordijk": {
     "shortname": "W Hordijk",
@@ -4609,7 +4610,7 @@
     "photo": "/assets/avatars/gs/jt7BHBUAAAAJ.jpg",
     "url": "https://clea.research.vub.be/FrancisHeylighen",
     "gsid": "jt7BHBUAAAAJ",
-    "affiliation": "Research Director: Center Leo Apostel, Vrije Universiteit Brussel",
+    "affiliation": "Center Leo Apostel, Vrije Universiteit Brussel",
     "fullName": "Francis Heylighen"
   },
   "e-busseniers": {
@@ -4802,7 +4803,7 @@
     "photo": "/assets/avatars/gs/u3wKPOgAAAAJ.jpg",
     "url": "https://www.reading.ac.uk/biologicalsciences/bme/about/staff/y-hayashi.aspx",
     "gsid": "u3wKPOgAAAAJ",
-    "affiliation": "Lecturer, Biomedical Engineering, School of Biological Sciences, University of Reading",
+    "affiliation": "Lecturer, ​Biomedical Engineering, School of Biological Sciences, University of Reading",
     "fullName": "Yoshikatsu Hayashi"
   },
   "t-uller": {
@@ -4827,7 +4828,7 @@
     "gsid": "VORw8IAAAAAJ",
     "affiliation": "Marymount University (associate professor)",
     "fullName": "Carl Sachs",
-    "url": "https://scholar.google.fr/citations?user=VORw8IAAAAAJ"
+    "url": "http://marymount.academia.edu/CarlSachs"
   },
   "c-saborido": {
     "shortname": "C Saborido",
@@ -4939,7 +4940,7 @@
     "photo": "/assets/avatars/gs/OdPTjCsAAAAJ.jpg",
     "url": "http://www.pierrickbourrat.com/",
     "gsid": "OdPTjCsAAAAJ",
-    "affiliation": "Senior Lecturer in Philosophy, Macquarie University",
+    "affiliation": "Associate Professor in Philosophy, Macquarie University",
     "fullName": "Pierrick Bourrat"
   },
   "m-tahar": {
@@ -4969,7 +4970,7 @@
   "g-giordano": {
     "shortname": "G Giordano",
     "photo": "/assets/avatars/gs/5dYP3q0AAAAJ.jpg",
-    "url": "https://giordanogiulia.altervista.org/",
+    "url": "https://www.giuliagiordano.org/",
     "gsid": "5dYP3q0AAAAJ",
     "affiliation": "Professor of Systems and Control Theory, University of Trento, Italy",
     "fullName": "Giulia Giordano"
@@ -5061,7 +5062,8 @@
     "photo": "/assets/avatars/gs/iV_yA5EAAAAJ.jpg",
     "gsid": "iV_yA5EAAAAJ",
     "affiliation": "ZEN University",
-    "fullName": "Hayato Saigo"
+    "fullName": "Hayato Saigo",
+    "url": "https://researchmap.jp/-qp/"
   },
   "s-taguchi": {
     "shortname": "S Taguchi",
@@ -5069,7 +5071,7 @@
     "gsid": "c94LFvsAAAAJ",
     "affiliation": "Hokkaido University",
     "fullName": "Shigeru Taguchi",
-    "url": "https://scholar.google.fr/citations?user=c94LFvsAAAAJ"
+    "url": "http://researchmap.jp/read0125809/?lang=english"
   },
   "y-wei": {
     "shortname": "Y Wei",
@@ -5283,7 +5285,7 @@
     "photo": "/assets/avatars/gs/SmBZkboAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=SmBZkboAAAAJ",
     "gsid": "SmBZkboAAAAJ",
-    "affiliation": "Affiliation inconnue",
+    "affiliation": "Unknown affiliation",
     "fullName": "Peter Hufnagl"
   },
   "g-mutter": {
@@ -5298,7 +5300,7 @@
     "photo": "/assets/avatars/gs/3Rr98TEAAAAJ.jpg",
     "url": "https://leonardobich.wordpress.com/",
     "gsid": "3Rr98TEAAAAJ",
-    "affiliation": "Associate Research Professor (Tenured) - University of the Basque Country (UPV/EHU)",
+    "affiliation": "Associate Research Professor (Tenured) -  University of the Basque Country (UPV/EHU)",
     "fullName": "Leonardo Bich"
   },
   "m-fuellsack": {
@@ -5401,7 +5403,7 @@
     "gsid": "Visl4CkAAAAJ",
     "affiliation": "Arizona State University",
     "fullName": "Beckett Sterner",
-    "url": "https://scholar.google.fr/citations?user=Visl4CkAAAAJ"
+    "url": "https://sols.asu.edu/people/beckett-sterner"
   },
   "sl-peck": {
     "shortname": "SL Peck",
@@ -5447,7 +5449,7 @@
     "gsid": "qDoV40cAAAAJ",
     "affiliation": "Professor (UAS) Hochschule München",
     "fullName": "Rainer E. Zimmermann",
-    "url": "https://scholar.google.fr/citations?user=qDoV40cAAAAJ"
+    "url": "https://www.gs.hm.edu/professorenseiten/zimmermannr/zimmermannrintern/Index.de.html"
   },
   "vb-khyade": {
     "shortname": "VB Khyade",
@@ -5469,7 +5471,7 @@
     "gsid": "mjz6eNwAAAAJ",
     "affiliation": "Universidad Autónoma de Chile",
     "fullName": "Felipe A. Veloso",
-    "url": "https://scholar.google.fr/citations?user=mjz6eNwAAAAJ"
+    "url": "https://ronininstitute.org/research-scholars/felipe-veloso/"
   },
   "n-hegel": {
     "shortname": "N Hegel",
@@ -5491,7 +5493,7 @@
     "gsid": "5K0oDZIAAAAJ",
     "affiliation": "Professor, University of Alberta",
     "fullName": "Janice Miller-Young",
-    "url": "https://scholar.google.fr/citations?user=5K0oDZIAAAAJ"
+    "url": "https://jmilleryoung.com/"
   },
   "t-taylor": {
     "shortname": "T Taylor",
@@ -5798,7 +5800,6 @@
   "as-reber": {
     "shortname": "AS Reber",
     "photo": "/assets/avatars/gs/lLxQTusAAAAJ.jpg",
-    "gsid": "lLxQTusAAAAJ",
     "affiliation": "Brooklyn College, CUNY",
     "fullName": "Arthur Reber"
   },
@@ -5938,7 +5939,7 @@
     "photo": "/assets/avatars/gs/obO2RBcAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=obO2RBcAAAAJ",
     "gsid": "obO2RBcAAAAJ",
-    "affiliation": "Physics Ph.D., University of Florida",
+    "affiliation": "Applied Scientist, Amazon",
     "fullName": "Hoda Akl"
   },
   "a-paldi": {
@@ -5954,7 +5955,7 @@
     "gsid": "4G9pgqgAAAAJ",
     "affiliation": "Fizik Bölümü Profesörü, Gaziosmanpaşa Üniversitesi",
     "fullName": "B. A. Mamedov",
-    "url": "https://scholar.google.fr/citations?user=4G9pgqgAAAAJ"
+    "url": "http://gop.edu/bahtiyar"
   },
   "bkd-pearce": {
     "shortname": "BKD Pearce",
@@ -6028,7 +6029,7 @@
     "url": "https://www.foxchase.org/edna-cukierman",
     "gsid": "yZENZF8AAAAJ",
     "affiliation": "Fox Chase Cancer Center",
-    "fullName": "Edna (Eti) Cukierman"
+    "fullName": "Edna  (Eti) Cukierman"
   },
   "jj-arroyo-crespo": {
     "shortname": "JJ Arroyo-Crespo",
@@ -6363,7 +6364,7 @@
     "gsid": "Ccx_2agAAAAJ",
     "affiliation": "PI, Vaccine and Infectious Disease Organization (VIDO)",
     "fullName": "Mohamed Helmy",
-    "url": "https://scholar.google.fr/citations?user=Ccx_2agAAAAJ"
+    "url": "https://www.vido.org/team/project-leaders-veterinarians/mohamed-helmy"
   },
   "k-selvarajoo": {
     "shortname": "K Selvarajoo",
@@ -6474,9 +6475,9 @@
   "m-martin-villuendas": {
     "shortname": "M Martín-Villuendas",
     "photo": "/assets/avatars/gs/EzsbEKQAAAAJ.jpg",
-    "affiliation": "Assistant Professor—Department of Logic and Theoretical Philosophy, Complutense University of Madrid",
+    "affiliation": "Assistant Professor — Universidad Nacional de Educación a Distancia",
     "fullName": "Mariano Martín-Villuendas",
-    "url": "https://scholar.google.fr/citations?user=rp92aiwAAAAJ",
+    "url": "https://www.researchgate.net/profile/Mariano-Martin-Villuendas?ev=hdr_xprf",
     "gsid": "rp92aiwAAAAJ"
   },
   "dj-wolken": {
@@ -6630,7 +6631,7 @@
     "gsid": "9jDqdv8AAAAJ",
     "affiliation": "Lawrence Berkeley National Lab",
     "fullName": "Jovan Tadić",
-    "url": "https://scholar.google.fr/citations?user=9jDqdv8AAAAJ"
+    "url": "http://eesa.lbl.gov/profiles/jovan-milan-tadic/"
   },
   "t-korbak": {
     "shortname": "T Korbak",
@@ -6750,7 +6751,7 @@
     "gsid": "B2w5R3wAAAAJ",
     "affiliation": "Institut Curie, INSERM U1331",
     "fullName": "Annabelle Ballesta",
-    "url": "https://scholar.google.fr/citations?user=B2w5R3wAAAAJ"
+    "url": "http://annabelle.ballesta.fr/"
   },
   "a-bardin": {
     "shortname": "A Bardin",
@@ -6787,16 +6788,16 @@
     "shortname": "Ö Yilmaz",
     "photo": "/assets/avatars/gs/7cjSVhcAAAAJ.jpg",
     "url": "https://www.researchgate.net/profile/Oezlem_Yilmaz6",
-    "gsid": "7cjSVhcAAAAJ",
     "affiliation": "Dr. (Post-doc at Michigan State University)",
-    "fullName": "Özlem Yilmaz"
+    "fullName": "Özlem Yilmaz",
+    "gsid": "D0CH14IAAAAJ"
   },
   "s-cauci": {
     "shortname": "S Cauci",
     "photo": "/assets/avatars/gs/Q8sf7AcAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=Q8sf7AcAAAAJ",
     "gsid": "Q8sf7AcAAAAJ",
-    "affiliation": "Affiliation inconnue",
+    "affiliation": "Unknown affiliation",
     "fullName": "Sabina Cauci"
   },
   "m-vigano": {
@@ -6843,7 +6844,7 @@
     "gsid": "gD1uT9EAAAAJ",
     "affiliation": "Full Professor of Philosophy of Science, University of Macerata, e-mail: buzzoni@unimc.it",
     "fullName": "Marco Buzzoni",
-    "url": "https://scholar.google.fr/citations?user=gD1uT9EAAAAJ"
+    "url": "http://docenti.unimc.it/docenti/marco-buzzoni"
   },
   "l-cabassa": {
     "shortname": "L Cabassa",
@@ -7147,7 +7148,7 @@
     "photo": "/assets/avatars/gs/NSbgUL8AAAAJ.jpg",
     "url": "https://www.researchgate.net/profile/Angela_Barthes",
     "gsid": "NSbgUL8AAAAJ",
-    "affiliation": "professeure d'université sciences de l éducation et de la formation - géographie rurale",
+    "affiliation": "professeure d'université sciences de l éducation et de la formation  - géographie rurale",
     "fullName": "Angela Barthes"
   },
   "m-el-hachani": {
@@ -7336,7 +7337,7 @@
     "photo": "/assets/avatars/gs/wPFvMFQAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=wPFvMFQAAAAJ",
     "gsid": "wPFvMFQAAAAJ",
-    "affiliation": "Postdoctorant – CEThicS (ISTC)",
+    "affiliation": "Postdoctorant – CEThicS (ISTC)",
     "fullName": "Edouard Bouté"
   },
   "l-duhem": {
@@ -7523,7 +7524,7 @@
     "gsid": "krCnGoQAAAAJ",
     "affiliation": "Senior Lecturer in Philosophy, University of Edinburgh",
     "fullName": "Dave Ward",
-    "url": "https://scholar.google.fr/citations?user=krCnGoQAAAAJ"
+    "url": "http://www.ppls.ed.ac.uk/philosophy/people/david-ward"
   },
   "ma-pires": {
     "shortname": "MA Pires",
@@ -7806,7 +7807,7 @@
     "gsid": "-dakLsMAAAAJ",
     "affiliation": "Institute of Marine Research - Tromsø - Norway",
     "fullName": "Planque Benjamin",
-    "url": "https://scholar.google.fr/citations?user=-dakLsMAAAAJ"
+    "url": "http://www.imr.no/om_havforskningsinstituttet/ansatte/p/benjamin_planque/en"
   },
   "th-chan": {
     "shortname": "TH Chan",
@@ -7846,7 +7847,7 @@
     "gsid": "7j1hdvwAAAAJ",
     "affiliation": "Professor of Genetics, Universitat Autònoma de Barcelona",
     "fullName": "Mauro Santos",
-    "url": "https://scholar.google.fr/citations?user=7j1hdvwAAAAJ"
+    "url": "http://gent.uab.cat/msantos/"
   },
   "e-szathmary": {
     "shortname": "E Szathmáry",
@@ -8032,7 +8033,7 @@
     "gsid": "bfce4jsAAAAJ",
     "affiliation": "Associate Professor of Entrepreneurship, University of Baltimore",
     "fullName": "Sanwar Sunny",
-    "url": "https://scholar.google.fr/citations?user=bfce4jsAAAAJ"
+    "url": "http://sunnysanwar.com/"
   },
   "b-fordinal": {
     "shortname": "B Fordinal",
@@ -8340,7 +8341,7 @@
     "photo": "/assets/avatars/gs/xbUptwQAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=xbUptwQAAAAJ",
     "gsid": "xbUptwQAAAAJ",
-    "affiliation": "Affiliation inconnue",
+    "affiliation": "Unknown affiliation",
     "fullName": "H.W. Steenbeek"
   },
   "g-schiemann": {
@@ -8836,7 +8837,7 @@
     "photo": "/assets/avatars/gs/uKd8pmUAAAAJ.jpg",
     "url": "https://www.oist.jp/research/research-units/ecsu/tom-froese",
     "gsid": "uKd8pmUAAAAJ",
-    "affiliation": "Associate Professor, Okinawa Institute of Science and Technology (OIST)",
+    "affiliation": "Associate Professor, Embodied Cognitive Science Unit, OIST",
     "fullName": "Tom Froese"
   },
   "a-poltorak": {
@@ -9237,7 +9238,7 @@
     "gsid": "davbIoMAAAAJ",
     "affiliation": "Research Fellow, Free University of Bozen-Bolzano",
     "fullName": "Giada F. P. Coleandro",
-    "url": "https://scholar.google.fr/citations?user=davbIoMAAAAJ"
+    "url": "https://www.unibo.it/sitoweb/giada.coleandro2"
   },
   "b-ruggieri": {
     "shortname": "B Ruggieri",
@@ -9655,7 +9656,7 @@
     "photo": "/assets/avatars/gs/TIDjtqcAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=TIDjtqcAAAAJ",
     "gsid": "TIDjtqcAAAAJ",
-    "affiliation": "Affiliation inconnue",
+    "affiliation": "Unknown affiliation",
     "fullName": "Alejandra Ibarra"
   },
   "ld-martinez-razo": {
@@ -9708,7 +9709,7 @@
     "gsid": "TdOYx3QAAAAJ",
     "affiliation": "United States Environmental Protection Agency",
     "fullName": "Katherine L. O'Shaughnessy",
-    "url": "https://scholar.google.fr/citations?user=TdOYx3QAAAAJ"
+    "url": "https://www.epa.gov/sciencematters/meet-epa-molecular-biologist-katie-oshaughnessy-phd"
   },
   "f-fischer": {
     "shortname": "F Fischer",
@@ -9775,7 +9776,7 @@
     "gsid": "b0CUkswAAAAJ",
     "affiliation": "UCD Centre for Veterinary Epidemiology and Risk Analysis, School of Veterinary Medicine, University",
     "fullName": "Simon J More",
-    "url": "https://scholar.google.fr/citations?user=b0CUkswAAAAJ"
+    "url": "https://people.ucd.ie/simon.more"
   },
   "d-benford": {
     "shortname": "D Benford",
@@ -9826,7 +9827,7 @@
     "gsid": "jb-NM-AAAAAJ",
     "affiliation": "Group Leader, National Toxicology Program, NIEHS",
     "fullName": "Suzanne E Fenton",
-    "url": "https://scholar.google.fr/citations?user=jb-NM-AAAAAJ"
+    "url": "https://www.niehs.nih.gov//research/atniehs/labs/ntp/repro_endoc/index.cfm"
   },
   "l-costas": {
     "shortname": "L Costas",
@@ -10177,7 +10178,7 @@
     "url": "http://lattes.cnpq.br/9613088203057046",
     "gsid": "Su1-IC0AAAAJ",
     "affiliation": "Professor Adjunto do Departamento de Química, Universidade Tecnológica Federal do Paraná",
-    "fullName": "Felipe de Almeida La Porta"
+    "fullName": "Felipe  de Almeida La Porta"
   },
   "c-calude": {
     "shortname": "C Calude",
@@ -10303,7 +10304,7 @@
     "photo": "/assets/avatars/gs/Ny1nRuoAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=Ny1nRuoAAAAJ",
     "gsid": "Ny1nRuoAAAAJ",
-    "affiliation": "Affiliation inconnue",
+    "affiliation": "Unknown affiliation",
     "fullName": "Gilbert Koch"
   },
   "g-mikus": {
@@ -10522,7 +10523,7 @@
     "photo": "/assets/avatars/gs/ICLmNLQAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=ICLmNLQAAAAJ",
     "gsid": "ICLmNLQAAAAJ",
-    "affiliation": "Affiliation inconnue",
+    "affiliation": "Unknown affiliation",
     "fullName": "Matti Kangaskoski"
   },
   "mav-arenas": {
@@ -10904,7 +10905,7 @@
     "gsid": "vVuFgLUAAAAJ",
     "affiliation": "Professor of Anesthesia, University of Manitoba",
     "fullName": "Mutch W.A.C.",
-    "url": "https://scholar.google.fr/citations?user=vVuFgLUAAAAJ"
+    "url": "http://www.cncn.ca/"
   },
   "mc-casotti": {
     "shortname": "MC Casotti",
@@ -10965,7 +10966,7 @@
     "gsid": "3pjtmsEAAAAJ",
     "affiliation": "CNRS Research Director, CRCA-CBI (Univ. Toulouse)",
     "fullName": "Mathieu Lihoreau",
-    "url": "https://scholar.google.fr/citations?user=3pjtmsEAAAAJ"
+    "url": "http://www.mathieu-lihoreau.com/"
   },
   "c-ossola": {
     "shortname": "C Ossola",
@@ -11041,7 +11042,7 @@
     "photo": "/assets/avatars/gs/Od5UTTcAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=Od5UTTcAAAAJ",
     "gsid": "Od5UTTcAAAAJ",
-    "affiliation": "Affiliation inconnue",
+    "affiliation": "Unknown affiliation",
     "fullName": "George Jaroszkiewicz"
   },
   "ra-fiorini": {
@@ -11080,7 +11081,7 @@
     "photo": "/assets/avatars/gs/qDTsYygAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=qDTsYygAAAAJ",
     "gsid": "qDTsYygAAAAJ",
-    "affiliation": "Affiliation inconnue",
+    "affiliation": "Unknown affiliation",
     "fullName": "Angel L. Viloria"
   },
   "a-tarihi": {
@@ -11404,7 +11405,7 @@
     "gsid": "fO21UBwAAAAJ",
     "affiliation": "Solutions Architect @ AWS and former researcher @ BiomachinesLab/ ISCTE-IUL, Lisboa, Portugal",
     "fullName": "Vasco Craveiro Costa",
-    "url": "https://scholar.google.fr/citations?user=fO21UBwAAAAJ"
+    "url": "http://pt.linkedin.com/in/vascocraveirocosta"
   },
   "j-gomes": {
     "shortname": "J Gomes",
@@ -11862,7 +11863,7 @@
     "gsid": "JdDVZ9cAAAAJ",
     "affiliation": "ENSTA - Institut Polytechnique de Paris",
     "fullName": "Klara Kövesi",
-    "url": "https://scholar.google.fr/citations?user=JdDVZ9cAAAAJ"
+    "url": "https://www.ensta-bretagne.fr/index.php/klara-kovesi/"
   },
   "u-beagon": {
     "shortname": "U Beagon",
@@ -12396,7 +12397,7 @@
     "photo": "/assets/avatars/gs/SI7OIOIAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=SI7OIOIAAAAJ",
     "gsid": "SI7OIOIAAAAJ",
-    "affiliation": "Professor of Museology, Newcastle University",
+    "affiliation": " Professor of Museology, Newcastle University",
     "fullName": "Chris Whitehead"
   },
   "g-campbell": {
@@ -12595,7 +12596,7 @@
     "photo": "/assets/avatars/gs/bitPUnEAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=bitPUnEAAAAJ",
     "gsid": "bitPUnEAAAAJ",
-    "affiliation": "Zhejiang University of Technology, School of Management",
+    "affiliation": "Zhejiang University of Technology 浙江工业大学 , School of Management",
     "fullName": "Tsehaye Haidemariam"
   },
   "ab-gran": {
@@ -12715,9 +12716,10 @@
   "m-maghrebi": {
     "shortname": "M Maghrebi",
     "photo": "/assets/avatars/gs/qfxL22kAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=qfxL22kAAAAJ",
+    "url": "https://web.pa.msu.edu/people/maghrebi/",
     "gsid": "qfxL22kAAAAJ",
-    "affiliation": ""
+    "affiliation": "Associate Professor, Michigan State University",
+    "fullName": "Mohammad Maghrebi"
   },
   "gi-mias": {
     "shortname": "GI Mias",
@@ -12778,7 +12780,7 @@
     "gsid": "pOuz2e8AAAAJ",
     "affiliation": "The University of Osaka, Assistant Professor",
     "fullName": "Yudai Fujimoto",
-    "url": "https://scholar.google.fr/citations?user=pOuz2e8AAAAJ"
+    "url": "https://researchmap.jp/YudaiFujimoto?lang=en"
   },
   "k-zollman": {
     "shortname": "K Zollman",
@@ -12853,7 +12855,7 @@
     "gsid": "6uBFf3YAAAAJ",
     "affiliation": "Graduate Student, Tufts Sackler School of Graduate Biomedical Sciences",
     "fullName": "Colin Trepicchio",
-    "url": "https://scholar.google.fr/citations?user=6uBFf3YAAAAJ"
+    "url": "https://sackler.tufts.edu/facultyResearch/student/trepicchio-colin"
   },
   "r-del-vecchio": {
     "shortname": "R Del Vecchio",
@@ -13484,7 +13486,7 @@
     "photo": "/assets/avatars/gs/7V9C7skAAAAJ.jpg",
     "url": "https://robertchisciure.com/",
     "gsid": "7V9C7skAAAAJ",
-    "affiliation": "Senior Research Fellow, Sussex Centre for Consciousness Science, University of Sussex",
+    "affiliation": "Research Fellow, Sussex Centre for Consciousness Science, University of Sussex",
     "fullName": "Robert Chis-Ciure"
   },
   "a-carvajal-rodriguez": {
@@ -13508,7 +13510,8 @@
     "photo": "/assets/avatars/gs/YYuep2YAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=YYuep2YAAAAJ",
     "gsid": "YYuep2YAAAAJ",
-    "affiliation": ""
+    "affiliation": "Graduate Fellow, The Rockefeller University",
+    "fullName": "Ruonan Chen"
   },
   "n-magid": {
     "shortname": "N Magid",
@@ -13702,7 +13705,7 @@
     "gsid": "7PxKrnsAAAAJ",
     "affiliation": "Department of Psychology, Leiden University",
     "fullName": "Michiel van Elk",
-    "url": "https://scholar.google.fr/citations?user=7PxKrnsAAAAJ"
+    "url": "http://www.relcoglab.com/"
   },
   "m-serban": {
     "shortname": "M Şerban",
@@ -13773,7 +13776,7 @@
     "gsid": "szJ7IHkAAAAJ",
     "affiliation": "Старший викладач, Херсонський державний аграрно-економічний університет",
     "fullName": "Максим Рагуля",
-    "url": "https://scholar.google.fr/citations?user=szJ7IHkAAAAJ"
+    "url": "https://scholar.google.com.ua/citations?hl=uk&view_op=list_works&gmla=AKKJWFfkgytc0LuILtzJLLfVYmY7ntVSFe9afqfcgsPLzTv4NrOFVtaOHlBG_WR_HtweJYqy2x2sZVAcUFLz2lt6gDdYr2OgVzkx-pV5_xOXW1wMOQ1UP8vVLdQoibt_uubX2MQ&user=bPE9mh0AAAAJ"
   },
   "lp-goralskiy": {
     "shortname": "ЛП Горальський",
@@ -14254,7 +14257,7 @@
     "gsid": "6LVBGXIAAAAJ",
     "affiliation": "Université Sorbonne Paris Nord - CNRS - LPL",
     "fullName": "Christophe Daussy",
-    "url": "https://scholar.google.fr/citations?user=6LVBGXIAAAAJ"
+    "url": "http://www-lpl.univ-paris13.fr/FR/Personnel.awp?IDMembre=18&Nom=Daussy&Prenom=Christophe"
   },
   "m-cafiso": {
     "shortname": "M Cafiso",
@@ -14460,7 +14463,7 @@
     "gsid": "buFy4tAAAAAJ",
     "affiliation": "Aarhus University",
     "fullName": "Nicolas Legrand",
-    "url": "https://scholar.google.fr/citations?user=buFy4tAAAAAJ"
+    "url": "https://legrandnico.github.io/"
   },
   "pt-waade": {
     "shortname": "PT Waade",
@@ -14632,7 +14635,7 @@
     "photo": "/assets/avatars/gs/9VUyDs4AAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=9VUyDs4AAAAJ",
     "gsid": "9VUyDs4AAAAJ",
-    "affiliation": "Affiliation inconnue",
+    "affiliation": "Unknown affiliation",
     "fullName": "Maciej Bednarski"
   },
   "a-talovic": {
@@ -14690,7 +14693,8 @@
     "photo": "/assets/avatars/gs/Pt52g7IAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=Pt52g7IAAAAJ",
     "gsid": "Pt52g7IAAAAJ",
-    "affiliation": ""
+    "affiliation": "Dipartimento di Architettura e Progetto, Sapienza Università di Roma",
+    "fullName": "Tommaso Morawski"
   },
   "p-lemmer": {
     "shortname": "P Lemmer",
@@ -14711,7 +14715,8 @@
     "photo": "/assets/avatars/gs/h4KZJ_cAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=h4KZJ_cAAAAJ",
     "gsid": "h4KZJ_cAAAAJ",
-    "affiliation": ""
+    "affiliation": "CRBE, CNRS, Toulouse, France - Instituto Gulbenkian de Ciência, Portugal",
+    "fullName": "Lounès Chikhi"
   },
   "j-racine": {
     "shortname": "J Racine",
@@ -14723,16 +14728,18 @@
   "ol-petchey": {
     "shortname": "OL Petchey",
     "photo": "/assets/avatars/gs/lDoG41MAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=lDoG41MAAAAJ",
+    "url": "http://www.ieu.uzh.ch/staff/professors/petchey.html",
     "gsid": "lDoG41MAAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Zurich",
+    "fullName": "Owen Petchey"
   },
   "s-voorspoels": {
     "shortname": "S Voorspoels",
     "photo": "/assets/avatars/gs/yoUd_VUAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=yoUd_VUAAAAJ",
     "gsid": "yoUd_VUAAAAJ",
-    "affiliation": ""
+    "affiliation": "Project manager, Sustainable Chemistry Unit, VITO",
+    "fullName": "Stefan Voorspoels"
   },
   "e-den-hond": {
     "shortname": "E Den Hond",
@@ -14753,35 +14760,40 @@
     "photo": "/assets/avatars/gs/6lL7CQEAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=6lL7CQEAAAAJ",
     "gsid": "6lL7CQEAAAAJ",
-    "affiliation": ""
+    "affiliation": "French National Research Institute for Sustainable Development (IRD)",
+    "fullName": "Rémi Tournebize"
   },
   "n-lindner": {
     "shortname": "N Lindner",
     "photo": "/assets/avatars/gs/TpI38MAAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=TpI38MAAAAAJ",
     "gsid": "TpI38MAAAAAJ",
-    "affiliation": ""
+    "affiliation": "Technical University of Darmstadt, Department for BioMedical Printing Technology",
+    "fullName": "Nils Lindner"
   },
   "j-pernthaler": {
     "shortname": "J Pernthaler",
     "photo": "/assets/avatars/gs/0cjlSaYAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=0cjlSaYAAAAJ",
     "gsid": "0cjlSaYAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor, University of Zurich",
+    "fullName": "Jakob Pernthaler"
   },
   "f-hulot": {
     "shortname": "F Hulot",
     "photo": "/assets/avatars/gs/3dKj7PIAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=3dKj7PIAAAAJ",
     "gsid": "3dKj7PIAAAAJ",
-    "affiliation": ""
+    "affiliation": "Associate Professor, Paris-Sud University, France",
+    "fullName": "Florence D Hulot"
   },
   "s-abiven": {
     "shortname": "S Abiven",
     "photo": "/assets/avatars/gs/xrgrj8UAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=xrgrj8UAAAAJ",
+    "url": "http://www.samuelabiven.org/",
     "gsid": "xrgrj8UAAAAJ",
-    "affiliation": ""
+    "affiliation": "Ecole Normale Supérieure, Paris",
+    "fullName": "Samuel Abiven"
   },
   "n-maeekivi": {
     "shortname": "N Mäekivi",
@@ -14793,9 +14805,10 @@
   "jf-pohl": {
     "shortname": "JF Pohl",
     "photo": "/assets/avatars/gs/ZIP-yWQAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=ZIP-yWQAAAAJ",
+    "url": "https://healthcare.utah.edu/find-a-doctor/john-f-pohl",
     "gsid": "ZIP-yWQAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor of Pediatrics, University of Utah",
+    "fullName": "John F. Pohl MD DThM"
   },
   "p-jedlicka": {
     "shortname": "P Jedlička",
@@ -14816,14 +14829,16 @@
     "photo": "/assets/avatars/gs/RP-tOwEAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=RP-tOwEAAAAJ",
     "gsid": "RP-tOwEAAAAJ",
-    "affiliation": ""
+    "affiliation": "Koźmiński University",
+    "fullName": "Anna Maria Górska"
   },
   "l-likavcan": {
     "shortname": "L Likavčan",
     "photo": "/assets/avatars/gs/P2J62XsAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=P2J62XsAAAAJ",
+    "url": "http://likavcan.com/",
     "gsid": "P2J62XsAAAAJ",
-    "affiliation": ""
+    "affiliation": "Institute of Philosophy, Slovak Academy of Sciences",
+    "fullName": "Lukáš Likavčan"
   },
   "jm-silva": {
     "shortname": "JM Silva",
@@ -14835,30 +14850,34 @@
   "nf-nunes-neto": {
     "shortname": "NF Nunes-Neto",
     "photo": "/assets/avatars/gs/JnJzOVkAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=JnJzOVkAAAAJ",
+    "url": "https://www.researchgate.net/profile/Nei-Nunes-Neto",
     "gsid": "JnJzOVkAAAAJ",
-    "affiliation": ""
+    "affiliation": "Federal University of Grande Dourados / Universidade Federal da Grande Dourados",
+    "fullName": "Nei Nunes-Neto"
   },
   "j-svorcova": {
     "shortname": "J Švorcová",
     "photo": "/assets/avatars/gs/_LKcSzAAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=_LKcSzAAAAAJ",
     "gsid": "_LKcSzAAAAAJ",
-    "affiliation": ""
+    "affiliation": "Charles University, Dept. of Philosophy and History of Sciences",
+    "fullName": "Jana Švorcová"
   },
   "d-blachnicka-ciacek": {
     "shortname": "D Blachnicka-Ciacek",
     "photo": "/assets/avatars/gs/UBPjsa0AAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=UBPjsa0AAAAJ",
     "gsid": "UBPjsa0AAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Warsaw",
+    "fullName": "Dominika Blachnicka-Ciacek"
   },
   "b-garnier": {
     "shortname": "B Garnier",
     "photo": "/assets/avatars/gs/QNrkwNUAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=QNrkwNUAAAAJ",
+    "url": "http://www.brunogarnier.com/",
     "gsid": "QNrkwNUAAAAJ",
-    "affiliation": ""
+    "affiliation": "Université de Corse Pascal paoli",
+    "fullName": "Bruno Garnier"
   },
   "jj-gebendorfer": {
     "shortname": "JJ Gebendorfer",
@@ -14870,21 +14889,24 @@
     "photo": "/assets/avatars/gs/KRmOlxUAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=KRmOlxUAAAAJ",
     "gsid": "KRmOlxUAAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Bordeaux",
+    "fullName": "Vincent Robin"
   },
   "lel-dellamary": {
     "shortname": "LEL Dellamary",
     "photo": "/assets/avatars/gs/rOyFiBwAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=rOyFiBwAAAAJ",
+    "url": "https://uas.academia.edu/LuisEscobar",
     "gsid": "rOyFiBwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor of Linguistic Anthropology",
+    "fullName": "Luis Escobar L.-Dellamary"
   },
   "cs-thomas": {
     "shortname": "CS Thomas",
     "photo": "/assets/avatars/gs/NEf6cfoAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=NEf6cfoAAAAJ",
+    "url": "https://epistria.com/",
     "gsid": "NEf6cfoAAAAJ",
-    "affiliation": ""
+    "affiliation": "Center for Identity Research",
+    "fullName": "Charles S. Thomas"
   },
   "m-cherrie": {
     "shortname": "M Cherrie",
@@ -14924,30 +14946,34 @@
   "km-ferraro": {
     "shortname": "KM Ferraro",
     "photo": "/assets/avatars/gs/vyjtVT0AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=vyjtVT0AAAAJ",
+    "url": "http://www.kristymferraro.com/",
     "gsid": "vyjtVT0AAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Michigan",
+    "fullName": "Kristy M. Ferraro"
   },
   "al-ferraro": {
     "shortname": "AL Ferraro",
     "photo": "/assets/avatars/gs/bltOIvcAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=bltOIvcAAAAJ",
     "gsid": "bltOIvcAAAAJ",
-    "affiliation": ""
+    "affiliation": "Unknown affiliation",
+    "fullName": "Anthony Ferraro"
   },
   "e-lundgren": {
     "shortname": "E Lundgren",
     "photo": "/assets/avatars/gs/qgdLndsAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=qgdLndsAAAAJ",
+    "url": "http://ejlundgren.github.io/",
     "gsid": "qgdLndsAAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Alberta",
+    "fullName": "Erick Lundgren"
   },
   "jge-coutinho": {
     "shortname": "JGE Coutinho",
     "photo": "/assets/avatars/gs/RwpYW0MAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=RwpYW0MAAAAJ",
     "gsid": "RwpYW0MAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor de Biologia, IFBA",
+    "fullName": "JEFERSON GABRIEL DA ENCARNACAO COUTINHO"
   },
   "b-theme": {
     "shortname": "B Theme",
@@ -19796,9 +19822,10 @@
   "g-altinors": {
     "shortname": "G Altinors",
     "photo": "/assets/avatars/gs/U-ysaVYAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=U-ysaVYAAAAJ",
+    "url": "https://avesis.bilecik.edu.tr/gorkem.altinors",
     "gsid": "U-ysaVYAAAAJ",
-    "affiliation": ""
+    "affiliation": "Associate Professor, Bilecik Şeyh Edebali University",
+    "fullName": "Görkem Altınörs"
   },
   "m-davidson-international-political": {
     "shortname": "M Davidson - International Political",
@@ -21357,9 +21384,10 @@
   "jc-jones": {
     "shortname": "JC Jones",
     "photo": "/assets/avatars/gs/U7qxFvsAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=U7qxFvsAAAAJ",
+    "url": "https://universalcollapse.com/",
     "gsid": "U7qxFvsAAAAJ",
-    "affiliation": ""
+    "affiliation": "Independent Researcher — AI Systems Evaluation & Auditing",
+    "fullName": "Jeremy C. Jones"
   },
   "ab-barron-bio-science": {
     "shortname": "AB Barron - BioScience",
@@ -21371,16 +21399,18 @@
   "dc-dennett": {
     "shortname": "DC Dennett",
     "photo": "/assets/avatars/gs/3FWe5OQAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=3FWe5OQAAAAJ",
+    "url": "http://ase.tufts.edu/cogstud/incbios/dennettd/dennettd.htm",
     "gsid": "3FWe5OQAAAAJ",
-    "affiliation": ""
+    "affiliation": "Co-Director, Center for Cognitive Studies, Professor, Philosophy Dept, Tufts University",
+    "fullName": "Daniel C. Dennett"
   },
   "x-pavie": {
     "shortname": "X Pavie",
     "photo": "/assets/avatars/gs/5NaJybcAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=5NaJybcAAAAJ",
+    "url": "https://sites.google.com/site/xavierpavie/home",
     "gsid": "5NaJybcAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor - ESSEC Business School",
+    "fullName": "Xavier Pavie"
   },
   "m-kostera-business-ethics": {
     "shortname": "M Kostera - Business Ethics",
@@ -21658,16 +21688,18 @@
   "c-grasso": {
     "shortname": "C Grasso",
     "photo": "/assets/avatars/gs/ILYjbIUAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=ILYjbIUAAAAJ",
+    "url": "https://grassocamille.netlify.app/",
     "gsid": "ILYjbIUAAAAJ",
-    "affiliation": ""
+    "affiliation": "PhD - Wake Forest University - North Carolina, USA",
+    "fullName": "Grasso L. Camille"
   },
   "c-sankhe": {
     "shortname": "C Sankhe",
     "photo": "/assets/avatars/gs/Mk49ugQAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=Mk49ugQAAAAJ",
     "gsid": "Mk49ugQAAAAJ",
-    "affiliation": ""
+    "affiliation": "Postdoctoral Scientist, Nationwide Children's Hospital",
+    "fullName": "Chinmay S Sankhe"
   },
   "am-soto-engineering-3-d-tissue": {
     "shortname": "AM Soto - Engineering 3D Tissue",
@@ -21721,9 +21753,10 @@
   "l-nalborczyk": {
     "shortname": "L Nalborczyk",
     "photo": "/assets/avatars/gs/na-dkLYAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=na-dkLYAAAAJ",
+    "url": "https://lnalborczyk.github.io/",
     "gsid": "na-dkLYAAAAJ",
-    "affiliation": ""
+    "affiliation": "Researcher, CNRS",
+    "fullName": "Ladislas Nalborczyk"
   },
   "v-van-wassenhove-bio-rxiv": {
     "shortname": "V van Wassenhove - bioRxiv",
@@ -22925,9 +22958,10 @@
   "c-almrott": {
     "shortname": "C Almrott",
     "photo": "/assets/avatars/gs/I1V6v3EAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=I1V6v3EAAAAJ",
+    "url": "https://researchprofiles.tudublin.ie/en/persons/ceri-almrott-2",
     "gsid": "I1V6v3EAAAAJ",
-    "affiliation": ""
+    "affiliation": "Lecturer in Product Design, TU Dublin",
+    "fullName": "Ceri Almrott"
   },
   "m-kangaskoski-corporations": {
     "shortname": "M Kangaskoski -  : Corporations",
@@ -22960,16 +22994,18 @@
   "mk-gupta": {
     "shortname": "MK Gupta",
     "photo": "/assets/avatars/gs/nqPH1bsAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=nqPH1bsAAAAJ",
+    "url": "https://sites.google.com/site/manishhkgupta/",
     "gsid": "nqPH1bsAAAAJ",
-    "affiliation": ""
+    "affiliation": "Post-doctoral Fellow, Polish Academy of Sciences",
+    "fullName": "Manish K. Gupta"
   },
   "a-barua": {
     "shortname": "A Barua",
     "photo": "/assets/avatars/gs/PtPREyIAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=PtPREyIAAAAJ",
+    "url": "https://arnabbaruaphysics.wixsite.com/mysite",
     "gsid": "PtPREyIAAAAJ",
-    "affiliation": ""
+    "affiliation": "Postdoctoral Researcher, Department of Mathematics and Computing, Khalifa University, Abu Dhabi, UAE",
+    "fullName": "Arnab Barua"
   },
   "h-hatzikirou-ar-xiv-preprint-ar-xiv-2606-25918": {
     "shortname": "H Hatzikirou - arXiv preprint arXiv:2606.25918",
@@ -23025,7 +23061,8 @@
     "photo": "/assets/avatars/gs/sSdkCyUAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=sSdkCyUAAAAJ",
     "gsid": "sSdkCyUAAAAJ",
-    "affiliation": ""
+    "affiliation": "Grenoble Ecole de Management",
+    "fullName": "CALAMEL Ludivine"
   },
   "m-gardoni-proceedings-of-the": {
     "shortname": "M Gardoni - Proceedings of the",
@@ -23130,21 +23167,24 @@
     "photo": "/assets/avatars/gs/aE-PHFwAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=aE-PHFwAAAAJ",
     "gsid": "aE-PHFwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Friedrich-Alexander University of Erlangen, Pattern Recognition Lab",
+    "fullName": "Claus Metzner"
   },
   "a-ghebleh": {
     "shortname": "A Ghebleh",
     "photo": "/assets/avatars/gs/QL9ttmcAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=QL9ttmcAAAAJ",
     "gsid": "QL9ttmcAAAAJ",
-    "affiliation": ""
+    "affiliation": "Grad Student, University of Erlangen - Nuremberg",
+    "fullName": "Ali Ghebleh"
   },
   "a-schilling": {
     "shortname": "A Schilling",
     "photo": "/assets/avatars/gs/nMOxI1cAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=nMOxI1cAAAAJ",
     "gsid": "nMOxI1cAAAAJ",
-    "affiliation": ""
+    "affiliation": "PostDoc, University Hospital Mannheim, University Heidelberg",
+    "fullName": "Achim Schilling"
   },
   "a-maier-ar-xiv-preprint-ar-xiv": {
     "shortname": "A Maier - arXiv preprint arXiv",
@@ -23158,7 +23198,8 @@
     "photo": "/assets/avatars/gs/lDN4WYwAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=lDN4WYwAAAAJ",
     "gsid": "lDN4WYwAAAAJ",
-    "affiliation": ""
+    "affiliation": "The university of Tokyo",
+    "fullName": "Yoshiyuki Ohmura"
   },
   "y-kuniyoshi-ar-xiv-preprint-ar-xiv-2606-21010": {
     "shortname": "Y Kuniyoshi - arXiv preprint arXiv:2606.21010",
@@ -23562,9 +23603,10 @@
   "cl-grasso": {
     "shortname": "CL Grasso",
     "photo": "/assets/avatars/gs/ILYjbIUAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=ILYjbIUAAAAJ",
+    "url": "https://grassocamille.netlify.app/",
     "gsid": "ILYjbIUAAAAJ",
-    "affiliation": ""
+    "affiliation": "PhD - Wake Forest University - North Carolina, USA",
+    "fullName": "Grasso L. Camille"
   },
   "e-tellermann-on-bernard-stiegler-philosopher-of-friendship": {
     "shortname": "E Tellermann - On Bernard Stiegler: Philosopher of Friendship",
@@ -23627,7 +23669,8 @@
     "photo": "/assets/avatars/gs/-skOel4AAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=-skOel4AAAAJ",
     "gsid": "-skOel4AAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Chicago",
+    "fullName": "James A. Shapiro"
   },
   "d-mc-shea": {
     "shortname": "D McShea",
@@ -23641,7 +23684,8 @@
     "photo": "/assets/avatars/gs/iAsjAdQAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=iAsjAdQAAAAJ",
     "gsid": "iAsjAdQAAAAJ",
-    "affiliation": ""
+    "affiliation": "Cornell University",
+    "fullName": "William Miller"
   },
   "t-rama-phenomenology": {
     "shortname": "T Rama - Phenomenology",
@@ -23669,7 +23713,8 @@
     "photo": "/assets/avatars/gs/XrI0ffIAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=XrI0ffIAAAAJ",
     "gsid": "XrI0ffIAAAAJ",
-    "affiliation": ""
+    "affiliation": "IIT@La Sapienza and Research Affiliate Physics Dep. Harvard University",
+    "fullName": "Sauro Succi"
   },
   "sa-kauffman-frontiers-in-physics": {
     "shortname": "SA Kauffman - Frontiers in Physics",
@@ -23702,9 +23747,10 @@
   "g-slater": {
     "shortname": "G Slater",
     "photo": "/assets/avatars/gs/tqOdeMQAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=tqOdeMQAAAAJ",
+    "url": "http://www.orthopaedic-surgeon.com.au/",
     "gsid": "tqOdeMQAAAAJ",
-    "affiliation": ""
+    "affiliation": "university of technology,  Sydney , Australia",
+    "fullName": "Professor Gordon  Slater"
   },
   "t-worrall-journal-of-stem-cell-research": {
     "shortname": "T Worrall - Journal of Stem Cell Research",
@@ -23891,16 +23937,18 @@
   "d-cortes-garcia": {
     "shortname": "D Cortés-García",
     "photo": "/assets/avatars/gs/KmwHW04AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=KmwHW04AAAAJ",
+    "url": "https://www.kli.ac.at/en/people/current_fellows/view/399",
     "gsid": "KmwHW04AAAAJ",
-    "affiliation": ""
+    "affiliation": "Konrad Lorenz Institute for Evolution and Cognition Research (KLI)",
+    "fullName": "David Cortés-García"
   },
   "mg-dondero": {
     "shortname": "MG Dondero",
     "photo": "/assets/avatars/gs/5OxePyoAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=5OxePyoAAAAJ",
+    "url": "https://frs-fnrs.academia.edu/MariaGiuliaDondero",
     "gsid": "5OxePyoAAAAJ",
-    "affiliation": ""
+    "affiliation": "Directrice de recherches du Fonds National de la Recherche Scientifique / Université de Liège",
+    "fullName": "Maria Giulia Dondero"
   },
   "gm-tore-signata-annales-des": {
     "shortname": "GM Tore - Signata-Annales des",
@@ -23984,7 +24032,8 @@
     "photo": "/assets/avatars/gs/XXQfVU8AAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=XXQfVU8AAAAJ",
     "gsid": "XXQfVU8AAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Tübingen",
+    "fullName": "Mani Hamidi"
   },
   "tw-deacon-ar-xiv-preprint-ar-xiv-2507-11482": {
     "shortname": "TW Deacon - arXiv preprint arXiv:2507.11482",
@@ -24066,9 +24115,10 @@
   "r-perera": {
     "shortname": "R Perera",
     "photo": "/assets/avatars/gs/JQEoPiYAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=JQEoPiYAAAAJ",
+    "url": "http://dynamicaspects.org/research",
     "gsid": "JQEoPiYAAAAJ",
-    "affiliation": ""
+    "affiliation": "Assistant Research Professor, University of Cambridge",
+    "fullName": "Roly Perera"
   },
   "p-stilwell": {
     "shortname": "P Stilwell",
@@ -24110,7 +24160,8 @@
     "photo": "/assets/avatars/gs/G1r9AbwAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=G1r9AbwAAAAJ",
     "gsid": "G1r9AbwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Vrije Universiteit Brussel",
+    "fullName": "Sergio Rubin"
   },
   "m-montevil-boston-studies-in-the-philosophy-and-history-of": {
     "shortname": "M Montévil - Boston Studies in the Philosophy and History of",
@@ -24150,9 +24201,10 @@
   "ab-barron": {
     "shortname": "AB Barron",
     "photo": "/assets/avatars/gs/ah1jBk4AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=ah1jBk4AAAAJ",
+    "url": "http://andrewbarron.org/",
     "gsid": "ah1jBk4AAAAJ",
-    "affiliation": ""
+    "affiliation": "School of Natural Sciences, Macquarie University",
+    "fullName": "Andrew B. Barron"
   },
   "jj-segura": {
     "shortname": "JJ Segura",
@@ -24164,51 +24216,58 @@
   "t-gong": {
     "shortname": "T Gong",
     "photo": "/assets/avatars/gs/R3scOF4AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=R3scOF4AAAAJ",
+    "url": "https://www.linkedin.com/in/tao-gong-b4303535/",
     "gsid": "R3scOF4AAAAJ",
-    "affiliation": ""
+    "affiliation": "Senior Data Scientist",
+    "fullName": "Tao Gong"
   },
   "c-chen": {
     "shortname": "C Chen",
     "photo": "/assets/avatars/gs/LqR3eXkAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=LqR3eXkAAAAJ",
     "gsid": "LqR3eXkAAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Trento",
+    "fullName": "Chaoran Chen"
   },
   "a-maier": {
     "shortname": "A Maier",
     "photo": "/assets/avatars/gs/MA6SDuEAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=MA6SDuEAAAAJ",
+    "url": "https://lme.tf.fau.de/",
     "gsid": "MA6SDuEAAAAJ",
-    "affiliation": ""
+    "affiliation": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+    "fullName": "Andreas K. Maier"
   },
   "y-kuniyoshi": {
     "shortname": "Y Kuniyoshi",
     "photo": "/assets/avatars/gs/hOjZ1ZcAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=hOjZ1ZcAAAAJ",
+    "url": "http://www.isi.imi.i.u-tokyo.ac.jp/",
     "gsid": "hOjZ1ZcAAAAJ",
-    "affiliation": ""
+    "affiliation": "School of Information Science and Technology, The University of Tokyo",
+    "fullName": "Yasuo Kuniyoshi"
   },
   "tw-deacon": {
     "shortname": "TW Deacon",
     "photo": "/assets/avatars/gs/9kGsyTwAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=9kGsyTwAAAAJ",
     "gsid": "9kGsyTwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor of anthropology and cognitive science",
+    "fullName": "Terrence W. DEACON"
   },
   "s-newman": {
     "shortname": "S Newman",
     "photo": "/assets/avatars/gs/pdALLEYAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=pdALLEYAAAAJ",
+    "url": "https://www.nymc.edu/gsbms/faculty/newman-stuart-a.php",
     "gsid": "pdALLEYAAAAJ",
-    "affiliation": ""
+    "affiliation": "New York Medical College",
+    "fullName": "Stuart A. Newman"
   },
   "l-pan": {
     "shortname": "L Pan",
     "photo": "/assets/avatars/gs/KqqSGjoAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=KqqSGjoAAAAJ",
+    "url": "http://www.ainnocence.com/",
     "gsid": "KqqSGjoAAAAJ",
-    "affiliation": ""
+    "affiliation": "Ainnocence Inc",
+    "fullName": "Lurong Pan"
   },
   "n-sweet": {
     "shortname": "N Sweet",
@@ -24241,9 +24300,10 @@
   "f-monroy": {
     "shortname": "F MONROY",
     "photo": "/assets/avatars/gs/i6fvbB8AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=i6fvbB8AAAAJ",
+    "url": "http://www.monroylab.com/",
     "gsid": "i6fvbB8AAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor of Physical Chemistry. Univ Complutense - Inst Biomed Res i+12, Hosp 12-Octubre, Madrid",
+    "fullName": "Francisco Monroy"
   },
   "boisseau": {
     "shortname": "Boisseau",
@@ -24297,9 +24357,10 @@
   "h-hatzikirou": {
     "shortname": "H Hatzikirou",
     "photo": "/assets/avatars/gs/Ok2ofzsAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=Ok2ofzsAAAAJ",
+    "url": "http://hatzikirou.gr/",
     "gsid": "Ok2ofzsAAAAJ",
-    "affiliation": ""
+    "affiliation": "Associate Professor at EUC, Frankfurt, Germany/ TU Dresden, Germany",
+    "fullName": "Haralampos Hatzikirou"
   },
   "t-worrall": {
     "shortname": "T Worrall",
@@ -24318,23 +24379,26 @@
   "frem-cleves": {
     "shortname": "FREM Cleves",
     "photo": "/assets/avatars/gs/S9amR1oAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=S9amR1oAAAAJ",
+    "url": "https://orcid.org/0000-0003-0347-3199",
     "gsid": "S9amR1oAAAAJ",
-    "affiliation": ""
+    "affiliation": "Universidad del Tolima",
+    "fullName": "Félix Raúl Martínez Cleves"
   },
   "c-bodon": {
     "shortname": "C Bodon",
     "photo": "/assets/avatars/gs/6ddxzdgAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=6ddxzdgAAAAJ",
+    "url": "https://cv.hal.science/charles-bodon",
     "gsid": "6ddxzdgAAAAJ",
-    "affiliation": ""
+    "affiliation": "Université Paris 1 Panthéon Sorbonne",
+    "fullName": "Charles Bodon"
   },
   "b-class": {
     "shortname": "B Class",
     "photo": "/assets/avatars/gs/fHF2Fc8AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=fHF2Fc8AAAAJ",
+    "url": "https://tecfa.unige.ch/perso/class/",
     "gsid": "fHF2Fc8AAAAJ",
-    "affiliation": ""
+    "affiliation": "Unige",
+    "fullName": "Barbara Class"
   },
   "e-christopher": {
     "shortname": "E Christopher",
@@ -24348,56 +24412,64 @@
     "photo": "/assets/avatars/gs/k2cDdjIAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=k2cDdjIAAAAJ",
     "gsid": "k2cDdjIAAAAJ",
-    "affiliation": ""
+    "affiliation": "Manchester Metropolitan University",
+    "fullName": "Andrew Osborne"
   },
   "s-marsden": {
     "shortname": "S Marsden",
     "photo": "/assets/avatars/gs/j1dpSHEAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=j1dpSHEAAAAJ",
+    "url": "http://stuartmarsden.blogspot.co.uk/",
     "gsid": "j1dpSHEAAAAJ",
-    "affiliation": ""
+    "affiliation": "Manchester Metropolitan University",
+    "fullName": "Stuart Marsden"
   },
   "sm-griffiths": {
     "shortname": "SM Griffiths",
     "photo": "/assets/avatars/gs/M7rDitEAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=M7rDitEAAAAJ",
+    "url": "https://www.researchgate.net/profile/Sarah_Griffiths26",
     "gsid": "M7rDitEAAAAJ",
-    "affiliation": ""
+    "affiliation": "Lecturer, Manchester Metropolitan University",
+    "fullName": "Sarah M Griffiths"
   },
   "s-askegaard": {
     "shortname": "S Askegaard",
     "photo": "/assets/avatars/gs/d9uDlEwAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=d9uDlEwAAAAJ",
     "gsid": "d9uDlEwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor of marketing, University of Southern Denmark",
+    "fullName": "Søren Askegaard"
   },
   "f-tommasi": {
     "shortname": "F Tommasi",
     "photo": "/assets/avatars/gs/op5gjFYAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=op5gjFYAAAAJ",
     "gsid": "op5gjFYAAAAJ",
-    "affiliation": ""
+    "affiliation": "Dipartimento di Fisica e Astronomia, Università di Firenze",
+    "fullName": "Federico Tommasi"
   },
   "mj-buehler": {
     "shortname": "MJ Buehler",
     "photo": "/assets/avatars/gs/hWBTSksAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=hWBTSksAAAAJ",
+    "url": "https://meche.mit.edu/people/faculty/mbuehler@mit.edu",
     "gsid": "hWBTSksAAAAJ",
-    "affiliation": ""
+    "affiliation": "Massachusetts Institute of Technology",
+    "fullName": "Markus J. Buehler"
   },
   "nj-parlato": {
     "shortname": "NJ Parlato",
     "photo": "/assets/avatars/gs/70_jZv0AAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=70_jZv0AAAAJ",
     "gsid": "70_jZv0AAAAJ",
-    "affiliation": ""
+    "affiliation": "Researcher, UiT",
+    "fullName": "Nicholas Parlato"
   },
   "dj-harrison": {
     "shortname": "DJ Harrison",
     "photo": "/assets/avatars/gs/qlNi3AoAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=qlNi3AoAAAAJ",
     "gsid": "qlNi3AoAAAAJ",
-    "affiliation": ""
+    "affiliation": "Research Assistant Professor at the Hong Kong Catastrophic Risk Centre, Hong Kong",
+    "fullName": "David Jacob Harrison"
   },
   "fmi-varjabedian": {
     "shortname": "FMI Varjabédian",
@@ -24430,16 +24502,18 @@
   "v-van-wassenhove": {
     "shortname": "V van Wassenhove",
     "photo": "/assets/avatars/gs/c9JKGzoAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=c9JKGzoAAAAJ",
+    "url": "http://brainthemind.com/",
     "gsid": "c9JKGzoAAAAJ",
-    "affiliation": ""
+    "affiliation": "CEA, DRF/Joliot, NeuroSpin; INSERM, Cognitive Neuroimaging Unit; Univ. Paris-Saclay",
+    "fullName": "Virginie van Wassenhove"
   },
   "m-weckstroem": {
     "shortname": "M Weckström",
     "photo": "/assets/avatars/gs/CttINOkAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=CttINOkAAAAJ",
     "gsid": "CttINOkAAAAJ",
-    "affiliation": ""
+    "affiliation": "Tutkija, Helsingin yliopisto (filosofian, historian ja taiteiden tutkimuksen osasto)",
+    "fullName": "Markus Weckström"
   },
   "gi-kuzmina": {
     "shortname": "ГИ Кузьмина",
@@ -24465,7 +24539,8 @@
     "photo": "/assets/avatars/gs/Kq8k3VoAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=Kq8k3VoAAAAJ",
     "gsid": "Kq8k3VoAAAAJ",
-    "affiliation": ""
+    "affiliation": "Ricercatrice, Dipartimento di scienze politiche, Università di Pisa",
+    "fullName": "DANIELA TAFANI"
   },
   "s-cholakuzhi": {
     "shortname": "S Cholakuzhi",
@@ -24477,16 +24552,18 @@
   "n-haider": {
     "shortname": "N Haider",
     "photo": "/assets/avatars/gs/3ahQB8YAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=3ahQB8YAAAAJ",
+    "url": "https://jmi.ac.in/ACADEMICS/Departments/Department-Of-English/Faculty-Members/3804/Nishat_Haider",
     "gsid": "3ahQB8YAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor of English, Jamia Millia Islamia (Central) University",
+    "fullName": "Prof. Nishat Haider"
   },
   "g-gurudas": {
     "shortname": "G Gurudas",
     "photo": "/assets/avatars/gs/OcDulmgAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=OcDulmgAAAAJ",
     "gsid": "OcDulmgAAAAJ",
-    "affiliation": ""
+    "affiliation": "Unknown affiliation",
+    "fullName": "Gopika Gurudas"
   },
   "b-gazier": {
     "shortname": "B Gazier",
@@ -24526,16 +24603,18 @@
   "c-adami": {
     "shortname": "C Adami",
     "photo": "/assets/avatars/gs/VXM7wUMAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=VXM7wUMAAAAJ",
+    "url": "https://chrisadami.com/",
     "gsid": "VXM7wUMAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor of Microbiology, Genetics & Immunology, Physics & Astronomy, Michigan State University",
+    "fullName": "Christoph Adami"
   },
   "gd-umana": {
     "shortname": "GD Umaña",
     "photo": "/assets/avatars/gs/0RjdefMAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=0RjdefMAAAAJ",
+    "url": "https://orcid.org/0000-0002-4842-1387",
     "gsid": "0RjdefMAAAAJ",
-    "affiliation": ""
+    "affiliation": "Magíster en Filosofía de las Ciencias, Universidad de Santiago de Chile",
+    "fullName": "Gabriel Donoso-Umaña"
   },
   "m-lehotay": {
     "shortname": "M Lehotay",
@@ -24596,9 +24675,10 @@
   "oe-yilmaz-silverman": {
     "shortname": "Ö Yilmaz_Silverman",
     "photo": "/assets/avatars/gs/D0CH14IAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=D0CH14IAAAAJ",
+    "url": "https://ozlemmyilmaz.wordpress.com/",
     "gsid": "D0CH14IAAAAJ",
-    "affiliation": ""
+    "affiliation": "Michigan State University",
+    "fullName": "Özlem Yilmaz Silverman"
   },
   "l-guerrero": {
     "shortname": "L Guerrero",
@@ -24617,30 +24697,34 @@
   "gw-kim": {
     "shortname": "GW Kim",
     "photo": "/assets/avatars/gs/m2wjUd4AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=m2wjUd4AAAAJ",
+    "url": "https://urnava.com/",
     "gsid": "m2wjUd4AAAAJ",
-    "affiliation": ""
+    "affiliation": "Independent Researcher, URNAVA",
+    "fullName": "GeonWoo Kim"
   },
   "t-gebbie": {
     "shortname": "T Gebbie",
     "photo": "/assets/avatars/gs/LZ2QDiIAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=LZ2QDiIAAAAJ",
     "gsid": "LZ2QDiIAAAAJ",
-    "affiliation": ""
+    "affiliation": "Associate Professor, Department of Statistical Sciences, University of Cape Town",
+    "fullName": "Tim Gebbie"
   },
   "ah-adenuga": {
     "shortname": "AH Adenuga",
     "photo": "/assets/avatars/gs/kbzRJr4AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=kbzRJr4AAAAJ",
+    "url": "https://pure.qub.ac.uk/en/persons/adewale-adenuga",
     "gsid": "kbzRJr4AAAAJ",
-    "affiliation": ""
+    "affiliation": "Queens University Belfast",
+    "fullName": "Adenuga, Adewale Henry, PhD"
   },
   "w-huang": {
     "shortname": "W Huang",
     "photo": "/assets/avatars/gs/IGZ4IOMAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=IGZ4IOMAAAAJ",
+    "url": "http://huang-wanhong.com/",
     "gsid": "IGZ4IOMAAAAJ",
-    "affiliation": ""
+    "affiliation": "Serendip Commons Society",
+    "fullName": "Wanhong HUANG"
   },
   "cj-clark": {
     "shortname": "CJ Clark",
@@ -24659,9 +24743,10 @@
   "h-xu": {
     "shortname": "H Xu",
     "photo": "/assets/avatars/gs/CcOsCzwAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=CcOsCzwAAAAJ",
+    "url": "https://x-hydrogen.github.io/en.html",
     "gsid": "CcOsCzwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Harvard University",
+    "fullName": "Hengyue Xu"
   },
   "cv-campanharo": {
     "shortname": "CV Campanharo",
@@ -24675,14 +24760,16 @@
     "photo": "/assets/avatars/gs/9-0vJ4gAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=9-0vJ4gAAAAJ",
     "gsid": "9-0vJ4gAAAAJ",
-    "affiliation": ""
+    "affiliation": "Université de Nice Sophia antipolis",
+    "fullName": "Joseph Kouneiher"
   },
   "t-deacon": {
     "shortname": "T Deacon",
     "photo": "/assets/avatars/gs/9kGsyTwAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=9kGsyTwAAAAJ",
     "gsid": "9kGsyTwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor of anthropology and cognitive science",
+    "fullName": "Terrence W. DEACON"
   },
   "j-shaub": {
     "shortname": "J Shaub",
@@ -24701,16 +24788,18 @@
   "b-prakash": {
     "shortname": "B Prakash",
     "photo": "/assets/avatars/gs/Fr3d0jwAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=Fr3d0jwAAAAJ",
+    "url": "https://www.jnu.ac.in/content/bprakash",
     "gsid": "Fr3d0jwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Assistant Professor, Jawaharlal Nehru University, New Delhi",
+    "fullName": "Brahma Prakash"
   },
   "d-berkla": {
     "shortname": "D Berkla",
     "photo": "/assets/avatars/gs/oe5bvLEAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=oe5bvLEAAAAJ",
+    "url": "https://fractalsentience.org/",
     "gsid": "oe5bvLEAAAAJ",
-    "affiliation": ""
+    "affiliation": "Fractal Sentience (Independent Research)",
+    "fullName": "Dennis Berkla"
   },
   "m-jalali": {
     "shortname": "M Jalali",
@@ -24729,16 +24818,18 @@
   "i-tsiokos": {
     "shortname": "I Tsiokos",
     "photo": "/assets/avatars/gs/2btDorkAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=2btDorkAAAAJ",
+    "url": "https://www.emergencecalculus.com/",
     "gsid": "2btDorkAAAAJ",
-    "affiliation": ""
+    "affiliation": "Researcher at Automorph Inc.",
+    "fullName": "Ioannis Tsiokos"
   },
   "m-mangalam": {
     "shortname": "M Mangalam",
     "photo": "/assets/avatars/gs/53FvDhwAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=53FvDhwAAAAJ",
+    "url": "http://www.madhurmangalam.com/",
     "gsid": "53FvDhwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Department of Biomechanics, University of Nebraska at Omaha",
+    "fullName": "Madhur MANGALAM, Ph.D., Homo technicus, preparing for posthumous"
   },
   "ta-hunt": {
     "shortname": "TA Hunt",
@@ -24750,9 +24841,10 @@
   "jc-de-mattos": {
     "shortname": "JC de Mattos",
     "photo": "/assets/avatars/gs/n7ffMh8AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=n7ffMh8AAAAJ",
+    "url": "https://virtuesu.com/",
     "gsid": "n7ffMh8AAAAJ",
-    "affiliation": ""
+    "affiliation": "Philosophy of Virtues Research Programme",
+    "fullName": "José Caetano de Mattos"
   },
   "f-tabary": {
     "shortname": "F Tabary",
@@ -24766,7 +24858,8 @@
     "photo": "/assets/avatars/gs/hLxRH3kAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=hLxRH3kAAAAJ",
     "gsid": "hLxRH3kAAAAJ",
-    "affiliation": ""
+    "affiliation": "MCA, Université de Djelfa",
+    "fullName": "Nadji BELKHEIRI"
   },
   "h-jiang": {
     "shortname": "H Jiang",
@@ -24813,23 +24906,26 @@
   "f-lueders": {
     "shortname": "F Lüders",
     "photo": "/assets/avatars/gs/xE3c6ecAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=xE3c6ecAAAAJ",
+    "url": "https://www-angiologie--muenster-de.translate.goog/florian-lueders/?_x_tr_sl=de&_x_tr_tl=en&_x_tr_hl=de&_x_tr_pto=wapp&_x_tr_sch=http",
     "gsid": "xE3c6ecAAAAJ",
-    "affiliation": ""
+    "affiliation": "Vascular Medicine Ambulance Münster (GMA), Head of Department",
+    "fullName": "Florian Lüders"
   },
   "t-speed": {
     "shortname": "T Speed",
     "photo": "/assets/avatars/gs/-hBLHdoAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=-hBLHdoAAAAJ",
+    "url": "https://timothy-speed.org/",
     "gsid": "-hBLHdoAAAAJ",
-    "affiliation": ""
+    "affiliation": "Independent Researcher - Neurodivergent Epistemology, Systems Theory (ORCID: 0009-0002-0143-5949)",
+    "fullName": "Timothy Speed"
   },
   "p-mukherjee": {
     "shortname": "P Mukherjee",
     "photo": "/assets/avatars/gs/luke9AQAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=luke9AQAAAAJ",
     "gsid": "luke9AQAAAAJ",
-    "affiliation": ""
+    "affiliation": "Harvard University",
+    "fullName": "Prithwish Mukherjee"
   },
   "c-giada-fp": {
     "shortname": "C Giada FP",
@@ -24841,16 +24937,18 @@
   "l-fanfarillo": {
     "shortname": "L Fanfarillo",
     "photo": "/assets/avatars/gs/bO8vmpMAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=bO8vmpMAAAAJ",
+    "url": "http://laurafanfarillo.wordpress.com/",
     "gsid": "bO8vmpMAAAAJ",
-    "affiliation": ""
+    "affiliation": "Institute of Complex Systems ISC-CNR",
+    "fullName": "Laura Fanfarillo"
   },
   "b-vidiella": {
     "shortname": "B Vidiella",
     "photo": "/assets/avatars/gs/tgMhkysAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=tgMhkysAAAAJ",
+    "url": "http://www.vidiella.science/",
     "gsid": "tgMhkysAAAAJ",
-    "affiliation": ""
+    "affiliation": "CNRS, Experimental Ecology Station at Moulis",
+    "fullName": "Blai Vidiella Rocamora (ORCID: 0000-0002-4819-7047)"
   },
   "as-springer": {
     "shortname": "AS SPRINGER",
@@ -24862,9 +24960,10 @@
   "g-diez": {
     "shortname": "G Diez",
     "photo": "/assets/avatars/gs/3dy4yYgAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=3dy4yYgAAAAJ",
+    "url": "http://www.nirakara.com/",
     "gsid": "3dy4yYgAAAAJ",
-    "affiliation": ""
+    "affiliation": "Nirakara Lab",
+    "fullName": "Gustavo G. Diez"
   },
   "vg-mayordomo": {
     "shortname": "VG Mayordomo",
@@ -24883,16 +24982,18 @@
   "g-nicoletti": {
     "shortname": "G Nicoletti",
     "photo": "/assets/avatars/gs/PVA6lnMAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=PVA6lnMAAAAJ",
+    "url": "http://giorgionicoletti.github.io/",
     "gsid": "PVA6lnMAAAAJ",
-    "affiliation": ""
+    "affiliation": "Postdoctoral Researcher, ICTP",
+    "fullName": "Giorgio Nicoletti"
   },
   "r-fernandez": {
     "shortname": "R Fernández",
     "photo": "/assets/avatars/gs/lJvkiMIAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=lJvkiMIAAAAJ",
+    "url": "http://www.metazomics.com/",
     "gsid": "lJvkiMIAAAAJ",
-    "affiliation": ""
+    "affiliation": "Group Leader, Institute of Evolutionary Biology (CSIC-UPF)",
+    "fullName": "Rosa Fernández"
   },
   "q-porter": {
     "shortname": "Q Porter",
@@ -24904,9 +25005,10 @@
   "s-watson": {
     "shortname": "S Watson",
     "photo": "/assets/avatars/gs/6SuK584AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=6SuK584AAAAJ",
+    "url": "https://www.educ.cam.ac.uk/people/staff/watson/",
     "gsid": "6SuK584AAAAJ",
-    "affiliation": ""
+    "affiliation": "Associate Professor , Faculty of Education, University of Cambridge",
+    "fullName": "Steven Watson"
   },
   "wei-song": {
     "shortname": "WEI SONG",
@@ -24918,16 +25020,18 @@
   "ca-beasley": {
     "shortname": "CA Beasley",
     "photo": "/assets/avatars/gs/0iKDdVwAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=0iKDdVwAAAAJ",
+    "url": "http://charlesbeasley.com/",
     "gsid": "0iKDdVwAAAAJ",
-    "affiliation": ""
+    "affiliation": "NYU Center for Mind, Ethics, and Policy",
+    "fullName": "Charles Aaron Beasley"
   },
   "j-ni": {
     "shortname": "J Ni",
     "photo": "/assets/avatars/gs/mrbs1sUAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=mrbs1sUAAAAJ",
     "gsid": "mrbs1sUAAAAJ",
-    "affiliation": ""
+    "affiliation": "Nanjing Agricultural University",
+    "fullName": "Junwei Ni"
   },
   "h-torkaman": {
     "shortname": "H Torkaman",
@@ -24946,9 +25050,10 @@
   "gfp-coleandro": {
     "shortname": "GFP Coleandro",
     "photo": "/assets/avatars/gs/davbIoMAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=davbIoMAAAAJ",
+    "url": "https://www.unibo.it/sitoweb/giada.coleandro2",
     "gsid": "davbIoMAAAAJ",
-    "affiliation": ""
+    "affiliation": "Research Fellow, Free University of Bozen-Bolzano",
+    "fullName": "Giada F. P. Coleandro"
   },
   "gm-cota": {
     "shortname": "GM Cota",
@@ -24962,14 +25067,16 @@
     "photo": "/assets/avatars/gs/qC2w-eMAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=qC2w-eMAAAAJ",
     "gsid": "qC2w-eMAAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Zurich, University of Freiburg",
+    "fullName": "Daniel Meling"
   },
   "s-di-matteo": {
     "shortname": "S Di Matteo",
     "photo": "/assets/avatars/gs/zaw5DKoAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=zaw5DKoAAAAJ",
     "gsid": "zaw5DKoAAAAJ",
-    "affiliation": ""
+    "affiliation": "Department of  Immunology IRCCS Bambino Gesù Children's Hospital Viale di San Paolo 15,00146 - Rome",
+    "fullName": "Sabina Di Matteo"
   },
   "d-gnocchi": {
     "shortname": "D Gnocchi",
@@ -24981,23 +25088,26 @@
   "dr-guilbeault": {
     "shortname": "DR Guilbeault",
     "photo": "/assets/avatars/gs/PDZ9tyAAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=PDZ9tyAAAAAJ",
+    "url": "https://www.gsb.stanford.edu/faculty-research/faculty/douglas-guilbeault",
     "gsid": "PDZ9tyAAAAAJ",
-    "affiliation": ""
+    "affiliation": "Graduate School of Business, Stanford University",
+    "fullName": "Douglas Guilbeault"
   },
   "bs-desikan": {
     "shortname": "BS Desikan",
     "photo": "/assets/avatars/gs/JSMnASoAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=JSMnASoAAAAJ",
+    "url": "https://www.oii.ox.ac.uk/people/profiles/bhargav-srinivasa-desikan/",
     "gsid": "JSMnASoAAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Oxford",
+    "fullName": "Bhargav Srinivasa Desikan"
   },
   "ja-evans": {
     "shortname": "JA Evans",
     "photo": "/assets/avatars/gs/kV4N4zoAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=kV4N4zoAAAAJ",
+    "url": "https://sociology.uchicago.edu/directory/James-A-Evans",
     "gsid": "kV4N4zoAAAAJ",
-    "affiliation": ""
+    "affiliation": "Max Palevsky Professor of Sociology & Data Science, University of Chicago",
+    "fullName": "James Evans"
   },
   "n-fujie": {
     "shortname": "N Fujie",
@@ -25011,14 +25121,16 @@
     "photo": "/assets/avatars/gs/496rAIwAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=496rAIwAAAAJ",
     "gsid": "496rAIwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Cardiff University",
+    "fullName": "Kez Cleal"
   },
   "l-pessoa": {
     "shortname": "L Pessoa",
     "photo": "/assets/avatars/gs/I6jX8VUAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=I6jX8VUAAAAJ",
+    "url": "http://emotioncognition.org/",
     "gsid": "I6jX8VUAAAAJ",
-    "affiliation": ""
+    "affiliation": "Department of Psychology and Maryland Neuroimaging Center, University of Maryland, College Park",
+    "fullName": "Luiz Pessoa"
   },
   "am-oteo": {
     "shortname": "AM Oteo",
@@ -25030,9 +25142,10 @@
   "al-aguero": {
     "shortname": "AL Aguero",
     "photo": "/assets/avatars/gs/qU9QzIQAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=qU9QzIQAAAAJ",
+    "url": "https://www.researchgate.net/profile/Al-Aguero/",
     "gsid": "qU9QzIQAAAAJ",
-    "affiliation": ""
+    "affiliation": "Binghamton University",
+    "fullName": "Al Aguero"
   },
   "cf-dietz": {
     "shortname": "CF Dietz",
@@ -25044,16 +25157,18 @@
   "m-moldoveanu": {
     "shortname": "M Moldoveanu",
     "photo": "/assets/avatars/gs/OSwFMfQAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=OSwFMfQAAAAJ",
+    "url": "http://www.mihneamoldoveanu.com/",
     "gsid": "OSwFMfQAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor, University of Toronto",
+    "fullName": "Mihnea Moldoveanu"
   },
   "p-krauss": {
     "shortname": "P Krauss",
     "photo": "/assets/avatars/gs/WRThjRAAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=WRThjRAAAAAJ",
+    "url": "http://www.patrick-krauss.de/",
     "gsid": "WRThjRAAAAAJ",
-    "affiliation": ""
+    "affiliation": "PostDoc, University Hospital Mannheim, University Heidelberg",
+    "fullName": "Patrick Krauss"
   },
   "f-liu": {
     "shortname": "F Liu",
@@ -25081,14 +25196,16 @@
     "photo": "/assets/avatars/gs/7DIkYr0AAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=7DIkYr0AAAAJ",
     "gsid": "7DIkYr0AAAAJ",
-    "affiliation": ""
+    "affiliation": "Universidade Federal do Rio de Janeiro",
+    "fullName": "Leonardo De Marchi"
   },
   "r-varman": {
     "shortname": "R Varman",
     "photo": "/assets/avatars/gs/gQKR6HUAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=gQKR6HUAAAAJ",
     "gsid": "gQKR6HUAAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Birmingham",
+    "fullName": "Rohit Varman"
   },
   "w-griffin-iii": {
     "shortname": "W Griffin III",
@@ -25114,16 +25231,18 @@
   "s-leijnen": {
     "shortname": "S Leijnen",
     "photo": "/assets/avatars/gs/rgnWb8AAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=rgnWb8AAAAAJ",
+    "url": "https://www.internationalhu.com/research/researchers/stefan-leijnen",
     "gsid": "rgnWb8AAAAAJ",
-    "affiliation": ""
+    "affiliation": "Professor at HU University of Applied Sciences",
+    "fullName": "Stefan Leijnen"
   },
   "bn-ametaj": {
     "shortname": "BN Ametaj",
     "photo": "/assets/avatars/gs/sOBkHMwAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=sOBkHMwAAAAJ",
+    "url": "https://www.ualberta.ca/agriculture-life-environment-sciences/about-us/facultylecturer-directory/burim-ametaj",
     "gsid": "sOBkHMwAAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Alberta",
+    "fullName": "Burim Ametaj"
   },
   "y-xing": {
     "shortname": "Y Xing",
@@ -25142,30 +25261,34 @@
   "tm-moore": {
     "shortname": "TM Moore",
     "photo": "/assets/avatars/gs/TlO7ZTsAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=TlO7ZTsAAAAJ",
+    "url": "https://mooremetrics.com/",
     "gsid": "TlO7ZTsAAAAJ",
-    "affiliation": ""
+    "affiliation": "Research Assistant Professor, University of Pennsylvania",
+    "fullName": "Tyler M. Moore"
   },
   "e-brezovec": {
     "shortname": "E Brezovec",
     "photo": "/assets/avatars/gs/JIQldYwAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=JIQldYwAAAAJ",
     "gsid": "JIQldYwAAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Zagreb Faculty of Croatian Studies",
+    "fullName": "Erik Brezovec"
   },
   "a-podlutsky": {
     "shortname": "A Podlutsky",
     "photo": "/assets/avatars/gs/06BzUPEAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=06BzUPEAAAAJ",
     "gsid": "06BzUPEAAAAJ",
-    "affiliation": ""
+    "affiliation": "LECOM, Lake Erie College of Ostiopathic Medicine",
+    "fullName": "Andrej Podlutsky"
   },
   "j-satinover": {
     "shortname": "J Satinover",
     "photo": "/assets/avatars/gs/BaMzyqoAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=BaMzyqoAAAAJ",
+    "url": "http://sterlinginstitute.org/",
     "gsid": "BaMzyqoAAAAJ",
-    "affiliation": ""
+    "affiliation": "Managing Director, Sterling Institute of Neuropsychiatry and Behavioral Medicine",
+    "fullName": "J Satinover"
   },
   "d-garrido": {
     "shortname": "D Garrido",
@@ -25184,9 +25307,10 @@
   "n-musaget": {
     "shortname": "N Musaget",
     "photo": "/assets/avatars/gs/FrWzs34AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=FrWzs34AAAAJ",
+    "url": "https://navimusaget.github.io/",
     "gsid": "FrWzs34AAAAJ",
-    "affiliation": ""
+    "affiliation": "Independent Researcher",
+    "fullName": "Navi Musaget"
   },
   "gs-zhou": {
     "shortname": "GS Zhou",
@@ -25205,23 +25329,26 @@
   "jp-de-magalhaes": {
     "shortname": "JP de Magalhães",
     "photo": "/assets/avatars/gs/DZdgRE4AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=DZdgRE4AAAAJ",
+    "url": "https://rejuvenomicslab.com/",
     "gsid": "DZdgRE4AAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Birmingham",
+    "fullName": "João Pedro de Magalhães"
   },
   "b-rochat": {
     "shortname": "B Rochat",
     "photo": "/assets/avatars/gs/bW9ZX4sAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=bW9ZX4sAAAAJ",
     "gsid": "bW9ZX4sAAAAJ",
-    "affiliation": ""
+    "affiliation": "University of Lausanne, University Hospital of Lausanne",
+    "fullName": "Bertrand Rochat"
   },
   "a-palessandro": {
     "shortname": "A Palessandro",
     "photo": "/assets/avatars/gs/lltHOJ4AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=lltHOJ4AAAAJ",
+    "url": "https://www.andreapalessandro.com/",
     "gsid": "lltHOJ4AAAAJ",
-    "affiliation": ""
+    "affiliation": "Società Italiana di Fisica",
+    "fullName": "Andrea Palessandro"
   },
   "w-stegemann": {
     "shortname": "W Stegemann",
@@ -25233,9 +25360,10 @@
   "pfmj-verschure": {
     "shortname": "PFMJ Verschure",
     "photo": "/assets/avatars/gs/LKeEO5MAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=LKeEO5MAAAAJ",
+    "url": "http://specs-lab.com/",
     "gsid": "LKeEO5MAAAAJ",
-    "affiliation": ""
+    "affiliation": "Universidad Miguel Hernandez de Elche",
+    "fullName": "Paul Verschure"
   },
   "m-vrabec": {
     "shortname": "M Vrabec",
@@ -25256,21 +25384,24 @@
     "photo": "/assets/avatars/gs/i4yjrToAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=i4yjrToAAAAJ",
     "gsid": "i4yjrToAAAAJ",
-    "affiliation": ""
+    "affiliation": "The University of Tokyo",
+    "fullName": "Atsushi Masumori"
   },
   "f-loregian": {
     "shortname": "F LOREGIAN",
     "photo": "/assets/avatars/gs/Jj_0mHgAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=Jj_0mHgAAAAJ",
+    "url": "http://tetrapharmakon.github.io/",
     "gsid": "Jj_0mHgAAAAJ",
-    "affiliation": ""
+    "affiliation": "Tallinna Tehnikaülikooli Küberneetika Instituut",
+    "fullName": "Fosco Loregian"
   },
   "ajl-diaz": {
     "shortname": "AJL DÍAZ",
     "photo": "/assets/avatars/gs/qHRB8YAAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=qHRB8YAAAAAJ",
+    "url": "https://twitter.com/amahury0",
     "gsid": "qHRB8YAAAAAJ",
-    "affiliation": ""
+    "affiliation": "Universidad Nacional Autónoma de México",
+    "fullName": "Amahury Jafet López Díaz"
   },
   "s-maley": {
     "shortname": "S MALEY",
@@ -25289,9 +25420,10 @@
   "b-beasley": {
     "shortname": "B Beasley",
     "photo": "/assets/avatars/gs/jyxYJ_0AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=jyxYJ_0AAAAJ",
+    "url": "http://www.brandonbeasley.net/",
     "gsid": "jyxYJ_0AAAAJ",
-    "affiliation": ""
+    "affiliation": "Department of Philosophy, University of Calgary; Department of Humanities, Mount Royal University",
+    "fullName": "Brandon Beasley"
   },
   "ol-lamiral": {
     "shortname": "OL Lamiral",
@@ -25317,9 +25449,10 @@
   "w-haverkamp": {
     "shortname": "W Haverkamp",
     "photo": "/assets/avatars/gs/YzixFggAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=YzixFggAAAAJ",
+    "url": "http://www.dhzc-charite.de/",
     "gsid": "YzixFggAAAAJ",
-    "affiliation": ""
+    "affiliation": "German Heart Center Charité",
+    "fullName": "Wilhelm Haverkamp"
   },
   "g-cucina": {
     "shortname": "G Cucina",
@@ -25333,7 +25466,8 @@
     "photo": "/assets/avatars/gs/yiSoLq8AAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=yiSoLq8AAAAJ",
     "gsid": "yiSoLq8AAAAJ",
-    "affiliation": ""
+    "affiliation": "Student, Sapienza Università di Roma",
+    "fullName": "Emanuele Galante"
   },
   "e-kamerer": {
     "shortname": "E Kamerer",
@@ -25347,7 +25481,8 @@
     "photo": "/assets/avatars/gs/wNO_W9UAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=wNO_W9UAAAAJ",
     "gsid": "wNO_W9UAAAAJ",
-    "affiliation": ""
+    "affiliation": "Philosophy & Music professor, University of Buenos Aires (UBA), Tres de Febrero (UNTREF)",
+    "fullName": "Juan Vila"
   },
   "fn-en-tegnologie": {
     "shortname": "FN en Tegnologie",
@@ -25373,9 +25508,10 @@
   "g-reali": {
     "shortname": "G Reali",
     "photo": "/assets/avatars/gs/rNGty0YAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=rNGty0YAAAAJ",
+    "url": "https://sites.google.com/view/giancarloreali",
     "gsid": "rNGty0YAAAAJ",
-    "affiliation": ""
+    "affiliation": "Bright Solutions S.r.l.",
+    "fullName": "Giancarlo Reali"
   },
   "gkd-rader": {
     "shortname": "GKD Rader",
@@ -25388,8 +25524,9 @@
     "shortname": "P Lacour",
     "photo": "/assets/avatars/gs/XotOR50AAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=XotOR50AAAAJ",
-    "affiliation": "",
-    "gsid": "XotOR50AAAAJ"
+    "affiliation": "Professor of Digital Health, IB university of health science",
+    "gsid": "XotOR50AAAAJ",
+    "fullName": "Philipp Lacour"
   },
   "u-ploeckinger": {
     "shortname": "U Plöckinger",
@@ -25408,23 +25545,26 @@
   "f-arci": {
     "shortname": "F Arci",
     "photo": "/assets/avatars/gs/ijorUr4AAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=ijorUr4AAAAJ",
+    "url": "https://d-zombie.ai/",
     "gsid": "ijorUr4AAAAJ",
-    "affiliation": ""
+    "affiliation": "Independent researcher, D-Zombie.ai",
+    "fullName": "Francesco Arci"
   },
   "dh-lange": {
     "shortname": "DH Lange",
     "photo": "/assets/avatars/gs/6HRokxIAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=6HRokxIAAAAJ",
     "gsid": "6HRokxIAAAAJ",
-    "affiliation": ""
+    "affiliation": "Associate Research Fellow, Dept. ECE, Technion - IIT",
+    "fullName": "Daniel H. Lange"
   },
   "oey-silverman": {
     "shortname": "ÖY Silverman",
     "photo": "/assets/avatars/gs/D0CH14IAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=D0CH14IAAAAJ",
+    "url": "https://ozlemmyilmaz.wordpress.com/",
     "gsid": "D0CH14IAAAAJ",
-    "affiliation": ""
+    "affiliation": "Michigan State University",
+    "fullName": "Özlem Yilmaz Silverman"
   },
   "myu-samarin": {
     "shortname": "МЮ САМАРИН",
@@ -25438,7 +25578,8 @@
     "photo": "/assets/avatars/gs/28FavDwAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=28FavDwAAAAJ",
     "gsid": "28FavDwAAAAJ",
-    "affiliation": ""
+    "affiliation": "Аспірант Сумський Національний Аграрний Університет",
+    "fullName": "Женя Власенко"
   },
   "s-shevchenko": {
     "shortname": "S Shevchenko",
@@ -25459,7 +25600,8 @@
     "photo": "/assets/avatars/gs/Dn1ofkEAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=Dn1ofkEAAAAJ",
     "gsid": "Dn1ofkEAAAAJ",
-    "affiliation": ""
+    "affiliation": "South Australian R&D Institute",
+    "fullName": "Victor Sadras"
   },
   "b-mudge": {
     "shortname": "B Mudge",
@@ -25473,28 +25615,32 @@
     "photo": "/assets/avatars/gs/la3p2-oAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=la3p2-oAAAAJ",
     "gsid": "la3p2-oAAAAJ",
-    "affiliation": ""
+    "affiliation": "South Australian Research and Development Institute",
+    "fullName": "Peter Hayman"
   },
   "hr-karbalaei-heidari": {
     "shortname": "HR Karbalaei-Heidari",
     "photo": "/assets/avatars/gs/xLzmtmMAAAAJ.jpg",
     "url": "https://scholar.google.fr/citations?user=xLzmtmMAAAAJ",
     "gsid": "xLzmtmMAAAAJ",
-    "affiliation": ""
+    "affiliation": "PhD in Biochemistry, University of Manitoba",
+    "fullName": "Hamid Reza Karbalaei-Heidari"
   },
   "n-budisa": {
     "shortname": "N Budisa",
     "photo": "/assets/avatars/gs/Kz2wM8YAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=Kz2wM8YAAAAJ",
+    "url": "http://chemsynbio.com/new/output/index.html",
     "gsid": "Kz2wM8YAAAAJ",
-    "affiliation": ""
+    "affiliation": "Tier 1 Canada Research Chair in Chemical Synthetic Biology, University of Manitoba, Canada",
+    "fullName": "Nediljko (Ned) Budisa"
   },
   "t-gruica": {
     "shortname": "T Gruica",
     "photo": "/assets/avatars/gs/P-gD21kAAAAJ.jpg",
-    "url": "https://scholar.google.fr/citations?user=P-gD21kAAAAJ",
+    "url": "https://www.researchgate.net/profile/Toma-Gruica-2",
     "gsid": "P-gD21kAAAAJ",
-    "affiliation": ""
+    "affiliation": "Dr. Franjo Tuđman Defense and Security University",
+    "fullName": "Toma Gruica"
   },
   "hja-kuo": {
     "shortname": "HJA Kuo",
