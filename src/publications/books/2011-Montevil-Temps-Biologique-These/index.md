@@ -4,15 +4,17 @@ noToc: false
 hasFullText: false
 noAnchor: true
 lang: fr
-tags: 
+tags:
     - time
     - criticality
-    - symmetry
     - scales
-    - fractals
-    - epistemology
-    - space-time
     - closure
+    - symmetries
+    - protention
+    - variability
+    - historicity
+    - measurement
+    - anti-entropy
 tweets_mentions:
   - "129935666430746624"
 ---

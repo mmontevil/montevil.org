@@ -4,15 +4,16 @@ illust: cover.png
 hasFullText: false
 noToc: false
 noAnchor: true
-tags: 
+tags:
     - time
-    - criticality
-    - symmetry
     - scales
-    - fractals
     - evolution
-    - allometry
     - epistemology
+    - symmetries
+    - protention
+    - variability
+    - criticality
+    - anti-entropy
 tweets_mentions:
   - "426348242537054208"
   - "427305343132389376"

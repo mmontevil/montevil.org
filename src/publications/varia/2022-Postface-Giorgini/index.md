@@ -6,6 +6,11 @@ hasFullText: true
 typepub: commentary 
 lang: fr
 illust: La-revolution-contributive.jpg
+tags:
+  - contributive research
+  - epistemology
+  - anthropocene
+  - knowledge
 ---
 
 # Postface

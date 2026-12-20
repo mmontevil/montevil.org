@@ -8,12 +8,9 @@ eleventyNavigation:
   order: 2
 illustration: 
   src: /posts/Sama-Doc/sama1.png
-tags: 
-  - computer software
-  - image analysis
-  - image processing
+tags:
+  - software
   - morphometry
-  - open source software
 ---
 
 
