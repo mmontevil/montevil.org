@@ -4,4 +4,4 @@ label: entropocene
 
 Stiegler’s concept of an era dominated by entropy increase and its remedies.
 
-Reference publication : [[ref:2019-SM-Entretien-Entropie-1]]
+Reference publication : [[ref:2021-Montevil-Stiegler-Sciences-Entropocene]]

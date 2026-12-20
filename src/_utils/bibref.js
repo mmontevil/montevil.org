@@ -22,9 +22,12 @@ function build() {
       else if (/index\.(njk|md)$/.test(e.name)) {
         const rel = path.relative(path.join(root, "src"), q).replace(/\/index\.(njk|md)$/, "");
         const key = rel.split("/").pop();
+        // a key can exist in several types (e.g. an article and its varia software
+        // page): keep the canonical publication, articles first
+        const rank = ["articles", "chapters", "books", "varia"].indexOf(rel.split("/")[1]);
         const entry = map.get(key);
-        if (entry) entry.url = "/" + rel + "/";
-        else map.set(key, { title: key, url: "/" + rel + "/" });
+        if (!entry) map.set(key, { title: key, url: "/" + rel + "/", rank });
+        else if (rank > -1 && rank < (entry.rank ?? 99)) { entry.url = "/" + rel + "/"; entry.rank = rank; }
       }
     }
   };
