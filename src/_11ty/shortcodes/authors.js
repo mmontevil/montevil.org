@@ -2,7 +2,7 @@
 import fs from "fs";
 import fetch from "node-fetch";
 import memoize from "memoize";
-import slugify from "@sindresorhus/slugify";
+import slugify from "../../_utils/slugify.js";
 import { anchorSvg, findOrigin } from "./addAutoref.js";
 import { readFromCache, writeToCache } from "../../_utils/cache.js";
 

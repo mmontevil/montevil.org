@@ -18,7 +18,7 @@ abstract: "The \"Contributive Clinic\" workshop is an experimental set-up that I
 pagination: { data: "localesEn", size: 1, alias: "locale" }
 ---
 
-{% from "macros/itemCard.njk" import itemCard %}
+{% from "macros/itemCard.njk" import itemCard with context %}
 {% for article in collections.talksall| sortByOrder| reverse%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Current">Current</h2>
@@ -34,7 +34,7 @@ pagination: { data: "localesEn", size: 1, alias: "locale" }
   {% endif %}
 {% endfor %}
 
-{% from "macros/itemCard.njk" import itemCard %}
+{% from "macros/itemCard.njk" import itemCard with context %}
 {% for article in collections.linksall| sortByOrder| reverse%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Components">Components</h2>

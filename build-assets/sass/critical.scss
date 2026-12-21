@@ -350,19 +350,6 @@ video{
   background-color: transparent;
 }
 
-.giphy {
-  margin: var(--gap-xl) auto;
-  padding: 0;
-
-  video {
-    display: block;
-
-    width: 500px;
-    max-width: 100%;
-    margin: 0 auto;
-  }
-}
-
 iframe {
   width: 100%;
 }
@@ -878,10 +865,6 @@ a.anchorlink{
 
   fill: currentColor;
 }
-
-
-
-
 
 
 

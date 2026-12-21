@@ -67,7 +67,7 @@ More generally, to carry out this work, the program's approach will be resolutel
 </section>
 
 
-{% from "macros/itemCard.njk" import itemCard %}
+{% from "macros/itemCard.njk" import itemCard with context %}
 {% for article in collections.talksall| sortByOrder| reverse%}
   {% if loop.first%}
         <h2   class="wrap titleDiag titleDiag2" id="Current">Current</h2>

@@ -4,7 +4,7 @@ title: Archives
 isArchive: true
 css: ["page-archives.css"]
 ---
-{% from "macros/itemCard.njk" import itemCard %}
+{% from "macros/itemCard.njk" import itemCard with context %}
 
 {# URL shape: [/fr]/archive/<lang>/<type>/<year>/ #}
 {% set urlSeg = page.url | split("/") %}

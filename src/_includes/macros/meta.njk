@@ -74,7 +74,7 @@
   {% set comma = joiner(", ") %}
   {%- for tag in item.data.tags -%}
           {{ comma() }}
-          <a href="/tags/{{ tag | slugify }}/" rel="tag" class="p-category metalink">{{ tag | tagLabel(lang) }}</a>
+          {% tagLink tag, lang %}
           {%- if loop.first%}</span>{%endif-%}
   {%- endfor -%}
       </li>

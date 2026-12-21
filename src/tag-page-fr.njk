@@ -13,4 +13,5 @@ eleventyComputed:
   title: Contenu étiqueté “{{ tag.tag | tagLabel(locale.code) }}”
 permalink: "{{ ('/tags/' ~ tag.slug ~ '/') | vurl(locale) }}"
 ---
+
 {% include "tag-page-body.njk" %}

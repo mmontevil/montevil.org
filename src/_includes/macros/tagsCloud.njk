@@ -8,7 +8,7 @@
   {% set maxOpacity = 1 %}
 <ol class="tagscloud__tags snapper">
   {% for tag in tags %}
-  {% set tagUrl %}/tags/{{ tag.tag | slugify }}/{% endset %}
+  {% set t = tag.tag | tagRef(lang) %}
     {% set fontSize = (maxSize - minSize) * tag.factor + minSize %}
     {% set fontWeight = (((maxWeight - minWeight) * tag.factor + minWeight)//100)*100 %}
     {% set fontOpa = (maxOpacity - minOpacity) * tag.factor + minOpacity %}
@@ -23,9 +23,9 @@
     {% if tag.factor <0.125 %}{% set classcolor = "tag8" %} {% endif%}
 
   <li class="tag_item">
-    <a href="{{ tagUrl }}" 
+    <a href="{{ t.url }}" 
       class="tag0 {{classcolor}}"
-      aria-label="{{ tag.number }} content{% if tag.number > 1 %}s{% endif %} with tag {{ tag.tag }}"
+      aria-label="{{ tag.number }} content{% if tag.number > 1 %}s{% endif %} with tag {{ t.label }}"
       data-number="{{ tag.number }}"
       style="
         font-size: calc({{ fontSize | round(2) }}* var(--font-size-m));
@@ -34,7 +34,7 @@
         margin-top: {{marginv | round(2)}}em;
         margin-bottom: {{marginv | round(2)}}em;
         "
-      rel="tag">{{ tag.tag | tagLabel(lang) }}</a> 
+      rel="tag">{{ t.label }}</a> 
   </li>
   {% endfor %}
 </ol>

@@ -9,7 +9,7 @@ const isHtml = (outputPath) => outputPath?.endsWith(".html");
 // must not be prefixed with /fr on the French version of a page.
 const ROOT_ONLY_PREFIX = /^(assets|css|js)\//;
 const ROOT_ONLY_FILE =
-  /^(\.well-known\/|(favicon|manifest\.webmanifest|sitemap\.xml|_redirects|_headers|robots\.txt|humans\.txt|opensearch\.xml|service-worker\.js(\.map)?|workbox-[^/]*|404\.html|offline(-fallback)?\.html)$)/;
+  /^(\.well-known\/|(favicon|manifest\.webmanifest|sitemap\.xml|_redirects|_headers|robots\.txt|humans\.txt|opensearch\.xml|service-worker\.js(\.map)?|404\.html|offline(-fallback)?\.html)$)/;
 const ASSET_EXT = /\.(jpg|jpeg|png|gif|svg|ico|webmanifest|xml|txt|map|js|woff2?|ttf|pdf|webp|mov|kmz|zip|csv|gz|bib|r|htm)$/i;
 const isRootOnly = (path) =>
   ROOT_ONLY_PREFIX.test(path) ||

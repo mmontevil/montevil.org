@@ -1,5 +1,5 @@
 {% from "macros/card.njk" import card %}
-{% from "macros/pubCard.njk" import pubCard %}
+{% from "macros/pubCard.njk" import pubCard with context %}
 
 {# Shared card renderer for posts, links, notes and talks. #}
 {% macro itemCard(item, forcedType = false) %}
@@ -23,7 +23,7 @@
     {% set metadata %}{% include "macros/meta.njk" %}{% endset %}
     {{ card(
       type = 'post',
-      lang = item.data.lang,
+      itemLang = item.data.lang,
       title = item.data.title,
       illustration = item.data.illustration,
       url = item.url,
@@ -59,7 +59,7 @@
     {% set metadata %}{% include "macros/meta.njk" %}{% endset %}
     {{ card(
       type = 'link',
-      lang = item.data.lang,
+      itemLang = item.data.lang,
       surtitle = surtitle,
       title = item.data.title,
       url = item.url,
@@ -73,7 +73,7 @@
     {% set showPermalink = true %}{% set metadata %}{% include "macros/meta.njk" %}{% endset %}{% set showPermalink = false %}
     {{ card(
       type = 'note',
-      lang = item.data.lang,
+      itemLang = item.data.lang,
       content = content,
       meta = metadata
     ) }}
@@ -85,7 +85,7 @@
     {% set metadata %}{% include "macros/meta.njk" %}{% endset %}
     {{ card(
       type = 'talk',
-      lang = item.data.lang,
+      itemLang = item.data.lang,
       title = item.data.title,
       url = item.url,
       illustration = item.data.illustration,

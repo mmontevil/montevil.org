@@ -19,7 +19,7 @@ permalink: "/fr/404.html"
 <li> jeter un œil aux articles aléatoires ci-dessous </li>
 </ul>
 </div>
-{% from "macros/pubCard.njk" import pubCard %}
+{% from "macros/pubCard.njk" import pubCard with context %}
 
   <ol class="cards-list">
 {% for article in collections.publicationsall |randomPost|limit(3)%}

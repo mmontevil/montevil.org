@@ -7,6 +7,7 @@ import i18n from '../../_data/i18n.json' with { type: 'json' };
 import tagLabels from '../../_data/tagLabels.js';
 import slugify from '../../_utils/slugify.js';
 import { refpubMd } from '../../_utils/bibref.js';
+import { tagRefFor } from '../../_utils/tagref.js';
 
 const i18nPath = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -61,6 +62,10 @@ export const tagLabel = (tag, lang) => {
   const entry = tagLabels[slugify(String(tag))];
   return entry?.[lang] ?? entry?.en ?? tag;
 };
+
+// {{ tag | tagRef(lang) }} — { slug, url, label } for one language;
+// url and label come from the same source (src/tags/<slug>[-fr].md).
+export const tagRef = (tag, lang) => tagRefFor(tag, lang);
 
 // {{ "2015-MM-Organisation-Closure-Constraints" | refpub }} — markdown link
 // [title](/publications/.../key/) resolved from the bib key (folder slug).

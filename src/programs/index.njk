@@ -12,7 +12,7 @@ eleventyComputed:
 </p>
 </div>
 
-{% from "macros/itemCard.njk" import itemCard %} 
+{% from "macros/itemCard.njk" import itemCard with context %} 
  <ol class="cards-list">
 
 {% for p0 in collections.programs %}

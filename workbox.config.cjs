@@ -13,8 +13,11 @@ module.exports = {
     "./about/the-website.html",
     "./offline.html",
     "./offline-fallback.html",
+    "./fr/offline.html",
+    "./fr/offline-fallback.html",
     "./manifest.webmanifest",
     "./publications/*/202*/*.html",
+    "./fr/publications/*/202*/*.html",
     "./assets/me/Montevil-192px.png",
     "./assets/me/Montevil-512px.png",
   ],
@@ -22,26 +25,13 @@ module.exports = {
     {
       // MUST be the same as "start_url" in manifest.json
       urlPattern: "/",
-      // use NetworkFirst or NetworkOnly if you redirect un-authenticated user to login page
-      // use StaleWhileRevalidate if you want to prompt user to reload when new version available
       handler: "NetworkFirst",
       options: {
         // don't change cache name
         cacheName: "start-url",
         expiration: {
           maxEntries: 1,
-          maxAgeSeconds: 60 * 60, // 1 hours
-        },
-      },
-    },
-    {
-      urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
-      handler: "CacheFirst",
-      options: {
-        cacheName: "google-fonts",
-        expiration: {
-          maxEntries: 4,
-          maxAgeSeconds: 365 * 24 * 60 * 60, // 365 days
+          maxAgeSeconds: 60 * 60, // 1 hour
         },
       },
     },
@@ -90,15 +80,19 @@ module.exports = {
       },
     },
     {
-      urlPattern: /lazy/i,
+      // French pages get the French offline fallback (registered before the generic HTML route)
+      urlPattern: /^\/fr(?:\/|$)/i,
       handler: "NetworkFirst",
       options: {
-        cacheName: "lazyhtml",
+        cacheName: "htmlpages-fr",
         expiration: {
-          maxEntries: 10,
+          maxEntries: 64,
           maxAgeSeconds: 24 * 60 * 60, // 24 hours
         },
         networkTimeoutSeconds: 10,
+        precacheFallback: {
+          fallbackURL: "/fr/offline.html",
+        },
       },
     },
     {
@@ -112,7 +106,7 @@ module.exports = {
         },
         networkTimeoutSeconds: 10,
         precacheFallback: {
-          fallbackURL: "./offline.html",
+          fallbackURL: "/offline.html",
         },
       },
     },
@@ -132,22 +126,10 @@ module.exports = {
       urlPattern: /^https:\/\/montevil\.goatcounter\.com\/.*/i,
       handler: "NetworkFirst",
       options: {
-        cacheName: "counter",
+        cacheName: "goatcounter",
         expiration: {
           maxEntries: 5,
-          maxAgeSeconds: 10, // 24 hours
-        },
-        networkTimeoutSeconds: 10,
-      },
-    },
-    {
-      urlPattern: /^https:\/\/savoirs\.ens\.fr\/.*/i,
-      handler: "NetworkFirst",
-      options: {
-        cacheName: "counter",
-        expiration: {
-          maxEntries: 1,
-          maxAgeSeconds: 10, // 24 hours
+          maxAgeSeconds: 10, // 10 seconds
         },
         networkTimeoutSeconds: 10,
       },

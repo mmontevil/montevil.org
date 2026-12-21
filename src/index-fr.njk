@@ -97,7 +97,7 @@ JSON-LD for:
 </div>
 
 
-{% from "macros/itemCard.njk" import itemCard %}
+{% from "macros/itemCard.njk" import itemCard with context %}
 
 
     <hr class="fade-2">
@@ -110,7 +110,7 @@ JSON-LD for:
   </ol>
         <p class="wrap more ">Check <a href="/archive/all/events/">all events</a>…</p>
 
-{% from "macros/pubCard.njk" import pubCard %}
+{% from "macros/pubCard.njk" import pubCard with context %}
 
     <hr class="fade-2">
  
@@ -136,7 +136,7 @@ JSON-LD for:
     <hr class="fade-2">
    
    
-{% from "macros/itemCard.njk" import itemCard %}
+{% from "macros/itemCard.njk" import itemCard with context %}
     
 {% for article in collections.futureTalks | sortByOrder%}
   {% if loop.first%}
@@ -168,7 +168,7 @@ JSON-LD for:
  <hr class="fade-2">
 
   
-{% from "macros/itemCard.njk" import itemCard %}
+{% from "macros/itemCard.njk" import itemCard with context %}
 <h2 class="wrap titleDiag" id="recent-links">Liens récents</h2>
 <ol class="cards-list">
 <li class="cards-list">

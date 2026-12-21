@@ -62,6 +62,7 @@ import {
 } from "./src/_11ty/shortcodes/authors.js";
 import addAutoref, { saveAutorefCache } from "./src/_11ty/shortcodes/addAutoref.js";
 import purgeCss from "./src/_11ty/shortcodes/purgecss.js";
+import tagLink from "./src/_11ty/shortcodes/tagLink.js";
 import { ebookShortcode } from "./src/_11ty/shortcodes/ebook.js";
 
 const addAll = (add, namespace) =>
@@ -144,6 +145,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addShortcode("renderCitedBy", renderCitedBy);
   eleventyConfig.addShortcode("addAutoref", addAutoref);
   eleventyConfig.addShortcode("purgeCss", purgeCss);
+  eleventyConfig.addShortcode("tagLink", tagLink);
   eleventyConfig.addAsyncShortcode("ebook", ebookShortcode);
 
   /* ---------------- Plugins ---------------- */
@@ -183,7 +185,6 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy(`${src}/assets/**/*.{js,htl}`);
   [
     ".well-known/*.txt",
-    ".htaccess",
     "_headers",
     "opensearch.xml",
     "manifest.webmanifest",

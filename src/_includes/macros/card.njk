@@ -1,6 +1,6 @@
-{% macro card(type = false, lang = 'en', surtitle = false,subtitle = false, title = false, url = false, illustration = false, content = false, meta = false) %}
+{% macro card(type = false, itemLang = 'en', surtitle = false,subtitle = false, title = false, url = false, illustration = false, content = false, meta = false) %}
   <li class="card-list__item">
-    <article class="wrap card {{ type or '' }} h-entry" lang="{{ lang }}">
+    <article class="wrap card {{ type or '' }} h-entry" lang="{{ itemLang }}">
   {% if illustration.src %}{% if not (""== illustration.src)  %}
         <img
           alt="{{ illustration.alt }}"
@@ -15,7 +15,7 @@
   {% endif %}
   {% if title %}
         <h3 class="card__title p-name">
-          <a href="{{ url }}" hreflang="{{ lang }}" class="u-url">{{ title | orphans | safe }}</a>
+          <a href="{{ url }}" hreflang="{{ itemLang }}" class="u-url">{{ title | orphans | safe }}</a>
         </h3>
   {% endif %}
   {% if subtitle %}

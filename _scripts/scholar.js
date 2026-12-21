@@ -110,7 +110,24 @@ async function waitForCaptchaSolve(page, waitMs = 600000, pollMs = 3000) {
 /* Safe navigation                    */
 /* ---------------------------------- */
 
+// Light human-like behavior after each load: a few mouse moves and a scroll.
+// Costs no extra requests and makes the session look less automation-shaped.
+async function humanize(page) {
+  const w = 1000 + Math.floor(Math.random() * 600);
+  const h = 700 + Math.floor(Math.random() * 400);
+  for (let i = 0; i < 3; i++) {
+    await page.mouse.move(Math.random() * w, Math.random() * h, {
+      steps: 5 + Math.floor(Math.random() * 10),
+    });
+    await sleep(200 + Math.random() * 500);
+  }
+  await page.mouse.wheel(0, 100 + Math.random() * 400);
+  await sleep(300 + Math.random() * 700);
+}
+
 async function safeGet(page, url, retries = 3) {
+  // Exponential backoff: hammering after a soft block makes it worse
+  const backoffs = [20000, 45000, 90000];
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
       await maybeBreak();
@@ -127,6 +144,7 @@ async function safeGet(page, url, retries = 3) {
         throw new Error("CAPTCHA_TIMEOUT");
       }
 
+      await humanize(page);
       return;
     } catch (err) {
       // Never reload a page when Google presents a CAPTCHA.
@@ -139,7 +157,7 @@ async function safeGet(page, url, retries = 3) {
 
       if (attempt === retries) throw err;
 
-      await sleep(10000 + Math.random() * 10000);
+      await sleep(backoffs[attempt - 1] + Math.random() * 10000);
     }
   }
 }
@@ -147,6 +165,18 @@ async function safeGet(page, url, retries = 3) {
 /* ---------------------------------- */
 /* Main                               */
 /* ---------------------------------- */
+
+// --limit N: process at most N publications whose citation data changed (for testing)
+const limitArg = process.argv.find((a) => a.startsWith("--limit="));
+const limit = limitArg ? Number(limitArg.split("=")[1]) || 0 : 0;
+
+// Write the cache atomically so a kill mid-write cannot corrupt it
+function writeCache(p, data) {
+  const tmp = p + ".tmp";
+  syncFs.writeFileSync(tmp, JSON.stringify(data, null, 2));
+  syncFs.renameSync(tmp, p);
+}
+
 (async () => {
   const { context, page } = await launchBrowser();
 
@@ -170,18 +200,34 @@ async function safeGet(page, url, retries = 3) {
     page,
     "https://scholar.google.fr/citations?user=5eOo9hQAAAAJ&hl=en&oi=ao",
   );
-  await page.locator("#gs_hdr_mnu").click();
-  await adsleep(2000, 4000);
-
-  await safeGet(page, "https://scholar.google.fr/scholar_settings?hl=en");
-  await page.locator("#gs_num-b").click();
-  await adsleep(1500, 3000);
-  // Wait for dropdown option to appear before clicking
-  await page.waitForSelector("a[data-v='20']", { timeout: 10000 });
-  await page.locator("a[data-v='20']").click();
-  await adsleep(1500, 3000);
-  await page.locator("[name='save']").click();
-  await adsleep(3000, 6000);
+  // Settings dance (20 results/page): only if not already set — every extra
+  // navigation is another automation-shaped request. Best-effort: if Scholar
+  // changes the settings UI, continue with the current page size.
+  try {
+    await safeGet(page, "https://scholar.google.fr/scholar_settings?hl=en");
+    const current = await page.evaluate(
+      () => document.querySelector("#gs_num")?.value || "",
+    );
+    if (current === "20") {
+      console.log("Settings already at 20/page, skipping");
+    } else {
+      await page.locator("#gs_num-b").click();
+      await adsleep(1500, 3000);
+      // Wait for dropdown option to appear before clicking
+      await page.waitForSelector("a[data-v='20']", { timeout: 10000 });
+      await page.locator("a[data-v='20']").click();
+      await adsleep(1500, 3000);
+      await page.locator("[name='save']").click();
+      await adsleep(3000, 6000);
+    }
+  } catch (e) {
+    if (String(e.message).includes("CAPTCHA")) {
+      console.error("🛑 CAPTCHA timeout — stopping the whole run.");
+      await context.close();
+      process.exit(1);
+    }
+    console.warn(`Settings page flow failed (${e.message}) — continuing with current page size`);
+  }
 
   await safeGet(
     page,
@@ -210,6 +256,7 @@ async function safeGet(page, url, retries = 3) {
     const titleText = await row.locator("a.gsc_a_at").textContent();
     const citeEl = row.locator("td.gsc_a_c a:not([data-eid])");
 
+    // Zero-citation publications are skipped: the script tracks citations
     if ((await citeEl.count()) > 0) {
       const numberCiteText = (await citeEl.textContent()).trim();
       const citenumber = parseInt(numberCiteText, 10) || 0;
@@ -232,18 +279,23 @@ async function safeGet(page, url, retries = 3) {
   console.log(`✅ Extracted ${updatedList.length} publications`);
 
   // PARSE CITATIONS
+  let processed = 0;
   for (const pubItem of updatedList) {
-    let targetNb = res.findIndex((r) => r.title === pubItem.title);
-    if (targetNb >= 0)
-      res[targetNb].citenumber = res[targetNb].citing?.length ?? 0;
+    if (limit && processed >= limit) {
+      console.log(`--limit ${limit} reached, stopping`);
+      break;
+    }
+    const targetNb = res.findIndex((r) => r.title === pubItem.title);
+    const prev = targetNb >= 0 ? res[targetNb] : null;
+    // Scholar's displayed count is not always exact, so the fetched list
+    // length is the ground truth: refetch when it differs from the scraped
+    // count (also self-heals a partial list from an earlier run)
+    const storedCount = prev ? prev.citing?.length ?? 0 : -1;
+    if (targetNb >= 0 && storedCount === pubItem.citenumber) continue;
+    processed++;
 
-    if (targetNb < 0 || res[targetNb]?.citenumber !== pubItem.citenumber) {
-      if (targetNb < 0) {
-        res.push({});
-        targetNb = res.length - 1;
-      }
-      const publi = { ...pubItem, citing: [] };
-
+    const publi = { ...pubItem, citing: prev?.citing || [] };
+    try {
       if (pubItem.citenumber > 0 && pubItem.citingLink) {
         await safeGet(page, pubItem.citingLink);
         const res0 = [];
@@ -330,11 +382,24 @@ async function safeGet(page, url, retries = 3) {
         }
         publi.citing = res0;
       }
-
-      res[targetNb] = publi;
-      syncFs.writeFileSync(cachePath, JSON.stringify(res, null, 2));
-      console.log(`💾 Saved: ${pubItem.title}`);
+    } catch (e) {
+      // A CAPTCHA timeout means Google is blocking us: stop everything,
+      // continuing only makes it worse.
+      if (String(e.message).includes("CAPTCHA")) {
+        console.error("🛑 CAPTCHA timeout — stopping the whole run. Cache up to here is saved.");
+        await context.close();
+        process.exit(1);
+      }
+      // An incomplete citation list is worse than the previous one:
+      // keep the stored entry untouched so the next run retries it.
+      console.warn(`Fetch failed for "${pubItem.title}": ${e.message} — keeping previous entry`);
+      continue;
     }
+
+    if (targetNb < 0) res.push(publi);
+    else res[targetNb] = publi;
+    writeCache(cachePath, res);
+    console.log(`Saved: ${pubItem.title}`);
   }
 
   await context.close();

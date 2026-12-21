@@ -2,7 +2,10 @@ import fs from "fs";
 import slugify from "../../_utils/slugify.js";
 import tagFilter from "../../_utils/tagfilter.js";
 import { refpubMarkers } from "../../_utils/bibref.js";
+import { readTagFiles } from "../../_utils/tagfiles.js";
 import { isMainVersion } from "./archive.js";
+
+const tagFiles = readTagFiles();
 
 export function tags(collection) {
   const tagsCollection = new Map();
@@ -46,14 +49,9 @@ export function tags(collection) {
       newTag.logo = tagLogoPath;
     }
 
-    const tagContentPath = `src/tags/${tagSlug}.md`;
-    if (fs.existsSync(tagContentPath)) {
-      newTag.description = refpubMarkers(fs.readFileSync(tagContentPath, "utf8").replace(/^---\n[\s\S]*?\n---\n?/, ""));
-    }
-    const tagContentFrPath = `src/tags/${tagSlug}-fr.md`;
-    if (fs.existsSync(tagContentFrPath)) {
-      newTag.descriptionFr = refpubMarkers(fs.readFileSync(tagContentFrPath, "utf8").replace(/^---\n[\s\S]*?\n---\n?/, ""));
-    }
+    const tf = tagFiles[tagSlug];
+    if (tf?.body) newTag.description = refpubMarkers(tf.body);
+    if (tf?.bodyFr) newTag.descriptionFr = refpubMarkers(tf.bodyFr);
 
     tags.push(newTag);
   }
