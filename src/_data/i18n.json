@@ -49,7 +49,14 @@
   "pubs.byYear.title": "Publication list by year",
   "pubs.seeAlso": "See also the",
   "feed.reference": "Reference:",
-  "feed.abstract": "Abstract:"
+  "feed.abstract": "Abstract:",
+  "related.publications": "Related publications",
+  "search.title": "Search",
+  "search.placeholder": "Search…",
+  "search.type": "Type",
+  "search.year": "Year",
+  "programs": "programs",
+  "nav.programs2": "nav.programs2"
  },
  "fr": {
   "nav.home": "Accueil",
@@ -102,6 +109,13 @@
   "pubs.byYear.title": "Liste des publications par année",
   "pubs.seeAlso": "Voir aussi",
   "feed.reference": "Référence :",
-  "feed.abstract": "Résumé :"
+  "feed.abstract": "Résumé :",
+  "related.publications": "Publications liées",
+  "search.title": "Recherche",
+  "search.placeholder": "Rechercher…",
+  "search.type": "Type",
+  "search.year": "Année",
+  "programs": "programs",
+  "nav.programs2": "nav.programs2"
  }
 }

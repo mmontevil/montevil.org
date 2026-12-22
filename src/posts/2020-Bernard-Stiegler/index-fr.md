@@ -6,6 +6,9 @@ date: 2020-08-18
 title: Bernard Stiegler (1952-2020)
 illustration:
   src: "/assets/avatars/b-stiegler.jpg"
+locale: { code: "fr", prefix: "/fr" }
+permalink: "/fr/posts/2020-Bernard-Stiegler/"
+pagination: { data: "localesFr", size: 1, alias: "locale" }
 ---
 
 

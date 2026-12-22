@@ -14,7 +14,25 @@
 {% include "components/site-header.njk" %}
 {% include "components/navigation.njk" %}
 
-  <main id="main">
+  
+  {# pagefind filters: one hidden span per value (htmlmin strips duplicate attributes).
+     Listing pages excluded from collections (publicationsbyType, ...) get no
+     category/tags/year spans, so search filter counts match the archive TOC
+     counts; the lang span is on every page so the fr/en/all switch is exact. #}
+  <div hidden aria-hidden="true">
+    {%- if not eleventyExcludeFromCollections %}
+    {%- for c in category or [] %} <span data-pagefind-filter="category">{{ c }}</span>{% endfor %}
+    {%- for t in tags or [] %} <span data-pagefind-filter="tags">{{ t }}</span>{% endfor %}
+    {%- if orderDate %} <span data-pagefind-filter="year">{{ orderDate | date('yyyy') }}</span>{% endif %}
+    {%- endif %}
+    {%- if lang %} <span data-pagefind-filter="lang">{{ lang }}</span>{% endif %}
+    {#- URL branch, independent from content language: /fr/ tree vs root tree #}
+    <span data-pagefind-filter="branch">{{ "frpage" if page.url and page.url.startsWith("/fr/") else "enpage" }}</span>
+    
+  </div>
+  {# data-pagefind-body: pages without it are not indexed at all (archive pages set isArchive, utility pages set noSearchIndex). #}
+  <main id="main"{% if not isArchive and not noSearchIndex %} data-pagefind-body{% endif %}
+      >
 {% if title == "Home" %}
   {% from "macros/overlayToc.njk" import overlayToc %}
       {{ overlayToc(content, "tocCenter", title, printToc=false, about=true, isFeed=isFeed) | safe }}

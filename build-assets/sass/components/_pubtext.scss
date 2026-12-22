@@ -323,7 +323,7 @@ margin-top: var(--gap-xs);
 
 
 table.equation, table.equation-star, .legibilityWidth   mjx-container[jax="CHTML"][display="true"]{
-  --temp: calc(50% - 50vw +30px);
+  --temp: calc(50% - 50vw + 30px);
   --tempb: calc(max(-5em, var(--temp)));
   display: block;
   

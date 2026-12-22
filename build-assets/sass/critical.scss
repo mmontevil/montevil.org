@@ -1155,3 +1155,19 @@ details > summary {
 .sc {
   font-variant: small-caps;
 }
+
+
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+.legibilityWidth .full-bleed .wrap0 h2{
+  padding-left: 0;
+  text-indent: 0;
+  margin-left: auto;
+}
+.legibilityWidth .full-bleed .wrap0 h3{
+  padding-left: 0;
+  text-indent: 0;
+  margin-left: auto;
+}

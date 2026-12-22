@@ -17,7 +17,7 @@
         
      
      
-     <li class="selected tools__search navigation_archives{% if 'archives' in page.url %} current" aria-current="page{% endif %}">
+     <li class="selected tools__search navigation_archives{% if 'archive' in page.url %} current" aria-current="page{% endif %}">
         <a href="/archive/all/archives/" id="Item02" aria-current="page">{%- icon "archives", "archives" %}  {{ "nav.archives" | t(lang) }}</a>
         <button type="button" id="btnItem02" class="onclickbutton navButton" aria-controls="SubItem02" aria-expanded="false" aria-label="{{ "nav.show" | t(lang) }}" aria-labelledby="btnItem02 Item02" onclick="toggleSubNav(this.id);">
  
@@ -52,7 +52,7 @@
 {% set url = '/' + type + '/' %}
 {% if type == "feeds" %} {% set url = '/' + type + '/' %}{% endif %}
       
-          <li class="navigation__{{ type }}{% if url in page.url %} current" aria-current="page{% endif %}" data-nav-prio="{{ { 'about': 1, 'programs': 2, 'tags': 4, 'feeds': 5 }[type] }}">
+          <li class="navigation__{{ type }}{% if url in page.url and not 'archive' in page.url %} current" aria-current="page{% endif %}" data-nav-prio="{{ { 'about': 1, 'programs': 2, 'tags': 4, 'feeds': 5 }[type] }}">
           <a href="{{ url }}">
 {% if type == "programs" %}{% icon "map", "map" %}{%- endif -%}
 {% if type == "tags" %}{% icon "tags", "tag" %}{%- endif -%}

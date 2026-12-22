@@ -1,6 +1,7 @@
 ---
 title: Research Programs
 layout: default
+eleventyExcludeFromCollections: true
 upnav: true
 css: ["page-archives.css","page-text.css"]
 eleventyComputed:
@@ -17,6 +18,6 @@ eleventyComputed:
 
 {% for p0 in collections.programs %}
  {% set p = p0 | langTwin(locale, collections.all) %}
- {{ itemCard(p, "post") }}
+ {{ itemCard(p) }}
 {% endfor %}
 </ol>

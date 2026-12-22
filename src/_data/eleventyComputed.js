@@ -231,7 +231,8 @@ export function category(data) {
       res.push("media");
     }
   }
-  return res;
+  // directory data files can stack (posts.json + Sama-Doc.json both add "posts")
+  return [...new Set(res)];
 }
 
 /* ------------------ Utils ------------------ */
@@ -245,17 +246,20 @@ function removeEmojis(content = "") {
 
 // Language
 export const lang = (data) => {
-  // Pages under /fr/ or /en/ (the archive trees) follow the URL prefix.
-  const urlLang = (data.page?.url ?? "").split("/")[1];
-  if (urlLang === "fr" || urlLang === "en") return urlLang;
-  let language = data.lang;
-  if (data.bibentryconf?.fields?.language) {
-    language = data.bibentryconf.fields.language;
-  } else if (!language && data.bibentry?.language) {
-    // pandoc drops bibtex `language`; merge-lang.js re-adds it to bibM.json
-    language = data.bibentry.language;
-  }
-  return language === "fr" || language === "en" ? language : "en";
+const norm = (v) => {
+  const l = String(v ?? "").toLowerCase().slice(0, 2);
+  return l === "fr" || l === "en" ? l : null;
+};
+
+const language =
+  norm(data.bibentryconf?.fields?.language) ??
+  norm(data.bibentry?.language) ??
+  norm(data.lang); // pandoc drops bibtex `language`; merge-lang.js re-adds it
+
+if (language) return language;
+
+const urlLang = (data.page?.url ?? "").split("/")[1];
+return urlLang === "fr" ? "fr" : "en";
 };
 
 // Attribute date

@@ -31,9 +31,9 @@
   
   @media (min-width: 30em) {
     grid-template-areas:
-    'types lang'
+    'lang types'
     'dates   dates';
-    grid-template-columns: minmax(10em, 23em) minmax(5em, 5em) ;
+    grid-template-columns: minmax(5em, 5em) minmax(10em, 23em);
     
     column-gap: 1em;
   }

@@ -8,15 +8,15 @@ Ci-dessous vous trouverez les enregistrements d'un certain nombre des séances p
 
 ## Sommaire
 
-- [Année 2026-2027](#année-2026-2027) — 2 séances
-- [Année 2025-2026](#année-2025-2026) — 5 séances
-- [Année 2024-2025](#année-2024-2025) — 4 séances · 🎥 1 vidéo
-- [Année 2023-2024](#année-2023-2024) — 6 séances · 🎥 5 vidéos
-- [Année 2022-2023](#année-2022-2023) — 8 séances · 🎥 4 vidéos
-- [Année 2021-2022](#année-2021-2022) — 7 séances
-- [Année 2020-2021](#année-2020-2021) — 6 séances · 🎥 1 vidéo
-- [Année 2019-2020](#année-2019-2020) — 3 séances · 🎥 1 vidéo
-- [Année 2018-2019](#année-2018-2019) — 7 séances · 🎥 5 vidéos
+- [Année 2026-2027](#annee-2026-2027) — 2 séances
+- [Année 2025-2026](#annee-2025-2026) — 5 séances
+- [Année 2024-2025](#annee-2024-2025) — 4 séances · 🎥 1 vidéo
+- [Année 2023-2024](#annee-2023-2024) — 6 séances · 🎥 5 vidéos
+- [Année 2022-2023](#annee-2022-2023) — 8 séances · 🎥 4 vidéos
+- [Année 2021-2022](#annee-2021-2022) — 7 séances
+- [Année 2020-2021](#annee-2020-2021) — 6 séances · 🎥 1 vidéo
+- [Année 2019-2020](#annee-2019-2020) — 3 séances · 🎥 1 vidéo
+- [Année 2018-2019](#annee-2018-2019) — 7 séances · 🎥 5 vidéos
 
 ---
 

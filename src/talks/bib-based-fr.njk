@@ -9,7 +9,6 @@ pagination: {
 layout: "talk",
 locale: { code: "fr", prefix: "/fr" },
 category: ["talks"],
-lang: "en",
 permalink:    "/fr/talks/{{entry.issued['date-parts'][0][0]}}-{%-if entry['container-title'] -%}{{- entry['container-title'] | slugify-}}{%-endif-%}-{{- entry['title'] |  slugify-}}/",
 eleventyComputed: {
   title: "{{ entry.title }}",

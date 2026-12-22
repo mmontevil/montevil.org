@@ -1,0 +1,513 @@
+---
+layout: default
+eleventyExcludeFromCollections: true
+noSearchIndex: true
+css: ["page-archives.css", "page-text.css"]
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{{ '/search/' | vurl(locale) }}"
+eleventyComputed:
+  title: "{{ 'search.title' | t(locale.code) }}"
+---
+<div class="wrap0 archives search-page">
+  <header class="wrap0">
+    <h1 class="wrap">{{ title }}</h1>
+  </header>
+  <div class="wrap">
+    <nav id="filters">
+      <div class="ais-Panel lang-list" id="lang-menu-search">
+        <div class="ais-Panel-header">{{ "toc.language" | t(lang) }}</div>
+        <ul class="ais-HierarchicalMenu-list" id="langList">
+          {%- for l in ["all", "fr", "en"] %}
+          <li class="ais-HierarchicalMenu-item"><button type="button" data-lang="{{ l }}">{{ l }} <span class="ais-RefinementList-count" data-count="{{ l }}"></span></button></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="ais-Panel" id="types-menu-search">
+        <div class="ais-Panel-header">{{ "toc.types" | t(lang) }}</div>
+        <div class="search-tree" id="typeTree"></div>
+      </div>
+      <div class="ais-Panel" id="dates-menu-search">
+        <div class="ais-Panel-header">{{ "toc.dates" | t(lang) }}</div>
+        <div class="search-tree" id="yearList"></div>
+      </div>
+    </nav>
+
+    <div class="search-main">
+      {#- one bundle per interface language: /pagefind-en/ (whole site, filtered by branch) and /pagefind-fr/ (fr/ tree only) -#}
+      <pagefind-config instance="search" bundle-path="/pagefind-{{ locale.code }}/" excerpt-length="40" lang="{{ locale.code }}" faceted></pagefind-config>
+      <div class="search-box">
+        {% icon "search", "Search" %}
+        <pagefind-input instance="search" placeholder="{{ 'search.placeholder' | t(lang) }}"></pagefind-input>
+      </div>
+      <pagefind-summary instance="search"></pagefind-summary>
+      <pagefind-results instance="search"></pagefind-results>
+    </div>
+  </div>
+</div>
+
+<link href="/pagefind-{{ locale.code }}/pagefind-component-ui.css" rel="stylesheet" />
+<script src="/pagefind-{{ locale.code }}/pagefind-component-ui.js" type="module"></script>
+<script>
+const getInstanceManager = () => window.PagefindComponents.getInstanceManager();
+const inst = () => getInstanceManager().getInstance("search");
+
+// language selector: "en" | "fr" | "all" — this is the CONTENT language.
+// The URL branch is a separate, fixed filter: /search/ only searches the
+// root tree (branch=enpage), /fr/search/ only the /fr/ tree (branch=frpage).
+const PAGE_LANG = "{{ locale.code }}";
+const PAGE_BRANCH = PAGE_LANG === "fr" ? "frpage" : "enpage";
+// Disabled: each search page now loads its own bundle (/pagefind-en/ or
+// /pagefind-fr/, built with --force-language en|fr), so there is nothing to
+// merge. Merging mixed the stemmers: the query was stemmed with the main
+// index's language only, so content in the merged language was missed.
+// The branch filter is kept on both pages: the en index holds the whole site,
+// the fr index only the fr/ tree (glob), and the filter guards both.
+// const MERGE_LANG = PAGE_LANG === "fr" ? "en" : "fr";
+// State restored from the URL (?q=…&lang=…&category=a,b&year=2020,2021), so a
+// search can be shared and carried over from the other language's page.
+const urlp = new URLSearchParams(location.search);
+let langSel = ["en", "fr", "all"].includes(urlp.get("lang")) ? urlp.get("lang") : PAGE_LANG;
+let term = urlp.get("q") || "";
+let userTyped = false; // once true, the input is the source of truth, not ?q=
+function currentFilters() {
+  // types/years/lang are OR within their kind: pagefind ANDs plain arrays,
+  // so wrap those in {any: [...]}.
+  const sel = {};
+  for (const [key, set] of Object.entries(selections)) {
+    if (set.size) sel[key] = { any: [...set] };
+  }
+  if (langSel !== "all") sel.lang = { any: [langSel] };
+  sel.branch = PAGE_BRANCH; // fixed by the search page's own URL
+  return sel;
+}
+function currentTerm() {
+  // the input reflects what the user typed; before it exists (or for ?q=)
+  // fall back to the URL param. After the user has typed, the input wins even
+  // when empty (otherwise clearing the box would bring the old ?q= back).
+  const input = document.querySelector("pagefind-input input");
+  if (userTyped && input) return input.value;
+  return (input && input.value) || term;
+}
+
+// The same search on the other language's page: /search/ <-> /fr/search/
+const OTHER_URL = PAGE_LANG === "fr"
+  ? location.pathname.replace(/^\/fr\//, "/")
+  : "/fr" + location.pathname;
+
+// Current state as URL parameters. `full` keeps lang even when it is the
+// page's default (needed when jumping to the other page).
+function stateToParams(full) {
+  const p = new URLSearchParams();
+  const t = currentTerm();
+  if (t) p.set("q", t);
+  if (full || langSel !== PAGE_LANG) p.set("lang", langSel);
+  for (const [k, set] of Object.entries(selections))
+    if (set.size) p.set(k, [...set].join(","));
+  return p;
+}
+// keep the address bar in sync (shareable / reload-safe), without new history entries
+let urlTimer;
+function updateUrl() {
+  clearTimeout(urlTimer);
+  urlTimer = setTimeout(() => {
+    const qs = stateToParams(false).toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+  }, 300);
+}
+// typing in the search box doesn't go through applyFilters(), so listen to it
+document.addEventListener("input", (e) => {
+  if (e.target.matches && e.target.matches("pagefind-input input")) {
+    userTyped = true;
+    updateUrl();
+  }
+});
+
+function applyFilters() {
+  // triggerFilters alone drops the search term, so re-issue it explicitly
+  const t = currentTerm();
+  if (t) inst().triggerSearchWithFilters(t, currentFilters());
+  else inst().triggerFilters(currentFilters());
+  updateUrl();
+}
+const langSwitch = document.getElementById("langList");
+function renderLangSwitch() {
+  langSwitch.querySelectorAll("button").forEach((b) =>
+    b.classList.toggle("selected-A", b.dataset.lang === langSel)
+  );
+}
+langSwitch.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-lang]");
+  if (!b) return;
+  // clicking the active lang again toggles back to "all"
+  langSel = b.dataset.lang === langSel && b.dataset.lang !== "all" ? "all" : b.dataset.lang;
+  // Only the other language: its index (and stemmer) is on the other page, so
+  // go there carrying the term and the selected filters. Only on a click, never
+  // on load, so there is no redirect loop.
+  if (langSel !== "all" && langSel !== PAGE_LANG) {
+    location.href = OTHER_URL + "?" + stateToParams(true);
+    return;
+  }
+  renderLangSwitch();
+  applyFilters();
+});
+renderLangSwitch();
+
+// clickable item list with live counts (archive TOC style), one per value.
+// No checkboxes: the whole item is a button, selection kept in `selections`.
+const selections = {};
+// restore selected types / years from the URL (comma separated)
+for (const k of ["category", "year"])
+  if (urlp.get(k)) selections[k] = new Set(urlp.get(k).split(","));
+// parent type -> its subtypes (the indented entries): selecting one clears the other
+const TYPE_PARENTS = {
+  publications: ["articles", "chapters", "books", "varia"],
+  talks: ["video", "events", "media"],
+};
+const TYPE_CHILD_PARENT = {};
+for (const [p, kids] of Object.entries(TYPE_PARENTS))
+  for (const k of kids) TYPE_CHILD_PARENT[k] = p;
+function syncTypeItem(value, on) {
+  const b = document.querySelector(`#typeTree .filter-item[data-value="${value}"]`);
+  if (b) b.classList.toggle("selected-A", on);
+}
+function buildCheckList(container, key, values, indent) {
+  const ul = document.createElement("ul");
+  ul.className = "no-ais-RefinementList-list pubTypes";
+  container.appendChild(ul);
+  (selections[key] ??= new Set());
+  for (const v of values) {
+    const li = document.createElement("li");
+    li.className = "ais-HierarchicalMenu-item" + (indent && indent.includes(v) ? "2" : "");
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "filter-item";
+    item.dataset.filter = key;
+    item.dataset.value = v;
+    item.classList.toggle("selected-A", selections[key].has(v)); // restored from the URL
+    const count = document.createElement("span");
+    count.className = "ais-RefinementList-count";
+    item.appendChild(document.createTextNode(v + " "));
+    item.appendChild(count);
+    item.addEventListener("click", () => {
+      const set = selections[key];
+      if (set.has(v)) set.delete(v); else set.add(v);
+      // parent/child exclusivity within types
+      if (key === "category") {
+        if (set.has(v) && TYPE_PARENTS[v])
+          for (const c of TYPE_PARENTS[v]) { set.delete(c); syncTypeItem(c, false); }
+        if (set.has(v) && TYPE_CHILD_PARENT[v]) {
+          const p = TYPE_CHILD_PARENT[v];
+          set.delete(p); syncTypeItem(p, false);
+        }
+      }
+      item.classList.toggle("selected-A", set.has(v));
+      applyFilters();
+    });
+    li.appendChild(item);
+    ul.appendChild(li);
+  }
+}
+
+// Type tree, same structure as the archive TOC (pubtypes.types, subtypes indented)
+const TYPES = [{% for t in pubtypes.types %}"{{ t }}",{% endfor %}];
+const SUBTYPES = [{% for t in pubtypes.subtypes %}"{{ t }}",{% endfor %}];
+const treeEl = document.getElementById("typeTree");
+buildCheckList(treeEl, "category", TYPES, SUBTYPES);
+
+// Years come from the index filters (so they match what is actually indexed).
+// The instance "filters" event payload is { available, total }, each shaped
+// { key: { value: count } }. "available" gives counts for the current query
+// (all pages when the query is empty, i.e. the archive TOC numbers); "total"
+// miscounts some values, so prefer "available".
+const yearEl = document.getElementById("yearList");
+let yearsBuilt = false;
+function updateCounts(ev) {
+  const counts = ev?.available || ev?.total || inst().availableFilters || inst().totalFilters || {};
+  document.querySelectorAll(".search-tree .filter-item").forEach((item) => {
+    const badge = item.querySelector(".ais-RefinementList-count");
+    badge.textContent = counts?.[item.dataset.filter]?.[item.dataset.value] ?? 0;
+  });
+  const years = Object.keys(counts?.year || {});
+  if (!yearsBuilt && years.length) {
+    yearsBuilt = true;
+    buildCheckList(yearEl, "year", years.sort().reverse(), null);
+  }
+
+  // when a lang filter is active, available.lang collapses (other = 0), so
+  // only refresh the button counts when both are present (i.e. langSel=all);
+  // otherwise keep the branch-correct totals loaded at init
+  const langCounts = counts?.lang || {};
+  if (langCounts.en > 0 && langCounts.fr > 0) {
+    lastLangCounts.en = langCounts.en;
+    lastLangCounts.fr = langCounts.fr;
+  }
+  renderLangCounts();
+}
+const lastLangCounts = { en: 0, fr: 0 };
+function renderLangCounts() {
+  langSwitch.querySelectorAll("[data-count]").forEach((el) => {
+    const k = el.dataset.count;
+    el.textContent =
+      k === "all" ? lastLangCounts.en + lastLangCounts.fr : lastLangCounts[k];
+  });
+}
+// the component bundle is type="module" (deferred), so PagefindComponents is
+// not there yet when this classic script runs — poll for it
+function wireInstance() {
+  if (!window.PagefindComponents) return setTimeout(wireInstance, 30);
+  const i = inst();
+  // Disabled: each page has its own single-language bundle (see MERGE_LANG
+  // note above); merging loaded pages twice and mixed stemmers.
+  // Re-enable only for a real multi-index setup.
+  // merge the other language's index into this one (same bundle dir; the
+  // "/./" dodges the same-path skip, the language option picks the bundle).
+  // Must happen before load, hence no `preload` on the config element.
+  // i.applyOptions({ mergeIndex: [{ bundlePath: "/pagefind/.", language: MERGE_LANG }] });
+  i.on("filters", updateCounts);
+  updateCounts({ available: i.availableFilters, total: i.totalFilters });
+  i.triggerLoad().then(async () => {
+    // branch-correct lang totals for the buttons (the filters event collapses
+    // lang counts whenever a lang filter is active): count each lang within
+    // the page's branch with raw searches
+    const count = async (lang) =>
+      (await i.__pagefind__.search(null, { filters: { branch: PAGE_BRANCH, lang } })).results.length;
+    lastLangCounts.en = await count("en");
+    lastLangCounts.fr = await count("fr");
+    renderLangCounts();
+  });
+  applyFilters();
+}
+
+// ?q= prefill: the search itself is issued in wireInstance (applyFilters);
+// here we only make sure the input shows the term once it has rendered
+wireInstance();
+if (term) {
+  let tries = 0;
+  const poll = setInterval(() => {
+    const input = document.querySelector("pagefind-input input");
+    if (input) {
+      // set the text directly (covers the case where the input rendered after
+      // the first search was triggered), unless the user already started typing
+      if (!userTyped && input.value !== term) input.value = term;
+      // and re-issue the search now that the input exists: Pagefind inputs
+      // update their own value when a search is triggered programmatically
+      applyFilters();
+    }
+    if (input || ++tries > 100) clearInterval(poll);
+  }, 100);
+}
+</script>
+
+<style>
+  .search-page .wrap0 > header {
+    margin-bottom: var(--gap-l);
+  }
+  /* same grid as the archive .refinements: lang | types | dates on a row,
+     years next to types, compact */
+  .search-page #filters {
+    --flow-space: 0;
+    display: grid;
+    /* start, not stretch: otherwise a panel stretched to the row height
+       constrains the multicol list and pushes items into an overflow column */
+    align-items: start;
+    grid-template-areas: 'lang' 'types' 'dates';
+    grid-template-columns: 1fr;
+    column-gap: 1em;
+    row-gap: var(--gap-m);
+  }
+  #lang-menu-search { grid-area: lang; }
+  #types-menu-search { grid-area: types; }
+  #dates-menu-search { grid-area: dates; }
+  @media (min-width: 30em) {
+    .search-page #filters {
+      grid-template-areas:
+        'lang types'
+        'dates dates';
+      grid-template-columns: minmax(5em, 5em) minmax(10em, 23em);
+    }
+  }
+  @media (min-width: 52em) {
+    .search-page #filters {
+      grid-template-areas: 'lang types dates';
+      grid-template-columns: minmax(5em, 5em) minmax(16em, 3fr) minmax(6em, 3fr);
+    }
+  }
+  .search-main {
+    min-width: 0;
+    margin-top: var(--gap-l);
+  }
+  /* the component bundle forces a system sans font; restore the site font.
+     Its rules use :is(*, #\#) x3 for specificity, so replicate it. */
+  :is(*, #\#):is(*, #\#):is(*, #\#) :is(pagefind-input, pagefind-summary, pagefind-results, .pf-input, .pf-result, .pf-summary, .pf-result-title, .pf-result-excerpt) {
+    font-family: inherit;
+  }
+
+  /* Map the Pagefind component theme onto the site tokens */
+  pagefind-input,
+  pagefind-summary,
+  pagefind-results {
+    display: block;
+    --pf-font: inherit;
+    --pf-background: var(--color-bg);
+    --pf-text: inherit;
+    --pf-text-muted: var(--color-meta);
+    --pf-text-secondary: var(--color-meta);
+    --pf-border: var(--color-primary-lighter-4);
+    --pf-border-focus: var(--color-yellow-light); /* teal, not the default blue */
+    --pf-outline-focus: var(--color-yellow-light); /* focus ring/box-shadow, also teal */
+    --pf-border-radius: 0.4em;
+    --pf-hover: var(--color-primary-lighter-6);
+    --pf-mark: var(--color-meta-decoration);
+    --pf-input-font-size: var(--font-size-m);
+    --pf-input-height: auto;
+    --pf-summary-font-size: var(--font-size-m);
+    --pf-result-title-font-size: var(--font-size-m);
+    --pf-result-excerpt-font-size: var(--font-size-s);
+    --pf-results-gap: var(--gap-m);
+    --pf-shadow-sm: none;
+  }
+  pagefind-input {
+    margin: var(--gap-m) 0;
+  }
+  /* decorated search box: feather search icon in the meta grey */
+  .search-box {
+    position: relative;
+    margin: var(--gap-m) 0;
+  }
+  .search-box > .icon {
+    position: absolute;
+    left: var(--gap-xs);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.15em;
+    height: 1.15em;
+    color: var(--color-meta);
+    pointer-events: none;
+    z-index: 1; /* above the input's background */
+  }
+  .search-box pagefind-input {
+    margin: 0;
+  }
+  /* the component's rules use :is(*, #\#) x3 on .pf-input for specificity,
+     so replicate it. Unfocused: same color as the page background; focused:
+     teal border */
+  :is(*, #\#):is(*, #\#):is(*, #\#) .search-box .pf-input {
+    width: 100%;
+    padding: var(--gap-xxs) var(--gap-xs);
+    padding-left: calc(var(--gap-xs) + 1.7em);
+    font-size: var(--font-size-m);
+    background: var(--color-bg);
+  }
+  :is(*, #\#):is(*, #\#):is(*, #\#) .search-box .pf-input:focus {
+    background: var(--color-bg);
+    border-color: var(--color-yellow-light);
+    outline-color: var(--color-yellow-light);
+  }
+  /* number of results, like the archive panel counts */
+  pagefind-summary {
+    color: var(--color-primary);
+    font-size: var(--font-size-m);
+    font-weight: 500;
+    margin: var(--gap-s) 0;
+  }
+  .pf-result {
+    margin: var(--gap-m) 0;
+  }
+  /* result links/titles in the same color as normal page links.
+     The component's rules use :is(*, #\#) x3 for specificity, so replicate it. */
+  :is(*, #\#):is(*, #\#):is(*, #\#) .pf-result-link,
+  :is(*, #\#):is(*, #\#):is(*, #\#) .pf-heading-link {
+    color: var(--color-link);
+    text-decoration-color: var(--color-link-decoration);
+  }
+  :is(*, #\#):is(*, #\#):is(*, #\#) .pf-result-link:hover,
+  :is(*, #\#):is(*, #\#):is(*, #\#) .pf-heading-link:hover {
+    color: var(--color-link-hoveralt);
+    background: transparent;
+  }
+  /* searched-word highlight: readable strong color on a soft background */
+  :is(*, #\#):is(*, #\#):is(*, #\#) .pf-result-excerpt mark,
+  :is(*, #\#):is(*, #\#):is(*, #\#) .pf-heading-excerpt mark,
+  :is(*, #\#):is(*, #\#):is(*, #\#) .pf-result-title mark {
+    background: var(--color-yellow-light);
+    color: var(--color-meta-decoration);
+    padding: 0 0.1em;
+    border-radius: 0.2em;
+  }
+  /* drop the search icon inside the input (it read as the box edge) */
+  :is(*, #\#):is(*, #\#):is(*, #\#) .pf-input-wrapper::before {
+    display: none;
+  }
+  :is(*, #\#):is(*, #\#):is(*, #\#) .pf-input {
+    padding-left: var(--gap-xs);
+  }
+
+  /* language as a plain list like the archive lang-list, one active entry */
+  .lang-list button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .lang-list button:hover,
+  .lang-list button:focus {
+    color: var(--color-primary);
+  }
+  .lang-list button.selected-A {
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+
+  /* type/year lists in balanced columns. Fixed column-count (not column-width)
+     so columns can never overflow the panel, and a tight gap. */
+  .search-tree > ul {
+    display: block;
+    max-height: none; /* undo .pubTypes' max-height: it constrains multicol and overflows columns */
+    list-style-type: none;
+    padding-left: var(--gap-xs);
+    margin-block: var(--gap-ms) var(--gap-m);
+    column-gap: var(--gap-s);
+  }
+  #typeTree > ul { columns: 2; }
+  #yearList > ul { columns: 2; }
+  @media (min-width: 30em) {
+    #yearList > ul { columns: 4; }
+  }
+  @media (min-width: 52em) {
+    #yearList > ul { columns: 3; }
+  }
+  .search-tree li {
+    break-inside: avoid;
+    margin-bottom: var(--gap-ms);
+  }
+  .search-tree .ais-HierarchicalMenu-item2 {
+    margin-bottom: var(--gap-xs);
+    padding-left: var(--gap-m);
+  }
+  /* items are plain buttons like the lang list; nowrap keeps the count on
+     the same line as the label */
+  .search-tree .filter-item {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-size: var(--font-size-m);
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .search-tree .filter-item:hover,
+  .search-tree .filter-item:focus {
+    color: var(--color-primary);
+  }
+  .search-tree .filter-item.selected-A {
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+</style>
+

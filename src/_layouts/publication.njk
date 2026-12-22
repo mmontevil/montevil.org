@@ -22,6 +22,18 @@ eleventyComputed:
     {{ content | addAnchor | safe }}
 {% endif %}
 
+{% set rel = relatedPubs[bibentry.id] %}
+{% if rel and rel.length and not isFeed %}
+<section class="related-publications">
+  <h2 id="related">{{ "related.publications" | t(lang) }}</h2>
+  <ul>
+  {% for r in rel %}
+    <li>{{ r.year }} · <span class="{{ r.typeClass }}">{{ r.type | t(lang) }}</span> · <a href="{{ r.path | vurl(locale) }}">{{ r.title }}</a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% if NODE_ENV == "epub" and hasFullText and (not isFeed) %}
   {% set css0 %}
     {%- include_raw config.dir.dist + "/css/" + hashes_css["critical.css"] -%}

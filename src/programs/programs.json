@@ -1,4 +1,8 @@
 {
+  "layout": "program",
+  "category": [
+    "programs"
+  ],
   "pagination": {
     "data": "locales",
     "size": 1,

@@ -8,6 +8,29 @@
   {% if type == 'publication' %}
     {{ pubCard(item) }}
 
+  {% elif type == 'program' %}
+    {% set content %}
+      <p class="card__body p-summary">
+      {% if item.data.excerpt %}
+          {{ item.data.excerpt | safe }}
+      {% elif item.data.abstract %}
+          {% markdown %}{{ item.data.abstract | safe }}{% endmarkdown %}
+      {% else %}
+          {{ item.content | excerpt | striptags | safe }}
+      {% endif %}
+      </p>
+      {% endset %}
+    {% set metadata %}{% include "macros/meta.njk" %}{% endset %}
+    {{ card(
+      type = 'program',
+      itemLang = item.data.lang,
+      title = item.data.title,
+      illustration = item.data.illustration,
+      url = item.url,
+      content = content,
+      meta = metadata
+    ) }}
+
   {% elif type == 'post' or (item.data.category and item.data.category.includes("posts")) %}
     {% set content %}
       <p class="card__body p-summary">
