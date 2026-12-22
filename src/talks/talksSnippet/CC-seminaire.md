@@ -61,14 +61,14 @@ La pédopsychiatre Marie-Claude Bossière, cofondatrice de la Clinique contribut
 ### « Santé mentale et guerres : l'exemple de la Palestine »
 📅 vendredi 6 février 2026 · 🎤 Dr Souha Mansour
 
-Première séance de l'année 2026. Le Dr Souha Mansour, psychiatre et pédopsychiatre, responsable du CMP Enfants et Adolescents de Saint-Ouen (Centre hospitalier de Saint-Denis), propose un état des lieux de la santé mentale en Palestine et évoque les conséquences psychologiques, collectives et individuelles, de la guerre et de l'occupation sur la population, en particulier sur les enfants. Ces effets, aggravés par la destruction du tissu social et familial et par la non-application du droit international, rendent d'autant plus difficiles les réponses à la souffrance psychique que les besoins fondamentaux ne sont pas assurés ; elles doivent être pensées de manière ajustée pour permettre aux enfants de préserver l'espoir d'un avenir meilleur. Si le contexte français est bien différent, la question du trauma traverse néanmoins fréquemment le travail auprès des enfants et des familles.
+Le Dr Souha Mansour, psychiatre et pédopsychiatre, responsable du CMP Enfants et Adolescents de Saint-Ouen (Centre hospitalier de Saint-Denis), propose un état des lieux de la santé mentale en Palestine et évoque les conséquences psychologiques, collectives et individuelles, de la guerre et de l'occupation sur la population, en particulier sur les enfants. Ces effets, aggravés par la destruction du tissu social et familial et par la non-application du droit international, rendent d'autant plus difficiles les réponses à la souffrance psychique que les besoins fondamentaux ne sont pas assurés ; elles doivent être pensées de manière ajustée pour permettre aux enfants de préserver l'espoir d'un avenir meilleur. Si le contexte français est bien différent, la question du trauma traverse néanmoins fréquemment le travail auprès des enfants et des familles.
 
 Diplômée de la faculté de médecine de Montpellier, elle a été responsable du service de santé mentale de la Bethlehem Arab Society for Rehabilitation (Beit Jala, Palestine) jusqu'à fin 2019. Ses travaux portent sur les effets de la guerre sur le développement psychique des enfants.
 
 ### « Disruptions et théorie de la récapitulation pour penser l'éducation »
 📅 vendredi 5 décembre 2025 · 🎤 Maël Montévil
 
-Dernière séance de l'année 2025. Maël Montévil, philosophe de la biologie (CNRS – ENS Centre Cavaillès), cofondateur de la Clinique contributive avec Bernard Stiegler et Marie-Claude Bossière, intervient sur les disruptions du développement et la théorie de la récapitulation pour penser l'éducation.
+Maël Montévil, philosophe de la biologie (CNRS – ENS Centre Cavaillès), cofondateur de la Clinique contributive avec Bernard Stiegler et Marie-Claude Bossière, intervient sur les disruptions du développement et la théorie de la récapitulation pour penser l'éducation.
 
 **Lectures**
 
@@ -119,7 +119,7 @@ Daniele Cavalli (République des Savoirs, ENS) aborde la question de l'autonomie
 
 ▶️ **[Voir l'enregistrement vidéo](https://media.iri.centrepompidou.fr/video/iri/zoom/2024/12/seminaire_cc_divya_dwivedi_2024-12-06.mp4)**
 
-Divya Dwivedi, philosophe indienne, avait tissé des liens avec Bernard Stiegler et avec l'IRI pendant de nombreuses années, et participe à renouveler la philosophie indienne. Elle a notamment travaillé sur la question des castes en Inde et étudié la place de la pensée de Gandhi dans ce système oppressif, ce qui lui vaut d'être menacée par le gouvernement indien. Le titre de son intervention est construit à partir de *psycho* et *machie*, qui signifie guerre ou combat. Séance initialement prévue le 8 novembre, déplacée pour permettre sa venue.
+Divya Dwivedi, philosophe indienne, avait tissé des liens avec Bernard Stiegler et avec l'IRI pendant de nombreuses années, et participe à renouveler la philosophie en Inde. Elle a notamment travaillé sur la question des castes et étudié la place de la pensée de Gandhi dans ce système oppressif, ce qui lui vaut d'être menacée par le gouvernement indien. Le titre de son intervention est construit à partir de *psycho* et *machie*, qui signifie guerre ou combat. 
 
 **Lectures**
 
@@ -133,12 +133,7 @@ Divya Dwivedi, philosophe indienne, avait tissé des liens avec Bernard Stiegler
 
 ▶️ **[Voir l'enregistrement vidéo](https://media.iri.centrepompidou.fr/video/iri/zoom/2024/06/seminaire_cc_thierry_pillon_2024-06-28.mp4)**
 
-Thierry Pillon, professeur d'anthropologie des techniques et de sociologie à l'Université Paris 1 Panthéon-Sorbonne et directeur du Centre d'études des techniques, des connaissances et des pratiques (CETCOPRA), discute des questions culturelles et techniques liées à l'éducation et au soin apporté aux enfants. Ce séminaire clôture une année riche en événements et en avancées, notamment la formation « Raisonnons nos écrans » et la constitution de l'association des parents-ambassadeurs.
-
-### Atelier à la PMI couplé à la réunion des mamans ambassadrices
-📅 vendredi 5 avril 2024
-
-Atelier à la PMI Pierre Sémard, couplé à la réunion des mamans ambassadrices, venues échanger autour de la création de l'association.
+Thierry Pillon, professeur d'anthropologie des techniques et de sociologie à l'Université Paris 1 Panthéon-Sorbonne et directeur du Centre d'études des techniques, des connaissances et des pratiques (CETCOPRA), discute des questions culturelles et techniques liées à l'éducation et au soin apporté aux enfants. 
 
 ### 🎥 Les enfants après 6 ans
 📅 vendredi 22 mars 2024 · 🎤 Marie-Claude Bossière
@@ -164,7 +159,7 @@ Clément Drouet est psychomotricien depuis plus de dix ans dans un centre médic
 
 ▶️ **[Voir l'enregistrement vidéo](https://media.iri.centrepompidou.fr/video/iri/zoom/2023/12/seminaire_cc_riwad_salim_pouvoir_des_images_2023-12-08.mp4)**
 
-Riwad Salim est designer numérique à l'IRI. Il raconte, à partir de sa posture de designer, comment sa réflexion a émergé sur la question des images et ce qu'elles nous font, notamment depuis une interrogation quant à son pays d'origine : les Comores. Depuis l'enfance, jusqu'à aujourd'hui, une question ne l'a pas quitté : comment expliquer que les gens soient plus attachés à avoir une télévision qu'un canapé pour s'asseoir ?
+Riwad Salim est designer numérique à l'IRI. Il raconte, à partir de sa position de designer, comment sa réflexion a émergé sur la question des images et ce qu'elles nous font, notamment depuis une interrogation quant à son pays d'origine : les Comores. Depuis l'enfance, jusqu'à aujourd'hui, une question ne l'a pas quitté : comment expliquer que les gens soient plus attachés à avoir une télévision qu'un canapé pour s'asseoir ?
 
 C'est à partir de cette observation que Riwad rencontre la pensée de Bernard Stiegler : dans quelle mesure un écran, qui est un dispositif de projection, pose des questions sur les images qu'il véhicule ? Aussi, Bernard Stiegler pose que l'imagination n'est pas une faculté innée : pour imaginer, il faut avoir vu des images. Mais alors, que se passe-t-il si ces images se standardisent, s'appauvrissent, voire deviennent des clichés ? Quel rôle jouent les industries culturelles dans la production des images de masse ? Et quel est le rôle des histoires que l'on invente, et des nouvelles images que l'on crée ?
 On essaie de penser collectivement la nécessité de penser le lien entre l'imagination et les images, à travers les outils contemporains que sont les smartphones, les applications et les jeux vidéo.
@@ -182,8 +177,6 @@ On essaie de penser collectivement la nécessité de penser le lien entre l'imag
 📅 vendredi 13 octobre 2023 · 🎤 Giacomo Gilmozzi
 
 ▶️ **[Voir l'enregistrement vidéo](https://media.iri.centrepompidou.fr/video/iri/zoom/2023/10/pharmacologie-des-ecrans-par-giacomo-gilmozzi_2023-10-13.mp4)**
-
-Première séance du programme 2023-24, intitulée « Pharmakon des écrans ». Giacomo Gilmozzi a laissé une petite lettre à lire en préparation :
 
 La pharmacologie est un sujet qui n'est pas traité seulement par les médecins et les pharmacien·ne·s : c'est aussi bien un sujet philosophique et politique qui nous concerne, toutes et tous, fortement ! Et aujourd'hui, cela nous concerne plus que jamais…
 
@@ -226,15 +219,11 @@ Marie-Claude Bossière présente le développement de l'enfant entre 2 et 6 ans,
 - Winnicott, « Les besoins des petits enfants dans une société en évolution » <!-- [Les besoins des petits enfants dans une société en évolution.pdf](seminaire-work/attachments/2023-06-16__marie-claude-bossiere/Les%20besoins%20des%20petits%20enfants%20dans%20une%20socie%CC%81te%CC%81%20en%20e%CC%81volution.pdf) -->
 - Mélanie Klein, « Les racines infantiles du monde adulte »
 
-### Séance du 19 mai
-📅 vendredi 19 mai 2023
-
-Contenu non précisé ; thème pressenti au programme : les différentes formes de relations familiales, avec un anthropologue.
 
 ### « La théorie de la récapitulation et la technique »
 📅 vendredi 21 avril 2023 · 🎤 Maël Montévil
 
-Avant-dernière séance du cycle avant l'été. Maël Montévil propose de lire le texte de Simondon « Place d'une initiation technique dans une formation humaine complète » (p. 203-210 et objection 2, p. 226-229) et présente également un extrait de *Du mode d'existence des objets techniques*.
+ Maël Montévil propose de lire le texte de Simondon « Place d'une initiation technique dans une formation humaine complète » (p. 203-210 et objection 2, p. 226-229) et présente également un extrait de *Du mode d'existence des objets techniques*.
 
 **Lectures**
 
@@ -270,6 +259,7 @@ Séance préparée autour de l'extrait de René Spitz, « Le NON ».
 
 - René Spitz, « Le NON » <!-- [Le NON de Spitz.pdf](seminaire-work/attachments/2023-01-13__spitz-le-non/Le%20NON%20de%20Spitz.pdf) -->
 
+<!--
 ### « La théorie de la récapitulation et la technique »
 📅 vendredi 25 novembre 2022 · 🎤 Maël Montévil
 
@@ -279,6 +269,7 @@ Séance de rentrée du séminaire 2022-23 (PMI Pierre Sémard et visio) ; le th�
 📅 vendredi 14 octobre 2022 · 🎤 Marie-Claude Bossière
 
 Première séance du programme 2022-23, dont les thèmes prévus sont : la santé publique à Saint-Denis, les relations familiales (avec un anthropologue), le développement de 2 à 6 ans, le jeu et la récapitulation.
+-->
 
 ## Année 2021-2022
 
@@ -287,14 +278,7 @@ Première séance du programme 2022-23, dont les thèmes prévus sont : la sant�
 
 Présentation du chercheur Shaj Mohan sur le négatif en philosophie.
 
-### Journée « séminaire Écrans » à Marseille
-📅 mardi 17 mai 2022 · 🎤 Équipe de la Clinique Contributive (IRI), avec Paul Marciano (discutant)
 
-Journée organisée avec la mairie de Marseille et animée par des membres de l'atelier de la Clinique Contributive de l'IRI : « De l'écran laissé au petit enfant en lieu et place d'un parent en souffrance, au smartphone qui capte notre attention et nous enferme dans une bulle numérique, l'écran peut faire peur. » L'intention est de créer un espace de partage entre intervenants de la petite enfance auprès des familles : interroger les facteurs qui aboutissent à ces situations et échanger sur les différentes pratiques. Retours très positifs de la journée.
-
-**Lectures**
-
-- Maquette de présentation (V3) <!-- [Presentation V3.pdf](seminaire-work/attachments/2022-05-17__equipe-de-la-clinique-contributive-iri/Presentation%20V3.pdf) -->
 
 ### « L'importance des conduites ludiques dans le développement de la pensée et du langage chez l'enfant »
 📅 vendredi 1 avril 2022 · 🎤 Jeanne Duverger
@@ -344,17 +328,6 @@ Séance avec Giuseppe Longo, à partir des textes proposés (Turing, Lassègue ;
 - Longo & Lassègue, texte sur Turing <!-- [Longo-Lassegue-Turing.pdf](seminaire-work/attachments/2021-07-02__giuseppe-longo/Longo-Lassegue-Turing.pdf) -->
 - Texte sur la reconnaissance de la caricature <!-- [ReconnaitreCaricature.pdf](seminaire-work/attachments/2021-07-02__giuseppe-longo/ReconnaitreCaricature.pdf) -->
 
-### Séminaire « prendre soin du numérique »
-📅 lundi 31 mai 2021 (18h-20h) · 🎤 Gerald Moore, Marie-Claude Bossière & Maël Montévil
-
-Comment « prendre soin du numérique » et comprendre comment ces technologies fonctionnent et produisent des pathologies ? Format : 30 minutes chacun et 30 minutes de discussion. Gerald Moore présente un aperçu du système dopaminergique, Marie-Claude Bossière les pathologies observées et discutées à la Clinique contributive, et Maël Montévil les points organologiques clés pour prendre soin du numérique (réduction de diversité, profilage…). En toile de fond : ces pathologies et vulnérabilités nous rendent-elles « handicapés », et invitent-elles à un autre regard sur le « handicap » ?
-
-Résumé de l'intervention de Gerald Moore : « Inculquée par l'idéologie de “la guerre contre la drogue”, la tendance est de concevoir l'addiction en termes de pathologie d'un “cerveau malade”. Une reconnaissance approfondie du système dopaminergique de récompense nous permet cependant de comprendre combien les maladies dites “hyperdopaminergiques” contemporaines dont l'addiction proviennent d'une réponse neurologique “rationnelle et adaptive” à nos environnements à la fois stressants et sous-stimulants. Pour atténuer notre consommation excessive du numérique, il faut focaliser nos efforts aussi sur l'amélioration des espaces non-numériques - ce qui pourrait également et paradoxalement prendre la forme de leur augmentation numérique. »
-
-**Lectures**
-
-- Moore et al. (2020), « La désintoxication planétaire » <!-- [Moore et al (2020) La désintoxication planétaire.pdf](seminaire-work/attachments/2021-05-31__gerald-moore/Moore%20et%20al%20%282020%29%20La%20de%CC%81sintoxication%20plane%CC%81taire.pdf) -->
-- Moore (2020), « De la neurodiversité à la noodiversité » <!-- [Moore (2020) De la neurodiversité à la noodiversité.pdf](seminaire-work/attachments/2021-05-31__gerald-moore/Moore%20%282020%29%20De%20la%20neurodiversite%CC%81%20a%CC%80%20la%20noodiversite%CC%81.pdf) -->
 
 ### Le langage humain n'est pas qu'un simple outil de communication
 📅 mercredi 7 avril 2021 · 🎤 Irène Fénoglio

@@ -44,6 +44,7 @@
       
    
       {% for type in [
+      'search',
         'programs',
         'tags',
         'feeds',
@@ -52,11 +53,13 @@
 {% set url = '/' + type + '/' %}
 {% if type == "feeds" %} {% set url = '/' + type + '/' %}{% endif %}
       
-          <li class="navigation__{{ type }}{% if url in page.url and not 'archive' in page.url %} current" aria-current="page{% endif %}" data-nav-prio="{{ { 'about': 1, 'programs': 2, 'tags': 4, 'feeds': 5 }[type] }}">
+          <li class="navigation__{{ type }}{% if url in page.url and not 'archive' in page.url %} current" aria-current="page{% endif %}" data-nav-prio="{{ { 'about': 1, 'programs': 4, 'search': 2,'tags': 5, 'feeds': 6 }[type] }}">
           <a href="{{ url }}">
 {% if type == "programs" %}{% icon "map", "map" %}{%- endif -%}
 {% if type == "tags" %}{% icon "tags", "tag" %}{%- endif -%}
 {% if type == "feeds" %}{% icon "rss", "rss" %}{%- endif -%}
+{% if type == "search" %}{% icon "search", "search" %}{%- endif -%}
+
            {% if type == "about" %}{% icon "user", "about" %}{%- endif %} <span class="nav-label">{{ ("nav." + type) | t(lang) }}</span>
         
           </a></li>
