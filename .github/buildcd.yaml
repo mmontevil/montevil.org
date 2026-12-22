@@ -1,0 +1,7 @@
+name: buildcd
+on:
+  push:
+  - name: Install dependencies
+  run: npm ci
+  - name: Build Eleventy site
+  run: npm run build
