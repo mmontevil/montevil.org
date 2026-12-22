@@ -1,7 +1,7 @@
 [build]
   command = "npm run build:netlify"
   publish = "_site"
-
+  ignore = "exit 0"
 
   
   [[plugins]]
