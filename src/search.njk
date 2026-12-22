@@ -189,7 +189,8 @@ function buildCheckList(container, key, values, indent) {
     item.classList.toggle("selected-A", selections[key].has(v)); // restored from the URL
     const count = document.createElement("span");
     count.className = "ais-RefinementList-count";
-    item.appendChild(document.createTextNode(v + " "));
+    // label only: the filter value stays v (years and untranslated keys fall back to v)
+    item.appendChild(document.createTextNode((typeof TYPE_LABELS !== "undefined" && TYPE_LABELS[v] || v) + " "));
     item.appendChild(count);
     item.addEventListener("click", () => {
       const set = selections[key];
@@ -214,6 +215,18 @@ function buildCheckList(container, key, values, indent) {
 // Type tree, same structure as the archive TOC (pubtypes.types, subtypes indented)
 const TYPES = [{% for t in pubtypes.types %}"{{ t }}",{% endfor %}];
 const SUBTYPES = [{% for t in pubtypes.subtypes %}"{{ t }}",{% endfor %}];
+// Display labels, translated at build time with the site's `t` filter. The
+// filter VALUES stay the raw keys (they are what the index stores); only the
+// text shown on the buttons changes. ADAPT the key: "pubtypes." + t is a guess,
+// use the same expression as archiveTOC.njk.
+const TYPE_LABELS = {
+{%- for t in pubtypes.types %}
+  {{ t | dump | safe }}: {{ ( t | t(lang)) | dump | safe }},
+{%- endfor %}
+{%- for t in pubtypes.subtypes %}
+  {{ t | dump | safe }}: {{ ( t | t(lang)) | dump | safe }},
+{%- endfor %}
+};
 const treeEl = document.getElementById("typeTree");
 buildCheckList(treeEl, "category", TYPES, SUBTYPES);
 
@@ -510,4 +523,3 @@ if (term) {
     font-weight: 500;
   }
 </style>
-

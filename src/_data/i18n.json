@@ -56,7 +56,10 @@
   "search.type": "Type",
   "search.year": "Year",
   "programs": "programs",
-  "nav.search": "search"
+  "nav.search": "search",
+  "all": "all",
+  "fr": "fr",
+  "en": "en"
  },
  "fr": {
   "nav.home": "Accueil",
@@ -96,7 +99,7 @@
   "posts": "postes",
   "talks": "exposés",
   "video": "vidéo",
-  "events": "évènements",
+  "events": "org.",
   "media": "média",
   "links": "liens",
   "archives": "archives",
@@ -116,6 +119,9 @@
   "search.type": "Type",
   "search.year": "Année",
   "programs": "programmes",
-  "nav.search": "Quérir"
+  "nav.search": "Quérir",
+  "all": "tous",
+  "fr": "fr",
+  "en": "en"
  }
 }
