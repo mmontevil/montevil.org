@@ -5,7 +5,7 @@
 
 {%set twitturl -%}https://twitter.com/intent/tweet?text={{- title +"@mmontevil" | urlencode-}}&url={{- pkg.homepage + page.url | lower   | urlencode-}}{%-endset%}
 
-<p>React on <a class="buttonlink{%if syndication.twitter%} u-syndication{%endif%}" rel="noopener" href="{{syndication.twitter or twitturl}}" {%if syndication.twitter%}rel="syndication"{%endif%} 
+<p> {{ "React on" | t(lang) }} <a class="buttonlink{%if syndication.twitter%} u-syndication{%endif%}" rel="noopener" href="{{syndication.twitter or twitturl}}" {%if syndication.twitter%}rel="syndication"{%endif%} 
  target="_blank">{% icon "twitter", "twitter" %} Twitter</a> {% if syndication.mastodon%}
 or 
 <a class="buttonlink{%if syndication.mastodon%} u-syndication{%endif%}" href="{{syndication.mastodon}}"   rel="noopener" {%if syndication.mastodon%} rel="syndication"{%endif%} target="_blank">{% icon "mastodon", "mastodon" %} Mastodon</a>
