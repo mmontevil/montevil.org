@@ -81,7 +81,8 @@ module.exports = {
     },
     {
       // French pages get the French offline fallback (registered before the generic HTML route)
-      urlPattern: /^\/fr(?:\/|$)/i,
+      urlPattern: ({ url, sameOrigin }) =>
+        sameOrigin && /^\/fr(?:\/|$)/i.test(url.pathname),
       handler: "NetworkFirst",
       options: {
         cacheName: "htmlpages-fr",
@@ -111,18 +112,6 @@ module.exports = {
       },
     },
     {
-      urlPattern: /^https:\/\/res\.cloudinary\.com\/.*/i,
-      handler: "NetworkFirst",
-      options: {
-        cacheName: "cloudinary",
-        expiration: {
-          maxEntries: 64,
-          maxAgeSeconds: 24 * 60 * 60, // 24 hours
-        },
-        networkTimeoutSeconds: 10,
-      },
-    },
-    {
       urlPattern: /^https:\/\/montevil\.goatcounter\.com\/.*/i,
       handler: "NetworkFirst",
       options: {
@@ -135,7 +124,8 @@ module.exports = {
       },
     },
     {
-      urlPattern: /.*/i,
+      // Same-origin only, so Cloudinary and other external requests skip the service worker
+      urlPattern: ({ sameOrigin }) => sameOrigin,
       handler: "NetworkFirst",
       options: {
         cacheName: "others",

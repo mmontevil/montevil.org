@@ -1,4 +1,3 @@
-# Séminaire de la Clinique contributive — séances et enregistrements
 
 <!-- deadlink: https://www.olivierhammam.fr/omh/imports/auteurs/bateson/eco-esprit/cybernetique%20du%20soi.htm (404) -> wayback 20240915141221 -->
 
