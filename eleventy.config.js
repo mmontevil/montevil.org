@@ -136,7 +136,9 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter("byTypeLang", byTypeLang);
   eleventyConfig.addFilter("yearsOf", yearsOf);
   eleventyConfig.addFilter("inYear", inYear);
-
+  eleventyConfig.addFilter("base64", (value) =>
+    Buffer.from(value, "utf8").toString("base64")
+  );
   /* ---------------- Shortcodes ---------------- */
   eleventyConfig.addShortcode("ogImage", ogImage);
   eleventyConfig.addShortcode("include_raw", includeRaw);

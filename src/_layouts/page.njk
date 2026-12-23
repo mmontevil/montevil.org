@@ -5,7 +5,7 @@ permalink: "{{ (page.filePathStem ~ '.html') | vurl(locale) }}"
 {% if abstract or illustration %}
 <article class="main" lang="{{ lang }}">
   <div class="wrap">
-    <h1>{{ title }}</h1>
+    <h1 data-pagefind-meta="title">{{ title }}</h1>
 
   {% if abstract or illustration %}
       <div class="legibilityWidth wrap">
@@ -37,7 +37,7 @@ permalink: "{{ (page.filePathStem ~ '.html') | vurl(locale) }}"
 </article>
 {% else %}
 <article class="wrap main" lang="{{ lang }}">
-  <h1>{{ title }}</h1>
+  <h1 data-pagefind-meta="title">{{ title }}</h1>
 
   {% if upnav %}
     {% from "macros/overlayToc.njk" import overlayToc %}

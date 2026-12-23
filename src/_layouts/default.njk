@@ -29,6 +29,65 @@
     {#- URL branch, independent from content language: /fr/ tree vs root tree #}
     <span data-pagefind-filter="branch">{{ "frpage" if page.url and page.url.startsWith("/fr/") else "enpage" }}</span>
     
+{#- Data shown on the search result cards. Pagefind needs key[content] to read a <meta>. #}
+{%- if bibentry %}
+<meta data-pagefind-meta="citation[content]" content="{{ (bibentry | bibcite2) | base64 }}">
+{%- elif bibentryformatted %}
+<meta data-pagefind-meta="citation[content]" content="{{ (bibentryformatted | safe) | base64 }}">
+{%- endif %}
+{%- if title %}
+<meta data-pagefind-meta="title[content]" content="{{ title }}">
+{%- endif %}
+{%- if excerpt %}
+<meta data-pagefind-meta="excerpt[content]" content="{{ excerpt }}">
+{%- endif %}
+{%- if category %}
+<meta data-pagefind-meta="category[content]" content="{{ category | join(',') }}">
+{%- endif %}
+{%- if peerReview %}
+<meta data-pagefind-meta="peerReview[content]" content="true">
+{%- endif %}
+{#- talk details; base64 because these may contain HTML #}
+{%- if layout == "talk" %}
+<meta data-pagefind-meta="talk[content]" content="true">
+{%- endif %}
+{%- if auteurs %}
+<meta data-pagefind-meta="authors[content]" content="{{ auteurs | base64 }}">
+{%- endif %}
+{%- if location and location.event %}
+<meta data-pagefind-meta="event[content]" content="{{ location.event | base64 }}">
+{%- if location.url %}
+<meta data-pagefind-meta="eventUrl[content]" content="{{ location.url }}">
+{%- endif %}
+{%- endif %}
+{%- if location and location.name %}
+<meta data-pagefind-meta="place[content]" content="{{ location.name | base64 }}">
+{%- if location.url2 %}
+<meta data-pagefind-meta="placeUrl[content]" content="{{ location.url2 }}">
+{%- endif %}
+{%- endif %}
+{%- if video %}
+<meta data-pagefind-meta="video[content]" content="true">
+{%- endif %}
+{%- if orderDate %}
+<meta data-pagefind-meta="orderDate[content]" content="{{ orderDate | date('yyyy-MM-dd') }}">
+{%- endif %}
+{%- if orderDate %}
+<meta data-pagefind-sort="orderDate[content]" content="{{ orderDate | date('yyyy-MM-dd') }}">
+{%- else %}
+<meta data-pagefind-sort="orderDate[content]" content="{{ page.date.toISOString().slice(0, 10) }}">
+{%- endif %}
+{%- if tags %}
+<meta data-pagefind-meta="tags[content]" content="{{ tags | join(', ') }}">
+{%- endif %}
+
+{%- if illustration and illustration.src %}
+<meta data-pagefind-meta="imagesrc[content]" content="{{ illustration.src }}">
+{% elif illust %}
+<meta data-pagefind-meta="imagesrc[content]" content="{{ page.url+illust }}">
+{%- endif %}
+
+
   </div>
   {# data-pagefind-body: pages without it are not indexed at all (archive pages set isArchive, utility pages set noSearchIndex). #}
   <main id="main"{% if not isArchive and not noSearchIndex %} data-pagefind-body{% endif %}

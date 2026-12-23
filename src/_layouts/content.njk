@@ -31,7 +31,7 @@ eleventyComputed:
 
   <header class="wrap">
     {% if pageSurtitle %}<p class="page__surtitle">{{ pageSurtitle | safe }}</p>{% endif %}
-    <h1 class="page__title p-name">{{ (headline or title) | orphans | safe }}</h1>
+    <h1 class="page__title p-name" data-pagefind-meta="title">{{ (headline or title) | orphans | safe }}</h1>
     {% if pageSubtitle %}<p class="page__subtitle">{{ pageSubtitle | safe }}</p>{% endif %}
 
     <aside class="page__meta">
