@@ -60,7 +60,18 @@
   "all": "all",
   "fr": "fr",
   "en": "en",
-  "React on": "React on"
+  "React on": "React on",
+  "search.filter.showing": "Showing",
+  "search.filter.and": "and",
+  "search.filter.from": "from",
+  "search.filter.in": "in",
+  "search.filter.items": "items",
+  "search.filter.english": "english",
+  "search.filter.french": "french",
+  "search.filter.prompt": "You can filter your search, in addition to using the free-text field below.",
+  "english": "english",
+  "french": "french",
+  "events.long": "events.long"
  },
  "fr": {
   "nav.home": "Accueil",
@@ -124,6 +135,17 @@
   "all": "tous",
   "fr": "fr",
   "en": "en",
-  "React on": "Réagir sur"
+  "React on": "Réagir sur",
+  "search.filter.showing": "Montrer les",
+  "search.filter.and": "et",
+  "search.filter.from": "de",
+  "search.filter.in": "en",
+  "search.filter.items": "les éléments",
+  "search.filter.english": "anglais",
+  "search.filter.french": "français",
+  "search.filter.prompt": "Vous pouvez filtrer la recherche, en plus du champs libre ci-dessous.",
+  "english": "anglais",
+  "french": "français",
+  "events.long": "évènements organisés"
  }
 }

@@ -34,6 +34,7 @@ eleventyComputed:
         <div class="search-tree" id="yearList"></div>
       </div>
     </nav>
+    <p id="filter-description" aria-live="polite"></p>
 
     <div class="search-main">
       {#- one bundle per interface language: /pagefind-en/ (whole site, filtered by branch) and /pagefind-fr/ (fr/ tree only) -#}
@@ -69,7 +70,7 @@ const PAGE_BRANCH = PAGE_LANG === "fr" ? "frpage" : "enpage";
 // State restored from the URL (?q=…&lang=…&category=a,b&year=2020,2021), so a
 // search can be shared and carried over from the other language's page.
 const urlp = new URLSearchParams(location.search);
-let langSel = ["en", "fr", "all"].includes(urlp.get("lang")) ? urlp.get("lang") : PAGE_LANG;
+let langSel = ["en", "fr", "all"].includes(urlp.get("lang")) ? urlp.get("lang") : "all";
 let term = urlp.get("q") || "";
 let userTyped = false; // once true, the input is the source of truth, not ?q=
 function currentFilters() {
@@ -130,6 +131,7 @@ function applyFilters() {
   const t = currentTerm();
   if (t) inst().triggerSearchWithFilters(t, currentFilters());
   else inst().triggerFilters(currentFilters());
+  updateFilterDescription();
   updateUrl();
 }
 const langSwitch = document.getElementById("langList");
@@ -141,15 +143,22 @@ function renderLangSwitch() {
 langSwitch.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-lang]");
   if (!b) return;
-  // clicking the active lang again toggles back to "all"
-  langSel = b.dataset.lang === langSel && b.dataset.lang !== "all" ? "all" : b.dataset.lang;
-  // Only the other language: its index (and stemmer) is on the other page, so
-  // go there carrying the term and the selected filters. Only on a click, never
-  // on load, so there is no redirect loop.
-  if (langSel !== "all" && langSel !== PAGE_LANG) {
-    location.href = OTHER_URL + "?" + stateToParams(true);
+
+  const targetLang =
+    b.dataset.lang === langSel && b.dataset.lang !== "all"
+      ? "all"
+      : b.dataset.lang;
+
+  // Switching to another index: preserve the complete current state.
+  if (targetLang !== "all" && targetLang !== PAGE_LANG) {
+    const params = new URLSearchParams(stateToParams(true));
+    params.set("lang", targetLang);
+
+    location.href = OTHER_URL + "?" + params.toString();
     return;
   }
+
+  langSel = targetLang;
   renderLangSwitch();
   applyFilters();
 });
@@ -224,9 +233,59 @@ const TYPE_LABELS = {
   {{ t | dump | safe }}: {{ ( t | t(lang)) | dump | safe }},
 {%- endfor %}
 {%- for t in pubtypes.subtypes %}
-  {{ t | dump | safe }}: {{ ( t | t(lang)) | dump | safe }},
+  {{ t | dump | safe }}: {% if t == "events" %}{{ 'events'  | t(lang) | dump | safe }}{% else %}{{ ( t | t(lang)) | dump | safe }}{% endif %},
 {%- endfor %}
 };
+
+const FILTER_WORDS = {
+  showing: {{ "search.filter.showing" | t(lang) | dump | safe }},
+  and: {{ "search.filter.and" | t(lang) | dump | safe }},
+  from: {{ "search.filter.from" | t(lang) | dump | safe }},
+  in: {{ "search.filter.in" | t(lang) | dump | safe }},
+  items: {{ "search.filter.items" | t(lang) | dump | safe }},
+  english: {{ "english" | t(lang) | dump | safe }},
+  french: {{ "french" | t(lang) | dump | safe }},
+  prompt: {{ "search.filter.prompt" | t(lang) | dump | safe }}
+};
+
+function joinNatural(items) {
+  if (items.length < 2) return items[0] || "";
+  if (items.length === 2) return items.join(` ${FILTER_WORDS.and} `);
+  return items.slice(0, -1).join(", ") +
+    ` ${FILTER_WORDS.and} ` + items.at(-1);
+}
+
+function updateFilterDescription() {
+  const categories = [...(selections.category || [])]
+    .map(value => TYPE_LABELS[value] || value);
+  const years = [...(selections.year || [])]
+    .sort((a, b) => b.localeCompare(a));
+
+  const parts = [];
+
+  if (categories.length) {
+    let description = joinNatural(categories);
+    if (years.length) {
+      description += ` ${FILTER_WORDS.from} ${joinNatural(years)}`;
+    }
+    parts.push(description);
+  } else if (years.length) {
+    parts.push(`${FILTER_WORDS.items} ${FILTER_WORDS.from} ${joinNatural(years)}`);
+  }
+
+  if (langSel !== "all") {
+    const language = langSel === "fr"
+      ? FILTER_WORDS.french
+      : FILTER_WORDS.english;
+    parts.push(`${FILTER_WORDS.in} ${language}`);
+  }
+
+  const description = document.getElementById("filter-description");
+  description.textContent = parts.length
+    ? `${FILTER_WORDS.showing} ${joinNatural(parts)}.`
+    : FILTER_WORDS.prompt;
+}
+
 const treeEl = document.getElementById("typeTree");
 buildCheckList(treeEl, "category", TYPES, SUBTYPES);
 
@@ -347,6 +406,12 @@ if (term) {
       grid-template-areas: 'lang types dates';
       grid-template-columns: minmax(5em, 5em) minmax(16em, 3fr) minmax(6em, 3fr);
     }
+  }
+  #filter-description {
+    margin: var(--gap-m) 0 0;
+    color: var(--color-meta);
+    font-size: var(--font-size-s);
+    font-style: italic;
   }
   .search-main {
     min-width: 0;

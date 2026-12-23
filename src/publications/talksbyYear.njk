@@ -1,0 +1,16 @@
+---
+layout: lists
+eleventyComputed:
+  title: "{{ 'pubs.byYear.title' | t(locale.code) }}"
+eleventyExcludeFromCollections: true
+tocOver: tocCenter2
+noSearchIndex: true
+---
+{% from "macros/colByYear.njk" import colByYear %}
+   <p class="wrap center">{{ "pubs.seeAlso" | t(locale.code) }} <a href="{{ '/publications/publicationsbyType/' | vurl(locale) }}">{{ "toc.pubByCategory" | t(locale.code) }}</a></p>
+   
+       <hr class="wrap">
+
+{{ colByYear(collections.talksall, talks="yes") |safe}}
+     
+ {# </ul>#}

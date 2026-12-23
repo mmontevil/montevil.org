@@ -27,13 +27,13 @@ export function clean(text) {
 function idToUrl0(id) {
   let res = "";
   if (fs.existsSync(`./src/publications/chapters/${id}`))
-    res = `/publications/chapters/${id}`;
+    res = `/publications/chapters/${id}/`;
   if (fs.existsSync(`./src/publications/varia/${id}`))
-    res = `/publications/varia/${id}`;
+    res = `/publications/varia/${id}/`;
   if (fs.existsSync(`./src/publications/books/${id}`))
-    res = `/publications/books/${id}`;
+    res = `/publications/books/${id}/`;
   if (fs.existsSync(`./src/publications/articles/${id}`))
-    res = `/publications/articles/${id}`;
+    res = `/publications/articles/${id}/`;
   return res;
 }
 

@@ -11,7 +11,7 @@ tags:
 ---
 <p dir="ltr" style="text-align:center"><strong style="font-size:20.0pt">Mathematical modeling in the study of organisms and their parts</strong></p>
 <p dir="ltr" style="text-align:center"><span style="font-size:13.0pt">Maël Montévil</span><span class="FootnoteSymbol"><span style="font-size:13.0pt"><a href="#ftn1" id="bodyftn1">1</a></span></span></p>
-<h3 class="abstract" id="----abstract">Abstract:</h3>
+<h3 class="abstract" id="abstract">Abstract:</h3>
 <p class="indent">Mathematical modeling is a very powerful tool to understand natural phenomena. Such a tool carries its own assumptions and should always be used critically. In this chapter we highlight the key ingredients and steps of modeling and focus on their biological interpretation. In particular, we discuss the role of theoretical principles in writing models. We also highlight the meaning and interpretation of equations. The main aim of this chapter is to facilitate the interaction between biologists and mathematical modelers. We focus on the case of cell proliferation and motility in the context of multicellular organisms.</p>
 <p class="indent"><span class="paragraphHead">Keywords : </span>mathematical modeling, proliferation, theory, equations, parameters</p>
 <h2 id="introduction">Introduction</h2>
@@ -31,9 +31,9 @@ tags:
 <p>The third difficulty is that there are no well established theoretical principles to frame model writing in physiology or developmental biology [<a href="#bkmRefNumPara30321924949141">5</a>]. In particular, cells are elementary objects since the cell theory states that there is no living things without cells. However, cells have complex organizations themselves. Modeling their behavior (note <a href="#bkmRefNumPara17981924949141">1</a>) is therefore challenging and requires appropriate theoretical assumptions to ensure that this modeling has a robust biological meaning.</p>
 <p>A theoretical way to organize the mathematical modeling of cell behaviors is to propose a default state, that is to say to make explicit a state of reference that takes place without the need of particular constraints, input or signal. We assume that proliferation with variation and motility should be used as a default state [<a href="#bkmRefNumPara18091924949141">6</a>,<a href="#bkmRefNumPara18111924949141">7</a>]. Under this assumption, cells spontaneously proliferate and quiescence has to be explained by constraints explicitly limiting or even preventing cell proliferation. The same reasoning applies <em>mutadis mutandis</em> to motility. This assumption has been used to model mammary gland morphogenesis and helps to systematize the mathematical analysis of cellular populations [<a href="#bkmRefNumPara18131924949141">8</a>].</p>
 <p>In this chapter we will focus on model writing. Our aim is not to emphasize the technical aspects of mathematical analysis. Instead, this text aims to help biologists to understand modelization in order to better interact with modelers, or in other words to raise questions to better modelization. Reciprocally, we also highlight theoretical specificities of biology which may be of help to modelers. Of course, the usual way to divide chapters in this book series, with materials and methods, is not entirely appropriate for the topic of our chapter. We still kept this structure and follow it in a metaphorical sense. In materials, we are describing key conceptual and mathematical ingredients of models. In methods, we will focus on the writing and analysis of models <em>per se</em>.</p>
-<h2 id="--materials">Materials</h2>
-<h3 id="--parameters-and-states">Parameters and states</h3>
-<h4 id="-parameters">Parameters</h4>
+<h2 id="materials">Materials</h2>
+<h3 id="parameters-and-states">Parameters and states</h3>
+<h4 id="parameters">Parameters</h4>
 <p>Parameters are quantities that play a role in the system but which are not significantly impacted by the system’s behavior at the time scale of the phenomenon under study. From an experimentalist’s point of view, there are two kinds of parameters. Some parameters correspond to a quantity that is explicitly set by the experimenter such as the temperature, the size of a plate or the concentration of a relevant compound in the media. Other parameters, constraints, correspond to properties of parts under study, such as the speed of a chemical reaction, the elasticity of collagen or the division rate <em style="font-family:'Times New Roman',serif">τ </em>of a cell without constraints. Changing the value of these parameters require to change the part in question, see also note <a href="#bkmRefNumPara18611924949141">2</a>.</p>
 <p>Identifying relevant parameters has actually two different meaning:</p>
 <ul>
@@ -47,7 +47,7 @@ tags:
 <h4 id="state-space">State space</h4>
 <p>The state of an object describes its situation at a given time. The state is composed of one or several quantities, see note <a href="#bkmRefNumPara28701924949141">3</a>. By contrast with parameters, the notion of state is restricted to those aspects of the system which will change as a result of explicit causes or randomness intrinsic to the system described. The usual approach, inherited from physics, is to propose a set of possible states that does not change during the dynamics. Then the changes of the system will be changes of states while staying among these possible states. For example, we can describe a cell population in a very simple manner by the number of cells as a function of time <em>n(t)</em>. Then, the state space is all the possible values for <em>n</em>, that is to say the positive integers.</p>
 <p>Usually, the changes of state depend on the state of the system which means that the state has a causal role, which can be either direct or indirect. A direct causal power is illustrated by <em>n</em> which is the number of cells that are actively proliferating in the example above and thus trigger the changes in <em>n</em>, that is to say <em>n</em> represent cells and cells are that which proliferates. An indirect causal power corresponds, for example, to the position of a cell provided that some positions are too crowded for cells to proliferate. It is not the position of cells <em>per se</em> that limits proliferation, it is the constraints on cells.</p>
-<h4 id="-parameter-versus-state----">Parameter versus state</h4>
+<h4 id="parameter-versus-state">Parameter versus state</h4>
 <p>Deciding whether a given quantity should be described as a parameter or as an element of the state space is a theoretical decision that is sometimes difficult, see also note <a href="#bkmRefNumPara27161924949141">4</a>. The heart of the matter is to analyze the role of this quantity but it also depends on the modeling aims. Let us provide some criteria which pertain to two distinct concept: significant changes and causality.</p>
 <ul>
   <li>
@@ -247,7 +247,7 @@ tags:
     </p>
   </li>
 </ul>
-<h3 id="---invariants-and-symmetries----">Invariants and symmetries</h3>
+<h3 id="invariants-and-symmetries">Invariants and symmetries</h3>
 <p>We have discussed the role of equations, now let us expand on their structure. Let us start with the equation mentioned above, now in continuous time: 
   <math xmlns="http://www.w3.org/1998/Math/MathML">
     <mrow>
@@ -476,7 +476,7 @@ tags:
     <p dir="ltr" style="text-align:justify">The last way to write equations is called heuristic. The idea is to use functions that mimic quantitatively and to some extent qualitatively the phenomenon under study. Of course this method is less meaningful that the others but it is often required when the knowledge of the underlying phenomenon is not sufficient. Heuristic equations means that the modeler make no claim on its meaning and interpretation, it is just aimed at mimicking the phenomenon.</p>
   </li>
 </ul>
-<h3 id="----theoretical-principles----">Theoretical principles</h3>
+<h3 id="theoretical-principles">Theoretical principles</h3>
 <p>Theoretical principles are powerful tools to write equations that convey biological meaning. Let us provide a few examples.</p>
 <ul>
   <li>
@@ -492,8 +492,8 @@ tags:
     <p>In physics, invariants are such by principle; they are laws of nature. In biology, invariants are only constraints in our view. The way they play a role is set by principles. For example, they can be constraints on the default state of proliferation, they also can change over time due to their historical nature, last they can also be part of an organization that sustain them and that they contribute to sustain.</p>
   </li>
 </ul>
-<h2 id="------methods">Methods</h2>
-<h3 id="------model-writing">Model writing</h3>
+<h2 id="methods">Methods</h2>
+<h3 id="model-writing">Model writing</h3>
 <p>Model writing may have different levels of precision and ambition. Models can be a proof of concept, that is to say the genuine proof that some hypotheses explain a given behavior or even proofs of the theoretical possibility of a behavior. Proof of concept do not include a complete proof that the natural phenomenon genuinely behave like the model. On the opposite end of the spectrum, models may aim at quantitative predictions. Let us note that quantitative precision is not the same notion than theoretical accuracy. Precision can be achieved, to an extent, by statistical machines while theoretical accuracy is about the cause structure that is spelled out. Usually, it is good practice to start from a crude model and after that to go for more detailed and quantitative analyses depending on the experimental possibilities.</p>
 <p>We will now provide a short walkthrough for writing an initial model:</p>
 <ol>
@@ -992,7 +992,7 @@ tags:
     </p>
   </li>
 </ol>
-<h4 id="numerical-methods--simulations----">Numerical methods – simulations</h4>
+<h4 id="numerical-methods-simulations">Numerical methods – simulations</h4>
 <p>Simulations have a major strength and a major weakness. Their strength lies in their ability to handle complicated situations that are not tractable analytically. Their weakness is that each simulation run provides a particular trajectory which cannot <em>a priori</em> be assumed to be representative of the dynamical possibilities of the model.</p>
 <p>In this sense, the outcome of simulations may be compared to empirical results, except that simulation are transparent: it is possible to track all variables of interest over time. Of course, the outcome of simulations is artificial and only as good as the initial model.</p>
 <p>Last, there is almost always a loss when going from a mathematical model to a computer simulation. Computer simulation are always about discrete objects and deterministic functions. Randomness and continua are always approximated in simulations and mathematical care is required to ensure that the qualitative features of simulations are feature of the mathematical model and not artifacts of the transposition of the model into a computer program. A subfield of mathematics, numerical analysis, is devoted to this issue. Even in mathematical models designed for simulations, such as agent based models, this issue remains relevant.</p>
@@ -1000,7 +1000,7 @@ tags:
 <p>We want to emphasize two points to conclude this section.</p>
 <p>First, it is not sufficient for a model to provide the qualitative or even quantitative behavior expected for this model to be correct. The validation of a model is based on the validation of a process and of the way this process takes place. As a result, it is necessary to explore the predictions of the model to verify them experimentally. All outcomes that we have described in 3.2.1 may be used to do so on top of a direct verification of the assumptions of the model themselves. Of course, it is never possible to verify everything experimentally, therefore the focus should be on aspects that are unlikely except in the light of the model.</p>
 <p>Second, modeling focuses on a specific part and a specific process. However, this part and this process take place in an organism. Their physiological meaning, or possible lack thereof, should be analyzed. We are developing a framework to perform this kind of analysis [<a href="#bkmRefNumPara40491924949141">15</a>,<a href="#bkmRefNumPara18071924949141">4</a>] but it can also be performed informally by looking at the consequences of the part considered for the rest of the organism.</p>
-<h2 id="----notes">Notes</h2>
+<h2 id="notes">Notes</h2>
 <ol>
   <li>
     <p><a id="RefNumPara17981924949141"></a><a id="bkmRefNumPara17981924949141"></a>In biology, behavior usually has an ethological meaning and evolution refers to the theory evolution. In the mathematical context, these words have a broader meaning. They both typically refer to the properties of dynamics. For example, the behavior of a population without constrain is exponential growth.</p>
@@ -1186,7 +1186,7 @@ tags:
     </p>
   </li>
 </ol>
-<h2 id="references----">References</h2>
+<h2 id="references">References</h2>
 <ol class="thebibliography">
   <li class="bibitem" id="bkmRefNumPara18011924949141">Beeman, D. (2013). Hodgkin-Huxley Model, pages 1–13. <em>Encyclopedia of Computational Neuroscience.</em> Springer New York, New York, NY. Doi: <a href="http://dx.doi.org/10.1007/978-1-4614-7320-6_127-3">10.1007/978-1-4614-7320-6_127-3</a>
   </li>

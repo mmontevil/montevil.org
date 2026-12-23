@@ -27,10 +27,14 @@ const runBeforeHook = async (image, document) => {
   const srcPath = documentBody.getAttribute("data-img-src");
 
   // TODO: get "_site/" from config
-  const distPath = documentBody
-    .getAttribute("data-img-dist")
-    .replace(/^\.\/_site/, "");
-
+ // const distPath = documentBody
+  //  .getAttribute("data-img-dist")
+  //  .replace(/^\.\/_site/, "");
+const distPath = documentBody
+  .getAttribute("data-img-dist")
+  .replace(/^\.\/_site/, "")
+  .replace(/^\/fr(?=\/|$)/, "");
+    
   let imageSrc = image.getAttribute("src");
   imageSrc = imageSrc.replace(/^_site/, "");
 

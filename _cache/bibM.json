@@ -40,8 +40,8 @@
   "language": "fr"
  },
  {
-  "DOI": " 10.3917/ravs.004.0005 ",
-  "URL": " https://shs.cairn.info/revue-audiovisuelle-de-la-valorisation-des-savoirs-scientifiques-2026-4-page-18?lang=fr ",
+  "DOI": "10.3917/ravs.004.0005 ",
+  "URL": "https://shs.cairn.info/revue-audiovisuelle-de-la-valorisation-des-savoirs-scientifiques-2026-4-page-18?lang=fr ",
   "author": [
    {
     "family": "Montévil",
@@ -986,7 +986,6 @@
     ]
    ]
   },
-  "note": "https://montevil.org/publications/chapters/2021-Montevil-Informatique-theorique-Stiegler/",
   "publisher": "Fip",
   "title": "Il faut qu’il y ait en informatique théorique un symbole tel qu’il empêche de calculer",
   "type": "chapter",
@@ -994,7 +993,7 @@
  },
  {
   "ISBN": "978-2-36405-212-3",
-  "URL": "https://www.fypeditions.com/prendre-soin-de-linformatique-et-des-generations-hommage-a-bernard-stiegler/",
+  "URL": "https://fypeditions.com/prendre-soin-de-l-informatique-et-des-generations/",
   "abstract": "Lorsque les technologies numériques sont mises au service de l’économie des données, leur design et leur fonctionnement exploitent les attentions, afin d’orienter, voire de contrôler, les comportements des utilisateurs. Réduits à un ensemble de processus cognitifs et de réactions réflexes, ils se voient dépossédés de leurs savoirs, alors même que, dans nos sociétés en situation de crise sanitaire, sociale, politique et écologique, le partage et la transmission des savoir-faire, des savoir-vivre et des savoir-penser sont plus que jamais nécessaires. <br> Comment concevoir et réaliser des plateformes numériques au service des relations sociales et intergénérationnelles, aujourd’hui menacées par les applications addictives et l’économie des données ? Comment intégrer dans les dispositifs computationnels des fonctions délibératives et interprétatives ? Comment transformer les technologies numériques en supports de mémoire et de savoirs ? Comment mettre les algorithmes au service de l’intelligence collective ? En un mot, comment prendre soin de l’informatique pour les générations actuelles et à venir ? Ce livre interroge la manière dont les supports techniques configurent nos capacités psychiques et nos relations collectives, et propose des solutions pour concevoir de nouveaux dispositifs et de nouvelles pratiques, afin de mettre les technologies numériques au service de la production et de la transmission de savoirs, ainsi que des liens entre les générations.",
   "author": [
    {
@@ -1834,7 +1833,8 @@
   "language": "en"
  },
  {
-  "URL": "https://intellectica.org/fr/de-l-oeuvre-de-turing-aux-defis-contemporains-pour-la-comprehension-mathematique-du-vivant",
+  "DOI": "10.3406/intel.2020.1954",
+  "URL": "https://www.persee.fr/doc/intel_0769-4113_2020_num_72_1_1954",
   "abstract": "Turing distingue soigneusement l’imitation de la modélisation d’un phénomène. Cette dernière vise à saisir la structure causale du phénomène étudié. En biologie, il n’y a cependant pas de cadre théorique bien établi pour encadrer la pratique de modélisation. Nous partons de l’articulation entre la compréhension du vivant et la thermodynamique, en particulier le second principe. Ceci nous conduira à expliciter les défis théoriques et épistémologiques pour la compréhension mathématique du vivant. En particulier, l’historicité du vivant est un défi rarement abordé explicitement dans ce domaine. Nous pensons que ce défi nécessite un renversement complet de l’épistémologie de la physique afin d’aborder de manière théoriquement précise les organismes vivants. Ce changement épistémologique est pertinent tant pour la pratique théorique que pour l’interprétation des protocoles et résultats expérimentaux.",
   "author": [
    {
@@ -1852,7 +1852,6 @@
    ]
   },
   "keyword": "anti-entropie, entropie, épistémologie, historicité, morphogenèse, Turing",
-  "note": "https://montevil.org/publications/articles/2020-Montevil-Turing-Biology/",
   "page": "237-253",
   "title": "De l’œuvre de turing aux défis contemporains pour la compréhension mathématique du vivant",
   "type": "article-journal",

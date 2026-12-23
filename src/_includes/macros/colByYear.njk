@@ -1,7 +1,9 @@
 {% from "macros/alterpubCard.njk" import alterpubCard %}
+{% from "macros/itemCard.njk" import itemCard with context %}
+    
 
 
-{% macro colByYear(collection,htmlTag="h2",prefix="",htmlclass="sectionHeadList") %}
+{% macro colByYear(collection,htmlTag="h2",prefix="",htmlclass="sectionHeadList", talks="") %}
 
 
    
@@ -20,9 +22,11 @@
   <ol class="cards-list">
    
     {% endif %}
-
+    {% if talks === "" %}
 {{-alterpubCard(article.data)  |safe-}}
-    
+    {% else %}
+        {{ itemCard(article, "talk") }}
+    {% endif %}
   {% endeach %}
     </ol> 
 {% endmacro %}

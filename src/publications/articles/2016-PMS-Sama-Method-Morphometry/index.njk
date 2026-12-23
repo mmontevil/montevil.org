@@ -18,7 +18,7 @@ tags:
 <p class="titleHead">SAMA: A Method for 3D Morphological Analysis</p>
 <div class="indent authors">Tessie Paulose, Maël Montévil, Lucia Speroni, Florent Cerruti, Carlos Sonnenschein, Ana M. Soto</div>
 
-<h3 class="abstract">Abstract</h3>
+<h3 id="abstract" class="abstract">Abstract</h3>
 
 <p class="indent">
   Three-dimensional (3D) culture models are critical tools for understanding tissue morphogenesis. A key requirement for their analysis is the ability to reconstruct the tissue into computational models that allow quantitative evaluation
@@ -77,8 +77,8 @@ tags:
   interface and finally, 5) it is an automated, high-throughput analysis that eliminates the monotony that is typically involved in image analyses (for instance, image formatting, looping several image analysis steps and repeating the
   analysis without human bias).
 </p>
-<h2 id="section2">Materials and Methods</h2>
-<h3 id="section21">Description of SAMA</h3>
+<h2 id="materials-and-methods">Materials and Methods</h2>
+<h3 id="description-of-sama">Description of SAMA</h3>
 <p class="indent">
   SAMA is a novel method by which epithelial structures grown in 3D cultures can be imaged, reconstructed and analyzed with minimum human intervention and bias. It is a powerful and flexible tool for high-throughput morphological
   and statistical analysis of 3D images. Additionally, we have included an analysis to evaluate the reproducibility of results within and among experimental groups, a critical necessity in biological experiments.
@@ -90,7 +90,7 @@ tags:
   compatible with Windows, Mac, and Unix along with downloadable source code. In addition, the website includes detailed technical description of the software with sample images for the user to download and learn how to navigate
   SAMA. Several plugins used in SAMA are available when FIJI is downloaded, while others have to be installed by the user, the details of which are available on the website.
 </p>
-<h3 id="section22">Image processing</h3>
+<h3 id="image-processing">Image processing</h3>
 <p class="indent">
   A salient requirement in image analysis is to obtain a homogenized image stack in terms of image resolution and luminosity. 3D structures with homogeneous pixel values that are significantly different from the background are
   desirable so that a threshold can be applied for segmentation. However, this is difficult to achieve because acquiring images at low magnifications (20X) often results in pixelated and poorly resolved images, leading to
@@ -115,7 +115,7 @@ tags:
   personal computer has, the absence of which may cause the program to fail. With SAMA, users have the freedom to run de-noising or an alternative algorithm based on bilateral filtering as a stand-alone batch process function
   depending on the user’s computer memory (the stand-alone de-noising batch process is included).
 </p>
-<h3 id="section23">User-interface</h3>
+<h3 id="user-interface">User-interface</h3>
 <p class="indent">
   The SAMA plugin has two main parts—“SAMA-image” and “SAMA-analyze” (<a href="#pone-0153022-g001">Fig 1</a>). SAMA-image allows users to analyze 3D structures in three tiers. Tier 1 is fully automated and is a mandatory step for
   subsequent tiers. Users have a choice to carry out basic morphometrics, complexity (branching analysis) and lumen analysis either simultaneously or individually. Basic morphometric analysis includes counting all the structures
@@ -189,7 +189,7 @@ tags:
     <a href="https://doi.org/10.1371/journal.pone.0153022.t001">10.1371/journal.pone.0153022.t001</a>
   </figcaption>
 </figure>
-<h3 id="section24">Computer generated images</h3>
+<h3 id="computer-generated-images">Computer generated images</h3>
 <p class="indent">
   In order to validate SAMA, we tested our software on computer generated (CG) stacks (<a href="#ponee0153022es002">S2 Fig</a>). The stacks were generated with 40 ellipsoids, which mimic an image containing 40
   epithelial structures in a z-stack obtained by confocal microscopy of 3D cultures. These CG structures are at random positions, orientation and sizes in the three axes. Lumena are smaller structures constructed
@@ -198,24 +198,24 @@ tags:
   differs from C1 because it was made with each structure having only a 50% chance of having a lumen. Condition C4 contains structures with two ellipsoids positioned perpendicularly, to test the ability of SAMA to
   detect structures with a higher complexity. For each condition, we generated six stacks.
 </p>
-<h3 id="section25">Three-dimensional cultures</h3>
+<h3 id="three-dimensional-cultures">Three-dimensional cultures</h3>
 <p class="indent">
   The epithelial cells and components used in the 3D cultures of the breast used for validation of SAMA have been previously described [<a href="#ponee0153022eref011">11</a>]. Briefly, cells were suspended in a final
   volume of 1.5 mL of collagen (1 mg/ml) and poured into 12-well plates (Becton Dickinson). The mixture was allowed to congeal for 30 min at 37°C and 1.5 mL of the CD-FBS or CD-FBS medium containing estradiol alone
   (10<sup>−10</sup>,10<sup>−9</sup>M), or in combination with promegestone (10<sup>−10</sup>M), or prolactin (10<sup>−7</sup>M)was added to each well. Gels were detached [ <a href="#ponee0153022eref010">10</a>] and
   cultures were maintained for two weeks for cell organization analysis and the medium was changed every two days. After two weeks, gels were fixed overnight in 10% phosphate-buffered formalin and stained with Carmine-alum.
 </p>
-<h3 id="section6">Image acquisition</h3>
+<h3 id="image-acquisition">Image acquisition</h3>
 <p class="indent">
   Whole-mounted gels stained with carmine alum were imaged using a Zeiss LSM 510 system (Carl Zeiss MicroImaging, Inc.). Samples were excited with the HeNe 633nm laser as the Carmine dye fluoresces at this wavelength. Images were
   acquired at 20X magnification using a MultiTime macro, which enables automated imaging of multiple frames of z-stacks, which are then stitched using 20% overlap of images to obtain 5 X 3 image tiles.
 </p>
-<h3 id="section7">Statistical analysis</h3>
+<h3 id="statistical-analysis">Statistical analysis</h3>
 <p class="indent">
   The results we discuss are obtained both by ANOVA and Wilcoxon rank test and the p-value reported is the largest between the two values obtained. All statistical analyses are performed with cran R. The PCA analysis is performed with
   the R package FactoMineR.
 </p>
-<h3 id="section8">Imaging parameters</h3>
+<h3 id="imaging-parameters">Imaging parameters</h3>
 <p class="indent">
   A description of the parameters and the formula that were used to give an in-depth morphological analysis of the epithelial structures is described in <a href="#pone-0153022-t001">Table 1</a>. The basic morphometric parameters
   generated by 3D ROI manager plugin used in SAMA’s program are elongation, flatness, sphericity and volume. For lumen analysis, we incorporated two parameters, the presence of a lumen and the relative lumen volume (ratio of the
@@ -226,14 +226,14 @@ tags:
   indicating the presence of branches or protrusions. We assess skeletonized structures with several complexity quantities: whether there is more than one branch, the number of branches, and the cumulated lengths of the branches. The
   higher the value of complexity, the more convoluted or branched the structure would be.
 </p>
-<h2 id="section3">Results and Discussion</h2>
-<h3 id="section31">Validation by computer generated images</h3>
+<h2 id="results-and-discussion">Results and Discussion</h2>
+<h3 id="validation-by-computer-generated-images">Validation by computer generated images</h3>
 <p class="indent">
   To ensure that SAMA is functional, we validated the software using computer generated model images. The model images were constructed to test several analytical functions of SAMA. SAMA provides the expected outputs from our designed
   conditions (<a href="#ponee0153022es002">S2 Fig</a>). The analysis shows that C2 has more elongated structures than C1 (p = 0.002). In C3, there are more structures with lumen (p = 0.016) and overall structures have bigger lumena (p
   = 0.002). Condition C4 has structures that are more complex than C1 for all of our measures of complexity (p&lt;0.026). As a result, SAMA performs as expected in computer generated images.
 </p>
-<h3 id="section32">Biological Validation and Analysis</h3>
+<h3 id="biological-validation-and-analysis">Biological Validation and Analysis</h3>
 <p class="indent">
   To validate SAMA, we used images from a hormone-sensitive 3D culture of the breast [<a href="#ponee0153022eref011">11</a>]. We chose to analyze gels that have previously been analyzed using 2D image measurements as
   well as 3D computational modeling and visualization using the commercial software package, Volocity [<a href="#ponee0153022eref011">11</a>].
@@ -253,7 +253,7 @@ tags:
   reproducible between experiments (<a href="#pone-0153022-g004">Fig 4C</a>). This enables the user to understand variability in 3D morphogenesis that is inevitable in biological experiments and observe how these inconsistencies
   distribute among the experimental groups and replicates.
 </p>
-<h3 id="section33">SAMA versus current software</h3>
+<h3 id="sama-versus-current-software">SAMA versus current software</h3>
 <p class="indent">
   Currently, there are several commercial as well as open-source software packages available that combine image acquisition and analysis (<a href="#pone-0153022-t002">Table 2</a>). Among them, Imaris (Bitplane), Volocity
   (Perkin-Elmer), Image-Pro (MediaCybernetics), Amira and Metamorph (Molecular Devices) are examples of commercially available software. CellProfiler [ <a href="#ponee0153022eref024">24</a>], V3D [
@@ -284,14 +284,14 @@ tags:
   imperative that a large sampling size be taken into consideration to analyze and represent the global experimental outcome. Hence, SAMA was developed keeping in mind the need to have an exhaustive analysis of the 3D sample so that
   biologists are not constrained to choosing a restricted number of structures that require time-consuming manual analysis and may not truly represent the overall outcome of their experimental conditions.
 </p>
-<h2 id="section4">Summary</h2>
+<h2 id="summary">Summary</h2>
 <p class="indent">
   We have compared SAMA to existing commercial and open-source software. Specifically, we compared biologically relevant end-points that SAMA analyzes to those analyzed by other software (
   <a href="#pone-0153022-t002">Table 2</a>). These comparisons of biological end-points hold greater bearing for our analyses than comparing imaging features and software intricacies. The open-source SAMA is our contribution to the
   growing community of scientists working with 3D cultures who want to obtain a comprehensive, multi-parametric and biologically relevant analysis of 3D structures of the tissue. We encourage scientists to not only download and use
   SAMA, but also innovatively improvise its code to help in this endeavor.
 </p>
-<h2 id="section5">Supporting Information</h2>
+<h2 id="supporting-information">Supporting Information</h2>
 <h3 id="s1-fig-visual-representation-of-parameters">S1 Fig. Visual representation of parameters.</h3>
 <figure class="figure"  id="ponee0153022es001">
   <img alt="Visual representation of parameters." src="pone.0153022.s001.png" width="500" class="darkFilter darkFilterT" />
